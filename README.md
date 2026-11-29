@@ -548,6 +548,8 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 
 Educational assistants, learning tools, academic research, and research platforms.
 
+- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Open-source animated whiteboard lesson playback and a maintainer-published model benchmark; new lessons require user-provided API keys.
+
 ### Educational AI Tools
 
 - [Khan Academy](https://www.khanacademy.org/) - Educational platform with Khanmigo AI tutor powered by GPT-4.
