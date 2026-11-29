@@ -482,6 +482,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Brave Search](https://search.brave.com/) - Independent search with AI Summarizer and privacy focus.
 - [Arc Search](https://arc.net/search) - AI-powered mobile search browser with Browse for Me feature.
 - [Exa](https://exa.ai/) - Neural search API for finding similar content and semantic search.
+- [SearchApi](https://www.searchapi.io/) - Real-time search results API that returns Google, Bing, YouTube, Amazon and 100+ other engines as structured JSON, with a hosted MCP server for AI agents.
 
 ### Research & Knowledge Tools
 
