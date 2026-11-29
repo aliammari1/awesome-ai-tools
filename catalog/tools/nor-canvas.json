@@ -1,0 +1,18 @@
+{
+  "name": "Nor Canvas",
+  "url": "https://norcanvas.com/",
+  "description": "Hosted infinite-canvas workbench for generating, connecting, and recombining images, text, and short videos.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "image-generation-and-art",
+    "name": "Image Generation & Art"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-30"
+  }
+}
