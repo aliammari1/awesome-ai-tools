@@ -1,0 +1,18 @@
+{
+  "name": "MusicBun",
+  "url": "https://musicbun.com/",
+  "description": "An AI music generator you chat with to make full songs, sung or instrumental.",
+  "category": "audio-and-music",
+  "subcategory": {
+    "id": "music-generation-and-composition",
+    "name": "Music Generation & Composition"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-30"
+  }
+}
