@@ -1,0 +1,18 @@
+{
+  "name": "Keenable",
+  "url": "https://keenable.ai/",
+  "description": "Web search and page-fetch API for AI agents that returns clean markdown, with Python and TypeScript SDKs, a CLI and a hosted MCP server.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "ai-powered-search-engines",
+    "name": "AI-Powered Search Engines"
+  },
+  "order": 241,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-01"
+  }
+}
