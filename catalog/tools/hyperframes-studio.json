@@ -1,0 +1,18 @@
+{
+  "name": "HyperFrames Studio",
+  "url": "https://hyperframes.studio/",
+  "description": "HeyGen's AI video editor. See a video you love and make it yours with your own footage, or add your clips and say the edit.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-30"
+  }
+}
