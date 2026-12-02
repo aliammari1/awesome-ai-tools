@@ -1,0 +1,18 @@
+{
+  "name": "CADlingo",
+  "url": "https://www.cadlingo.com",
+  "description": "Browser-based parametric 3D CAD from text, sketches, or 2D drawings with editable STEP, STL, 3MF, and DXF export.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "design-tools",
+    "name": "Design Tools"
+  },
+  "order": 10000,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-02"
+  }
+}
