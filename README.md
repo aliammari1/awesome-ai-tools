@@ -399,7 +399,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Cutora AI](https://usecutora.com/) - AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.
 - [cv.cm/v](https://cv.cm/en/v/) - Free in-browser AI photo to video: on-device depth estimation turns one image into a 3D camera-move MP4, nothing uploaded. The same site also has local AI image and music generators.
 - [Effect Video](https://effect.video/) - AI photo-to-video tool with viral effect templates for short vertical clips.
-- [HyperFrames Studio](https://hyperframes.studio/) - AI video editor by HeyGen: add footage, say the edit, and its agent cuts pauses and adds captions, titles and motion graphics, built on the open-source HyperFrames framework.
+- [HyperFrames Studio](https://hyperframes.studio/) - HeyGen's AI video editor. See a video you love and make it yours with your own footage, or add your clips and say the edit.
 - [Karaoke Captions](https://karaokecaptions.com/) - Generates editable word-by-word video captions in the browser using local speech recognition with MP4 and SRT export.
 - [Magic Hour](https://magichour.ai/) - AI video creation and editing with text-to-video, image-to-video, face swap, lip sync, and animation tools.
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Open-source local-first CLI and MCP toolkit for composing, inspecting, and rendering video timelines from JSON plans.
