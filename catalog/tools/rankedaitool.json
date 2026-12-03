@@ -1,0 +1,34 @@
+{
+  "name": "RankedAITool",
+  "url": "https://rankedaitool.com/",
+  "description": "An AI tools directory where every listing is hands-on tested and every entry price is verified by a person, with the confirmation date shown on each listing.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-03"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
