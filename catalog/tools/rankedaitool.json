@@ -1,7 +1,7 @@
 {
   "name": "RankedAITool",
   "url": "https://rankedaitool.com/",
-"description": "A directory of AI tools with listings and pricing details.",
+  "description": "A directory of AI tools with listings and pricing details.",
   "category": "ai-search-and-research",
   "subcategory": {
     "id": "research-and-knowledge-tools",
