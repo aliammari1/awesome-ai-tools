@@ -58,6 +58,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Autonomous Agents
 
 - [Manus](https://manus.im/) - General autonomous agent that executes multi-step real-world tasks.
+- [Crevio](https://crevio.co/) - AI agent that builds a small business's website and then runs its day-to-day work, from customer replies and bookings to invoices and social posts, asking before anything that moves money.
 - [LazySiren](https://lazysiren.com/landing) - AI-operated environment across browser, Android, and Windows that runs 50+ built-in apps and builds new apps on demand.
 
 ### Coding Agents
