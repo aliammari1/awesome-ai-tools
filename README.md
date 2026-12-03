@@ -160,6 +160,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [SpriteCanvas](https://spritecanvas.com/) - AI sprite animation generator that turns a text prompt or character image into 2D game animations and exports transparent PNG sprite sheets with a JSON atlas.
 - [Stunna](https://stunna-app.com/) - AI photo editor for iPhone and Android offering camera-inspired film and flash looks, lighting fixes, and pose guides.
 - [voxelyo](https://voxelyo.com/) - AI photo enhancer for Airbnb, Vrbo, and real estate listings with sky replacement and twilight conversion.
+- [Genify](https://gogenify.com) - AI tool that turns text into illustrated stories and storyboards with the same character consistent on every page.
 
 ### Design Tools
 
