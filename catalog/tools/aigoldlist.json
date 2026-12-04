@@ -1,0 +1,18 @@
+{
+  "name": "AI Gold List",
+  "url": "https://aigoldlist.com/",
+  "description": "Directory of AI tools listing each price as read on the vendor's own pricing page with the date it was read, plus free-plan status and rankings downloadable as CSV.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-04"
+  }
+}
