@@ -54,6 +54,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
+- [Present of AI](https://presentofai.com/mcp) - Read-only remote MCP server exposing a CC BY 4.0 AI timeline dataset (5,200+ events), daily AI job openings across 1,500+ companies, and AI news.
 
 ### Autonomous Agents
 
