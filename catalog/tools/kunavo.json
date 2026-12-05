@@ -1,0 +1,18 @@
+{
+  "name": "Kunavo",
+  "url": "https://kunavo.com",
+  "description": "AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-05"
+  }
+}
