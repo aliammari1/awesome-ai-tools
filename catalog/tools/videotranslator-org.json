@@ -1,0 +1,18 @@
+{
+  "name": "VideoTranslator.org",
+  "url": "https://videotranslator.org/",
+  "description": "Pay-as-you-go browser workspace for translating videos up to 2 hours across 31 languages with bilingual SRT/VTT/ASS subtitle editing, burned-in MP4 export, and optional AI voice dubbing.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-05"
+  }
+}
