@@ -631,6 +631,7 @@ Game-development tools and AI applications for entertainment and interactive med
 - [Ludo.ai](https://ludo.ai/) - AI game design research and ideation platform.
 - [Latitude AI](https://latitude.io/) - AI storytelling and game experiences platform.
 - [RespawnStack](https://respawnstack.com) - Directory of AI tools for game developers.
+- [ThreeNative Studio](https://threenative.com/studio/) - Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
 
 ### Entertainment & Media
 
