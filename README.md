@@ -512,6 +512,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Claude](https://anthropic.com/claude) - Anthropic's model family for coding, agents, and reasoning.
 - [Gemini](https://deepmind.google/gemini/) - Google's multimodal model with Deep Think mode.
 - [Grok](https://x.ai/) - xAI's flagship models with Think mode, DeepSearch, and image generation.
+- [unbottled.ai](https://unbottled.ai/) - Uncensored AI chat with mainstream, open and uncensored models; you choose your own filtering level.
 
 ### Open Source LLMs
 
