@@ -484,6 +484,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Exa](https://exa.ai/) - Neural search API for finding similar content and semantic search.
 
 ### Research & Knowledge Tools
+- [AITrustList](https://aitrustlist.com/) - Directory of AI software and marketplace listings ranked by verified monthly web traffic and growth, with named-editor reviews and a last-verified date on every entry.
 
 - [Semantic Scholar](https://www.semanticscholar.org/) - AI-powered academic research tool.
 - [Elicit](https://elicit.org/) - AI research assistant for literature review.
