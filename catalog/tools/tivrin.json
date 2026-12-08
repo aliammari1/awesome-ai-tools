@@ -1,7 +1,7 @@
 {
   "name": "Tivrin",
   "url": "https://tivrin.com/",
-  "description": "AI-first global job search and hiring platform connecting candidates to 600,000+ direct career-site roles across 33,000+ employers with 1-click autofill, ATS resume scoring, stated-pay benchmarks, and a live public MCP server.",
+  "description": "Job search and hiring platform with 1-click application autofill, ATS resume scoring, stated-pay benchmarks, and a public MCP server.",
   "category": "productivity",
   "subcategory": null,
   "order": 9999,
