@@ -1,18 +1,18 @@
 {
   "name": "EndSchool",
   "url": "https://endschool.today/",
-  "description": "AI humanizer and detector for students, with proof that your text passes before you submit and side-by-side before/after comparison.",
+  "description": "AI text humanizer for students that shows a real-time detection score on every result.",
   "category": "research-and-education",
   "subcategory": {
     "id": "educational-ai-tools",
     "name": "Educational AI Tools"
   },
-  "order": 283,
+  "order": 9999,
   "openSource": false,
   "pricing": "freemium",
   "status": "listed",
   "source": {
-    "kind": "community-contribution",
-    "migratedAt": "2026-12-04"
+    "kind": "community",
+    "addedAt": "2026-12-04"
   }
 }
