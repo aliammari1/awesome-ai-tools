@@ -55,6 +55,8 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
 
+- [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) - MIT-licensed MCP servers (keyless hosted docs at `https://imbawallet.com/mcp/docs` + Ed25519 prepaid spend at `https://imbawallet.com/mcp/spend`), OpenAPI 3.0.3, and Agent Skill for virtual Visa/Mastercard cards, travel eSIMs (150+ countries), and 20,000+ gift cards with zero crypto-withdrawal endpoints.
+
 ### Autonomous Agents
 
 - [Manus](https://manus.im/) - General autonomous agent that executes multi-step real-world tasks.
