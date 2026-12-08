@@ -1,0 +1,18 @@
+{
+  "name": "Kleo AI",
+  "url": "https://kleooai.com/",
+  "description": "Chat-based AI studio that makes videos with Seedance 2.5, Kling 4.0, and Wan 3.0, pictures with Nano Banana Pro and GPT Image 2.5, voiceovers, and music, and shows the credit price before each generation.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-08"
+  }
+}
