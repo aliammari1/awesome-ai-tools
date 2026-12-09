@@ -1,0 +1,34 @@
+{
+  "name": "FreeSoftis",
+  "url": "https://freesoftis.com",
+  "description": "Free, no-sign-up hub of 676 online tools and calculators, including a directory of 300 free AI tools and 53 free courses with certificates.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-09"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
