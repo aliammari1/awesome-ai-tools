@@ -1,0 +1,18 @@
+{
+  "name": "500Toolbox MCP",
+  "url": "https://www.500toolbox.com/api",
+  "description": "Hosted MCP server giving AI agents 30 tools for DNS, HTTP, SEO, hashing, PDF conversion and image tasks, with 100 free credits a month plus 200 welcome credits, then pay per successful call.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 10000,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-09"
+  }
+}
