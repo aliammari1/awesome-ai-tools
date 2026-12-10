@@ -1,0 +1,18 @@
+{
+  "name": "Kliv",
+  "url": "https://kliv.dev/",
+  "description": "AI app builder that builds and hosts full-stack web apps from a chat, with database, sign-in, payments and email built in.",
+  "category": "no-code-low-code-ai",
+  "subcategory": {
+    "id": "ai-app-builders",
+    "name": "AI App Builders"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-10"
+  }
+}
