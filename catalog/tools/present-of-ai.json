@@ -1,0 +1,18 @@
+{
+  "name": "Present of AI",
+  "url": "https://presentofai.com/mcp",
+  "description": "Read-only remote MCP server exposing a CC BY 4.0 AI timeline dataset (5,200+ events), daily AI job openings from company job boards, and AI news.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 10001,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-10"
+  }
+}
