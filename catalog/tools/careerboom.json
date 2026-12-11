@@ -1,0 +1,18 @@
+{
+  "name": "CareerBoom",
+  "url": "https://careerboom.ai/",
+  "description": "AI job-search workspace for live job matching, ATS resume and cover letter tailoring, application tracking, interview calendar, and a hosted MCP server.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "career-and-job-search",
+    "name": "Career & Job Search"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-11"
+  }
+}
