@@ -7,7 +7,7 @@
     "id": "agent-protocols-and-tools",
     "name": "Agent Protocols & Tools"
   },
-  "order": 10000,
+  "order": 10001,
   "openSource": false,
   "pricing": "freemium",
   "status": "listed",
