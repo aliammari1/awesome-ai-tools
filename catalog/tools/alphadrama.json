@@ -1,1 +1,18 @@
-{"category":"video-and-media","description":"Turn stories into vertical 9:16 short dramas with locked characters across episodes, or product photos into video ads.","name":"AlphaDrama","openSource":false,"order":9999,"pricing":"freemium","source":{"addedAt":"2026-12-09","kind":"community"},"status":"listed","subcategory":{"id":"video-creation-and-editing","name":"Video Creation & Editing"},"url":"https://www.getalphadrama.com/"}
+{
+  "category": "video-and-media",
+  "description": "Turn stories into vertical 9:16 short dramas with locked characters across episodes, or product photos into video ads.",
+  "name": "AlphaDrama",
+  "openSource": false,
+  "order": 9999,
+  "pricing": "freemium",
+  "source": {
+    "addedAt": "2026-12-09",
+    "kind": "community"
+  },
+  "status": "listed",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "url": "https://www.getalphadrama.com/"
+}
