@@ -1,6 +1,6 @@
 {
   "name": "BentoML",
-  "url": "https://www.bentoml.com/",
+  "url": "https://github.com/bentoml/BentoML",
   "description": "Framework for serving ML models with OpenLLM.",
   "category": "miscellaneous",
   "subcategory": {
