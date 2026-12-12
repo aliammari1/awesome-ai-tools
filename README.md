@@ -122,7 +122,6 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Shortwave](https://www.shortwave.com/) - AI email assistant with smart search.
 - [Boomerang](https://www.boomeranggmail.com/) - Email scheduling with AI writing assistant.
 - [SaneBox](https://www.sanebox.com) - AI email filtering and prioritization.
-- [Mailstrom](https://mailstrom.co) - Bulk email cleanup with AI.
 - [Spike](https://www.spikenow.com/) - Conversational email with AI features.
 - [Pipp](https://pipp.so/) - Shared inbox for small support teams, with built-in Pipp AI and an MCP server so your own agent can work in it.
 
@@ -306,7 +305,6 @@ Image recognition, visual analysis, and specialized computer-vision applications
 
 - [Roboflow](https://roboflow.com/) - Computer vision platform.
 - [Google Cloud Vision](https://cloud.google.com/vision/) - Image analysis API.
-- [Clarifai](https://www.clarifai.com/) - Computer vision platform with model training and inference.
 - [Amazon Rekognition](https://aws.amazon.com/rekognition/) - AWS image analysis with face, text, and scene detection.
 - [Averroes.ai](https://averroes.ai/) - Production-ready visual inspection for manufacturing and quality control.
 - [Nanonets](https://nanonets.com/) - Document AI with OCR, invoice processing, and automation.
@@ -321,7 +319,6 @@ Image recognition, visual analysis, and specialized computer-vision applications
 - [Detectron2](https://github.com/facebookresearch/detectron2) - Facebook's detection framework.
 - [MediaPipe](https://mediapipe.dev/) - Google's ML framework for live perception.
 - [Face++](https://www.faceplusplus.com/) - Face recognition platform.
-- [DeepLobe](https://deeplobe.ai/) - Flexible computer vision across images, video, and text.
 
 ## Audio & Music
 
@@ -431,7 +428,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [Augment Code](https://augmentcode.com/) - AI coding platform.
 - [Qodo](https://www.qodo.ai/) - AI coding platform for code quality, testing, and review (formerly Codium).
 - [Zed](https://zed.dev/) - AI code editor with collaborative features and Rust foundation.
-- [Tabnine](https://www.tabnine.com/) - AI code completion for 80+ IDEs with enterprise security.
+- [Tabnine](https://docs.tabnine.com/main) - AI code completion for 80+ IDEs with enterprise security.
 - [Amazon CodeWhisperer](https://aws.amazon.com/codewhisperer/) - AI coding companion with security scanning by AWS.
 - [Jules](https://labs.google/jules) - Google's AI coding agent for automated development and bug fixes.
 - [Claude Code](https://anthropic.com/claude-code) - Anthropic's AI coding tool with plan mode, desktop app, and agentic workflows.
@@ -479,7 +476,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 
 - [Perplexity AI](https://www.perplexity.ai/) - AI search engine with browser and web search features.
 - [Perplexity Comet](https://www.perplexity.ai/comet) - AI-powered browser with search features.
-- [ChatGPT Search](https://openai.com/chatgpt/search) - OpenAI's real-time web search with citations and shopping.
+- [ChatGPT Search](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt) - OpenAI's real-time web search with citations and shopping.
 - [Google AI Overview](https://ai.google/) - AI-enhanced search feature.
 - [Genspark](https://genspark.ai/) - AI search engine with multi-agent architecture and Sparkpages.
 - [You.com](https://you.com/) - AI search with personalization, privacy focus, and custom AI modes.
@@ -614,7 +611,6 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [Yotpo](https://www.yotpo.com/) - Customer reviews and loyalty.
 - [Klevu](https://www.klevu.com/) - AI-powered site search.
 - [Searchspring](https://searchspring.com/) - E-commerce search and merchandising.
-- [RankingRider](https://www.rankingrider.com/) - AI-powered bulk SEO optimization for Shopify products via CSV.
 - [Photta](https://www.photta.app/) - AI product photography studio and embedded e-commerce virtual try-on widget that turns single garment, jewelry, or eyewear photos into on-model lookbooks, 3D ghost mannequins, and live customer try-on experiences.
 
 ### Career & Job Search
@@ -727,7 +723,7 @@ Infrastructure, MLOps, automation, and specialized tools that span multiple cate
 - [Modal](https://modal.com/) - Serverless cloud for AI with GPU instances and autoscaling.
 - [Comet ML](https://www.comet.com/) - ML experiment tracking with model monitoring.
 - [ClearML](https://clear.ml/) - Open-source MLOps platform with experiment tracking.
-- [BentoML](https://www.bentoml.com/) - Framework for serving ML models with OpenLLM.
+- [BentoML](https://github.com/bentoml/BentoML) - Framework for serving ML models with OpenLLM.
 
 ### AI Agents & Automation
 
@@ -745,7 +741,6 @@ Infrastructure, MLOps, automation, and specialized tools that span multiple cate
 - [Devin AI](https://cognition.ai/) - Autonomous AI software developer agent for full SDLC.
 - [Harvey AI](https://harvey.ai/) - AI agent for automating legal workflows and contract review.
 - [Dust](https://dust.tt/) - AI assistant builder for enterprise with custom agents and data sources.
-- [Frink](https://frink.dev/) - Desktop-first, open-source (MIT) application for running parallel agents, and multi-step custom workflows triggered by schedules, webhooks or events from tools like Linear and Sentry, across your already-used providers.
 
 ### Specialized AI Applications
 
@@ -765,7 +760,6 @@ Learning resources and practical starting points for working with modern AI tool
 - [edX AI Programs](https://www.edx.org/learn/artificial-intelligence) - University-level AI programs.
 - [Towards Data Science](https://towardsdatascience.com/) - Medium publication for data science.
 - [ML Paper Implementations](https://github.com/lucidrains) - Research paper implementations.
-- [AI Playbook Gems](https://aiplaybookgems.com/) - Directory of step-by-step AI agent playbooks with copyable prompts, setup steps, cost tiers, and public JSON feeds.
 
 ## Contributing
 

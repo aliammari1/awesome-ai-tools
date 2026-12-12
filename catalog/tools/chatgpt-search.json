@@ -1,6 +1,6 @@
 {
   "name": "ChatGPT Search",
-  "url": "https://openai.com/chatgpt/search",
+  "url": "https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt",
   "description": "OpenAI's real-time web search with citations and shopping.",
   "category": "ai-search-and-research",
   "subcategory": {
