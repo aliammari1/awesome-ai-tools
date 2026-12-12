@@ -1,0 +1,29 @@
+.lychee.toml
+  s_93894165417eed::t_3391bc5acdec5a 1
+README.md
+  s_93894165417eed::t_21ae2a57c5d846 308,432,480,727
+catalog/tools/bentoml.json
+  s_93894165417eed::t_e25703dae7531d 3
+catalog/tools/chatgpt-search.json
+  s_93894165417eed::t_486874c80abef9 3
+catalog/tools/clarifai.json
+  s_93894165417eed::t_5fc6289c65df5d 3
+catalog/tools/tabnine.json
+  s_93894165417eed::t_5cc48062393deb 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f348d3abd5b39cf33f35e33b01fa58557c1a72b6",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
