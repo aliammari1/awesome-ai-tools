@@ -85,6 +85,20 @@ body:
         - Unknown / Unsure
         - 'Yes (Open Source)'
         - 'No (Proprietary)'
+  - type: input
+    id: affiliation
+    attributes:
+      label: What is your relationship to the tool?
+      placeholder: User, founder, employee, paid promoter, or no affiliation
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: What did you use it for?
+      description: Describe a specific task. Include official pricing and license links for any claims you made above.
+    validations:
+      required: true
   - type: checkboxes
     id: checklist
     attributes:
