@@ -1,0 +1,29 @@
+.github/ISSUE_TEMPLATE/bug.yml
+  s_93894165417eed::t_93e78b212085e8 1-16
+.github/ISSUE_TEMPLATE/help_verify.yml
+  s_93894165417eed::t_f04420549bce08 1-95
+.github/ISSUE_TEMPLATE/tool_addition.yml
+  s_93894165417eed::t_39ae3bd608eb10 88-101
+.github/ISSUE_TEMPLATE/tool_update.yml
+  s_93894165417eed::t_e02ec1fa0d0a2b 1-61
+README.md
+  s_93894165417eed::t_eed5409756b3f7 3,6,8
+scripts/generate-readme.mjs
+  s_93894165417eed::t_886e9bf1beee5d 21-22,29,31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ca7ad0504066dc8e0c7987895ee5c05a1424e1c",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
