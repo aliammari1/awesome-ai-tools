@@ -1,7 +1,7 @@
 {
   "name": "Straitly",
   "url": "https://straitly.ai/",
-  "description": "AI gateway with one OpenAI-compatible API key for 100+ models, including Claude, GPT, Gemini, Grok and DeepSeek.",
+  "description": "OpenAI-compatible AI gateway that reaches models from multiple providers, including Claude, GPT, Gemini, Grok and DeepSeek, through one API key.",
   "category": "large-language-models",
   "subcategory": {
     "id": "llm-tools-and-frameworks",
