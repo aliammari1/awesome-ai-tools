@@ -107,7 +107,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Asana](https://asana.com) - Project management with AI-powered insights.
 - [ClickUp](https://clickup.com/) - Productivity platform with AI automation.
 - [Monday.com](https://monday.com/) - Work OS with AI workflow automation.
-- [Taskade](https://github.com/taskade/taskade) - Open-source workspace for collaboration and workflows.
+- [Taskade](https://www.taskade.com/) - AI workspace for managing projects, running agents and automating workflows.
 - [Kuse](https://kuse.ai/) - AI task manager that extracts tasks from documents and knowledge.
 - [Mem](https://mem.ai/) - AI-native note-taking and knowledge management.
 - [Personal AI](https://personal.ai/) - AI chatbot for personal knowledge management.
