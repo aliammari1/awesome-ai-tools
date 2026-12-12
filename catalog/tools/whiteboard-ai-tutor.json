@@ -1,0 +1,15 @@
+{
+  "name": "Whiteboard AI Tutor",
+  "url": "https://github.com/molly554/whiteboard-ai-tutor",
+  "description": "Open-source animated whiteboard lesson playback and a maintainer-published model benchmark; new lessons require user-provided API keys.",
+  "category": "research-and-education",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-29"
+  }
+}
