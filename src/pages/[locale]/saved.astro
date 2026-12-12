@@ -3,6 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import { Button } from '../../components/ui/forms/button';
+import { Select } from '../../components/ui/forms/select';
+import '../../styles/stacks.css';
+import '../../styles/saved.css';
 import { getCatalog } from '../../lib/catalog';
 import { useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
@@ -36,45 +40,90 @@ const categoryNames = Object.fromEntries(
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
   />
 
-  <section class="section" aria-label="Saved tools">
+  <section class="section saved-page" aria-label="Saved tools">
     <div class="shell">
-      <div id="saved-list" hidden>
-        <div class="saved-toolbar">
-          <label>
-            <span class="sr-only">Active list</span>
-            <select id="saved-list-picker" class="select"></select>
-          </label>
-          <p>
-            <strong class="tnum" id="saved-count">
-              0
-            </strong>{' '}
-            in this list
-          </p>
-          <button class="btn btn-secondary btn-sm" type="button" data-new-list>
-            New list
-          </button>
-          <button class="btn btn-secondary btn-sm" type="button" data-export-list="markdown">
-            Markdown
-          </button>
-          <button class="btn btn-secondary btn-sm" type="button" data-export-list="csv">
-            CSV
-          </button>
-          <button class="btn btn-secondary btn-sm" type="button" data-export-list="json">
-            JSON
-          </button>
-          <label class="btn btn-secondary btn-sm">
-            Import JSON
-            <input id="saved-import" type="file" accept="application/json,.json" hidden />
-          </label>
-          <button class="btn btn-secondary btn-sm" type="button" data-share-list>
-            Share link
-          </button>
-          <button class="btn btn-secondary btn-sm" type="button" data-print-list>
-            Print
-          </button>
-          <a class="btn btn-secondary btn-sm" href={prefix + '/compare/'}>
-            Open comparison
-          </a>
+      <div id="share-banner" class="share-banner" hidden role="region" aria-label="Shared list">
+        <h2 data-share-title></h2>
+        <p data-share-detail></p>
+        <div class="actions-row" data-share-actions>
+          <Button variant="primary" size="sm" type="button" data-share-import>
+            Import to my saved list
+          </Button>
+          <Button variant="secondary" size="sm" type="button" data-share-copy>
+            Copy link
+          </Button>
+        </div>
+      </div>
+      <div id="share-fallback" class="share-banner" hidden>
+        <p>Automatic copy is not available. Copy this link yourself.</p>
+        <label>
+          <span class="sr-only">Share link</span>
+          <input id="share-fallback-input" class="share-fallback-input" type="text" readonly />
+        </label>
+        <Button variant="secondary" size="sm" type="button" data-share-dismiss>
+          Close
+        </Button>
+      </div>
+      <div id="saved-list">
+        <div class="saved-toolbar saved-bar">
+          <div class="saved-bar-main">
+            <label class="saved-picker">
+              <span class="saved-picker-label">List</span>
+              <Select id="saved-list-picker" size="sm" />
+            </label>
+            <p class="saved-count-line">
+              <strong class="tnum" id="saved-count">
+                0
+              </strong>{' '}
+              in this list
+            </p>
+            <Button variant="secondary" size="sm" type="button" data-new-list>
+              New list
+            </Button>
+            <Button variant="secondary" size="sm" type="button" data-rename-list hidden>
+              Rename list
+            </Button>
+            <Button variant="secondary" size="sm" type="button" data-delete-list hidden>
+              Delete list
+            </Button>
+          </div>
+          <div class="saved-groups">
+            <div class="saved-group saved-share" role="group" aria-label="Share and compare">
+              <h2>Share and compare</h2>
+              <div class="actions-row">
+                <Button variant="primary" size="sm" type="button" data-share-list>
+                  Share this list
+                </Button>
+                <Button variant="secondary" size="sm" type="button" data-copy-list>
+                  Copy Markdown
+                </Button>
+                <Button variant="secondary" size="sm" href={prefix + '/compare/'}>
+                  Open comparison
+                </Button>
+              </div>
+            </div>
+            <div class="saved-group" role="group" aria-label="Export and import">
+              <h2>Take it with you</h2>
+              <div class="actions-row">
+                <Button variant="secondary" size="sm" type="button" data-export-list="markdown">
+                  Markdown
+                </Button>
+                <Button variant="secondary" size="sm" type="button" data-export-list="csv">
+                  CSV
+                </Button>
+                <Button variant="secondary" size="sm" type="button" data-export-list="json">
+                  JSON
+                </Button>
+                <label class="btn btn-secondary btn-sm saved-import-label">
+                  Import JSON
+                  <input id="saved-import" type="file" accept="application/json,.json" hidden />
+                </label>
+                <Button variant="secondary" size="sm" type="button" data-print-list>
+                  Print
+                </Button>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="saved-tools" class="tool-list print-list" data-view="list">
           {tools.map((tool) => (
@@ -89,13 +138,55 @@ const categoryNames = Object.fromEntries(
         </div>
       </div>
 
-      <div id="no-saved-tools" class="empty-state">
-        <strong>No saved tools yet.</strong>
-        <p>Use the bookmark button on any tool to keep it here for later.</p>
-        <div class="actions-row">
-          <a class="btn" href={prefix + '/#directory'}>
-            Browse tools
-          </a>
+      <div id="no-saved-tools" class="saved-empty">
+        <div class="saved-empty-copy">
+          <h2>No saved tools yet</h2>
+          <p>
+            Save a tool to keep it here, group tools into lists, add private notes and share a list
+            as a link. Everything stays in this browser until you share it.
+          </p>
+          <div class="actions-row">
+            <Button variant="primary" href={prefix + '/#directory'}>
+              Browse tools
+            </Button>
+            <Button variant="secondary" href={prefix + '/compare/'}>
+              Open comparison
+            </Button>
+          </div>
+        </div>
+        <div class="saved-sketch" aria-hidden="true">
+          <div class="saved-sketch-row">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
+            </svg>
+            <span></span>
+          </div>
+          <div class="saved-sketch-row">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
+            </svg>
+            <span></span>
+          </div>
+          <div class="saved-sketch-row">
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
+            </svg>
+            <span></span>
+          </div>
         </div>
       </div>
     </div>

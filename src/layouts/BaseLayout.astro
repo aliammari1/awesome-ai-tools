@@ -1,11 +1,25 @@
 ---
 import '@fontsource-variable/geist/wght.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
 import '../styles/global.css';
+import '../styles/structure.css';
+import '../styles/theme-default.css';
+import '../styles/system.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import IconSprite from '../components/IconSprite.astro';
+import { SkipLink } from '../components/ui/navigation/skip-link';
+import { BackToTop } from '../components/ui/navigation/back-to-top';
+import { Toaster } from '../components/ui/overlays/toast';
+import WebMcp from '../components/WebMcp.astro';
+import { DialogClose } from '../components/ui/overlays/dialog';
+import { Button } from '../components/ui/forms/button';
+import { getEntry } from 'astro:content';
 import { useTranslations } from '../lib/i18n';
+import { hasReviewedTranslation } from '../lib/translations';
+import { deriveLandingJsonLd, hasCollectionPage } from '../lib/seo';
+import { MAX_COMPARE_TOOLS } from '../lib/workspace';
 import {
   htmlLang,
   indexTranslatedLocales,
@@ -34,7 +48,7 @@ const {
   description,
   locale = 'en',
   noindex = false,
-  ogImagePath = '/social-card.png',
+  ogImagePath,
   feedHref,
   feedTitle,
   jsonLd,
@@ -44,7 +58,19 @@ const t = useTranslations(locale);
 const origin = Astro.site ?? Astro.url.origin;
 const pathname = Astro.url.pathname;
 const hasLocalePath = isLocale(pathname.split('/')[1]);
-const translatedIndexable = locale === 'en' || indexTranslatedLocales;
+// Tool pages are the only ones whose body text is translated per record: a localized tool page is
+// real (indexable, listed in hreflang) only when a reviewed translation of its description exists.
+// Other pages keep the site-wide rule.
+const [routeSection, routeSlug] = hasLocalePath ? pathname.split('/').filter(Boolean).slice(1) : [];
+const toolEntry =
+  routeSection === 'tools' && routeSlug ? await getEntry('tools', routeSlug) : undefined;
+const toolRecord = toolEntry ? { id: toolEntry.id, description: toolEntry.data.description } : null;
+const reviewedLocales: readonly Locale[] = toolRecord
+  ? locales.filter((entry) => entry === 'en' || hasReviewedTranslation(toolRecord, entry))
+  : locales;
+const translatedIndexable = toolRecord
+  ? reviewedLocales.includes(locale)
+  : locale === 'en' || indexTranslatedLocales;
 const blockIndexing = noindex || !translatedIndexable;
 
 // Indexable translated pages are their own canonical. Otherwise they defer to English.
@@ -53,7 +79,7 @@ const canonical = new URL(canonicalPath, origin);
 const alternates =
   !blockIndexing && hasLocalePath
     ? [
-        ...locales.map((entry) => ({
+        ...reviewedLocales.map((entry) => ({
           hreflang: htmlLang[entry],
           href: new URL(localizedPath(pathname, entry), origin).toString(),
         })),
@@ -61,10 +87,37 @@ const alternates =
       ]
     : [];
 
-const ogImage = new URL(ogImagePath, origin);
+// Branded PNG cards (src/pages/og). Locale-independent: every locale shares the English card.
+const pathParts = pathname.split('/').filter(Boolean);
+const [section, slug] = hasLocalePath ? pathParts.slice(1) : [];
+const derivedOg =
+  hasLocalePath && pathParts.length === 1
+    ? '/og/home.png'
+    : section && slug && ['tools', 'categories', 'collections', 'stacks', 'hubs'].includes(section)
+      ? `/og/${section}/${slug}.png`
+      : section === 'start' && slug
+        ? `/og/start/${slug}.png`
+        : section === 'tool-of-the-week'
+          ? '/og/tool-of-the-week.png'
+          : section === 'changelog' && !slug
+            ? '/og/weekly.png'
+            : '/social-card.png';
+// Legacy callers pass /og/<tool>.svg; cards are PNG now because crawlers reject SVG.
+const legacyTool = ogImagePath?.match(/^\/og\/([^/]+)\.svg$/)?.[1];
+const ogImage = new URL(
+  legacyTool ? `/og/tools/${legacyTool}.png` : (ogImagePath ?? derivedOg),
+  origin,
+);
 const siteName = t('site.name');
 const fullTitle = title === siteName ? title : title + ' · ' + siteName;
-const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const landingJsonLd =
+  !blockIndexing && !hasCollectionPage(jsonLd)
+    ? deriveLandingJsonLd({ origin: origin.toString(), locale, pathname, title, description })
+    : undefined;
+const jsonLdList = [
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+  ...(landingJsonLd ? [landingJsonLd] : []),
+];
 
 // Data for the optional "this site is available in your language" banner.
 const suggestData = hasLocalePath
@@ -109,7 +162,7 @@ const suggestData = hasLocalePath
       rel="search"
       type="application/opensearchdescription+xml"
       title={siteName}
-      href="/opensearch.xml"
+      href={hasLocalePath ? '/opensearch/' + locale + '.xml' : '/opensearch.xml'}
     />
     <link
       rel="alternate"
@@ -120,7 +173,7 @@ const suggestData = hasLocalePath
     {feedHref && (
       <link
         rel="alternate"
-        type="application/rss+xml"
+        type="application/atom+xml"
         title={feedTitle ?? fullTitle}
         href={feedHref}
       />
@@ -134,10 +187,11 @@ const suggestData = hasLocalePath
     <meta property="og:locale" content={ogLocale[locale]} />
     {!blockIndexing &&
       hasLocalePath &&
-      locales
+      reviewedLocales
         .filter((entry) => entry !== locale)
         .map((entry) => <meta property="og:locale:alternate" content={ogLocale[entry]} />)}
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={fullTitle + ' · ' + t('site.tagline')} />
@@ -155,8 +209,17 @@ const suggestData = hasLocalePath
     ))}
     <script is:inline>
       try {
-        const theme = localStorage.getItem('awt:theme:v1');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        // astrocraft ThemeToggle reads .dark + localStorage("colorTheme"); this site historically
+        // used dataset.theme + localStorage("awt:theme:v1"). Read both, set both, before paint.
+        const choice = localStorage.getItem('colorTheme') ?? localStorage.getItem('awt:theme:v1');
+        if (choice === 'light' || choice === 'dark') {
+          document.documentElement.dataset.theme = choice;
+          document.documentElement.classList.toggle('dark', choice === 'dark');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          // No saved choice: mark the effective theme so the toggle's icon and state are right and
+          // its first click switches to light.
+          document.documentElement.classList.add('dark');
+        }
         const prefsRaw = localStorage.getItem('awt:a11y-prefs:v1');
         if (prefsRaw) {
           const prefs = JSON.parse(prefsRaw);
@@ -173,9 +236,7 @@ const suggestData = hasLocalePath
   <body data-locale={locale}>
     <IconSprite />
     <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
-    <a class="skip-link" href="#main-content">
-      {t('common.skip')}
-    </a>
+    <SkipLink href="#main-content">{t('common.skip')}</SkipLink>
     <Header locale={locale} pathname={pathname} />
     <div data-lang-banner-slot></div>
     <main id="main-content">
@@ -183,31 +244,26 @@ const suggestData = hasLocalePath
     </main>
     <Footer locale={locale} pathname={pathname} />
 
-    <button
-      class="back-to-top"
-      type="button"
-      data-back-to-top
-      aria-label={t('common.backToTop')}
-      hidden
-    >
+    <BackToTop threshold={900} for="main-content" aria-label={t('common.backToTop')}>
       <Icon name="arrow-up" />
-    </button>
+    </BackToTop>
 
     <div class="compare-tray" data-compare-tray hidden>
       <p>
         <strong>
-          <span data-compare-count>0</span> / 3
+          <span data-compare-count>0</span> / {MAX_COMPARE_TOOLS}
         </strong>
       </p>
-      <button class="btn btn-secondary btn-sm" type="button" data-clear-compare>
+      <Button variant="secondary" size="sm" type="button" data-clear-compare>
         Clear
-      </button>
-      <a class="btn btn-sm" href={'/' + locale + '/compare/'} data-compare-link>
+      </Button>
+      <Button variant="primary" size="sm" href={'/' + locale + '/compare/'} data-compare-link>
         Compare
-      </a>
+      </Button>
     </div>
 
-    <div class="toast-region" data-toast-region role="status" aria-live="polite"></div>
+    <Toaster data-toast-region position="bottom-right" />
+    <WebMcp />
     <div class="sr-only" aria-live="polite" aria-atomic="true" data-site-status></div>
 
     <dialog class="modal-dialog cmd-dialog" data-cmd-dialog aria-label="Command palette">
@@ -221,14 +277,9 @@ const suggestData = hasLocalePath
           autocomplete="off"
           spellcheck="false"
         />
-        <button
-          class="icon-button btn-sm"
-          type="button"
-          data-cmd-close
-          aria-label="Close command palette"
-        >
+        <DialogClose size="sm" data-cmd-close aria-label="Close command palette">
           <Icon name="close" />
-        </button>
+        </DialogClose>
       </div>
       <div
         class="cmd-results"
@@ -261,14 +312,9 @@ const suggestData = hasLocalePath
     >
       <div class="modal-head">
         <h2 id="shortcuts-title">Keyboard shortcuts</h2>
-        <button
-          class="icon-button btn-sm"
-          type="button"
-          data-shortcuts-close
-          aria-label="Close shortcuts"
-        >
+        <DialogClose size="sm" data-shortcuts-close aria-label="Close shortcuts">
           <Icon name="close" />
-        </button>
+        </DialogClose>
       </div>
       <dl class="shortcuts-list">
         <div>

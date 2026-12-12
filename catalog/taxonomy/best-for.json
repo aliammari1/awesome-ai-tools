@@ -1,0 +1,94 @@
+{
+  "$schema": "https://docs.aliammari.dev/data/schema/v1/taxonomy.schema.json",
+  "id": "best-for",
+  "title": "Best For phrases",
+  "description": "Controlled, concise phrases for the editorial Best For field. Descriptive of a fit, never a ranking. Vendors and contributors may suggest a phrase but cannot self-certify it; see docs/taxonomy.md for the review rules.",
+  "version": "1.0.0",
+  "updated": "2026-11-22",
+  "terms": [
+    {
+      "id": "solo-developers",
+      "label": "Solo developers",
+      "definition": "Individual developers working alone.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "teams-in-regulated-industries",
+      "label": "Teams in regulated industries",
+      "definition": "Organisations with compliance duties that affect tool choice.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "self-hosting",
+      "label": "Self-hosting",
+      "definition": "People who need to run the tool on infrastructure they control.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "offline-use",
+      "label": "Offline use",
+      "definition": "Work without a network connection.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "rapid-prototyping",
+      "label": "Rapid prototyping",
+      "definition": "Quickly turning an idea into a working draft.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "production-agents",
+      "label": "Production agent systems",
+      "definition": "Running agents with monitoring and controls in production.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "beginners",
+      "label": "Beginners",
+      "definition": "People new to the task or to AI tools.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "researchers",
+      "label": "Researchers",
+      "definition": "Academic or analyst research workflows.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "content-teams",
+      "label": "Content teams",
+      "definition": "Groups producing written or media content regularly.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "model-flexibility",
+      "label": "Model flexibility",
+      "definition": "Switching between providers or bringing your own models.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "data-teams",
+      "label": "Data teams",
+      "definition": "Analysts and data scientists.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "creators",
+      "label": "Creators",
+      "definition": "Individual creators producing visual, audio or video work.",
+      "aliases": [],
+      "status": "active"
+    }
+  ]
+}

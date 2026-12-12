@@ -1,8 +1,26 @@
 ---
 import Icon from './Icon.astro';
 import ToolCard from './ToolCard.astro';
+import { Button } from './ui/forms/button';
+import { SearchField } from './ui/forms/search-field';
+import { Select } from './ui/forms/select';
+import { Checkbox } from './ui/forms/checkbox';
+import { Radio } from './ui/forms/radio';
+import { CheckboxGroup } from './ui/forms/checkbox-group';
+import { EmptyState } from './ui/display/empty-state';
 import { countByCategory, type Category, type Tool } from '../lib/catalog';
 import { pricingLabels } from '../lib/pricing';
+import { tagLabels } from '../lib/tags';
+import { protocolLabels } from '../lib/install';
+import {
+  PICK_LABEL,
+  VERIFIED_LABEL,
+  entityTypeLabels,
+  lifecycleLabels,
+  opennessLabels,
+} from '../lib/tool-state';
+import { aliasIndex, termIndex, type TaxonomyId } from '../lib/taxonomy';
+import '../styles/evidence.css';
 
 interface Props {
   tools: Tool[];
@@ -32,6 +50,23 @@ const pricingOptions = Object.entries(pricingLabels)
   .map(([id, label]) => ({ id, label, count: tools.filter((tool) => tool.pricing === id).length }))
   .filter((option) => option.count > 0);
 const openSourceCount = tools.filter((tool) => tool.openSource === true).length;
+const tagOptions = (
+  Array.from(
+    [...tools]
+      .flatMap((tool) => tool.tags ?? [])
+      .reduce(
+        (counts, tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1),
+        new Map<string, number>(),
+      )
+      .entries(),
+  ) as Array<[string, number]>
+)
+  .map(([id, count]) => ({
+    id: id as keyof typeof tagLabels,
+    label: tagLabels[id as keyof typeof tagLabels],
+    count,
+  }))
+  .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'en'));
 
 const subcategoryOptions = [
   ...tools
@@ -43,6 +78,83 @@ const subcategoryOptions = [
     }, new Map<string, { id: string; name: string; count: number }>())
     .values(),
 ].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'));
+
+/**
+ * Sparse v2 facets appear only when at least this many of the shown records carry the field, so a
+ * filter never offers a handful of tools as if it described the catalog. The coverage line says
+ * how many records carry it; the rest are "not recorded", not "no".
+ */
+const FACET_MIN_COVERAGE = 5;
+
+const sparseFacet = (
+  values: (tool: Tool) => string[],
+  labels: Record<string, string>,
+  skip: string[] = [],
+) => {
+  const counts = new Map<string, number>();
+  let covered = 0;
+  for (const tool of tools) {
+    const found = values(tool).filter((value) => !skip.includes(value));
+    if (found.length) covered += 1;
+    for (const value of found) counts.set(value, (counts.get(value) ?? 0) + 1);
+  }
+  const options = [...counts.entries()]
+    .map(([id, count]) => ({ id, count, label: labels[id] ?? id }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'en'));
+  return { covered, options, show: covered >= FACET_MIN_COVERAGE };
+};
+const entityFacet = sparseFacet((t) => (t.entityType ? [t.entityType] : []), entityTypeLabels);
+const opennessFacet = sparseFacet((t) => (t.openness ? [t.openness.kind] : []), opennessLabels, [
+  'unknown',
+]);
+const lifecycleFacet = sparseFacet(
+  (t) => (t.lifecycle ? [t.lifecycle.status] : []),
+  lifecycleLabels,
+);
+const protocolFacet = sparseFacet((t) => (t.protocols ?? []).map((p) => p.kind), protocolLabels);
+const termLabels = (id: TaxonomyId) =>
+  Object.fromEntries([...termIndex(id)].map(([termId, term]) => [termId, term.label]));
+const capabilityFacet = sparseFacet((t) => t.capabilities ?? [], termLabels('capabilities'));
+const useCaseFacet = sparseFacet((t) => t.useCases ?? [], termLabels('use-cases'));
+
+/**
+ * Alias expansion payload (ALI-227). Serialised only when some shown record carries a capability
+ * or use case, so today the page ships nothing and search behaves exactly as before.
+ */
+const hasTaxonomyData = tools.some((t) => t.capabilities?.length || t.useCases?.length);
+const taxonomyVocabularies: Array<[string, TaxonomyId]> = [
+  ['capabilities', 'capabilities'],
+  ['useCases', 'use-cases'],
+];
+const taxonomyPayload = hasTaxonomyData
+  ? {
+      aliases: taxonomyVocabularies.flatMap(([prefix, id]) =>
+        [...aliasIndex(id)].map(([alias, termId]): [string, string] => [
+          alias,
+          prefix + ':' + termId,
+        ]),
+      ),
+      labels: Object.fromEntries(
+        taxonomyVocabularies.flatMap(([prefix, id]) =>
+          [...termIndex(id)].map(([termId, term]) => [prefix + ':' + termId, term.label]),
+        ),
+      ),
+    }
+  : null;
+const taxonomyJson = taxonomyPayload
+  ? JSON.stringify(taxonomyPayload).replace(/</g, '\\u003c')
+  : '';
+const verifiedCount = tools.filter((tool) => tool.verification).length;
+const pickCount = tools.filter((tool) => tool.awesomePick).length;
+const showStates = verifiedCount >= FACET_MIN_COVERAGE || pickCount >= FACET_MIN_COVERAGE;
+const sparseGroups = [
+  { name: 'entityType', legend: 'Entity type', facet: entityFacet },
+  { name: 'openness', legend: 'Openness', facet: opennessFacet },
+  { name: 'protocols', legend: 'Agent interfaces', facet: protocolFacet },
+  { name: 'lifecycle', legend: 'Lifecycle', facet: lifecycleFacet },
+  { name: 'capabilities', legend: 'Capabilities', facet: capabilityFacet },
+  { name: 'useCases', legend: 'Use cases', facet: useCaseFacet },
+].filter((group) => group.facet.show);
 
 const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
@@ -63,8 +175,12 @@ const presets = presetCandidates.filter(
   (item) => !item.category || categories.some((category) => category.id === item.category),
 );
 
-const suggestUrl =
-  'https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_addition.yml';
+const suggestUrl = '/' + locale + '/contribute/';
+const correctionUrl =
+  'https://github.com/aliammari1/awesome-ai-tools/issues/new?title=' +
+  encodeURIComponent('Correction: ') +
+  '&body=' +
+  encodeURIComponent('Tool: \nWhat should change:\n');
 ---
 
 <section
@@ -74,6 +190,9 @@ const suggestUrl =
   data-view="list"
   aria-labelledby="directory-title"
 >
+  {taxonomyJson && (
+    <script id="taxonomy-search-data" type="application/json" set:html={taxonomyJson} />
+  )}
   <div class="shell">
     <div class="directory-head" hidden={!showHeading}>
       <h2 id="directory-title">{title}</h2>
@@ -90,22 +209,21 @@ const suggestUrl =
 
     <div class="toolbar" role="search">
       <div class="search-field-wrap">
-        <label class="search-field">
-          <span class="sr-only">Search {tools.length} tools</span>
-          <Icon name="search" />
-          <input
-            id="tool-search"
-            type="search"
-            placeholder={
-              'Search ' + tools.length + ' tools (try domain:code, oss:yes, "exact", -exclude)…'
-            }
-            autocomplete="off"
-            spellcheck="false"
-            enterkeyhint="search"
-            aria-keyshortcuts="/"
-            aria-controls="search-autocomplete"
-          />
-        </label>
+        <Icon name="search" class="search-field-icon" />
+        <SearchField
+          id="tool-search"
+          aria-label={'Search ' + tools.length + ' tools'}
+          placeholder={
+            'Search ' +
+            tools.length +
+            ' tools (try domain:code, oss:yes, tag:local, "exact", -exclude)…'
+          }
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          aria-keyshortcuts="/"
+          aria-controls="search-autocomplete"
+        />
         <div
           id="search-autocomplete"
           class="search-autocomplete"
@@ -113,8 +231,9 @@ const suggestUrl =
           hidden
         ></div>
       </div>
-      <button
-        class="btn btn-secondary toolbar-filter-button"
+      <Button
+        variant="secondary"
+        class="toolbar-filter-button"
         type="button"
         data-filter-toggle
         aria-expanded="false"
@@ -122,21 +241,22 @@ const suggestUrl =
       >
         <Icon name="filters" />
         <span data-filter-toggle-label>Filters</span>
-      </button>
-      <select class="select" id="directory-sort" aria-label="Sort tools">
-        <option value="relevance">Best match</option>
+      </Button>
+      <Select id="directory-sort" aria-label="Sort tools">
+        <option value="relevance">Relevance to search</option>
         <option value="name">Name A–Z</option>
         <option value="newest">Newest added</option>
         <option value="catalog">Catalog order</option>
-      </select>
-      <button
-        class="btn btn-secondary toolbar-surprise-button"
+      </Select>
+      <Button
+        variant="secondary"
+        class="toolbar-surprise-button"
         type="button"
         data-surprise-me
         title="Open a random tool"
       >
         Surprise me
-      </button>
+      </Button>
     </div>
 
     <div class="search-assist-row" data-recent-searches hidden></div>
@@ -145,15 +265,16 @@ const suggestUrl =
     {showPresets && presets.length > 2 && (
       <div class="presets" role="group" aria-label="Quick filters">
         {presets.map((item, index) => (
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             type="button"
-            class="chip"
             data-preset-filter={item.preset ?? 'category'}
             data-preset-category={item.category ?? ''}
             aria-pressed={index === 0 ? 'true' : 'false'}
           >
             {item.label}
-          </button>
+          </Button>
         ))}
       </div>
     )}
@@ -203,9 +324,8 @@ const suggestUrl =
         </div>
 
         <div class="facet-filter-box">
-          <input
-            type="search"
-            class="facet-search-input"
+          <SearchField
+            size="sm"
             data-facet-search
             placeholder="Filter options"
             aria-label="Filter facet options"
@@ -214,56 +334,72 @@ const suggestUrl =
 
         <div class="filter-scroll">
           {categories.length > 1 && (
-            <fieldset class="facet" data-facet-group="category">
+            <CheckboxGroup class="facet" data-facet-group="category">
               <legend>Domain</legend>
               {categories.map((category) => (
-                <label class="facet-option" data-facet-label={category.name.toLowerCase()}>
-                  <input type="checkbox" name="category" value={category.id} />
-                  <span>{category.name}</span>
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={category.name.toLowerCase()}
+                >
+                  <Checkbox name="category" value={category.id} />
+                  <span class="facet-name">{category.name}</span>
                   <span class="facet-count" data-facet-count={'category:' + category.id}>
                     {categoryCounts[category.id] ?? 0}
                   </span>
                 </label>
               ))}
-            </fieldset>
+            </CheckboxGroup>
           )}
 
           {subcategoryOptions.length > 1 && (
-            <fieldset class="facet" data-facet-group="subcategory">
+            <CheckboxGroup class="facet" data-facet-group="subcategory">
               <legend>Type</legend>
               {subcategoryOptions.slice(0, 30).map((option) => (
-                <label class="facet-option" data-facet-label={option.name.toLowerCase()}>
-                  <input type="checkbox" name="subcategory" value={option.id} />
-                  <span>{option.name}</span>
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={option.name.toLowerCase()}
+                >
+                  <Checkbox name="subcategory" value={option.id} />
+                  <span class="facet-name">{option.name}</span>
                   <span class="facet-count" data-facet-count={'subcategory:' + option.id}>
                     {option.count}
                   </span>
                 </label>
               ))}
-            </fieldset>
+            </CheckboxGroup>
           )}
 
           {pricingOptions.length > 0 && (
-            <fieldset class="facet" data-facet-group="pricing">
+            <CheckboxGroup class="facet" data-facet-group="pricing">
               <legend>Pricing</legend>
               {pricingOptions.map((option) => (
-                <label class="facet-option" data-facet-label={option.label.toLowerCase()}>
-                  <input type="checkbox" name="pricing" value={option.id} />
-                  <span>{option.label}</span>
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={option.label.toLowerCase()}
+                >
+                  <Checkbox name="pricing" value={option.id} />
+                  <span class="facet-name">{option.label}</span>
                   <span class="facet-count" data-facet-count={'pricing:' + option.id}>
                     {option.count}
                   </span>
                 </label>
               ))}
-            </fieldset>
+            </CheckboxGroup>
           )}
 
           {openSourceCount > 0 && (
             <fieldset class="facet">
               <legend>License</legend>
-              <label class="facet-option" data-facet-label="open source">
-                <input id="open-source-filter" type="checkbox" name="openSource" value="true" />
-                <span>Open source</span>
+              <label
+                class="facet-option"
+                data-slot="checkbox-group-item"
+                data-facet-label="open source"
+              >
+                <Checkbox id="open-source-filter" name="openSource" value="true" />
+                <span class="facet-name">Open source</span>
                 <span class="facet-count" data-facet-count="openSource:true">
                   {openSourceCount}
                 </span>
@@ -271,81 +407,185 @@ const suggestUrl =
             </fieldset>
           )}
 
+          {sparseGroups.map((group) => (
+            <CheckboxGroup class="facet" data-facet-group={group.name}>
+              <legend>{group.legend}</legend>
+              <p class="facet-note">
+                Recorded for {group.facet.covered} of {tools.length} tools. Others are not recorded.
+              </p>
+              {group.facet.options.map((option) => (
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={option.label.toLowerCase()}
+                >
+                  <Checkbox name={group.name} value={option.id} />
+                  <span class="facet-name">{option.label}</span>
+                  <span class="facet-count" data-facet-count={group.name + ':' + option.id}>
+                    {option.count}
+                  </span>
+                </label>
+              ))}
+            </CheckboxGroup>
+          ))}
+
+          {showStates && (
+            <fieldset class="facet">
+              <legend>Review state</legend>
+              <p class="facet-note">
+                Two separate states. Neither implies the other, and neither is a ranking.
+              </p>
+              {verifiedCount >= FACET_MIN_COVERAGE && (
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={VERIFIED_LABEL.toLowerCase()}
+                >
+                  <Checkbox name="verified" value="true" />
+                  <span class="facet-name">{VERIFIED_LABEL}</span>
+                  <span class="facet-count" data-facet-count="verified:true">
+                    {verifiedCount}
+                  </span>
+                </label>
+              )}
+              {pickCount >= FACET_MIN_COVERAGE && (
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={PICK_LABEL.toLowerCase()}
+                >
+                  <Checkbox name="awesomePick" value="true" />
+                  <span class="facet-name">{PICK_LABEL}</span>
+                  <span class="facet-count" data-facet-count="awesomePick:true">
+                    {pickCount}
+                  </span>
+                </label>
+              )}
+            </fieldset>
+          )}
+
+          {tagOptions.length > 0 && (
+            <CheckboxGroup class="facet" data-facet-group="tags">
+              <legend>Use-case tags</legend>
+              {tagOptions.map((option) => (
+                <label
+                  class="facet-option"
+                  data-slot="checkbox-group-item"
+                  data-facet-label={option.label.toLowerCase()}
+                >
+                  <Checkbox name="tags" value={option.id} />
+                  <span class="facet-name">{option.label}</span>
+                  <span class="facet-count" data-facet-count={'tags:' + option.id}>
+                    {option.count}
+                  </span>
+                </label>
+              ))}
+            </CheckboxGroup>
+          )}
+
           <fieldset class="facet">
             <legend>Added &amp; status</legend>
-            <label class="facet-option" data-facet-label="added in last 30 days">
-              <input type="radio" name="recency" value="" checked />
-              <span>Any date</span>
+            <label
+              class="facet-option"
+              data-slot="checkbox-group-item"
+              data-facet-label="added in last 30 days"
+            >
+              <Radio name="recency" value="" checked />
+              <span class="facet-name">Any date</span>
             </label>
-            <label class="facet-option" data-facet-label="added in last 30 days">
-              <input type="radio" name="recency" value="30" />
-              <span>Added in last 30 days</span>
+            <label
+              class="facet-option"
+              data-slot="checkbox-group-item"
+              data-facet-label="added in last 30 days"
+            >
+              <Radio name="recency" value="30" />
+              <span class="facet-name">Added in last 30 days</span>
             </label>
-            <label class="facet-option" data-facet-label="added in last 90 days">
-              <input type="radio" name="recency" value="90" />
-              <span>Added in last 90 days</span>
+            <label
+              class="facet-option"
+              data-slot="checkbox-group-item"
+              data-facet-label="added in last 90 days"
+            >
+              <Radio name="recency" value="90" />
+              <span class="facet-name">Added in last 90 days</span>
             </label>
 
-            <label class="facet-option" data-facet-label="show hidden tools">
-              <input type="checkbox" name="showHidden" value="true" data-show-hidden />
-              <span>Show hidden tools</span>
+            <label
+              class="facet-option"
+              data-slot="checkbox-group-item"
+              data-facet-label="show hidden tools"
+            >
+              <Checkbox name="showHidden" value="true" data-show-hidden />
+              <span class="facet-name">Show hidden tools</span>
             </label>
           </fieldset>
         </div>
 
         <div class="filter-panel-footer">
-          <button class="btn" type="button" data-filter-close>
+          <Button variant="primary" type="button" data-filter-close>
             Show{' '}
             <span class="tnum" data-filter-result-count>
               {tools.length}
             </span>{' '}
             tools
-          </button>
+          </Button>
         </div>
       </aside>
 
       <div class="results-panel">
         <div class="results-header">
           <p class="results-summary" aria-live="polite" aria-atomic="true">
-            Showing <strong id="visible-count">{Math.min(24, tools.length)}</strong> of
+            Showing <strong id="visible-count">{Math.min(24, tools.length)}</strong> of{' '}
             <span id="match-count">{tools.length}</span> tools
           </p>
           <div class="results-controls">
-            <button
-              class="btn btn-secondary btn-sm"
+            <Button
+              variant="secondary"
+              size="sm"
               type="button"
               data-save-search
               title="Save current search and filters"
             >
               Save search
-            </button>
-            <button class="btn btn-secondary btn-sm" type="button" data-share-results>
+            </Button>
+            <Button variant="secondary" size="sm" type="button" data-share-results>
               <Icon name="link" />
               <span>Copy link</span>
-            </button>
+            </Button>
             <div class="view-toggle" role="group" aria-label="Result density and layout">
-              <button
+              <Button
+                variant="ghost"
+                size="sm"
                 type="button"
                 data-view-button="list"
                 aria-pressed="true"
+                aria-label="Comfortable list view"
                 title="Comfortable list view"
               >
                 <Icon name="list" />
-                <span class="sr-only">Comfortable list view</span>
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
                 type="button"
                 data-view-button="compact"
                 aria-pressed="false"
+                aria-label="Compact view"
                 title="Compact density"
               >
                 <Icon name="compact" />
-                <span class="sr-only">Compact view</span>
-              </button>
-              <button type="button" data-view-button="grid" aria-pressed="false" title="Grid view">
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                type="button"
+                data-view-button="grid"
+                aria-pressed="false"
+                aria-label="Grid view"
+                title="Grid view"
+              >
                 <Icon name="grid" />
-                <span class="sr-only">Grid view</span>
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -372,7 +612,7 @@ const suggestUrl =
           ))}
         </div>
 
-        <div id="empty-results" class="empty-state" hidden>
+        <EmptyState id="empty-results" live={false} hidden>
           <strong>No tools match those filters.</strong>
           <p>
             Try fewer words, check the spelling, or clear a filter. Missing a tool that belongs
@@ -380,29 +620,32 @@ const suggestUrl =
           </p>
           <div class="did-you-mean" data-did-you-mean hidden></div>
           <div class="actions-row">
-            <button class="btn" type="button" data-clear-filters>
+            <Button variant="primary" type="button" data-clear-filters>
               Clear filters
-            </button>
-            <button class="btn btn-secondary" type="button" data-surprise-me>
+            </Button>
+            <Button variant="secondary" type="button" data-surprise-me>
               Surprise me
-            </button>
-            <a
-              class="btn btn-secondary"
-              href={suggestUrl}
+            </Button>
+            <Button variant="secondary" href={suggestUrl} target="_blank" rel="noopener noreferrer">
+              Suggest a tool
+            </Button>
+            <Button
+              variant="secondary"
+              href={correctionUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Suggest a tool
-            </a>
+              Report a correction
+            </Button>
           </div>
-        </div>
+        </EmptyState>
 
         <div class="pagination" data-directory-pagination hidden>
-          <button class="btn btn-secondary" type="button" data-load-more>
+          <Button variant="secondary" type="button" data-load-more>
             Load more tools
-          </button>
+          </Button>
           <label class="infinite-scroll-toggle">
-            <input type="checkbox" data-infinite-scroll />
+            <Checkbox data-infinite-scroll />
             <span>Auto-load more while scrolling</span>
           </label>
         </div>

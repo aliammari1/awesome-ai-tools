@@ -1,0 +1,27 @@
+---
+// src/components/ui/navigation/table-of-contents/TableOfContents.astro — headless primitive (see ../../README.md).
+// The in-page contents list: a <nav> landmark named "Table of contents" wrapping an <ol>, because
+// the order and the nesting of headings are the content, not a look. Zero-JS on its own.
+//
+// It does NOT spy on the page by itself. Wrap it in <ScrollSpy> for that — the marking behavior is a
+// separate file precisely so it can also be wrapped around a sidebar, a set of section tabs, or any
+// other run of links pointing at ids on the page.
+//
+//   <ScrollSpy>
+//     <TableOfContents>
+//       <TocItem href="#install">Install</TocItem>
+//       <TocItem href="#options" level={3}>Options</TocItem>
+//     </TableOfContents>
+//   </ScrollSpy>
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"nav">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<nav aria-label="Table of contents" data-slot="table-of-contents" {...rest}>
+  <ol class={className}>
+    <slot />
+  </ol>
+</nav>

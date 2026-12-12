@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { Button } from './ui/forms/button';
+import {
+  ACTION_GROUP_LABELS,
+  buildInstallActions,
+  type ActionGroup,
+  type InstallInput,
+} from '../lib/install';
+import '../styles/evidence.css';
+
+interface Props {
+  tool: InstallInput;
+}
+
+const { tool } = Astro.props;
+const actions = buildInstallActions(tool);
+const order: ActionGroup[] = ['run', 'mcp', 'docs', 'source'];
+const groups = order
+  .map((group) => ({ group, items: actions.filter((action) => action.group === group) }))
+  .filter((entry) => entry.items.length > 0);
+const hasCopyable = actions.some((action) => action.text);
+---
+
+<div class="install-groups" data-install-actions>
+  {groups.length === 0 ? (
+    <p class="trust-empty">
+      No install, run or connect instructions are recorded for this tool yet. Use the official site
+      for setup.
+    </p>
+  ) : (
+    <>
+      {hasCopyable && (
+        <p class="install-caution">
+          These come from the catalog record. Commands run code on your machine with your
+          permissions, so check the publisher and the package name before you run one.
+        </p>
+      )}
+      {groups.map(({ group, items }) => (
+        <section class="install-group" aria-labelledby={'install-' + group}>
+          <h3 id={'install-' + group}>{ACTION_GROUP_LABELS[group]}</h3>
+          {group === 'docs' || group === 'source' ? (
+            <ul class="install-links">
+              {items.map((action) => (
+                <li>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                  >
+                    {action.label} <Icon name="arrow-up-right" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul class="install-items">
+              {items.map((action) => (
+                <li class="install-item" data-install-item>
+                  <div class="install-item-head">
+                    <h4>{action.label}</h4>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      type="button"
+                      class="install-copy"
+                      data-install-copy
+                      aria-label={'Copy ' + action.label + ' snippet'}
+                    >
+                      <span data-install-copy-label data-idle="Copy">
+                        Copy
+                      </span>
+                    </Button>
+                  </div>
+                  {action.note && <p class="install-note">{action.note}</p>}
+                  <pre
+                    class="install-code"
+                    tabindex="0"
+                    data-install-code
+                    aria-label={
+                      action.label +
+                      (action.syntax === 'json'
+                        ? ' (JSON)'
+                        : action.syntax === 'shell'
+                          ? ' (shell)'
+                          : ' (URL)')
+                    }
+                  >{action.text}</pre>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      {hasCopyable && <p class="install-status" data-install-status role="status" />}
+    </>
+  )}
+</div>
+
+<script>
+  import { initInstallActions } from '../scripts/install-actions';
+  initInstallActions();
+</script>

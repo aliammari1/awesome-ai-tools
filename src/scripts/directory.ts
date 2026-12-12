@@ -4,16 +4,65 @@ import {
   explainMatch,
   parseSearchQuery,
   splitHighlightParts,
+  type PagefindModule,
   type SearchDoc,
 } from '../lib/directory-search';
+import { createAliasExpander, readTaxonomyPayload } from '../lib/taxonomy-search';
+import { IMPORT_FLOOR_DATE } from '../lib/provenance';
 import { STORAGE_KEYS, type SavedSearchPreset } from '../lib/workspace';
 import { showToast } from './site';
+
+// Pagefind writes its index next to the built pages (`pagefind --site dist`), so this URL only
+// exists after a build. A variable keeps the bundler from trying to resolve it; a failed import
+// (astro dev, no index) is expected and the directory falls back to local prefix matching.
+const PAGEFIND_URL = '/pagefind/pagefind.js';
+const loadPagefindIndex = async (): Promise<PagefindModule | null> => {
+  try {
+    return (await import(/* @vite-ignore */ PAGEFIND_URL)) as PagefindModule;
+  } catch {
+    return null;
+  }
+};
 
 const VIEW_KEY = STORAGE_KEYS.VIEW;
 const RECENT_SEARCHES_KEY = STORAGE_KEYS.RECENT_SEARCHES;
 const SAVED_SEARCHES_KEY = STORAGE_KEYS.SAVED_SEARCHES;
 const HIDDEN_KEY = STORAGE_KEYS.HIDDEN;
-const FACETS = ['category', 'subcategory', 'pricing'] as const;
+const FACETS = [
+  'category',
+  'subcategory',
+  'pricing',
+  'tags',
+  'entityType',
+  'openness',
+  'lifecycle',
+  'protocols',
+  'capabilities',
+  'useCases',
+] as const;
+
+/**
+ * Facets backed by sparse v2 fields. The card carries the value in a data attribute only when
+ * the record has it; the filter panel renders the group only when enough records do. `list`
+ * facets hold space-separated values.
+ */
+const SPARSE_FACETS: ReadonlyArray<{
+  name: (typeof FACETS)[number];
+  key: 'entityType' | 'openness' | 'lifecycle' | 'protocols' | 'capabilities' | 'useCases';
+  list: boolean;
+}> = [
+  { name: 'entityType', key: 'entityType', list: false },
+  { name: 'openness', key: 'openness', list: false },
+  { name: 'lifecycle', key: 'lifecycle', list: false },
+  { name: 'protocols', key: 'protocols', list: true },
+  { name: 'capabilities', key: 'capabilities', list: true },
+  { name: 'useCases', key: 'useCases', list: true },
+];
+
+const cardValues = (card: HTMLElement, key: string, list: boolean): string[] => {
+  const raw = card.dataset[key] || '';
+  return list ? raw.split(/\s+/).filter(Boolean) : raw ? [raw] : [];
+};
 
 const valuesFor = (root: HTMLElement, name: string) =>
   [...root.querySelectorAll<HTMLInputElement>('input[name="' + name + '"]:checked')].map(
@@ -120,7 +169,12 @@ export function initDirectory() {
   const presetButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-preset-filter]')];
   const azButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-az-bar] [data-letter]')];
   const openSource = root.querySelector<HTMLInputElement>('input[name="openSource"]');
+  const verifiedInput = root.querySelector<HTMLInputElement>('input[name="verified"]');
+  const pickInput = root.querySelector<HTMLInputElement>('input[name="awesomePick"]');
   const showHiddenInput = root.querySelector<HTMLInputElement>('[data-show-hidden]');
+
+  const taxonomyPayload = readTaxonomyPayload(document);
+  const expandQuery = createAliasExpander(taxonomyPayload);
 
   const docs: SearchDoc[] = cards.map((card) => {
     const titleEl = card.querySelector<HTMLElement>('[data-tool-title]');
@@ -129,6 +183,12 @@ export function initDirectory() {
     const origDesc = descEl?.textContent?.trim() || '';
     if (titleEl) titleEl.dataset.origText = origName;
     if (descEl) descEl.dataset.origText = origDesc;
+    const tags = (card.dataset.tags || '').split(/\s+/).filter(Boolean);
+    // Recorded taxonomy terms (empty today). Their labels join the searchable text.
+    const terms = [
+      ...cardValues(card, 'capabilities', true).map((id) => 'capabilities:' + id),
+      ...cardValues(card, 'useCases', true).map((id) => 'useCases:' + id),
+    ];
     return {
       id: card.dataset.toolId || '',
       name: origName,
@@ -136,22 +196,31 @@ export function initDirectory() {
         card.querySelector('.tool-name')?.textContent,
         card.querySelector('.tool-desc')?.textContent,
         card.querySelector('.tool-meta')?.textContent,
+        tags.join(' '),
+        terms.map((key) => taxonomyPayload?.labels[key]).join(' '),
       ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase(),
       category: card.dataset.category || '',
       subcategory: card.dataset.subcategory || '',
+      pricing: card.dataset.pricing || '',
       openSource: card.dataset.openSource || '',
+      tags,
+      terms,
     };
   });
   const docById = new Map(docs.map((d) => [d.id, d]));
-  const searchTools = createDirectorySearch(docs);
+  const searchTools = createDirectorySearch(docs, {
+    loadPagefind: loadPagefindIndex,
+    expandQuery,
+    onUpdate: () => apply(false, false),
+  });
 
   // Reference timestamp from the newest catalog entry so "last N days" works deterministically
   let maxAddedMs = 0;
   for (const card of cards) {
-    const t = Date.parse((card.dataset.added || '2026-09-21') + 'T00:00:00Z');
+    const t = Date.parse((card.dataset.added || IMPORT_FLOOR_DATE) + 'T00:00:00Z');
     if (t > maxAddedMs) maxAddedMs = t;
   }
 
@@ -159,6 +228,7 @@ export function initDirectory() {
   let renderedOrder = '';
   let activeLetter = '';
   let kbFocusIndex = -1;
+  let matchingCards: HTMLElement[] = cards;
 
   const readStateFromUrl = (searchStr: string) => {
     const params = new URLSearchParams(searchStr);
@@ -177,6 +247,8 @@ export function initDirectory() {
       });
     });
     if (openSource) openSource.checked = params.get('openSource') === 'true';
+    if (verifiedInput) verifiedInput.checked = params.get('verified') === 'true';
+    if (pickInput) pickInput.checked = params.get('pick') === 'true';
     const recencyVal = params.get('recency') || '';
     root.querySelectorAll<HTMLInputElement>('input[name="recency"]').forEach((radio) => {
       radio.checked = radio.value === recencyVal;
@@ -218,8 +290,15 @@ export function initDirectory() {
   const initParams = new URLSearchParams(window.location.search);
   setView(initParams.get('view') || storedView || 'list');
 
-  const labelFor = (input: HTMLInputElement) =>
-    input.closest('label')?.querySelector('span')?.textContent?.trim() || input.value;
+  // astrocraft Checkbox/Radio wrap the input in a [data-slot] root span; the visible
+  // label is the first span WITHOUT a data-slot attribute.
+  const labelFor = (input: HTMLInputElement) => {
+    const label = input.closest('label');
+    const textSpan = label
+      ? [...label.querySelectorAll('span')].find((span) => !span.hasAttribute('data-slot'))
+      : null;
+    return textSpan?.textContent?.trim() || input.value;
+  };
 
   const recordRecentSearch = (q: string) => {
     const clean = q.trim();
@@ -303,10 +382,20 @@ export function initDirectory() {
     const categories = valuesFor(root, 'category');
     const pricing = valuesFor(root, 'pricing');
     const subcategories = valuesFor(root, 'subcategory');
+    const tags = valuesFor(root, 'tags');
     const isOss = !!openSource?.checked;
+    const hasSparse =
+      SPARSE_FACETS.some((facet) => valuesFor(root, facet.name).length > 0) ||
+      !!verifiedInput?.checked ||
+      !!pickInput?.checked;
     const hasQuery = Boolean(search?.value.trim());
     const noFacets =
-      !categories.length && !pricing.length && !subcategories.length && !activeLetter;
+      !categories.length &&
+      !pricing.length &&
+      !subcategories.length &&
+      !tags.length &&
+      !hasSparse &&
+      !activeLetter;
 
     presetButtons.forEach((button) => {
       const kind = button.dataset.presetFilter;
@@ -315,23 +404,37 @@ export function initDirectory() {
       if (kind === 'all') active = !hasQuery && noFacets && !isOss;
       else if (kind === 'open-source') active = isOss && noFacets;
       else if (kind === 'free')
-        active = pricing.length === 1 && pricing[0] === 'free' && !categories.length && !isOss;
+        active =
+          pricing.length === 1 &&
+          pricing[0] === 'free' &&
+          !categories.length &&
+          !isOss &&
+          !hasSparse;
       else if (kind === 'category' && category)
         active =
           categories.length === 1 &&
           categories[0] === category &&
           !pricing.length &&
           !subcategories.length &&
+          !tags.length &&
+          !hasSparse &&
           !isOss;
       button.setAttribute('aria-pressed', String(active));
     });
   };
 
+  // Truncate long search queries on the chip itself so one term can't
+  // stretch the pill across the whole toolbar row.
+  const chipLabel = (text: string) => (text.length > 52 ? text.slice(0, 52) + '…' : text);
+
   const makeChip = (text: string) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip chip-remove';
-    chip.append(text, closeIcon());
+    const labelText = document.createElement('span');
+    labelText.className = 'chip-label';
+    labelText.textContent = chipLabel(text);
+    chip.append(labelText, closeIcon());
     return chip;
   };
 
@@ -405,6 +508,8 @@ export function initDirectory() {
       if (values.length) next.set(name, values.join(','));
     });
     if (openSource?.checked) next.set('openSource', 'true');
+    if (verifiedInput?.checked) next.set('verified', 'true');
+    if (pickInput?.checked) next.set('pick', 'true');
     const recencyVal =
       root.querySelector<HTMLInputElement>('input[name="recency"]:checked')?.value || '';
     if (recencyVal) next.set('recency', recencyVal);
@@ -427,23 +532,89 @@ export function initDirectory() {
     queryScores: Map<string, number> | null,
     hiddenIds: Set<string>,
     showHidden: boolean,
+    selected: Record<(typeof FACETS)[number], Set<string>>,
+    onlyOpen: boolean,
+    onlyVerified: boolean,
+    onlyPick: boolean,
+    minAddedMs: number,
   ) => {
     const catCounts = new Map<string, number>();
     const subCounts = new Map<string, number>();
     const priceCounts = new Map<string, number>();
+    const tagCounts = new Map<string, number>();
     let ossCount = 0;
+    let verifiedCount = 0;
+    let pickCount = 0;
+    const sparseCounts = new Map<string, number>();
 
     for (const card of cards) {
       const id = card.dataset.toolId || '';
       if (!showHidden && hiddenIds.has(id)) continue;
       if (queryScores && (queryScores.get(id) ?? 0) <= 0) continue;
+      const name = (card.querySelector('.tool-name')?.textContent || '').trim().toLowerCase();
+      if (activeLetter && !name.startsWith(activeLetter)) continue;
+      if (minAddedMs > 0) {
+        const addedMs = Date.parse((card.dataset.added || IMPORT_FLOOR_DATE) + 'T00:00:00Z');
+        if (addedMs < minAddedMs) continue;
+      }
+
       const c = card.dataset.category || '';
       const s = card.dataset.subcategory || '';
       const p = card.dataset.pricing || '';
-      if (c) catCounts.set(c, (catCounts.get(c) ?? 0) + 1);
-      if (s) subCounts.set(s, (subCounts.get(s) ?? 0) + 1);
-      if (p) priceCounts.set(p, (priceCounts.get(p) ?? 0) + 1);
-      if (card.dataset.openSource === 'true') ossCount += 1;
+      const cardTagList = (card.dataset.tags || '').split(/\s+/).filter(Boolean);
+      const cardTags = new Set(cardTagList);
+
+      // Disjunctive cross-filtering: a card counts toward facet F iff it satisfies all OTHER facets.
+      let failCount = 0;
+      let failedFacet = '';
+      const check = (facetKey: string, ok: boolean) => {
+        if (!ok) {
+          failCount += 1;
+          failedFacet = facetKey;
+        }
+      };
+
+      check('category', selected.category.size === 0 || selected.category.has(c));
+      check('subcategory', selected.subcategory.size === 0 || selected.subcategory.has(s));
+      check('pricing', selected.pricing.size === 0 || selected.pricing.has(p));
+      check(
+        'tags',
+        selected.tags.size === 0 || [...selected.tags].some((tag) => cardTags.has(tag)),
+      );
+      check('openSource', !onlyOpen || card.dataset.openSource === 'true');
+      check('verified', !onlyVerified || card.dataset.verified === 'true');
+      check('awesomePick', !onlyPick || card.dataset.awesomePick === 'true');
+      for (const facet of SPARSE_FACETS) {
+        check(
+          facet.name,
+          selected[facet.name].size === 0 ||
+            cardValues(card, facet.key, facet.list).some((value) =>
+              selected[facet.name].has(value),
+            ),
+        );
+      }
+
+      if (failCount > 1) continue;
+      const countsFor = (facetKey: string) => failCount === 0 || failedFacet === facetKey;
+
+      if (countsFor('category') && c) catCounts.set(c, (catCounts.get(c) ?? 0) + 1);
+      if (countsFor('subcategory') && s) subCounts.set(s, (subCounts.get(s) ?? 0) + 1);
+      if (countsFor('pricing') && p) priceCounts.set(p, (priceCounts.get(p) ?? 0) + 1);
+      if (countsFor('tags')) {
+        for (const tag of cardTagList) {
+          tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+        }
+      }
+      if (countsFor('openSource') && card.dataset.openSource === 'true') ossCount += 1;
+      if (countsFor('verified') && card.dataset.verified === 'true') verifiedCount += 1;
+      if (countsFor('awesomePick') && card.dataset.awesomePick === 'true') pickCount += 1;
+      for (const facet of SPARSE_FACETS) {
+        if (!countsFor(facet.name)) continue;
+        for (const value of cardValues(card, facet.key, facet.list)) {
+          const key = facet.name + ':' + value;
+          sparseCounts.set(key, (sparseCounts.get(key) ?? 0) + 1);
+        }
+      }
     }
 
     root.querySelectorAll<HTMLElement>('[data-facet-count]').forEach((el) => {
@@ -452,11 +623,16 @@ export function initDirectory() {
       if (kind === 'category') el.textContent = String(catCounts.get(val) ?? 0);
       else if (kind === 'subcategory') el.textContent = String(subCounts.get(val) ?? 0);
       else if (kind === 'pricing') el.textContent = String(priceCounts.get(val) ?? 0);
+      else if (kind === 'tags') el.textContent = String(tagCounts.get(val) ?? 0);
       else if (kind === 'openSource') el.textContent = String(ossCount);
+      else if (kind === 'verified') el.textContent = String(verifiedCount);
+      else if (kind === 'awesomePick') el.textContent = String(pickCount);
+      else el.textContent = String(sparseCounts.get(spec) ?? 0);
     });
   };
 
   const apply = (resetBatch = true, updateHistory = true) => {
+    search?.dispatchEvent(new Event('search-sync'));
     if (resetBatch) {
       batches = 1;
       kbFocusIndex = -1;
@@ -470,6 +646,8 @@ export function initDirectory() {
       FACETS.map((name) => [name, new Set(valuesFor(root, name))]),
     ) as Record<(typeof FACETS)[number], Set<string>>;
     const onlyOpen = !!openSource?.checked;
+    const onlyVerified = !!verifiedInput?.checked;
+    const onlyPick = !!pickInput?.checked;
     const showHidden = !!showHiddenInput?.checked;
     const hiddenIds = new Set(readStringList(HIDDEN_KEY));
     const recencyDays = Number(
@@ -477,15 +655,25 @@ export function initDirectory() {
     );
     const minAddedMs = recencyDays > 0 ? maxAddedMs - recencyDays * 86_400_000 : 0;
 
-    updateLiveFacetCounts(scores, hiddenIds, showHidden);
+    updateLiveFacetCounts(
+      scores,
+      hiddenIds,
+      showHidden,
+      selected,
+      onlyOpen,
+      onlyVerified,
+      onlyPick,
+      minAddedMs,
+    );
 
     const ranked = cards.map((card) => {
       const id = card.dataset.toolId || '';
       const score = scores ? (scores.get(id) ?? 0) : 1;
       const name = (card.querySelector('.tool-name')?.textContent || '').trim().toLowerCase();
-      const added = card.dataset.added || '2026-09-21';
+      const added = card.dataset.added || IMPORT_FLOOR_DATE;
       const addedMs = Date.parse(added + 'T00:00:00Z');
       const isHidden = hiddenIds.has(id);
+      const cardTags = new Set((card.dataset.tags || '').split(/\s+/).filter(Boolean));
 
       const visible =
         score > 0 &&
@@ -496,7 +684,17 @@ export function initDirectory() {
         (selected.subcategory.size === 0 ||
           selected.subcategory.has(card.dataset.subcategory || '')) &&
         (selected.pricing.size === 0 || selected.pricing.has(card.dataset.pricing || '')) &&
-        (!onlyOpen || card.dataset.openSource === 'true');
+        (selected.tags.size === 0 || [...selected.tags].some((tag) => cardTags.has(tag))) &&
+        (!onlyOpen || card.dataset.openSource === 'true') &&
+        (!onlyVerified || card.dataset.verified === 'true') &&
+        (!onlyPick || card.dataset.awesomePick === 'true') &&
+        SPARSE_FACETS.every(
+          (facet) =>
+            selected[facet.name].size === 0 ||
+            cardValues(card, facet.key, facet.list).some((value) =>
+              selected[facet.name].has(value),
+            ),
+        );
       return {
         id,
         card,
@@ -522,7 +720,9 @@ export function initDirectory() {
       ranked.forEach(({ card }) => results?.append(card));
     }
 
-    const count = ranked.filter((entry) => entry.visible).length;
+    const matched = ranked.filter((entry) => entry.visible);
+    matchingCards = matched.map((entry) => entry.card);
+    const count = matched.length;
     const displayed = visibleResultCount(count, batches);
     let shown = 0;
 
@@ -564,12 +764,14 @@ export function initDirectory() {
     if (visibleCount) visibleCount.textContent = String(displayed);
     if (matchCount) matchCount.textContent = String(count);
     if (sheetCount) sheetCount.textContent = String(count);
-    if (empty) empty.hidden = count !== 0;
+    // While a Pagefind lookup is still in flight, "no results" may just be the stale fallback.
+    const settled = !searchTools.pending();
+    if (empty) empty.hidden = count !== 0 || !settled;
 
     // "Did you mean" suggestions on empty results
     if (didYouMean) {
       didYouMean.replaceChildren();
-      if (count === 0 && query) {
+      if (count === 0 && query && settled) {
         const suggestions = searchTools.suggest(query, 3);
         if (suggestions.length > 0) {
           didYouMean.hidden = false;
@@ -703,6 +905,7 @@ export function initDirectory() {
     apply();
   };
 
+  search?.addEventListener('focus', () => searchTools.warm(), { once: true });
   search?.addEventListener('input', () => {
     updateAutocomplete();
     apply();
@@ -764,16 +967,29 @@ export function initDirectory() {
 
   root.addEventListener('click', (event) => {
     const el = event.target instanceof Element ? event.target : null;
-    const metaSpan = el?.closest<HTMLElement>('.tool-meta > span');
-    if (metaSpan) {
-      const card = metaSpan.closest<HTMLElement>('[data-tool-card]');
+    const metaEl = el?.closest<HTMLElement>('.tool-meta > [data-slot="badge"], .tool-meta > span');
+    if (metaEl) {
+      const card = metaEl.closest<HTMLElement>('[data-tool-card]');
       if (card) {
-        if (metaSpan.classList.contains('badge-accent')) {
+        const badgeKind = metaEl.dataset.badgeKind || '';
+        const stateKind = metaEl.dataset.state || '';
+        if (badgeKind === 'tag' || metaEl.dataset.tag) {
+          const tagId = metaEl.dataset.tag || '';
+          const input = tagId
+            ? root.querySelector<HTMLInputElement>(
+                'input[name="tags"][value="' + CSS.escape(tagId) + '"]',
+              )
+            : null;
+          if (input) {
+            input.checked = !input.checked;
+            apply();
+          }
+        } else if (badgeKind === 'open-source') {
           if (openSource) {
             openSource.checked = !openSource.checked;
             apply();
           }
-        } else if (metaSpan.classList.contains('badge')) {
+        } else if (badgeKind === 'pricing') {
           const pricingId = card.dataset.pricing || '';
           const input = pricingId
             ? root.querySelector<HTMLInputElement>(
@@ -784,7 +1000,28 @@ export function initDirectory() {
             input.checked = !input.checked;
             apply();
           }
-        } else {
+        } else if (stateKind === 'openness') {
+          const opennessVal = card.dataset.openness || '';
+          const input = opennessVal
+            ? root.querySelector<HTMLInputElement>(
+                'input[name="openness"][value="' + CSS.escape(opennessVal) + '"]',
+              )
+            : null;
+          if (input) {
+            input.checked = !input.checked;
+            apply();
+          }
+        } else if (stateKind === 'verified') {
+          if (verifiedInput) {
+            verifiedInput.checked = !verifiedInput.checked;
+            apply();
+          }
+        } else if (stateKind === 'pick') {
+          if (pickInput) {
+            pickInput.checked = !pickInput.checked;
+            apply();
+          }
+        } else if (badgeKind === 'category' || (!metaEl.dataset.slot && !stateKind)) {
           const subId = card.dataset.subcategory || '';
           const catId = card.dataset.category || '';
           const subInput = subId
@@ -865,8 +1102,7 @@ export function initDirectory() {
       writeSavedSearches(readSavedSearches().filter((p) => p.id !== id));
       renderSavedSearches();
     } else if (target.dataset.surpriseMe !== undefined) {
-      const visibleCards = cards.filter((c) => !c.hidden);
-      const pool = visibleCards.length > 0 ? visibleCards : cards;
+      const pool = matchingCards.length > 0 ? matchingCards : cards;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       const link = pick?.querySelector<HTMLAnchorElement>('.tool-name a');
       if (link) location.href = link.href;

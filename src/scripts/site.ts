@@ -12,10 +12,6 @@ const THEME_KEY = STORAGE_KEYS.THEME;
 const PREFS_KEY = STORAGE_KEYS.PREFS;
 const MAX_COMPARE = MAX_COMPARE_TOOLS;
 
-const prefersReducedMotion = () =>
-  document.documentElement.dataset.motion === 'reduce' ||
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const readList = (key: string): string[] => {
   try {
     const parsed = JSON.parse(localStorage.getItem(key) || '[]');
@@ -49,39 +45,38 @@ interface ToastOptions {
   onUndo?: () => void;
 }
 
+// astrocraft Toaster observes appended [data-slot="toast"] nodes and arms the
+// dismiss timer itself; showing a toast is just appending + unhiding.
 export const showToast = (message: string, options?: ToastOptions) => {
   announce(message);
   const region = document.querySelector<HTMLElement>('[data-toast-region]');
   if (!region) return;
 
   const toast = document.createElement('div');
-  toast.className = 'toast';
+  toast.dataset.slot = 'toast';
+  toast.dataset.variant = 'info';
+  toast.dataset.duration = '5000';
 
   const text = document.createElement('span');
   text.textContent = message;
   toast.append(text);
 
-  let timer = 0;
-  const dismiss = () => {
-    window.clearTimeout(timer);
-    toast.remove();
-  };
-
   if (options?.onUndo) {
     const undo = document.createElement('button');
     undo.type = 'button';
-    undo.className = 'toast-action';
+    undo.dataset.slot = 'toast-action';
+    undo.dataset.variant = 'outline';
+    undo.dataset.size = 'sm';
     undo.textContent = options.undoLabel || 'Undo';
     undo.addEventListener('click', () => {
       options.onUndo?.();
-      dismiss();
     });
     toast.append(undo);
   }
 
   const close = document.createElement('button');
   close.type = 'button';
-  close.className = 'toast-dismiss';
+  close.dataset.slot = 'toast-close';
   close.setAttribute('aria-label', 'Dismiss notification');
   const closeSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   closeSvg.setAttribute('class', 'icon');
@@ -90,11 +85,9 @@ export const showToast = (message: string, options?: ToastOptions) => {
   closeUse.setAttribute('href', '#i-close');
   closeSvg.append(closeUse);
   close.append(closeSvg);
-  close.addEventListener('click', dismiss);
   toast.append(close);
 
-  region.replaceChildren(toast);
-  timer = window.setTimeout(dismiss, 5000);
+  region.append(toast);
 };
 
 const setPressed = (button: HTMLButtonElement, active: boolean) => {
@@ -300,14 +293,18 @@ const syncPrefs = () => {
 };
 
 const toggleTheme = () => {
-  const root = document.documentElement;
-  const isDark =
-    root.dataset.theme === 'dark' ||
-    (root.dataset.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  // Theme is owned by astrocraft ThemeToggle (.dark + localStorage "colorTheme").
+  // Keep dataset.theme mirrored for the site's own light-dark() tokens and storage.
+  const isDark = document.documentElement.classList.contains('dark');
   const next = isDark ? 'light' : 'dark';
-  root.dataset.theme = next;
+  document.documentElement.dataset.theme = next;
+  document.documentElement.classList.toggle('dark', next === 'dark');
+  document.querySelectorAll<HTMLElement>('[data-slot="theme-toggle"]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(next === 'dark'));
+  });
   try {
     localStorage.setItem(THEME_KEY, next);
+    localStorage.setItem('colorTheme', next);
   } catch {
     /* the choice still applies to this page view */
   }
@@ -418,6 +415,78 @@ const initCommandPalette = () => {
         label: 'Directory',
         sub: 'Browse & filter all AI tools',
         href: `${prefix}/#directory`,
+      },
+      {
+        kind: 'Page',
+        label: 'Find my tool',
+        sub: 'Describe what you need in plain words',
+        href: `${prefix}/find/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Stack builder',
+        sub: 'Assemble and share a custom AI stack',
+        href: `${prefix}/builder/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Community stacks',
+        sub: 'Tool combinations shared by contributors',
+        href: `${prefix}/stacks/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Discovery hubs',
+        sub: 'Open-source, local, self-hosted & agent-ready views',
+        href: `${prefix}/hubs/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Start here',
+        sub: 'Task-based starting journeys',
+        href: `${prefix}/start/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Alternatives',
+        sub: 'Same-type tools from recorded data',
+        href: `${prefix}/alternatives/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Providers',
+        sub: 'Model providers and organizations',
+        href: `${prefix}/providers/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Signals',
+        sub: 'Protocol, openness & freshness signals',
+        href: `${prefix}/signals/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Data lab',
+        sub: 'Explore catalog.parquet in your browser',
+        href: `${prefix}/data-lab/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Catalog health',
+        sub: 'Metadata completeness & review queue',
+        href: `${prefix}/health/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Tool of the Week',
+        sub: 'Weekly editorial pick with recorded facts',
+        href: `${prefix}/tool-of-the-week/`,
+      },
+      {
+        kind: 'Page',
+        label: 'Atom feeds',
+        sub: 'Subscribe to new, updated & category feeds',
+        href: '/feeds/',
       },
       {
         kind: 'Page',
@@ -739,7 +808,7 @@ document.addEventListener('click', (event) => {
         },
       });
     } else if (compare.length >= MAX_COMPARE) {
-      showToast('You can compare up to three tools. Remove one first.');
+      showToast('You can compare up to ' + MAX_COMPARE + ' tools. Remove one first.');
       return;
     } else {
       compare.push(id);
@@ -774,9 +843,14 @@ document.addEventListener('click', (event) => {
     if (navigator.share) {
       void navigator.share({ title: shareTitle, url: shareUrl }).catch(() => {});
     } else if (navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(shareUrl).then(() => {
-        showToast('Page link copied to clipboard.');
-      });
+      void navigator.clipboard
+        .writeText(shareUrl)
+        .then(() => {
+          showToast('Page link copied to clipboard.');
+        })
+        .catch(() => {
+          showToast('Could not copy link to clipboard.');
+        });
     }
     return;
   }
@@ -785,9 +859,14 @@ document.addEventListener('click', (event) => {
   if (copyMdBtn) {
     const md = copyMdBtn.dataset.copyMarkdown || '';
     if (md && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(md).then(() => {
-        showToast('Markdown citation copied.');
-      });
+      void navigator.clipboard
+        .writeText(md)
+        .then(() => {
+          showToast('Markdown citation copied.');
+        })
+        .catch(() => {
+          showToast('Could not copy Markdown citation.');
+        });
     }
     return;
   }
@@ -797,9 +876,14 @@ document.addEventListener('click', (event) => {
     const path = copyToolLinkBtn.dataset.copyToolLink || '';
     const fullUrl = new URL(path, location.origin).toString();
     if (navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(fullUrl).then(() => {
-        showToast('Link to tool copied.');
-      });
+      void navigator.clipboard
+        .writeText(fullUrl)
+        .then(() => {
+          showToast('Link to tool copied.');
+        })
+        .catch(() => {
+          showToast('Could not copy link to tool.');
+        });
     }
     return;
   }
@@ -844,10 +928,6 @@ document.addEventListener('click', (event) => {
     syncPrefs();
     showToast(prefs.reducedMotion ? 'Reduced motion enabled.' : 'Standard motion restored.');
     return;
-  }
-
-  if (element.closest('[data-theme-toggle]')) {
-    toggleTheme();
   }
 });
 
@@ -898,8 +978,12 @@ window.addEventListener('storage', (event) => {
   } else if (event.key === HIDDEN_KEY) {
     syncHidden();
     document.dispatchEvent(new CustomEvent('awt:hidden-changed'));
-  } else if (event.key === THEME_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
+  } else if (
+    (event.key === THEME_KEY || event.key === 'colorTheme') &&
+    (event.newValue === 'light' || event.newValue === 'dark')
+  ) {
     document.documentElement.dataset.theme = event.newValue;
+    document.documentElement.classList.toggle('dark', event.newValue === 'dark');
   } else if (event.key === PREFS_KEY) {
     syncPrefs();
   }
@@ -961,19 +1045,15 @@ window.matchMedia('(min-width: 1241px)').addEventListener('change', (event) => {
   if (event.matches) setNavOpen(false);
 });
 
-// Back-to-top and scroll-progress affordances
-const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+// Scroll-progress affordance (back-to-top is owned by astrocraft BackToTop).
 const scrollProgress = document.querySelector<HTMLElement>('[data-scroll-progress]');
 
-if (backToTop || scrollProgress) {
+if (scrollProgress) {
   let queued = false;
   const updateScroll = () => {
-    if (backToTop) backToTop.hidden = window.scrollY < 900;
-    if (scrollProgress) {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 100 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      scrollProgress.style.transform = `scaleX(${ratio.toFixed(3)})`;
-    }
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 100 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    scrollProgress.style.transform = `scaleX(${ratio.toFixed(3)})`;
     queued = false;
   };
   window.addEventListener(
@@ -985,15 +1065,14 @@ if (backToTop || scrollProgress) {
     },
     { passive: true },
   );
-  backToTop?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  });
   updateScroll();
 }
 
 // Link prefetching on hover/focus
+const MAX_PREFETCH = 20;
 const prefetched = new Set<string>();
 const maybePrefetch = (event: Event) => {
+  if (prefetched.size >= MAX_PREFETCH) return;
   const link =
     event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
   if (!link) return;
@@ -1009,6 +1088,11 @@ const maybePrefetch = (event: Event) => {
 };
 document.addEventListener('pointerenter', maybePrefetch, { capture: true, passive: true });
 document.addEventListener('focusin', maybePrefetch, { passive: true });
+
+document.addEventListener('awt:saved-changed', syncSaved);
+document.addEventListener('awt:compare-changed', syncCompare);
+document.addEventListener('awt:workspace-changed', syncStack);
+document.addEventListener('awt:hidden-changed', syncHidden);
 
 // Installable PWA. Dev servers must not keep a worker that intercepts module requests.
 const localHost =

@@ -36,8 +36,20 @@ test('public selection hides discontinued and deprecated records', () => {
 async function fixture(t, records) {
   const dir = await mkdtemp(path.join(tmpdir(), 'catalog-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(path.join(dir, 'catalog/editorial'), { recursive: true });
+  await writeFile(path.join(dir, 'catalog/editorial/tool-of-the-week.json'), '[]');
   await cp(new URL('scripts', root), path.join(dir, 'scripts'), { recursive: true });
   await cp(new URL('src', root), path.join(dir, 'src'), { recursive: true });
+  await cp(
+    new URL('.github/duplicate-allowlist.json', root),
+    path.join(dir, '.github/duplicate-allowlist.json'),
+  );
+  // Controlled vocabularies are imported by src/lib/taxonomy.ts.
+  await cp(new URL('catalog/taxonomy', root), path.join(dir, 'catalog/taxonomy'), {
+    recursive: true,
+  });
+  // The icon map is imported by src/lib/tool-mark.ts.
+  await cp(new URL('catalog/icons', root), path.join(dir, 'catalog/icons'), { recursive: true });
   // Resolve installed dependencies without copying their contents.
   const { symlink } = await import('node:fs/promises');
   await symlink(fileURLToPath(new URL('node_modules', root)), path.join(dir, 'node_modules'));
@@ -69,6 +81,34 @@ test('accepts existing migration records and honest community provenance', async
   });
   const result = f.run('validate-catalog');
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('accepts tags, last-checked dates, and metadata source URLs', async (t) => {
+  const f = await fixture(t, {
+    example: {
+      ...tool,
+      tags: ['local', 'offline'],
+      lastChecked: '2026-11-07',
+      metadataSourceUrl: 'https://example.com/pricing',
+    },
+  });
+  const result = f.run('validate-catalog');
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects invalid tags, dates, and metadata source URLs', async (t) => {
+  for (const changes of [
+    { tags: ['not-a-tag'] },
+    { tags: ['local', 'local'] },
+    { lastChecked: '2026-02-31' },
+    { metadataSourceUrl: 'https://example.com/pricing?utm_source=twitter' },
+    { metadataSourceUrl: 'http://example.com/pricing' },
+  ]) {
+    const f = await fixture(t, { example: { ...tool, ...changes } });
+    const result = f.run('validate-catalog');
+    assert.notEqual(result.status, 0, JSON.stringify(changes));
+    assert.match(result.stderr, /example/);
+  }
 });
 
 for (const [name, changes] of [

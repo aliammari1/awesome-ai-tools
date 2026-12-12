@@ -1,0 +1,24 @@
+---
+// src/components/ui/overlays/dialog/Dialog.astro — headless primitive (see ../../README.md).
+// Native modal <dialog>. Open it with a DialogTrigger whose `for` matches this dialog's `id`; close
+// with DialogClose, Escape (native), or a backdrop click. Compose DialogHeader / DialogTitle /
+// DialogDescription / DialogFooter inside, and wire `aria-labelledby` / `aria-describedby` to their
+// ids so the title and description are announced. Behavior is the shared `_dialog` controller; the
+// fade/scale entry-exit animation, backdrop scrim, and modal scroll-lock live in `_overlay.css`
+// (which also respects `prefers-reduced-motion`).
+import "../../_overlay.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"dialog">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<dialog class={className} data-slot="dialog" {...rest}>
+  <slot />
+</dialog>
+
+<script>
+  import "../../_dialog";
+</script>

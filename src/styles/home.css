@@ -1,0 +1,225 @@
+/* Home hero: "The product performs". A working fragment of the directory on a flat stage.
+   Colours come from the global plum-black tokens; the stage is the one flat field colour. */
+
+.hero {
+  position: relative;
+  padding-block: clamp(28px, 4vw, 60px) 0;
+  background: var(--bg);
+  overflow-x: clip;
+}
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(32px, 5vw, 56px);
+}
+.hero-copy {
+  max-width: 52rem;
+}
+.hero-copy h1 {
+  font-size: clamp(2.45rem, 4.85vw, 4.65rem);
+}
+.hero-lead {
+  max-width: 40ch;
+  margin-top: 24px;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.2vw + 0.6rem, 1.3125rem);
+  line-height: 1.5;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+
+/* The stage bleeds off the right and bottom edges; its top-left corner is cut. */
+.hero-stage {
+  --cut: 56px;
+  position: relative;
+  margin-inline-end: calc(50% - 50vw);
+  padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 56px) clamp(32px, 5vw, 72px);
+  padding-inline-end: 0;
+  background: var(--field);
+  color: #fff;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.hero-stage .hero-stats {
+  margin-top: 24px;
+  padding-inline-end: var(--gutter);
+  color: var(--field-soft);
+  justify-content: flex-start;
+}
+.hero-stage .hero-stats strong {
+  color: #fff;
+}
+
+@media (min-width: 900px) {
+  .hero-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .hero-copy {
+    grid-column: 1 / span 5;
+    align-self: center;
+    padding-bottom: 2rem;
+  }
+  .hero-stage {
+    grid-column: 6 / -1;
+    padding: clamp(36px, 4vw, 60px);
+    margin-inline-end: calc(-1 * var(--gutter));
+  }
+}
+
+/* The working fragment. Inside it the product's own conventions apply. */
+.demo {
+  max-width: 640px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+  overflow: hidden;
+}
+.demo-search {
+  padding: 16px 16px 12px;
+}
+.demo-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.demo-field {
+  position: relative;
+}
+.demo-field-icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.demo-input {
+  width: 100%;
+  height: 48px;
+  padding-inline: 40px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.demo-input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.demo-results {
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+}
+.demo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name facts'
+    'sub facts';
+  align-items: center;
+  gap: 2px 16px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.12s;
+}
+.demo-row:hover,
+.demo-row:focus-visible {
+  background: var(--surface);
+  color: inherit;
+}
+.demo-name {
+  grid-area: name;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-sub {
+  grid-area: sub;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.demo-facts {
+  grid-area: facts;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.demo-fact {
+  font-size: 0.8125rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.demo-fact.is-unknown {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-style: italic;
+}
+.demo-empty {
+  padding: 24px 8px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.demo-foot {
+  margin: 0;
+  padding: 12px 16px 16px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.demo-foot strong {
+  color: var(--ink);
+}
+.demo-foot a {
+  font-weight: 600;
+}
+
+@media (max-width: 899px) {
+  .hero-stage {
+    --cut: 28px;
+    margin-inline-start: calc(50% - 50vw);
+    padding-inline-start: var(--gutter);
+  }
+  .demo {
+    margin-inline-end: var(--gutter);
+  }
+  .demo-facts .demo-fact:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+.quick-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  margin-top: 1.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+}
+.quick-paths a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.quick-paths a:hover {
+  color: var(--ink);
+}

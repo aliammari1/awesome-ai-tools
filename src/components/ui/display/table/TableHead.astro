@@ -1,0 +1,11 @@
+---
+// src/components/ui/display/table/TableHead.astro — Table compound part (see ../../README.md). Wraps <th>; pass
+// `scope="col"` / `scope="row"` through for assistive tech.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"th">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<th class={className} data-slot="table-head" {...rest}><slot /></th>

@@ -4,11 +4,51 @@ import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import ToolCard from '../../../components/ToolCard.astro';
 import Icon from '../../../components/Icon.astro';
+import ToolMark from '../../../components/ToolMark.astro';
+import TranslationNote from '../../../components/TranslationNote.astro';
+import { translatedDescription } from '../../../lib/translations';
 import { formatDate, useTranslations } from '../../../lib/i18n';
 import { getCatalog, similarTools, toolDate } from '../../../lib/catalog';
+import { alternativesFor, edgesBetween, lineageNotes } from '../../../lib/alternatives';
+import { termIndex } from '../../../lib/taxonomy';
 import { pricingLabels } from '../../../lib/pricing';
+import { tagLabels } from '../../../lib/tags';
 import { buildSoftwareApplicationJsonLd } from '../../../lib/structured-data';
+import { Button } from '../../../components/ui/forms/button';
+import { TableOfContents, TocItem } from '../../../components/ui/navigation/table-of-contents';
+import {
+  DescriptionList,
+  DescriptionTerm,
+  DescriptionDetails,
+} from '../../../components/ui/display/description-list';
+import { Code } from '../../../components/ui/display/code';
 import { locales, isLocale } from '../../../lib/locales';
+import '../../../styles/tool-page.css';
+import '../../../styles/find.css';
+import '../../../styles/evidence.css';
+import InstallActions from '../../../components/InstallActions.astro';
+import {
+  PICK_LABEL,
+  PICK_RULE_ANCHOR,
+  RULES_DOC_PATH,
+  bestForView,
+  modelCompatibilityRows,
+  privacyClaimRows,
+  VERIFIED_LABEL,
+  VERIFIED_RULE_ANCHOR,
+  entityTypeLabels,
+  evidenceRows,
+  freshnessHelp,
+  freshnessLabels,
+  interfaceLabels,
+  lifecycleLabels,
+  opennessLabels,
+  platformLabels,
+  todayIso,
+} from '../../../lib/tool-state';
+import { protocolLabels } from '../../../lib/install';
+import { freshnessOf } from '../../../lib/provenance';
+import { toolHistory } from '../../../lib/tool-history';
 
 export async function getStaticPaths() {
   const { tools } = await getCatalog();
@@ -35,11 +75,18 @@ const domainIndex = domainTools.findIndex((entry) => entry.id === tool.id);
 const previousTool = domainIndex > 0 ? domainTools[domainIndex - 1] : undefined;
 const nextTool = domainIndex >= 0 ? domainTools[domainIndex + 1] : undefined;
 const related = similarTools(tools, tool, 6);
+const hasAlternativesPage = alternativesFor(tools, tool) !== null;
 const addedOn = toolDate(tool);
+const history = toolHistory(tool.id);
+const dateLabel = tool.source.kind === 'community' ? 'Added on' : 'Imported on';
 const sourceLabel = tool.source.kind === 'community' ? 'Community addition' : 'Catalog migration';
 const origin = (Astro.site ?? Astro.url.origin).toString().replace(/\/$/, '');
 const pagePath = prefix + '/tools/' + tool.id + '/';
 const markdownLink = `[${tool.name}](${origin}${pagePath})`;
+const badgeMarkdown = `[![Listed on Awesome AI Tools](${origin}/badges/${tool.id}.svg)](${origin}${pagePath})`;
+const checkedBadgeMarkdown = tool.verification
+  ? `[![Source-checked on ${tool.verification.retrievedAt}](${origin}/badges/${tool.id}-checked.svg)](${origin}${pagePath})`
+  : null;
 const citation = `${tool.name}. ${categoryName}. Awesome AI Tools. ${origin}${pagePath}`;
 const repo = 'https://github.com/aliammari1/awesome-ai-tools';
 const brokenHref =
@@ -60,12 +107,7 @@ const correctionHref =
   );
 const editHref = repo + '/edit/main/catalog/tools/' + tool.id + '.json';
 
-const initials = tool.name
-  .split(/\s+/)
-  .filter(Boolean)
-  .slice(0, 2)
-  .map((part) => part[0])
-  .join('');
+const description = translatedDescription(tool, locale);
 
 const rawRecordJson = JSON.stringify(
   {
@@ -76,12 +118,78 @@ const rawRecordJson = JSON.stringify(
     subcategory: tool.subcategory,
     pricing: tool.pricing,
     openSource: tool.openSource,
+    tags: tool.tags ?? [],
+    lastChecked: tool.lastChecked ?? null,
+    metadataSourceUrl: tool.metadataSourceUrl ?? null,
     status: tool.status,
     source: tool.source,
+    ...(tool.provenance ? { provenance: tool.provenance } : {}),
+    ...(tool.entityType ? { entityType: tool.entityType } : {}),
+    ...(tool.openness ? { openness: tool.openness } : {}),
+    ...(tool.protocols ? { protocols: tool.protocols } : {}),
+    ...(tool.interfaces ? { interfaces: tool.interfaces } : {}),
+    ...(tool.platforms ? { platforms: tool.platforms } : {}),
+    ...(tool.deployment ? { deployment: tool.deployment } : {}),
+    ...(tool.pricingDetail ? { pricingDetail: tool.pricingDetail } : {}),
+    ...(tool.lifecycle ? { lifecycle: tool.lifecycle } : {}),
+    ...(tool.verification ? { verification: tool.verification } : {}),
+    ...(tool.awesomePick ? { awesomePick: tool.awesomePick } : {}),
+    ...(tool.evidence ? { evidence: tool.evidence } : {}),
+    ...(tool.capabilities ? { capabilities: tool.capabilities } : {}),
+    ...(tool.useCases ? { useCases: tool.useCases } : {}),
+    ...(tool.relationships ? { relationships: tool.relationships } : {}),
+    ...(tool.bestFor ? { bestFor: tool.bestFor } : {}),
+    ...(tool.privacy ? { privacy: tool.privacy } : {}),
+    ...(tool.modelCompatibility ? { modelCompatibility: tool.modelCompatibility } : {}),
   },
   null,
   2,
 );
+
+const today = todayIso();
+const evidence = evidenceRows(tool.evidence, today);
+const verification = tool.verification ?? null;
+const pick = tool.awesomePick ?? null;
+const openness = tool.openness && tool.openness.kind !== 'unknown' ? tool.openness : null;
+const lifecycle = tool.lifecycle ?? null;
+const protocols = tool.protocols ?? [];
+const successor = lifecycle?.successorId
+  ? (tools.find((entry) => entry.id === lifecycle.successorId) ?? null)
+  : null;
+const vocab = {
+  capabilities: termIndex('capabilities'),
+  useCases: termIndex('use-cases'),
+  providers: termIndex('model-providers'),
+  bestFor: termIndex('best-for'),
+};
+const termLabel = (index: ReturnType<typeof termIndex>) => (id: string) =>
+  index.get(id)?.label ?? id;
+const capabilityLabels = (tool.capabilities ?? []).map(termLabel(vocab.capabilities));
+const useCaseLabels = (tool.useCases ?? []).map(termLabel(vocab.useCases));
+// v2.1 panels. Each is an empty list / null when the record carries nothing, and then the
+// panel is not rendered at all.
+const privacyRows = privacyClaimRows(tool.privacy, today);
+const modelRows = modelCompatibilityRows(tool.modelCompatibility, termLabel(vocab.providers));
+const modelCompat = tool.modelCompatibility ?? null;
+const modelFreshness = modelCompat?.retrievedAt
+  ? freshnessOf(modelCompat.retrievedAt, 'modelCompatibility', today)
+  : null;
+const bestFor = bestForView(tool.bestFor, termLabel(vocab.bestFor));
+const lineage = lineageNotes(tools, tool);
+const documentedRelations = tools.flatMap((other) => {
+  if (other.id === tool.id) return [];
+  const edges = edgesBetween(tool, other);
+  return edges.length ? [{ tool: other, edges }] : [];
+});
+const rulesHref = (anchor: string) => repo + RULES_DOC_PATH + anchor;
+const opennessText = openness
+  ? opennessLabels[openness.kind] + (openness.license ? ' (' + openness.license + ')' : '')
+  : null;
+const hasStateRow = Boolean(
+  tool.entityType || openness || lifecycle || verification || pick || protocols.length,
+);
+const triState = (value: boolean | null | undefined) =>
+  value === true ? 'Yes' : value === false ? 'No' : 'Not recorded';
 
 const yesNo = (value: boolean | null) =>
   value === true ? 'Yes' : value === false ? 'No' : 'Not recorded';
@@ -97,6 +205,20 @@ const english = locale !== 'en' ? 'en' : undefined;
 >
   <LegacyLocaleNotice locale={locale} />
 
+  {/* Search index record (Pagefind). Only this block is indexed on tool pages: the visible page
+      carries "Not recorded" boilerplate that would otherwise match real queries. */}
+  <div hidden data-pagefind-body data-pagefind-meta={'toolId:' + tool.id}>
+    <span data-pagefind-weight="10">{tool.name}</span>
+    <span data-pagefind-weight="2">{tool.description}</span>
+    <span data-pagefind-filter={'category:' + tool.category}>{categoryName}</span>
+    {tool.subcategory && <span>{tool.subcategory.name}</span>}
+    {tool.pricing && <span data-pagefind-filter="pricing">{pricingLabels[tool.pricing]}</span>}
+    {tool.openSource === true && <span data-pagefind-filter="openSource">Open source</span>}
+    {(tool.tags ?? []).map((tag) => (
+      <span data-pagefind-filter="tag">{tagLabels[tag]}</span>
+    ))}
+  </div>
+
   <div data-tool-detail-id={tool.id}>
     <PageHeader
       title={tool.name}
@@ -106,9 +228,7 @@ const english = locale !== 'en' ? 'en' : undefined;
       ]}
     >
       <div slot="title" class="tool-identity">
-        <div class="tool-mark" aria-hidden="true">
-          {initials}
-        </div>
+        <ToolMark tool={tool} />
         <div>
           <h1 lang={english}>{tool.name}</h1>
           <p class="tool-identity-sub" lang={english}>
@@ -118,91 +238,188 @@ const english = locale !== 'en' ? 'en' : undefined;
         </div>
       </div>
 
-      <p class="page-lead" lang={english}>
-        {tool.description}
+      <p class="page-lead" lang={description.translated ? undefined : english}>
+        {description.text}
       </p>
+      <TranslationNote translated={description.translated} />
 
-      <div class="detail-badges">
-        {tool.pricing && <span class="badge">{pricingLabels[tool.pricing]}</span>}
-        {tool.openSource === true && <span class="badge badge-accent">Open source</span>}
-        <span class="badge">{sourceLabel}</span>
-      </div>
+      <dl class="fact-strip" aria-label="Recorded facts">
+        <div class="fact">
+          <dt>Pricing</dt>
+          <dd class:list={[!tool.pricing && 'is-unknown']}>
+            {tool.pricing ? pricingLabels[tool.pricing] : 'Not recorded'}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>{openness ? 'Openness' : 'Open source'}</dt>
+          <dd class:list={[!openness && tool.openSource === null && 'is-unknown']}>
+            {opennessText ?? yesNo(tool.openSource)}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Type</dt>
+          <dd class:list={[!tool.subcategory && 'is-unknown']} lang={english}>
+            {tool.subcategory?.name ?? 'Not recorded'}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt>Last checked</dt>
+          <dd class:list={[!tool.lastChecked && 'is-unknown']}>
+            {tool.lastChecked ? (
+              <time datetime={tool.lastChecked}>{formatDate(locale, tool.lastChecked)}</time>
+            ) : (
+              'Not recorded'
+            )}
+          </dd>
+        </div>
+      </dl>
 
-      <div class="actions-row">
-        <a class="btn" href={tool.url} target="_blank" rel="noopener noreferrer nofollow">
+      {hasStateRow && (
+        <ul class="state-row" aria-label="Recorded states">
+          {tool.entityType && (
+            <li>
+              Type: <strong>{entityTypeLabels[tool.entityType]}</strong>
+            </li>
+          )}
+          {openness && (
+            <li>
+              <strong>{opennessLabels[openness.kind]}</strong>
+              {openness.selfHostable === true && ' · Self-hostable'}
+            </li>
+          )}
+          {lifecycle && lifecycle.status !== 'active' && (
+            <li class="is-warning">
+              Lifecycle: <strong>{lifecycleLabels[lifecycle.status]}</strong>
+            </li>
+          )}
+          {protocols.length > 0 && (
+            <li>
+              Interfaces:{' '}
+              <strong>{protocols.map((p) => protocolLabels[p.kind] ?? p.kind).join(', ')}</strong>
+            </li>
+          )}
+          {verification && (
+            <li class="is-verified">
+              <strong>{VERIFIED_LABEL}</strong> {formatDate(locale, verification.retrievedAt)}
+              {' · '}
+              <a href={rulesHref(VERIFIED_RULE_ANCHOR)} target="_blank" rel="noopener noreferrer">
+                What this means
+              </a>
+            </li>
+          )}
+          {pick && (
+            <li>
+              <strong>{PICK_LABEL}</strong>
+              {' · '}
+              <a href={rulesHref(PICK_RULE_ANCHOR)} target="_blank" rel="noopener noreferrer">
+                What this means
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+
+      {lineage.length > 0 && (
+        <ul class="lineage-notes" aria-label="Successors and renames">
+          {lineage.map((note) => (
+            <li>
+              {note.text}{' '}
+              {note.tool && (
+                <a href={prefix + '/tools/' + note.tool.id + '/'} lang={english}>
+                  {note.tool.name}
+                </a>
+              )}
+              {note.evidenceUrl && (
+                <>
+                  {' · '}
+                  <a href={note.evidenceUrl} target="_blank" rel="noopener noreferrer nofollow">
+                    Source
+                  </a>
+                  {note.retrievedAt && (
+                    <>
+                      {', '}
+                      <time datetime={note.retrievedAt}>
+                        {formatDate(locale, note.retrievedAt)}
+                      </time>
+                    </>
+                  )}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div class="tool-actions-bar">
+        <Button
+          variant="primary"
+          href={tool.url}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="tool-visit"
+        >
           Visit official site <Icon name="arrow-up-right" />
-        </a>
-        <button
-          class="btn btn-secondary"
-          type="button"
-          data-save-tool={tool.id}
-          aria-pressed="false"
-          aria-label={'Save ' + tool.name}
-        >
-          <Icon name="bookmark" class="icon-bookmark" />
-          <span data-pressed-label="Saved">Save</span>
-        </button>
-        <button
-          class="btn btn-secondary"
-          type="button"
-          data-compare-tool={tool.id}
-          aria-pressed="false"
-          aria-label={'Compare ' + tool.name}
-        >
-          <Icon name="compare" />
-          <span data-pressed-label="Added to compare">Compare</span>
-        </button>
-        <button
-          class="btn btn-secondary"
-          type="button"
-          data-use-tool={tool.id}
-          aria-pressed="false"
-          aria-label={'Mark ' + tool.name + ' as in use'}
-        >
-          <span data-pressed-label="In my stack">I use this</span>
-        </button>
-        <button
-          class="btn btn-secondary"
-          type="button"
-          data-share-page={origin + pagePath}
-          aria-label={'Share ' + tool.name}
-        >
-          Share
-        </button>
-        <a
-          class="btn btn-secondary"
-          data-quick-compare={tool.id}
-          hidden
-          href={prefix + '/compare/'}
-        >
+        </Button>
+        <div class="tool-action-group" role="group" aria-label="Keep and compare">
+          <Button
+            variant="secondary"
+            type="button"
+            data-save-tool={tool.id}
+            aria-pressed="false"
+            aria-label={'Save ' + tool.name}
+          >
+            <Icon name="bookmark" class="icon-bookmark" />
+            <span data-pressed-label="Saved">Save</span>
+          </Button>
+          <Button
+            variant="secondary"
+            type="button"
+            data-compare-tool={tool.id}
+            aria-pressed="false"
+            aria-label={'Compare ' + tool.name}
+          >
+            <Icon name="compare" />
+            <span data-pressed-label="Added to compare">Compare</span>
+          </Button>
+          <Button
+            variant="secondary"
+            type="button"
+            data-use-tool={tool.id}
+            aria-pressed="false"
+            aria-label={'I use this: ' + tool.name}
+          >
+            <span data-pressed-label="In my stack">I use this</span>
+          </Button>
+          <Button
+            variant="secondary"
+            type="button"
+            data-share-page={origin + pagePath}
+            aria-label={'Share ' + tool.name}
+          >
+            Share
+          </Button>
+        </div>
+        <Button variant="secondary" data-quick-compare={tool.id} hidden href={prefix + '/compare/'}>
           Compare with last selection
-        </a>
+        </Button>
       </div>
-
-      <nav class="tool-pager" aria-label={'Other tools in ' + categoryName}>
-        {previousTool && (
-          <a href={prefix + '/tools/' + previousTool.id + '/'}>
-            <span>Previous in {categoryName}</span>
-            <strong lang={english}>{previousTool.name}</strong>
-          </a>
-        )}
-        {nextTool && (
-          <a href={prefix + '/tools/' + nextTool.id + '/'}>
-            <span>Next in {categoryName}</span>
-            <strong lang={english}>{nextTool.name}</strong>
-          </a>
-        )}
-      </nav>
     </PageHeader>
 
     <section class="section" aria-labelledby="record-title">
       <div class="shell detail-grid">
         <div>
-          <nav class="page-toc" aria-label="On this page">
-            <a href="#at-a-glance">At a glance</a>
-            <a href="#record-title">Catalog record</a>
-            {related.length > 0 && <a href="#alternatives">Alternatives</a>}
-          </nav>
+          <TableOfContents class="page-toc">
+            <TocItem href="#at-a-glance">At a glance</TocItem>
+            <TocItem href="#record-title">Catalog record</TocItem>
+            <TocItem href="#install">Install and connect</TocItem>
+            <TocItem href="#evidence">Evidence and freshness</TocItem>
+            {bestFor && <TocItem href="#best-for">Best for</TocItem>}
+            {privacyRows.length > 0 && <TocItem href="#data-handling">Data handling</TocItem>}
+            {modelRows.length > 0 && <TocItem href="#model-compatibility">Models</TocItem>}
+            {(related.length > 0 || documentedRelations.length > 0) && (
+              <TocItem href="#alternatives">Alternatives</TocItem>
+            )}
+          </TableOfContents>
           <h2 id="record-title">Catalog record</h2>
           <p>
             This page shows only what the catalog has recorded about{' '}
@@ -210,105 +427,799 @@ const english = locale !== 'en' ? 'en' : undefined;
             Check the official site for current pricing and availability before choosing a tool for
             real work.
           </p>
-          <div class="note">
-            <strong>How reliable is this?</strong>
+          <div class="note reliability">
+            <h3>How reliable is this?</h3>
             <p>
-              Added on {formatDate(locale, addedOn)} as a {sourceLabel.toLowerCase()}. A recorded
-              date shows when the entry was added. It is not independent verification of pricing,
+              {dateLabel} {formatDate(locale, addedOn)}. This date does not verify pricing,
               availability or product claims.
+              {tool.lastChecked && (
+                <>
+                  {' '}
+                  Pricing and open-source status were last checked on{' '}
+                  {formatDate(locale, tool.lastChecked)}
+                  {tool.metadataSourceUrl ? ' against the linked source.' : '.'}
+                </>
+              )}
             </p>
-            <div class="actions-row">
-              <button
-                class="btn btn-secondary btn-sm"
-                type="button"
-                data-copy-markdown={markdownLink}
-              >
-                Copy Markdown link
-              </button>
-              <button class="btn btn-secondary btn-sm" type="button" data-copy-markdown={citation}>
-                Copy citation
-              </button>
-              <a
-                class="btn btn-secondary btn-sm"
-                href={brokenHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Report broken link <Icon name="arrow-up-right" />
-              </a>
-              <a
-                class="btn btn-secondary btn-sm"
-                href={correctionHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Suggest a correction <Icon name="arrow-up-right" />
-              </a>
-              <a class="text-link" href={editHref} target="_blank" rel="noopener noreferrer">
-                Edit this record on GitHub <Icon name="arrow-right" />
-              </a>
-              <button
-                class="btn btn-secondary btn-sm"
-                type="button"
-                data-hide-tool={tool.id}
-                aria-pressed="false"
-              >
-                <span data-pressed-label="Hidden from my results">Hide from my results</span>
-              </button>
+          </div>
+          <div class="record-tools">
+            <div class="record-group" role="group" aria-label="Reuse this entry">
+              <h3>Reuse</h3>
+              <div class="actions-row">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  type="button"
+                  data-copy-markdown={markdownLink}
+                >
+                  Copy Markdown link
+                </Button>
+                <Button variant="secondary" size="sm" type="button" data-copy-markdown={citation}>
+                  Copy citation
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  type="button"
+                  data-copy-markdown={badgeMarkdown}
+                >
+                  Copy “Listed” badge
+                </Button>
+                {checkedBadgeMarkdown && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    type="button"
+                    data-copy-markdown={checkedBadgeMarkdown}
+                  >
+                    Copy “Source-checked” badge
+                  </Button>
+                )}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  type="button"
+                  data-hide-tool={tool.id}
+                  aria-pressed="false"
+                >
+                  <span data-pressed-label="Hidden from my results">Hide from my results</span>
+                </Button>
+              </div>
+            </div>
+            <div class="record-group" role="group" aria-label="Fix this entry">
+              <h3>Something wrong?</h3>
+              <div class="actions-row">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  href={brokenHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Report broken link <Icon name="arrow-up-right" />
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  href={correctionHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Suggest a correction <Icon name="arrow-up-right" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  href={editHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Edit this record on GitHub <Icon name="arrow-right" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
 
         <div>
           <h2 id="at-a-glance">At a glance</h2>
-          <dl class="spec">
+          <DescriptionList class="spec">
             <div>
-              <dt>Domain</dt>
-              <dd>
+              <DescriptionTerm>Domain</DescriptionTerm>
+              <DescriptionDetails>
                 <a href={categoryHref} lang={english}>
                   {categoryName}
                 </a>
-              </dd>
+              </DescriptionDetails>
             </div>
             <div>
-              <dt>Type</dt>
-              <dd lang={english}>{tool.subcategory?.name ?? 'Not recorded'}</dd>
+              <DescriptionTerm>Type</DescriptionTerm>
+              <DescriptionDetails lang={english}>
+                {tool.subcategory?.name ?? 'Not recorded'}
+              </DescriptionDetails>
             </div>
             <div>
-              <dt>Pricing</dt>
-              <dd>{tool.pricing ? pricingLabels[tool.pricing] : 'Not recorded'}</dd>
+              <DescriptionTerm>Pricing</DescriptionTerm>
+              <DescriptionDetails>
+                {tool.pricing ? pricingLabels[tool.pricing] : 'Not recorded'}
+              </DescriptionDetails>
             </div>
             <div>
-              <dt>Open source</dt>
-              <dd>{yesNo(tool.openSource)}</dd>
+              <DescriptionTerm>Open source</DescriptionTerm>
+              <DescriptionDetails>{yesNo(tool.openSource)}</DescriptionDetails>
             </div>
             <div>
-              <dt>Status</dt>
-              <dd>{tool.status === 'listed' ? 'Listed' : tool.status}</dd>
+              <DescriptionTerm>Use-case tags</DescriptionTerm>
+              <DescriptionDetails>
+                {(tool.tags ?? []).length
+                  ? (tool.tags ?? []).map((tag) => tagLabels[tag]).join(', ')
+                  : 'Not recorded'}
+              </DescriptionDetails>
+            </div>
+            {capabilityLabels.length > 0 && (
+              <div>
+                <DescriptionTerm>Capabilities</DescriptionTerm>
+                <DescriptionDetails lang={english}>
+                  {capabilityLabels.join(', ')}
+                </DescriptionDetails>
+              </div>
+            )}
+            {useCaseLabels.length > 0 && (
+              <div>
+                <DescriptionTerm>Use cases</DescriptionTerm>
+                <DescriptionDetails lang={english}>{useCaseLabels.join(', ')}</DescriptionDetails>
+              </div>
+            )}
+            <div>
+              <DescriptionTerm>Status</DescriptionTerm>
+              <DescriptionDetails>
+                {tool.status === 'listed' ? 'Listed' : tool.status}
+              </DescriptionDetails>
             </div>
             <div>
-              <dt>Added on</dt>
-              <dd>
+              <DescriptionTerm>{dateLabel}</DescriptionTerm>
+              <DescriptionDetails>
                 <time datetime={addedOn}>{formatDate(locale, addedOn)}</time>
-              </dd>
+              </DescriptionDetails>
             </div>
             <div>
-              <dt>Source</dt>
-              <dd>{sourceLabel}</dd>
+              <DescriptionTerm>Last checked</DescriptionTerm>
+              <DescriptionDetails>
+                {tool.lastChecked ? (
+                  <time datetime={tool.lastChecked}>{formatDate(locale, tool.lastChecked)}</time>
+                ) : (
+                  'Not recorded'
+                )}
+              </DescriptionDetails>
             </div>
-          </dl>
+            <div>
+              <DescriptionTerm>Metadata source</DescriptionTerm>
+              <DescriptionDetails>
+                {tool.metadataSourceUrl ? (
+                  <a
+                    href={tool.metadataSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                  >
+                    View source
+                  </a>
+                ) : (
+                  'Not recorded'
+                )}
+              </DescriptionDetails>
+            </div>
+            <div>
+              <DescriptionTerm>Source</DescriptionTerm>
+              <DescriptionDetails>{sourceLabel}</DescriptionDetails>
+            </div>
+          </DescriptionList>
           <div class="code-block">
             <div class="code-block-head">
               <span>catalog/tools/{tool.id}.json</span>
               <span>CC0 1.0</span>
             </div>
-            <pre><code>{rawRecordJson}</code></pre>
+            <pre
+              tabindex="0"
+              aria-label="Raw catalog record (JSON)"
+            ><Code>{rawRecordJson}</Code></pre>
           </div>
         </div>
       </div>
     </section>
 
-    {related.length > 0 && (
+    <section class="section section-surface" id="install" aria-labelledby="install-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="install-title">Install, run and connect</h2>
+          <p>
+            Shown only for what the record carries: a validated command, an MCP server entry or a
+            documentation link. Nothing is guessed from the tool's name.
+          </p>
+        </div>
+        <InstallActions tool={tool} />
+      </div>
+    </section>
+
+    <section class="section" id="evidence" aria-labelledby="evidence-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="evidence-title">Evidence and freshness</h2>
+          <p>
+            Where each recorded claim comes from, when it was retrieved and whether a person
+            reviewed it. Freshness is derived from the retrieval date. It is not a score.
+          </p>
+        </div>
+        <div class="panel-stack">
+          <div class="trust-panel">
+            <h3>{VERIFIED_LABEL}</h3>
+            {verification ? (
+              <>
+                <dl class="trust-facts">
+                  <div>
+                    <dt>Source</dt>
+                    <dd>
+                      <a
+                        href={verification.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                      >
+                        {new URL(verification.sourceUrl).hostname}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Retrieved</dt>
+                    <dd>
+                      <time datetime={verification.retrievedAt}>
+                        {formatDate(locale, verification.retrievedAt)}
+                      </time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Checked by</dt>
+                    <dd>{verification.checkedBy}</dd>
+                  </div>
+                  <div>
+                    <dt>Fields covered</dt>
+                    <dd class:list={[!verification.scope?.length && 'is-unknown']}>
+                      {verification.scope?.length ? verification.scope.join(', ') : 'Not stated'}
+                    </dd>
+                  </div>
+                </dl>
+                <p class="trust-meaning">
+                  Someone compared this record with the public source above on that date. It does
+                  not mean the tool was tested, and it is not an endorsement.{' '}
+                  <a
+                    href={rulesHref(VERIFIED_RULE_ANCHOR)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read the rule
+                  </a>
+                  .
+                </p>
+              </>
+            ) : (
+              <p class="trust-empty">
+                No source check is recorded. That says nothing about the tool itself. It only means
+                nobody has logged a check against a public source yet.{' '}
+                <a href={rulesHref(VERIFIED_RULE_ANCHOR)} target="_blank" rel="noopener noreferrer">
+                  Read the rule
+                </a>
+                .
+              </p>
+            )}
+          </div>
+
+          {pick && (
+            <div class="trust-panel">
+              <h3>{PICK_LABEL}</h3>
+              <dl class="trust-facts">
+                <div>
+                  <dt>Reviewer</dt>
+                  <dd>{pick.reviewer}</dd>
+                </div>
+                <div>
+                  <dt>Reviewed</dt>
+                  <dd>
+                    <time datetime={pick.reviewedAt}>{formatDate(locale, pick.reviewedAt)}</time>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Reason</dt>
+                  <dd lang={english}>{pick.reason}</dd>
+                </div>
+              </dl>
+              <p class="trust-meaning">
+                An editorial decision, separate from the source check above. It is not a score or a
+                ranking, and it cannot be bought.{' '}
+                <a href={rulesHref(PICK_RULE_ANCHOR)} target="_blank" rel="noopener noreferrer">
+                  Read the rule
+                </a>
+                .
+              </p>
+            </div>
+          )}
+
+          {bestFor && (
+            <div class="trust-panel" id="best-for">
+              <h3 lang={english}>
+                {bestFor.shared
+                  ? 'Best for (editorial, reviewed by ' +
+                    bestFor.shared.reviewer +
+                    ' on ' +
+                    formatDate(locale, bestFor.shared.reviewedAt) +
+                    ')'
+                  : 'Best for (editorial)'}
+              </h3>
+              <ul class="claim-list">
+                {bestFor.entries.map((entry) => (
+                  <li class="claim-item">
+                    <h4 lang={english}>{entry.label}</h4>
+                    <p lang={english}>
+                      <strong>Scope:</strong> {entry.scope}
+                    </p>
+                    <p lang={english}>{entry.reason}</p>
+                    {(!bestFor.shared || entry.evidenceUrl) && (
+                      <p class="claim-meta">
+                        {!bestFor.shared && (
+                          <span>
+                            Reviewed by {entry.reviewer} on{' '}
+                            <time datetime={entry.reviewedAt}>
+                              {formatDate(locale, entry.reviewedAt)}
+                            </time>
+                          </span>
+                        )}
+                        {entry.evidenceUrl && (
+                          <a
+                            href={entry.evidenceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                          >
+                            Source ({new URL(entry.evidenceUrl).hostname})
+                          </a>
+                        )}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              <p class="trust-meaning">
+                An editorial reading of where this tool fits, chosen from a fixed list of phrases
+                and never written by the vendor. It is not a ranking or a score.{' '}
+                <a
+                  href={repo + '/blob/main/docs/taxonomy.md#best-for-review-rules'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Read the review rules
+                </a>
+                .
+              </p>
+            </div>
+          )}
+
+          {privacyRows.length > 0 && (
+            <div class="trust-panel" id="data-handling">
+              <h3>Data handling (as documented by the vendor)</h3>
+              <p class="trust-meaning">
+                Documented, not guaranteed. Each statement is what the vendor's own page said on the
+                date retrieved. It is not an audit, a certification, a security assurance or legal
+                advice, and a policy can change at any time. A kind that is not listed here is
+                unknown, not "no".
+                {tool.privacy?.policyUrl && (
+                  <>
+                    {' '}
+                    <a
+                      href={tool.privacy.policyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                    >
+                      Vendor policy page
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+              <ul class="claim-list">
+                {privacyRows.map((claim) => (
+                  <li class="claim-item">
+                    <div class="claim-head">
+                      <h4>{claim.kindLabel}</h4>
+                      <span
+                        class="freshness"
+                        data-freshness={claim.freshness}
+                        title={freshnessHelp[claim.freshness]}
+                      >
+                        {freshnessLabels[claim.freshness]}
+                      </span>
+                    </div>
+                    <p class="claim-value">{claim.text}</p>
+                    <blockquote class="claim-statement" lang={english}>
+                      {claim.statement}
+                    </blockquote>
+                    <dl class="evidence-meta">
+                      <div>
+                        <dt>Source</dt>
+                        <dd>
+                          <a
+                            href={claim.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                          >
+                            {new URL(claim.sourceUrl).hostname}
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Retrieved</dt>
+                        <dd>
+                          <time datetime={claim.retrievedAt}>
+                            {formatDate(locale, claim.retrievedAt)}
+                          </time>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Checked by</dt>
+                        <dd>{claim.checkedBy}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+              <p class="trust-meaning">
+                Freshness is derived from the retrieval date: fresh for 90 days, needs review until
+                180 days, then stale. It is not a score.
+              </p>
+            </div>
+          )}
+
+          {modelRows.length > 0 && (
+            <div class="trust-panel" id="model-compatibility">
+              <h3>Models and providers (as documented by the vendor)</h3>
+              <dl class="trust-facts">
+                {modelRows.map((row) => (
+                  <div>
+                    <dt>{row.label}</dt>
+                    <dd lang={english}>{row.value}</dd>
+                  </div>
+                ))}
+                {modelCompat?.sourceUrl && (
+                  <div>
+                    <dt>Source</dt>
+                    <dd>
+                      <a
+                        href={modelCompat.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                      >
+                        {new URL(modelCompat.sourceUrl).hostname}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                {modelCompat?.retrievedAt && (
+                  <div>
+                    <dt>Retrieved</dt>
+                    <dd>
+                      <time datetime={modelCompat.retrievedAt}>
+                        {formatDate(locale, modelCompat.retrievedAt)}
+                      </time>
+                      {modelFreshness && (
+                        <>
+                          {' '}
+                          <span
+                            class="freshness"
+                            data-freshness={modelFreshness}
+                            title={freshnessHelp[modelFreshness]}
+                          >
+                            {freshnessLabels[modelFreshness]}
+                          </span>
+                        </>
+                      )}
+                    </dd>
+                  </div>
+                )}
+                {modelCompat?.checkedBy && (
+                  <div>
+                    <dt>Checked by</dt>
+                    <dd>{modelCompat.checkedBy}</dd>
+                  </div>
+                )}
+              </dl>
+              <p class="trust-meaning">
+                Bring-your-own-key, bring-your-own-model, OpenAI-compatible endpoints and local
+                models are recorded separately. A row that is missing is unknown, not unsupported.
+                Provider support changes often, so it is re-checked within 90 days.
+              </p>
+            </div>
+          )}
+
+          {openness && (
+            <div class="trust-panel">
+              <h3>Openness</h3>
+              <dl class="trust-facts">
+                <div>
+                  <dt>Kind</dt>
+                  <dd>{opennessLabels[openness.kind]}</dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd class:list={[!openness.license && 'is-unknown']}>
+                    {openness.license ?? 'Not recorded'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Source</dt>
+                  <dd class:list={[!openness.sourceUrl && 'is-unknown']}>
+                    {openness.sourceUrl ? (
+                      <a
+                        href={openness.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                      >
+                        {new URL(openness.sourceUrl).hostname}
+                      </a>
+                    ) : (
+                      'Not recorded'
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Self-hostable</dt>
+                  <dd class:list={[openness.selfHostable == null && 'is-unknown']}>
+                    {triState(openness.selfHostable)}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Commercial use restricted</dt>
+                  <dd class:list={[openness.commercialUseRestricted == null && 'is-unknown']}>
+                    {triState(openness.commercialUseRestricted)}
+                  </dd>
+                </div>
+              </dl>
+              <p class="trust-meaning">
+                Open source means an OSI-approved license. Source-available code and open weights
+                are different, and a license name is not legal advice.
+              </p>
+            </div>
+          )}
+
+          {lifecycle && (
+            <div class="trust-panel">
+              <h3>Lifecycle</h3>
+              <dl class="trust-facts">
+                <div>
+                  <dt>Status</dt>
+                  <dd>{lifecycleLabels[lifecycle.status]}</dd>
+                </div>
+                {lifecycle.changedAt && (
+                  <div>
+                    <dt>Changed</dt>
+                    <dd>
+                      <time datetime={lifecycle.changedAt}>
+                        {formatDate(locale, lifecycle.changedAt)}
+                      </time>
+                    </dd>
+                  </div>
+                )}
+                {lifecycle.note && (
+                  <div>
+                    <dt>Note</dt>
+                    <dd lang={english}>{lifecycle.note}</dd>
+                  </div>
+                )}
+                {lifecycle.previousNames?.length ? (
+                  <div>
+                    <dt>Previously</dt>
+                    <dd lang={english}>{lifecycle.previousNames.join(', ')}</dd>
+                  </div>
+                ) : null}
+                {lifecycle.acquiredBy && (
+                  <div>
+                    <dt>Acquired by</dt>
+                    <dd lang={english}>{lifecycle.acquiredBy}</dd>
+                  </div>
+                )}
+                {lifecycle.successorId && (
+                  <div>
+                    <dt>Successor</dt>
+                    <dd>
+                      {successor ? (
+                        <a href={prefix + '/tools/' + successor.id + '/'} lang={english}>
+                          {successor.name}
+                        </a>
+                      ) : (
+                        lifecycle.successorId
+                      )}
+                    </dd>
+                  </div>
+                )}
+                {lifecycle.sourceUrl && (
+                  <div>
+                    <dt>Source</dt>
+                    <dd>
+                      <a
+                        href={lifecycle.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                      >
+                        {new URL(lifecycle.sourceUrl).hostname}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          )}
+
+          {tool.interfaces?.length || tool.platforms?.length || protocols.length ? (
+            <div class="trust-panel">
+              <h3>Interfaces and platforms</h3>
+              <dl class="trust-facts">
+                {tool.interfaces?.length ? (
+                  <div>
+                    <dt>Interfaces</dt>
+                    <dd>{tool.interfaces.map((i) => interfaceLabels[i]).join(', ')}</dd>
+                  </div>
+                ) : null}
+                {tool.platforms?.length ? (
+                  <div>
+                    <dt>Platforms</dt>
+                    <dd>{tool.platforms.map((i) => platformLabels[i]).join(', ')}</dd>
+                  </div>
+                ) : null}
+                {protocols.length ? (
+                  <div>
+                    <dt>Protocols</dt>
+                    <dd>{protocols.map((p) => protocolLabels[p.kind] ?? p.kind).join(', ')}</dd>
+                  </div>
+                ) : null}
+              </dl>
+              <p class="trust-meaning">
+                Only listed support is recorded. A protocol that is not listed is unknown, not
+                unsupported.
+              </p>
+            </div>
+          ) : null}
+
+          <div class="trust-panel">
+            <h3>Evidence entries</h3>
+            {evidence.length === 0 ? (
+              <p class="trust-empty">
+                No evidence entries are recorded for this tool yet. Claims on this page come from
+                the catalog record alone.
+                {tool.metadataSourceUrl && (
+                  <>
+                    {' '}
+                    The record links one{' '}
+                    <a
+                      href={tool.metadataSourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                    >
+                      metadata source
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            ) : (
+              <ul class="evidence-list">
+                {evidence.map((entry) => (
+                  <li class="evidence-item">
+                    <h4>{entry.field}</h4>
+                    <span
+                      class="freshness"
+                      data-freshness={entry.freshness}
+                      title={freshnessHelp[entry.freshness]}
+                    >
+                      {freshnessLabels[entry.freshness]}
+                    </span>
+                    <dl class="evidence-meta">
+                      <div>
+                        <dt>Source</dt>
+                        <dd>
+                          <a
+                            href={entry.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                          >
+                            {new URL(entry.sourceUrl).hostname}
+                          </a>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Retrieved</dt>
+                        <dd>
+                          <time datetime={entry.retrievedAt}>
+                            {formatDate(locale, entry.retrievedAt)}
+                          </time>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Confidence</dt>
+                        <dd>{entry.confidence ?? 'Not stated'}</dd>
+                      </div>
+                      <div>
+                        <dt>Status</dt>
+                        <dd>
+                          {entry.status === 'reviewed'
+                            ? 'Reviewed' + (entry.reviewedBy ? ' by ' + entry.reviewedBy : '')
+                            : 'Candidate, not yet reviewed'}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Method</dt>
+                        <dd>{entry.method === 'manual' ? 'Manual' : 'Automated'}</dd>
+                      </div>
+                      {entry.note && (
+                        <div>
+                          <dt>Note</dt>
+                          <dd lang={english}>{entry.note}</dd>
+                        </div>
+                      )}
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p class="trust-meaning">
+              Pricing, protocols, lifecycle, privacy claims and model compatibility are fresh for 90
+              days, need review until 180 days, then are stale. Other fields use 180 and 365 days.
+              Candidates from automated tools stay "Not reviewed" until a person confirms them.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history" aria-labelledby="history-title">
+      <div class="shell tool-history">
+        <h2 id="history-title">Change history</h2>
+        {!history.available ? (
+          <p class="history-note">
+            Change history is not available in this build ({history.reason}). Nothing is shown
+            rather than guessed.
+          </p>
+        ) : history.items.length === 0 ? (
+          <p class="history-note">No recorded changes to this entry yet.</p>
+        ) : (
+          <>
+            <p class="history-note">
+              Recorded changes to this entry, from the git history of{' '}
+              <code>catalog/tools/{tool.id}.json</code>. Formatting-only edits and bulk maintenance
+              commits are left out.
+            </p>
+            <ol class="history-list">
+              {history.items.map((item) => (
+                <li>
+                  <time datetime={item.date}>{formatDate(locale, item.date)}</time>
+                  <div>
+                    <strong>{item.title}</strong>
+                    {item.detail && <span lang={english}>{item.detail}</span>}
+                    <a href={item.commitUrl} target="_blank" rel="noopener noreferrer">
+                      Commit {item.sha.slice(0, 7)}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {history.truncated && (
+              <p class="history-note">
+                Older changes are in the{' '}
+                <a href={repo + '/commits/main/catalog/tools/' + tool.id + '.json'}>
+                  full commit history
+                </a>
+                .
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+
+    {(related.length > 0 || documentedRelations.length > 0) && (
       <section class="section section-surface" id="alternatives" aria-labelledby="related-title">
         <div class="shell">
           <div class="section-head">
@@ -319,17 +1230,92 @@ const english = locale !== 'en' ? 'en' : undefined;
                 the catalog descriptions.
               </p>
             </div>
-            <a class="text-link" href={categoryHref}>
-              View all {domainTools.length} <Icon name="arrow-right" />
-            </a>
+            <div class="actions-row">
+              {hasAlternativesPage && (
+                <a class="text-link" href={prefix + '/alternatives/' + tool.id + '/'}>
+                  Alternatives to {tool.name} <Icon name="arrow-right" />
+                </a>
+              )}
+              <a class="text-link" href={categoryHref}>
+                View all {domainTools.length} <Icon name="arrow-right" />
+              </a>
+            </div>
           </div>
-          <div class="tool-list" data-view="grid">
-            {related.map((entry) => (
-              <ToolCard tool={entry} locale={locale} categoryName={categoryName} />
-            ))}
-          </div>
+          {documentedRelations.length > 0 && (
+            <div class="panel-stack relation-panel">
+              <div class="trust-panel">
+                <h3>Documented relationships</h3>
+                <ul class="claim-list">
+                  {documentedRelations.flatMap(({ tool: other, edges }) =>
+                    edges.map((edge) => (
+                      <li class="claim-item">
+                        <p lang={english}>
+                          {edge.statement}.{' '}
+                          <a href={prefix + '/tools/' + other.id + '/'} lang={english}>
+                            View {other.name}
+                          </a>
+                        </p>
+                        <p class="claim-meta">
+                          {edge.evidenceUrl && (
+                            <a
+                              href={edge.evidenceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer nofollow"
+                            >
+                              Source ({new URL(edge.evidenceUrl).hostname})
+                            </a>
+                          )}
+                          {edge.retrievedAt && (
+                            <span>
+                              Retrieved{' '}
+                              <time datetime={edge.retrievedAt}>
+                                {formatDate(locale, edge.retrievedAt)}
+                              </time>
+                            </span>
+                          )}
+                          {edge.editorial && (
+                            <span lang={english}>
+                              Editorial review by {edge.editorial.reviewer} on{' '}
+                              <time datetime={edge.editorial.reviewedAt}>
+                                {formatDate(locale, edge.editorial.reviewedAt)}
+                              </time>
+                              : {edge.editorial.reason}
+                            </span>
+                          )}
+                        </p>
+                      </li>
+                    )),
+                  )}
+                </ul>
+                <p class="trust-meaning">
+                  Recorded relationships with the evidence behind them. Listing is not endorsement.
+                </p>
+              </div>
+            </div>
+          )}
+          {related.length > 0 && (
+            <div class="tool-list" data-view="grid">
+              {related.map((entry) => (
+                <ToolCard tool={entry} locale={locale} categoryName={categoryName} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     )}
+    <nav class="tool-pager shell" aria-label={'Other tools in ' + categoryName}>
+      {previousTool && (
+        <a href={prefix + '/tools/' + previousTool.id + '/'} rel="prev">
+          <span>Previous in {categoryName}</span>
+          <strong lang={english}>{previousTool.name}</strong>
+        </a>
+      )}
+      {nextTool && (
+        <a href={prefix + '/tools/' + nextTool.id + '/'} rel="next">
+          <span>Next in {categoryName}</span>
+          <strong lang={english}>{nextTool.name}</strong>
+        </a>
+      )}
+    </nav>
   </div>
 </BaseLayout>

@@ -26,6 +26,24 @@ export const en = {
   'nav.home': 'Awesome AI Tools home',
   'nav.star': 'Star',
   'nav.starSuffix': ' on GitHub',
+  'nav.startHere': 'Start here',
+  'nav.findTool': 'Find a tool',
+  'nav.stackBuilder': 'Stack builder',
+  'nav.providers': 'Providers',
+  'nav.hubs': 'Hubs',
+  'nav.stacks': 'Stacks',
+  'nav.alternatives': 'Alternatives',
+  'nav.health': 'Catalog health',
+  'nav.feeds': 'Feeds',
+  'nav.signals': 'Signals',
+  'nav.dataLab': 'Data lab',
+  'nav.toolOfWeek': 'Tool of the Week',
+  'cta.browse': 'Browse the directory',
+  'cta.starGithub': 'Star on GitHub',
+  'closing.title': 'Know a tool that belongs here?',
+  'closing.body':
+    'Send its name, the official HTTPS link and one factual sentence. Most additions take a single GitHub issue. If this list saves you time, a star is how other people find it.',
+  'closing.how': 'How to contribute',
   'common.skip': 'Skip to content',
   'common.backToTop': 'Back to top',
   'common.lastUpdated': 'Catalog last updated {date}',
@@ -40,9 +58,9 @@ export const en = {
   'notice.body': 'Tool names and descriptions are written in English.',
   'notice.link': 'View the English page',
 
-  'hero.title': '{count} AI tools, plainly described.',
+  'hero.title': 'Find the right AI tool for your work.',
   'hero.lead':
-    'A free, open catalog across {domains} domains. No rankings, no sponsored slots and no affiliate links, just what each tool does and where to find it.',
+    'Search {domains} categories, compare pricing and save a shortlist. No paid placements or affiliate links.',
   'hero.placeholder': 'Try “coding agent”, “speech to text” or “open source”',
   'hero.search': 'Search',
   'hero.searchLabel': 'Search {count} AI tools',
@@ -61,9 +79,9 @@ export const en = {
     'Your personal workspace. Lists, notes, tags and stack markers live only in this browser and are never sent anywhere.',
   'page.compare.title': 'Compare tools',
   'page.compare.description':
-    'Compare up to three AI tools side by side using recorded catalog metadata.',
+    'Compare up to four AI tools side by side using recorded catalog metadata.',
   'page.compare.lead':
-    'Put up to three tools side by side using the metadata recorded in the catalog. The page address holds your selection, so you can share it.',
+    'Put up to four tools side by side using the metadata recorded in the catalog. The page address holds your selection, so you can share it.',
   'page.contribute.title': 'Suggest a tool',
   'page.contribute.description':
     'Suggest an AI tool for the directory or contribute a catalog entry.',

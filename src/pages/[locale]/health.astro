@@ -1,0 +1,385 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { formatNumber } from '../../lib/i18n';
+import { locales, isLocale } from '../../lib/locales';
+import {
+  AGE_BUCKETS,
+  QUEUE_NOTE,
+  computeHealth,
+  duplicateSummary,
+  type HealthTool,
+} from '../../lib/health';
+import { freshnessHelp, freshnessLabels } from '../../lib/tool-state';
+import type { Freshness } from '../../lib/provenance';
+import { REPO_URL } from '../../lib/feeds';
+import '../../styles/insights.css';
+import '../../styles/health.css';
+import '../../styles/evidence.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+
+const [toolEntries, categoryEntries] = await Promise.all([
+  getCollection('tools'),
+  getCollection('categories'),
+]);
+const tools = toolEntries.map((e) => ({ id: e.id, ...e.data }) as unknown as HealthTool);
+const categories = categoryEntries
+  .map((e) => ({ id: e.id, name: e.data.name, order: e.data.order }))
+  .sort((a, b) => a.order - b.order);
+// Build-time clock: the page states the date it was generated.
+const health = computeHealth(tools, categories);
+const duplicates = await duplicateSummary(tools);
+const c = health.completeness;
+const fields = [
+  { label: 'Pricing', value: c.pricing, other: 'pricing unknown' },
+  { label: 'Open-source status', value: c.openSource, other: 'open-source status unknown' },
+  { label: 'Check date', value: c.lastChecked, other: 'no check date' },
+  { label: 'Evidence link', value: c.metadataSourceUrl, other: 'no evidence link' },
+];
+// The finding is the least complete fact, stated plainly. Ties keep the first in the list.
+const gap = fields.reduce((a, b) => (b.value < a.value ? b : a));
+const pct = (value: number, of: number) => Math.round((value / Math.max(1, of)) * 100) + '%';
+const fresh = health.freshness;
+const freshOrder: Freshness[] = ['fresh', 'needs-review', 'stale', 'unverified'];
+const statusLabels: Record<string, string> = {
+  listed: 'Listed',
+  deprecated: 'Deprecated (kept for reference)',
+  discontinued: 'Discontinued (kept for reference)',
+};
+---
+
+<BaseLayout
+  title="Catalog health"
+  description="Plain counts of how complete and how recently checked the catalog records are, generated at build time."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+
+  <PageHeader
+    title="Catalog health"
+    lead="How complete and how recently checked the records are. Unknown fields are shown as unknown. These are maintenance numbers, not a verdict on any tool or vendor."
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+
+  <section class="finding" aria-labelledby="finding-title">
+    <div class="shell finding-grid">
+      <div>
+        <h2 id="finding-title">
+          {gap.label} is recorded for <em>{n(gap.value)}</em> of {n(c.total)} tools
+        </h2>
+        <p>
+          It is the least complete fact in the catalog. A blank means nobody has recorded it yet,
+          not that the answer is no. Generated {health.today} from the catalog files.
+        </p>
+        <div class="finding-actions">
+          <a class="btn" href={prefix + '/contribute/'}>
+            Help fill the gap
+          </a>
+          <a href="#queue">See the review queue</a>
+        </div>
+      </div>
+      <div class="finding-meter">
+        <progress
+          max={c.total}
+          value={gap.value}
+          aria-label={gap.label + ' recorded: ' + n(gap.value) + ' of ' + n(c.total)}
+        ></progress>
+        <div class="finding-meter-scale">
+          <span>{n(gap.value)} recorded</span>
+          <span>{n(c.total - gap.value)} unknown</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="totals-title">
+    <div class="shell">
+      <h2 id="totals-title" class="sr-only">
+        Record totals
+      </h2>
+      <dl class="stat-row">
+        <div>
+          <dt>Records in the catalog</dt>
+          <dd>{n(health.total)}</dd>
+        </div>
+        <div>
+          <dt>Listed</dt>
+          <dd>{n(health.listed)}</dd>
+        </div>
+        <div>
+          <dt>With a recorded check date</dt>
+          <dd>
+            {n(health.withCheckDate)}
+            <small>of {n(health.listed)} listed</small>
+          </dd>
+        </div>
+        <div>
+          <dt>In the review queue</dt>
+          <dd>
+            {n(health.needsCheck)}
+            <small>no check date, or older than {health.staleDays} days</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="facts-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="facts-title">Which facts are recorded</h2>
+        <p>
+          Share of listed records that carry each fact. A missing fact means nobody has recorded it
+          yet, not that the answer is negative.
+        </p>
+      </div>
+      <ul class="bars">
+        {fields.map((f) => (
+          <li>
+            <span class="bar-label">{f.label}</span>
+            <progress class="bar" max={c.total} value={f.value} aria-hidden="true" />
+            <span class="bar-value">
+              {n(f.value)} / {n(c.total)}
+              <small>{pct(f.value, c.total)}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="dash-note">
+        {fields.map((f, i) => (
+          <span>
+            {i > 0 ? ' · ' : ''}
+            {n(c.total - f.value)} {f.other}
+          </span>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="age-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="age-title">Time since the last recorded check</h2>
+        <p>
+          Median{' '}
+          {health.medianDaysSinceCheck === null
+            ? 'is not available because no record has a check date yet'
+            : `is ${n(health.medianDaysSinceCheck)} days among records with a check date`}
+          .
+          {health.medianDaysSinceAdded !== null &&
+            ` Median time since a record was added: ${n(health.medianDaysSinceAdded)} days.`}
+        </p>
+      </div>
+      <ul class="bars">
+        {AGE_BUCKETS.map((b) => (
+          <li>
+            <span class="bar-label">{b.label}</span>
+            <progress
+              class="bar"
+              max={health.listed}
+              value={health.ages[b.key]}
+              aria-hidden="true"
+            />
+            <span class="bar-value">{n(health.ages[b.key])}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="freshness-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="freshness-title">Field freshness</h2>
+        <p>
+          For each field, how recent its newest reviewed evidence is among the records that carry
+          it. Windows: pricing, protocols and lifecycle 90 and 180 days, other fields 180 and 365. A
+          field with no reviewed evidence is "Not reviewed". That is different from stale, and
+          candidates from automated tools do not count.
+        </p>
+      </div>
+      <dl class="stat-row">
+        <div>
+          <dt>Records with evidence</dt>
+          <dd>
+            {n(fresh.withEvidence)}
+            <small>of {n(health.listed)} listed</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Evidence entries</dt>
+          <dd>
+            {n(fresh.entries)}
+            <small>
+              {n(fresh.reviewed)} reviewed, {n(fresh.candidates)} candidate
+            </small>
+          </dd>
+        </div>
+        <div>
+          <dt>Source-checked</dt>
+          <dd>{n(fresh.verified)}</dd>
+        </div>
+        <div>
+          <dt>Editor's picks</dt>
+          <dd>{n(fresh.picks)}</dd>
+        </div>
+      </dl>
+      <div class="dash-scroll" tabindex="0" role="region" aria-labelledby="freshness-title">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">Records with the field</th>
+              {freshOrder.map((state) => (
+                <th scope="col" title={freshnessHelp[state]}>
+                  {freshnessLabels[state]}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {fresh.rows.map((row) => (
+              <tr>
+                <td>{row.label}</td>
+                <td>{n(row.recorded)}</td>
+                {freshOrder.map((state) => (
+                  <td>{row.recorded === 0 ? 'Not recorded' : n(row.states[state])}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="category-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="category-title">Completeness by category</h2>
+        <p>Categories appear in catalog order. Counts are listed records with the fact recorded.</p>
+      </div>
+      <div class="dash-scroll" tabindex="0" role="region" aria-labelledby="category-title">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Records</th>
+              <th scope="col">Pricing</th>
+              <th scope="col">Open source</th>
+              <th scope="col">Check date</th>
+              <th scope="col">Evidence link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {health.categories.map((row) => (
+              <tr>
+                <td>
+                  <a href={prefix + '/categories/' + row.id + '/'}>{row.name}</a>
+                </td>
+                <td>{n(row.total)}</td>
+                <td>{n(row.pricing)}</td>
+                <td>{n(row.openSource)}</td>
+                <td>{n(row.lastChecked)}</td>
+                <td>{n(row.metadataSourceUrl)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="status-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="status-title">Record status</h2>
+      </div>
+      <dl class="stat-row">
+        {Object.entries(health.status).map(([key, count]) => (
+          <div>
+            <dt>{statusLabels[key] ?? key}</dt>
+            <dd>{n(count)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="duplicates-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="duplicates-title">Possible duplicates</h2>
+        <p>
+          Counts by rule from the same check that reviews new submissions. A match is a prompt for a
+          maintainer to look, not a finding: related products often legitimately share a domain, and
+          known cases are on an allowlist. No tool or vendor is named here.
+        </p>
+      </div>
+      <dl class="stat-row">
+        <div>
+          <dt>Records matching at least one rule</dt>
+          <dd>
+            {n(duplicates.recordsFlagged)}
+            <small>of {n(health.listed)} listed</small>
+          </dd>
+        </div>
+      </dl>
+      <ul class="links">
+        {duplicates.rules.map((rule) => (
+          <li>{rule.text}</li>
+        ))}
+      </ul>
+      <p class="dash-note">
+        Open submissions and how long pull requests wait for review change daily, so they live on
+        GitHub rather than in this static page.{' '}
+        <a href={REPO_URL + '/pulls'}>See open pull requests</a> and{' '}
+        <a href={REPO_URL + '/issues'}>open submissions</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="dash-section" id="queue" aria-labelledby="help-title">
+    <div class="shell">
+      <div class="panel">
+        <h2 id="help-title">Help improve a record</h2>
+        <p>{QUEUE_NOTE}</p>
+        <p>
+          Pick any record, check the official pricing and licence pages, and open a pull request
+          that fills the unknown fields and sets <code>lastChecked</code>. See
+          <a href={REPO_URL + '/blob/main/CONTRIBUTING.md'}>CONTRIBUTING.md</a>. The weekly queue is
+          generated by <code>scripts/stale-queue.mjs</code>.
+        </p>
+        <ul class="links">
+          <li>
+            <a href={prefix + '/link-health/'}>Link health</a>
+          </li>
+          <li>
+            <a href={REPO_URL + '/pulls'}>Open pull requests</a>
+          </li>
+          <li>
+            <a href={REPO_URL + '/issues'}>Open issues</a>
+          </li>
+          <li>
+            <a href="/feeds/">Feeds</a>
+          </li>
+        </ul>
+        <p>
+          Broken links, open submissions and pull request review times live on GitHub and are not
+          copied here, so this page never depends on private or live data.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

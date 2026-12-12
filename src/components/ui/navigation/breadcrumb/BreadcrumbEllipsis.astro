@@ -1,0 +1,52 @@
+---
+// src/components/ui/navigation/breadcrumb/BreadcrumbEllipsis.astro — Breadcrumb compound part (see ../../README.md).
+// The collapsed middle of a long trail. PaginationEllipsis is the static version of this glyph —
+// a gap you cannot open. A breadcrumb's gap is different: the crumbs it hides are real ancestors a
+// user may well want, so this one is a button that opens them in a menu.
+//
+// It is built ON Dropdown rather than beside it: the panel IS a DropdownMenu, so `_popover.ts` places
+// it under the trigger, reflows it on scroll, roves its items with the arrow keys and syncs
+// `aria-expanded` — none of which is reimplemented here. Use links marked as dropdown items.
+//
+//   <BreadcrumbEllipsis for="crumbs">
+//     <a data-slot="dropdown-item" href="/docs">Docs</a>
+//   </BreadcrumbEllipsis>
+//
+// The trigger's own name is a visually-hidden string, not the "…" glyph, which is `aria-hidden`:
+// an ellipsis reads as "horizontal ellipsis" or as nothing at all depending on the screen reader,
+// and neither tells you the button opens the crumbs it swallowed. Same mechanism, same reason, as
+// PaginationEllipsis.
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+import DropdownMenu from "../../overlays/dropdown/DropdownMenu.astro";
+
+type Props = HTMLAttributes<"li"> & {
+  /** The menu's `id`. Must be unique on the page — the trigger points at it. */
+  for: string;
+  align?: "start" | "end";
+};
+
+const { for: target, align = "start", class: className, ...rest } = Astro.props;
+---
+
+<li class={className} data-slot="breadcrumb-ellipsis" {...rest}>
+  <button
+    type="button"
+    popovertarget={target}
+    aria-haspopup="menu"
+    aria-expanded="false"
+    data-slot="breadcrumb-ellipsis-trigger"
+  >
+    <span aria-hidden="true">&hellip;</span>
+    <span data-slot="breadcrumb-ellipsis-text">Show hidden breadcrumbs</span>
+  </button>
+  <DropdownMenu id={target} align={align}>
+    <slot />
+  </DropdownMenu>
+</li>
+
+<script>
+  import "../../_popover";
+</script>

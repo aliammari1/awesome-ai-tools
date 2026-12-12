@@ -4,6 +4,20 @@ import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getCatalog } from '../../lib/catalog';
 import { locales, isLocale } from '../../lib/locales';
+import { Button } from '../../components/ui/forms/button';
+import { compareExtras, type CompareLabelers } from '../../lib/compare-dimensions';
+import { termIndex } from '../../lib/taxonomy';
+import { protocolLabels } from '../../lib/install';
+import {
+  entityTypeLabels,
+  interfaceLabels,
+  lifecycleLabels,
+  opennessLabels,
+  privacyClaimText,
+} from '../../lib/tool-state';
+import '../../styles/alternatives.css';
+import '../../styles/compare.css';
+import { Table } from '../../components/ui/display/table';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -17,6 +31,24 @@ const { tools, categories } = await getCatalog();
 const categoryNames = Object.fromEntries(
   categories.map((category) => [category.id, category.name]),
 );
+const terms = {
+  capabilities: termIndex('capabilities'),
+  providers: termIndex('model-providers'),
+  bestFor: termIndex('best-for'),
+};
+const termLabel = (index: Map<string, { label: string }>) => (id: string) =>
+  index.get(id)?.label ?? id;
+const labelers: CompareLabelers = {
+  entityType: (id) => entityTypeLabels[id] ?? id,
+  openness: (kind) => opennessLabels[kind] ?? kind,
+  lifecycle: (status) => lifecycleLabels[status] ?? status,
+  capability: termLabel(terms.capabilities),
+  interface: (id) => interfaceLabels[id] ?? id,
+  protocol: (kind) => protocolLabels[kind] ?? kind,
+  provider: termLabel(terms.providers),
+  bestFor: termLabel(terms.bestFor),
+  claim: privacyClaimText,
+};
 const comparisonData = tools.map((tool) => ({
   id: tool.id,
   name: tool.name,
@@ -26,13 +58,21 @@ const comparisonData = tools.map((tool) => ({
   subcategory: tool.subcategory?.name ?? null,
   pricing: tool.pricing,
   openSource: tool.openSource,
+  tags: tool.tags ?? [],
+  lastChecked: tool.lastChecked ?? null,
+  metadataSourceUrl: tool.metadataSourceUrl ?? null,
+  status: tool.status,
+  sourceKind: tool.source.kind,
+  sourceDate: tool.source.kind === 'community' ? tool.source.addedAt : tool.source.migratedAt,
+  // v2 / v2.1 dimensions: keys exist only for fields the record carries.
+  ...compareExtras(tool, labelers),
 }));
 const serialized = JSON.stringify(comparisonData).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout
   title="Compare tools"
-  description="Compare up to three AI tools side by side using recorded catalog metadata."
+  description="Compare up to four AI tools side by side using recorded catalog metadata."
   locale={locale}
   noindex={true}
 >
@@ -40,37 +80,105 @@ const serialized = JSON.stringify(comparisonData).replace(/</g, '\\u003c');
 
   <PageHeader
     title="Compare tools"
-    lead="Put up to three tools side by side using the metadata recorded in the catalog. The page address holds your selection, so you can share it."
+    lead="Put up to four tools side by side using only the metadata recorded in the catalog. Nothing is scored or ranked."
     crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
   />
 
-  <section class="section" aria-label="Comparison">
+  <section class="section compare-page" aria-label="Comparison">
     <div class="shell">
-      <div id="compare-empty" class="empty-state">
-        <strong>No tools selected.</strong>
-        <p>
-          Choose up to three tools with the compare button in the directory, then come back here.
-        </p>
-        <div class="actions-row">
-          <a class="btn" href={prefix + '/#directory'}>
-            Browse tools
-          </a>
+      <div id="compare-empty" class="compare-empty">
+        <div class="compare-empty-copy">
+          <h2>Nothing to compare yet</h2>
+          <p>
+            Pick two to four tools and see their recorded facts in one table. Rows that differ are
+            marked, rows that match stay quiet.
+          </p>
+          <ul class="compare-steps">
+            <li>
+              Press <strong>Compare</strong> on any tool in the directory.
+            </li>
+            <li>Or type a tool name in the box below and press Add.</li>
+            <li>Your selection stays in the page address, so you can share it.</li>
+          </ul>
+          <div class="actions-row">
+            <Button variant="primary" href={prefix + '/#directory'}>
+              Browse tools
+            </Button>
+          </div>
+        </div>
+        <div class="compare-sketch" aria-hidden="true">
+          <div class="sketch-row sketch-head">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="sketch-row">
+            <b>Pricing</b>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="sketch-row is-diff">
+            <b>Open source</b>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="sketch-row">
+            <b>Type</b>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="sketch-row is-diff">
+            <b>Last checked</b>
+            <span></span>
+            <span></span>
+          </div>
         </div>
       </div>
 
+      <form class="compare-picker" id="compare-picker" autocomplete="off">
+        <label for="compare-add" class="compare-picker-label">
+          Add a tool by name
+        </label>
+        <div class="compare-picker-row">
+          <input id="compare-add" list="compare-options" placeholder="Start typing, e.g. Cursor" />
+          <datalist id="compare-options">
+            {tools.map((tool) => (
+              <option value={tool.name} />
+            ))}
+          </datalist>
+          <Button variant="secondary" type="submit">
+            Add
+          </Button>
+        </div>
+        <span id="compare-status" class="compare-note" role="status"></span>
+      </form>
+
       <div id="compare-content" hidden>
-        <div class="saved-toolbar">
-          <button class="btn btn-secondary btn-sm" type="button" id="compare-copy">
+        <div class="saved-toolbar compare-toolbar">
+          <p id="compare-summary" class="compare-summary" role="status"></p>
+          <label class="compare-switch">
+            <input type="checkbox" id="compare-only-diff" />
+            <span>Only show differences</span>
+          </label>
+          <Button variant="secondary" size="sm" type="button" id="compare-copy">
             Copy as Markdown
-          </button>
+          </Button>
+          <Button variant="secondary" size="sm" type="button" id="compare-link">
+            Copy link
+          </Button>
         </div>
         <div id="compare-grid" class="compare-cards"></div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison table">
-          <table class="compare-table">
+          <Table class="compare-table">
+            <caption class="sr-only">Recorded catalog metadata for the selected tools</caption>
             <thead id="compare-head"></thead>
             <tbody id="compare-body"></tbody>
-          </table>
+          </Table>
         </div>
+        <p class="compare-note">
+          Rows marked "Differs" have different recorded values. "Not recorded" means the catalog has
+          no value, not that the answer is no.
+        </p>
       </div>
     </div>
   </section>

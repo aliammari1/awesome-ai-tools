@@ -1,0 +1,16 @@
+---
+// Experimental, optional WebMCP tools (read-only). Renders an inert marker and loads a script that does nothing
+// unless the browser exposes `modelContext`. Safe to omit; no page depends on it.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div
+  hidden
+  data-webmcp
+  data-tools-url={`${base}/api/tools.json`}
+  data-categories-url={`${base}/api/categories.json`}
+></div>
+
+<script>
+  import '../scripts/webmcp';
+</script>
