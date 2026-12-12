@@ -1,7 +1,7 @@
 {
   "name": "Taskade",
-  "url": "https://github.com/taskade/taskade",
-  "description": "Open-source workspace for collaboration and workflows.",
+  "url": "https://www.taskade.com/",
+  "description": "AI workspace for projects, AI agents, and automations, with apps built from one prompt.",
   "category": "productivity",
   "subcategory": {
     "id": "task-and-project-management",
