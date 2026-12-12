@@ -79,7 +79,14 @@ const hasCopyable = actions.some((action) => action.text);
                     class="install-code"
                     tabindex="0"
                     data-install-code
-                    aria-label={action.label + (action.syntax === 'json' ? ' (JSON)' : ' (shell)')}
+                    aria-label={
+                      action.label +
+                      (action.syntax === 'json'
+                        ? ' (JSON)'
+                        : action.syntax === 'shell'
+                          ? ' (shell)'
+                          : ' (URL)')
+                    }
                   >{action.text}</pre>
                 </li>
               ))}

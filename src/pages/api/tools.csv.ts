@@ -7,7 +7,7 @@ export const prerender = true;
 const escapeCsv = (value: string | number | boolean | null | undefined) => {
   if (value === null || value === undefined) return '';
   let str = String(value);
-  if (/^[=+\-@]/.test(str)) {
+  if (/^\s*[=+\-@]/.test(str)) {
     str = "'" + str;
   }
   if (/[",\r\n]/.test(str)) {
@@ -31,12 +31,12 @@ export const GET: APIRoute = async () => {
     'subcategory_name',
     'pricing',
     'open_source',
-    'tags',
-    'last_checked',
-    'metadata_source_url',
     'status',
     'source_kind',
     'source_date',
+    'tags',
+    'last_checked',
+    'metadata_source_url',
     'entity_type',
     'openness_kind',
     'license',
@@ -62,12 +62,12 @@ export const GET: APIRoute = async () => {
       tool.subcategory?.name ?? '',
       tool.pricing ?? '',
       tool.openSource === null ? '' : String(tool.openSource),
-      (tool.tags ?? []).join(';'),
-      tool.lastChecked ?? '',
-      tool.metadataSourceUrl ?? '',
       tool.status,
       tool.source.kind,
       toolDate(tool),
+      (tool.tags ?? []).join(';'),
+      tool.lastChecked ?? '',
+      tool.metadataSourceUrl ?? '',
       tool.entityType ?? '',
       tool.openness?.kind ?? '',
       tool.openness?.license ?? '',

@@ -149,8 +149,10 @@ function mcpActions(id: string, protocol: InstallProtocol): InstallAction[] {
   const name = serverName(id);
   const remote = httpsUrl(protocol.install);
   if (remote) {
-    return [
-      {
+    const actions: InstallAction[] = [];
+    // A valid HTTPS URL can still contain shell operators. Keep those URLs in configs only.
+    if (TOKEN.test(remote))
+      actions.push({
         id: 'mcp-claude-code',
         group: 'mcp',
         label: 'Claude Code',
@@ -158,13 +160,14 @@ function mcpActions(id: string, protocol: InstallProtocol): InstallAction[] {
         syntax: 'shell',
         text: `claude mcp add --transport http ${name} ${remote}`,
         note: 'Run in a terminal.',
-      },
+      });
+    return [
+      ...actions,
       {
         id: 'mcp-claude-desktop',
         group: 'mcp',
         label: 'Claude Desktop and claude.ai',
-        kind: 'command',
-        syntax: 'shell',
+        kind: 'config',
         text: remote,
         note: 'Add as a custom connector: Settings, Connectors, then paste this URL.',
       },

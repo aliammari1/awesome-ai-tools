@@ -317,3 +317,13 @@ test('editorial picks require a disclosure when a conflict is declared', async (
   assert.match(validateEntries([pick], ids).join(' '), /disclosure/);
   assert.deepEqual(validateEntries([{ ...pick, disclosure: 'I work on this tool.' }], ids), []);
 });
+
+test('remote connector URLs are only put in commands when safe as a single token', async () => {
+  const { buildInstallActions } = await import('../src/lib/install.ts');
+  const actions = (install) =>
+    buildInstallActions({ id: 'demo', protocols: [{ kind: 'mcp-server', install }] });
+  assert.ok(actions('https://example.org/mcp').some((a) => a.syntax === 'shell'));
+  const url = 'https://example.org/mcp?team=one&project=two';
+  assert.ok(actions(url).every((a) => a.syntax !== 'shell'));
+  assert.ok(actions(url).some((a) => a.text === url));
+});
