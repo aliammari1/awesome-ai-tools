@@ -1,7 +1,7 @@
 {
   "name": "Taskade",
   "url": "https://www.taskade.com/",
-  "description": "AI workspace for projects, AI agents, and automations, with apps built from one prompt.",
+  "description": "AI workspace for managing projects, running agents and automating workflows.",
   "category": "productivity",
   "subcategory": {
     "id": "task-and-project-management",
