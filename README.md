@@ -54,6 +54,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
+- [Lantern Works GPU Prices](https://thelanternworks.com/) - Free MCP server and public API for comparing cloud GPU rental prices across tracked providers, cheapest first, with vendor source pages, check times, recent price changes and GPU job cost estimates; no API key.
 
 ### Autonomous Agents
 
@@ -98,6 +99,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Amie](https://amie.so/) - Beautiful calendar app with AI scheduling.
 - [ExtraBrain](https://extrabrain.app/) - AI copilot for live interviews and meetings.
 - [Meetini](https://meetini.net/) - Mac meeting and interview assistant with local live transcription, meeting notes, and cloud AI answer suggestions.
+- [OneMira C1](https://onemira.com/products/c1) - Standalone AI voice recorder for meetings and calls with local AI summaries, speaker identification, and an MCP server.
 - [Plainer](https://plainer.app/) - Workspace for notes and files with a planner view, timeboxing and an AI assistant whose changes you can undo.
 
 ### Task & Project Management
@@ -107,7 +109,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Asana](https://asana.com) - Project management with AI-powered insights.
 - [ClickUp](https://clickup.com/) - Productivity platform with AI automation.
 - [Monday.com](https://monday.com/) - Work OS with AI workflow automation.
-- [Taskade](https://github.com/taskade/taskade) - Open-source workspace for collaboration and workflows.
+- [Taskade](https://www.taskade.com/) - AI workspace for managing projects, running agents and automating workflows.
 - [Kuse](https://kuse.ai/) - AI task manager that extracts tasks from documents and knowledge.
 - [Mem](https://mem.ai/) - AI-native note-taking and knowledge management.
 - [Personal AI](https://personal.ai/) - AI chatbot for personal knowledge management.
@@ -400,6 +402,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Cutora AI](https://usecutora.com/) - AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.
 - [cv.cm/v](https://cv.cm/en/v/) - Free in-browser AI photo to video: on-device depth estimation turns one image into a 3D camera-move MP4, nothing uploaded. The same site also has local AI image and music generators.
 - [Effect Video](https://effect.video/) - AI photo-to-video tool with viral effect templates for short vertical clips.
+- [HoneyVid](https://honeyvid.ai/) - Puts a person, pet or character from one photo into a trending video, or generates videos and images with Kling, Veo and Seedance.
 - [Karaoke Captions](https://karaokecaptions.com/) - Generates editable word-by-word video captions in the browser using local speech recognition with MP4 and SRT export.
 - [Magic Hour](https://magichour.ai/) - AI video creation and editing with text-to-video, image-to-video, face swap, lip sync, and animation tools.
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Open-source local-first CLI and MCP toolkit for composing, inspecting, and rendering video timelines from JSON plans.
@@ -457,6 +460,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [BrewPage](https://brewpage.app/) - Hosting for AI agents that publishes generated HTML pages, Markdown, static sites, files and JSON to temporary HTTPS links through an API, an MCP server or a GitHub Action, with no signup or API key.
 - [Codex Lookout](https://github.com/makorise/codex-local-hub) - Local-first macOS companion for monitoring and steering Codex Desktop tasks from a phone browser.
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) - CLI tool for launching OpenAI Codex CLI and ChatGPT Desktop with isolated CODEX\_HOME profiles and local state.
+- [fix-this-page](https://github.com/Leonard-IT/fix-this-page) - Embeddable feedback overlay that lets people comment on and edit elements of a website and exports the requested changes as a prompt for AI coding agents.
 - [Oh My Hermes](https://github.com/rlaope/oh-my-hermes) - Open-source workflow harness and plugin for Hermes Agent with specialist skills, project memory, and model routing.
 
 ### Code Analysis & Review
@@ -483,6 +487,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Brave Search](https://search.brave.com/) - Independent search with AI Summarizer and privacy focus.
 - [Arc Search](https://arc.net/search) - AI-powered mobile search browser with Browse for Me feature.
 - [Exa](https://exa.ai/) - Neural search API for finding similar content and semantic search.
+- [Keenable](https://keenable.ai/) - Web search and page-fetch API for AI agents that returns clean markdown, with Python and TypeScript SDKs, a CLI and a hosted MCP server.
 
 ### Research & Knowledge Tools
 
@@ -542,12 +547,15 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Anyscale](https://www.anyscale.com/) - Scalable LLM deployment with Ray framework.
 - [Future AGI](https://github.com/future-agi/future-agi) - Open-source self-hostable end-to-end agent engineering and optimization platform unifying tracing, evaluation, simulation, datasets, gateway, and guardrails in one feedback loop.
 - [ModelVRAM](https://modelvram.com/) - Browser-based calculator that estimates the GPU memory an LLM needs for inference or fine-tuning (weights, KV cache and overhead) from the model's Hugging Face config, and lists the GPUs and Macs that fit.
+- [Kunavo](https://kunavo.com) - AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.
 - [ModelRush](https://modelrush.ai/) - Unified OpenAI-compatible API gateway and browser playground for text, image, video, and voice models.
-- [UberLLM](https://uberllm.dev/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
+- [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
 
 ## Research & Education
 
 Educational assistants, learning tools, academic research, and research platforms.
+
+- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Open-source animated whiteboard lesson playback and a maintainer-published model benchmark; new lessons require user-provided API keys.
 
 ### Educational AI Tools
 
@@ -613,6 +621,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [Resume Worded](https://resumeworded.com/) - AI resume and LinkedIn feedback with score and targeted advice.
 - [Kickresume](https://www.kickresume.com/) - AI resume builder with templates and job matching.
 - [ATS Checker](https://atschecker.app/) - AI resume checker that inspects ATS parsing, compares resumes against job descriptions, and suggests targeted edits.
+- [CareerBoom](https://careerboom.ai/) - Matches job seekers with openings, tailors resumes and cover letters, and tracks applications.
 - [JobEmerge](https://www.jobemerge.work/) - An AI career copilot with a job-fit test, a 19-language resume translator and a simple Markdown resume editor.
 - [NeverApply](https://neverapply.co/) - AI job-search agent that matches roles, tailors resumes, and submits approved applications with an MCP server.
 
@@ -632,6 +641,7 @@ Game-development tools and AI applications for entertainment and interactive med
 - [Ludo.ai](https://ludo.ai/) - AI game design research and ideation platform.
 - [Latitude AI](https://latitude.io/) - AI storytelling and game experiences platform.
 - [RespawnStack](https://respawnstack.com) - Directory of AI tools for game developers.
+- [ThreeNative Studio](https://threenative.com/studio/) - Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
 
 ### Entertainment & Media
 
