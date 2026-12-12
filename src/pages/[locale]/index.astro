@@ -5,10 +5,15 @@ import Directory from '../../components/Directory.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
 import { getCatalog, countByCategory, recentTools, toolDate } from '../../lib/catalog';
-import { curatedCollections, guidedGoals, toolsForCollection } from '../../lib/collections';
+import { curatedCollections, guidedGoals } from '../../lib/collections';
 import { formatDate, formatNumber, useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
 import { buildItemListJsonLd, buildWebSiteJsonLd } from '../../lib/structured-data';
+import { Button } from '../../components/ui/forms/button';
+import { pricingLabels } from '../../lib/pricing';
+import '../../styles/home.css';
+import { List } from '../../components/ui/display/list';
+import { getStarCount, formatStars, repoUrl } from '../../lib/github';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -25,10 +30,7 @@ const { tools, categories } = await getCatalog();
 const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 const counts = countByCategory(tools);
 const openSourceCount = tools.filter((tool) => tool.openSource === true).length;
-const topCategories = [...categories]
-  .sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0))
-  .slice(0, 7);
-const newest = recentTools(tools, 6);
+const newest = recentTools(tools, 4);
 const latestAdditionDate = newest[0] ? formatDate(locale, toolDate(newest[0])) : '';
 
 const origin = (Astro.site ?? Astro.url.origin).toString();
@@ -41,8 +43,8 @@ const homeJsonLd = [
   buildItemListJsonLd(origin, locale, t('site.name'), tools),
 ];
 
-const suggestUrl =
-  'https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_addition.yml';
+const stars = await getStarCount();
+const suggestUrl = '/' + locale + '/contribute/';
 ---
 
 <BaseLayout
@@ -54,27 +56,89 @@ const suggestUrl =
   <LegacyLocaleNotice locale={locale} />
 
   <section class="hero" aria-labelledby="home-title">
-    <div class="shell hero-grid">
-      <div>
+    <div class="shell hero-layout">
+      <div class="hero-copy">
         <h1 id="home-title">{t('hero.title', { count: n(tools.length) })}</h1>
         <p class="hero-lead">{t('hero.lead', { domains: n(categories.length) })}</p>
-        <form class="hero-search" role="search" action={prefix + '/'} method="get" data-hero-search>
-          <label class="search-field">
-            <span class="sr-only">{t('hero.searchLabel', { count: n(tools.length) })}</span>
-            <Icon name="search" />
-            <input
-              type="search"
-              name="q"
-              placeholder={t('hero.placeholder')}
-              autocomplete="off"
-              spellcheck="false"
-              enterkeyhint="search"
-            />
-          </label>
-          <button class="btn" type="submit">
-            {t('hero.search')}
-          </button>
-        </form>
+        <div class="hero-actions">
+          <Button variant="primary" href="#directory">
+            {t('cta.browse')}
+          </Button>
+          <a class="text-link" href={prefix + '/compare/'}>
+            {t('page.compare.title')} <Icon name="arrow-right" />
+          </a>
+        </div>
+        {locale === 'en' && (
+          <nav class="quick-paths" aria-label="Browse by capability">
+            {(
+              [
+                ['local', 'Run locally'],
+                ['offline', 'Work offline'],
+                ['self-hosted', 'Self-host'],
+                ['cli', 'Use a terminal'],
+              ] as const
+            )
+              .filter(([tag]) => tools.some((tool) => tool.tags?.includes(tag)))
+              .map(([tag, label]) => (
+                <a href={prefix + '/?tags=' + tag + '#directory'}>{label}</a>
+              ))}
+          </nav>
+        )}
+      </div>
+
+      <div class="hero-stage">
+        <div class="demo" data-ui data-hero-demo>
+          <form
+            class="demo-search"
+            role="search"
+            action={prefix + '/'}
+            method="get"
+            data-hero-search
+          >
+            <label class="demo-label" for="demo-q">
+              Search {n(tools.length)} tools
+            </label>
+            <div class="demo-field">
+              <Icon name="search" class="demo-field-icon" />
+              <input
+                id="demo-q"
+                class="demo-input"
+                type="search"
+                name="q"
+                placeholder={t('hero.placeholder')}
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                aria-controls="demo-results"
+              />
+            </div>
+          </form>
+          <ul class="demo-results" id="demo-results" aria-live="polite" data-demo-results>
+            {newest.map((entry) => (
+              <li>
+                <a class="demo-row" href={prefix + '/tools/' + entry.id + '/'}>
+                  <span class="demo-name">{entry.name}</span>
+                  <span class="demo-sub">{categoryNames[entry.category] ?? entry.category}</span>
+                  <span class="demo-facts">
+                    <span class:list={['demo-fact', !entry.pricing && 'is-unknown']}>
+                      {entry.pricing ? pricingLabels[entry.pricing] : 'Pricing not recorded'}
+                    </span>
+                    <span class:list={['demo-fact', entry.openSource !== true && 'is-unknown']}>
+                      {entry.openSource === true
+                        ? 'Open source'
+                        : entry.openSource === false
+                          ? 'Closed source'
+                          : 'Source not recorded'}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="demo-foot" data-demo-foot>
+            Latest additions · <a href={prefix + '/changelog/'}>See all changes</a>
+          </p>
+        </div>
         <p class="hero-stats">
           <span>
             <strong>{n(tools.length)}</strong> {t('hero.statTools')}
@@ -87,23 +151,6 @@ const suggestUrl =
           </span>
         </p>
       </div>
-
-      <nav class="hero-domains" aria-labelledby="hero-domains-title">
-        <h2 id="hero-domains-title">{t('hero.popular')}</h2>
-        <ul>
-          {topCategories.map((category) => (
-            <li>
-              <a href={prefix + '/categories/' + category.id + '/'}>
-                <span>{category.name}</span>
-                <span class="count">{n(counts[category.id] ?? 0)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a class="text-link all-link" href="#domains">
-          {t('hero.allDomains', { count: n(categories.length) })} <Icon name="arrow-right" />
-        </a>
-      </nav>
     </div>
   </section>
 
@@ -111,8 +158,8 @@ const suggestUrl =
     <div class="shell">
       <div class="section-head">
         <div>
-          <h2 id="guided-title">Guided finder &amp; collections</h2>
-          <p>Pick a goal to filter the directory immediately, or open a curated collection page.</p>
+          <h2 id="guided-title">Start with a goal</h2>
+          <p>Pick what you want to get done and the directory filters itself.</p>
         </div>
         <a class="text-link" href={prefix + '/collections/'}>
           All {curatedCollections.length} collections <Icon name="arrow-right" />
@@ -131,14 +178,6 @@ const suggestUrl =
             <strong>{goal.label}</strong>
             <span>{goal.description}</span>
           </button>
-        ))}
-      </div>
-      <div class="collection-pills">
-        {curatedCollections.map((col) => (
-          <a class="chip" href={prefix + '/collections/' + col.slug + '/'}>
-            <span>{col.title}</span>
-            <span class="count">{n(toolsForCollection(tools, col).length)}</span>
-          </a>
         ))}
       </div>
     </div>
@@ -175,7 +214,7 @@ const suggestUrl =
     categories={categories}
     locale={locale}
     title="Browse every tool"
-    showPresets={true}
+    showPresets={false}
   />
 
   <section class="section section-surface" id="domains" aria-labelledby="domains-title">
@@ -187,7 +226,7 @@ const suggestUrl =
           several in the directory filters.
         </p>
       </div>
-      <ul class="domain-index">
+      <List class="domain-index">
         {categories.map((category) => (
           <li lang={locale !== 'en' ? 'en' : undefined} dir={locale !== 'en' ? 'ltr' : undefined}>
             <a href={prefix + '/categories/' + category.id + '/'}>
@@ -199,7 +238,7 @@ const suggestUrl =
             </a>
           </li>
         ))}
-      </ul>
+      </List>
     </div>
   </section>
 
@@ -235,7 +274,7 @@ const suggestUrl =
           </p>
         </li>
       </ul>
-      <p style="margin-top: 32px">
+      <p class="section-foot">
         <a class="text-link" href={prefix + '/about/methodology/'}>
           Read the methodology <Icon name="arrow-right" />
         </a>
@@ -243,23 +282,32 @@ const suggestUrl =
     </div>
   </section>
 
-  <section class="cta-band" aria-labelledby="cta-title">
-    <div class="shell cta-band-inner">
-      <div>
-        <h2 id="cta-title">Know a tool that belongs here?</h2>
-        <p>
-          Send its name, the official HTTPS link and one factual sentence. Most additions take a
-          single GitHub issue.
-        </p>
-      </div>
-      <div class="actions-row">
-        <a class="btn btn-on-accent" href={suggestUrl} target="_blank" rel="noopener noreferrer">
-          Suggest a tool <Icon name="arrow-up-right" />
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="shell">
+      <h2 id="closing-title">{t('closing.title')}</h2>
+      <p>{t('closing.body')}</p>
+      <div class="closing-actions">
+        <a
+          class="closing-btn is-primary"
+          href={suggestUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t('footer.suggest')} <Icon name="arrow-up-right" />
         </a>
-        <a class="btn btn-outline-on-accent" href={prefix + '/contribute/'}>
-          How to contribute
+        <a class="closing-btn is-star" href={repoUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="star" /> {t('cta.starGithub')}
+          {stars !== null ? ' · ' + formatStars(stars) : ''}
+        </a>
+        <a class="closing-link" href={prefix + '/contribute/'}>
+          {t('closing.how')}
         </a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { initHeroDemo } from '../../scripts/hero-demo';
+  initHeroDemo();
+</script>

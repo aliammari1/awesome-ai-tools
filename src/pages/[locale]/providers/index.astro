@@ -1,0 +1,99 @@
+---
+import '../../../styles/providers.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { Button } from '../../../components/ui/forms/button';
+import { getCatalog } from '../../../lib/catalog';
+import { providerProfiles } from '../../../lib/providers';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools } = await getCatalog();
+const profiles = providerProfiles(tools);
+---
+
+<BaseLayout
+  title="Providers"
+  description="Companies behind catalog tools, with the products the catalog links to each. Shown only when a provider record exists."
+  locale={locale}
+  noindex={profiles.length === 0}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Providers"
+    lead="The companies behind catalog tools and the products linked to each. A provider is a record of its own, not a category."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+
+  <section class="section pv-page" aria-labelledby="pv-title">
+    <div class="shell">
+      {profiles.length === 0 ? (
+        <div class="pv-explain">
+          <div>
+            <h2 id="pv-title">No provider records yet</h2>
+            <p>
+              A provider page appears only when the catalog holds a company record and products that
+              point to it. None do today, so this page has nothing to list and invents nothing.
+            </p>
+            <ul class="pv-points">
+              <li>A provider is a company or organization, kept separate from its products.</li>
+              <li>Products stay in their own categories. A provider never becomes a category.</li>
+              <li>History such as a rebrand or acquisition is shown only with a source.</li>
+            </ul>
+            <div class="actions-row">
+              <Button
+                variant="primary"
+                href={'/' + locale + '/contribute/'}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Suggest a provider
+              </Button>
+              <Button variant="secondary" href={prefix + '/contribute/'}>
+                How to contribute
+              </Button>
+            </div>
+          </div>
+          <aside class="pv-how" aria-labelledby="pv-how-title">
+            <h3 id="pv-how-title">How a provider is recorded</h3>
+            <p>Add a record with the provider entity type, then point each product at it.</p>
+            <pre><code>{`"entityType": "provider"`}</code></pre>
+            <pre><code>{`"providerId": "<provider-record-id>"`}</code></pre>
+            <p>See schema v2 in docs/schema-v2.md for the full field reference.</p>
+          </aside>
+        </div>
+      ) : (
+        <>
+          <h2 id="pv-title" class="sr-only">
+            All providers
+          </h2>
+          <ul class="pv-grid">
+            {profiles.map(({ provider, products }) => (
+              <li>
+                <a class="pv-card" href={prefix + '/providers/' + provider.id + '/'}>
+                  <h3>{provider.name}</h3>
+                  <span>
+                    {n(products.length)} {products.length === 1 ? 'product' : 'products'} in the
+                    catalog
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>

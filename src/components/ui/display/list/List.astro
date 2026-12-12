@@ -1,0 +1,26 @@
+---
+// src/components/ui/display/list/List.astro — headless primitive (see ../../README.md).
+// Static styled list. `marker` picks the style and is the one variant that changes the ELEMENT:
+// `decimal` renders an <ol>, everything else a <ul> — that is structure, so it stays here rather
+// than becoming a theme concern. `orientation="horizontal"` is the inline/dot-separated shape; the
+// separator dot itself is a `li + li::before` the theme draws, so items stay plain <li>s.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"ul"> & {
+  marker?: "none" | "disc" | "decimal";
+  orientation?: "vertical" | "horizontal";
+};
+
+const { marker = "none", orientation = "vertical", class: className, ...rest } = Astro.props;
+const Tag = marker === "decimal" ? "ol" : "ul";
+---
+
+<Tag
+  class={className}
+  data-slot="list"
+  data-marker={marker}
+  data-orientation={orientation}
+  {...rest}
+>
+  <slot />
+</Tag>

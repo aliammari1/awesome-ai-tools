@@ -1,0 +1,90 @@
+---
+import '../../../styles/start.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { buildStartGoals, toolsForGoal, isHubIndexable } from '../../../lib/hubs';
+import { guidedGoals } from '../../../lib/collections';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+const startGoals = buildStartGoals(guidedGoals);
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools } = await getCatalog();
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('');
+const rows = startGoals.map((goal) => {
+  const matched = toolsForGoal(tools, goal);
+  return {
+    goal,
+    count: matched.length,
+    marks: matched.slice(0, 3).map((t) => initialsOf(t.name).slice(0, 1)),
+  };
+});
+---
+
+<BaseLayout
+  title="Start Here: find tools by task"
+  description="Pick the job you want done and see every catalog tool in the matching domain, with the selection rule shown."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Start Here"
+    lead="Pick the job you want done. Each page is a structured query over the catalog's domains, with the rule shown. Nothing is ranked."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+  <section class="section" aria-labelledby="goals-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="goals-title">What do you want to do?</h2>
+        <p>
+          Goals map to the catalog's domains and the open-source flag. Needs the catalog cannot
+          answer yet, such as running locally or MCP support, live in the{' '}
+          <a href={prefix + '/hubs/'}>hubs</a> with their data gaps stated.
+        </p>
+      </div>
+      <ul class="goal-grid">
+        {rows.map(({ goal, count, marks }) => (
+          <li>
+            <a class="goal" href={prefix + '/start/' + goal.id + '/'}>
+              <span class="goal-marks" aria-hidden="true">
+                {marks.length > 0 ? (
+                  marks.map((m) => <span class="goal-mark">{m}</span>)
+                ) : (
+                  <span class="goal-mark goal-mark-empty" />
+                )}
+              </span>
+              <h3>{goal.label}</h3>
+              <p class="goal-rule">{goal.description}</p>
+              <span class="goal-count">
+                <span>
+                  <strong>{n(count)}</strong> {count === 1 ? 'tool' : 'tools'}
+                  {!isHubIndexable(count) && ' · small list'}
+                </span>
+                <span class="goal-go">Open list</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

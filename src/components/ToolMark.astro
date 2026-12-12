@@ -1,0 +1,28 @@
+---
+import { toolMark } from '../lib/tool-mark';
+
+interface Props {
+  tool: { id: string; name: string };
+}
+
+const { iconPath, initials } = toolMark(Astro.props.tool);
+---
+
+<div class="tool-mark" aria-hidden="true">
+  {iconPath ? (
+    <svg class="tool-mark-icon" viewBox="0 0 24 24" focusable="false">
+      <path d={iconPath} />
+    </svg>
+  ) : (
+    initials
+  )}
+</div>
+
+<style>
+  /* Always one colour: the mark's own text colour. Brand colours are never used. */
+  .tool-mark-icon {
+    width: 58%;
+    height: 58%;
+    fill: currentColor;
+  }
+</style>

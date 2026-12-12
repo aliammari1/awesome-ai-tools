@@ -1,0 +1,136 @@
+/**
+ * src/components/ui/_overlay.css — open/close transitions + modal scroll-lock for the four native
+ * <dialog> primitives: Dialog, AlertDialog, Lightbox and Sheet. Imported (once, deduped) from each
+ * of their .astro files. The first three are centered modals and share every rule; Sheet pins to an
+ * edge and slides, so only its transform differs.
+ *
+ * This is the one piece of MOTION the library ships, and it ships because it cannot be expressed any
+ * other way: a real enter AND exit transition on a top-layer element needs `@starting-style`,
+ * `::backdrop`, and `transition-behavior: allow-discrete` on `display` and `overlay`. That is not a
+ * thing a consumer can add afterwards by styling our attributes — the element is gone from the DOM
+ * flow by the time their rule would apply. Everything else about how a dialog looks is theirs.
+ *
+ * To opt out, override the transition:
+ *     [data-slot="dialog"], [data-slot="sheet"] { transition: none }
+ * `prefers-reduced-motion` is already honored at the bottom of this file.
+ *
+ * The only value exposed for theming is the backdrop scrim, `--ab-scrim`, with an inline fallback so
+ * the library works in a project that defines nothing. (The popover offset in `_popover.ts` is the
+ * other value worth configuring, but that module is frozen byte-identical to the theme repo — see
+ * AGENTS.md — so it stays a constant. Adjust placement with margin on the panel if you need to.)
+ *
+ * UNLAYERED ON PURPOSE, same as structure.css: these rules have to beat a consumer's framework
+ * utilities on the animated properties (opacity / scale / translate). An `@layer` would sink them.
+ */
+
+/* The panel transitions opacity + transform; `display` and `overlay` are made discrete-transitionable
+   so the element stays painted (and in the top layer) through its exit animation. */
+[data-slot="dialog"],
+[data-slot="alert-dialog"],
+[data-slot="lightbox"],
+[data-slot="sheet"] {
+  transition:
+    opacity 200ms ease,
+    translate 200ms ease,
+    scale 200ms ease,
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+
+/* Backdrop scrim: fades in with the dialog (0 → 50%). */
+[data-slot="dialog"]::backdrop,
+[data-slot="alert-dialog"]::backdrop,
+[data-slot="lightbox"]::backdrop,
+[data-slot="sheet"]::backdrop {
+  background-color: var(--ab-scrim, rgb(0 0 0));
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete;
+}
+[data-slot="dialog"][open]::backdrop,
+[data-slot="alert-dialog"][open]::backdrop,
+[data-slot="lightbox"][open]::backdrop,
+[data-slot="sheet"][open]::backdrop {
+  opacity: var(--ab-scrim-opacity, 0.5);
+}
+
+/* Centered Dialog: closed = faded + scaled down; open = full. `@starting-style` defines the entry
+   state at the moment it's first displayed, so it animates in (not just out). AlertDialog and
+   Lightbox are the same shape of overlay — a centered modal <dialog> — and share it. */
+[data-slot="dialog"],
+[data-slot="alert-dialog"],
+[data-slot="lightbox"] {
+  /* The UA centers a modal <dialog> with `margin: auto`. Plenty of CSS resets (Tailwind's Preflight
+     among them) zero every margin and silently break that centering, and we cannot know whether the
+     consumer's reset does. Restoring it here costs one declaration and is a no-op when it was never
+     removed. Sheets pin to an edge instead — see structure.css. */
+  margin: auto;
+  opacity: 0;
+  scale: 0.95;
+}
+[data-slot="dialog"][open],
+[data-slot="alert-dialog"][open],
+[data-slot="lightbox"][open] {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  [data-slot="dialog"][open],
+  [data-slot="alert-dialog"][open],
+  [data-slot="lightbox"][open] {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* Edge Sheet: slides in from its `data-side` (the panel itself doesn't fade — just the backdrop). */
+[data-slot="sheet"][data-side="right"] {
+  translate: 100% 0;
+}
+[data-slot="sheet"][data-side="left"] {
+  translate: -100% 0;
+}
+[data-slot="sheet"][data-side="top"] {
+  translate: 0 -100%;
+}
+[data-slot="sheet"][data-side="bottom"] {
+  translate: 0 100%;
+}
+[data-slot="sheet"][open] {
+  translate: 0 0;
+}
+@starting-style {
+  [data-slot="sheet"][data-side="right"][open] {
+    translate: 100% 0;
+  }
+  [data-slot="sheet"][data-side="left"][open] {
+    translate: -100% 0;
+  }
+  [data-slot="sheet"][data-side="top"][open] {
+    translate: 0 -100%;
+  }
+  [data-slot="sheet"][data-side="bottom"][open] {
+    translate: 0 100%;
+  }
+}
+
+/* Lock background scroll while any modal <dialog> is open. Pair it with `scrollbar-gutter: stable`
+   on your own `html` rule if you want no layout shift when the scrollbar disappears. */
+html:has(dialog:modal) {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog"],
+  [data-slot="alert-dialog"],
+  [data-slot="lightbox"],
+  [data-slot="sheet"],
+  [data-slot="dialog"]::backdrop,
+  [data-slot="alert-dialog"]::backdrop,
+  [data-slot="lightbox"]::backdrop,
+  [data-slot="sheet"]::backdrop {
+    transition: none;
+  }
+}

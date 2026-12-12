@@ -26,13 +26,13 @@
     "bun": ">=1.4.3"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "bun run generate:data && astro dev",
+    "build": "bun run generate:data && astro build && pagefind --site dist",
     "preview": "astro preview",
     "validate": "bun scripts/validate-catalog.mjs",
     "generate:readme": "bun scripts/generate-readme.mjs",
     "check:readme": "bun scripts/generate-readme.mjs --check",
-    "check:pr": "bun run validate && bun run check:readme && bun run test",
+    "check:pr": "bun run validate && bun run validate:stacks && bun run validate:translations && bun run check:readme && bun run test",
     "audit:catalog": "bun scripts/audit-catalog.mjs",
     "new:tool": "bun scripts/new-tool.mjs",
     "lint": "eslint .",
@@ -42,13 +42,22 @@
     "typecheck": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "audit:dependencies": "bun audit --audit-level=high --ignore=GHSA-vfj7-8cjw-p6xm"
+    "audit:dependencies": "bun audit --audit-level=high --ignore=GHSA-vfj7-8cjw-p6xm",
+    "generate:data": "bun scripts/build-data.mjs",
+    "validate:stacks": "node scripts/validate-stacks.mjs",
+    "validate:translations": "node scripts/validate-translations.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
     "@fontsource-variable/geist": "5.3.0",
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "@fontsource/inter": "5.3.0",
     "@lucide/astro": "1.65.0",
+    "@resvg/resvg-js": "2.6.2",
     "astro": "7.3.3",
-    "minisearch": "7.2.0"
+    "hyparquet-writer": "0.18.0",
+    "satori": "0.63.2"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -61,6 +70,8 @@
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.72.1",
+    "hyparquet": "1.32.0",
+    "pagefind": "1.6.0"
   }
 }

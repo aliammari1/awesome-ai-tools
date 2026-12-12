@@ -1,0 +1,232 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { formatNumber } from '../../lib/i18n';
+import { locales, isLocale } from '../../lib/locales';
+import {
+  SIGNAL_COLUMNS,
+  collectSignals,
+  loadProposals,
+  observationRange,
+  type SignalKey,
+} from '../../lib/signals';
+import '../../styles/insights.css';
+import '../../styles/signals.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+
+const toolEntries = await getCollection('tools');
+const names = new Map(toolEntries.map((e) => [e.id, e.data.name as string]));
+const total = names.size;
+const rows = collectSignals(loadProposals(), names);
+const MIN_SAMPLE = 20;
+const ranges = Object.fromEntries(
+  SIGNAL_COLUMNS.map((c) => [c.key, observationRange(rows, c.key)]),
+);
+const cellValue = (row: (typeof rows)[number], key: SignalKey): string => {
+  const s = row[key];
+  if (!s) return '';
+  return 'count' in s ? String(s.count) : s.date;
+};
+---
+
+<BaseLayout
+  title="Signals"
+  description="Observed public signals per tool, each with its source and date. Alphabetical by default; you choose the sort. No score, no ranking."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+
+  <PageHeader
+    title="Signals"
+    lead="Public numbers observed for each tool, with the source and the date of each observation. The table is alphabetical. It is not a ranking, and no overall score exists."
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+
+  <section class="dash-section" aria-labelledby="coverage-title">
+    <div class="shell">
+      <h2 id="coverage-title" class="sr-only">
+        Coverage
+      </h2>
+      <p class="signals-coverage">
+        Signals recorded for <strong>{n(rows.length)}</strong> of {n(total)} tools.
+        <span>A tool without a signal is not observed, which is not the same as zero.</span>
+      </p>
+      {rows.length > 0 && rows.length < MIN_SAMPLE && (
+        <p class="signals-note">
+          The written method asks for at least {MIN_SAMPLE} tools with a signal before a view is
+          published, because small samples mislead. This table has {n(rows.length)}. It is shown for
+          transparency, not as a finding.
+        </p>
+      )}
+    </div>
+  </section>
+
+  {rows.length === 0 ? (
+    <section class="dash-section" aria-labelledby="empty-title">
+      <div class="shell">
+        <div class="panel">
+          <h2 id="empty-title">No signals recorded yet</h2>
+          <p>
+            Signals come from public APIs through evidence enrichment, which stores proposals that a
+            maintainer reviews. None have been collected for this build, so there is nothing to show
+            and nothing is estimated.{' '}
+          </p>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="dash-section" aria-labelledby="table-title" data-signals>
+      <div class="shell">
+        <div class="dash-head">
+          <h2 id="table-title">Observed signals by tool</h2>
+          <p>
+            Order is alphabetical until you press a column heading. Pressing it sorts by that
+            signal; missing values always stay at the end.
+          </p>
+        </div>
+        <p class="signals-status" role="status" aria-live="polite" data-signals-status>
+          Sorted alphabetically by tool name.
+        </p>
+        <div class="dash-scroll" tabindex="0" role="region" aria-labelledby="table-title">
+          <table class="dash-table signals-table" data-signals-table>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending" data-sort-key="name">
+                  <button
+                    type="button"
+                    class="signals-sort"
+                    data-sort="name"
+                    data-label="tool name"
+                  >
+                    Tool
+                  </button>
+                </th>
+                {SIGNAL_COLUMNS.map((c) => {
+                  const r = ranges[c.key];
+                  return (
+                    <th scope="col" aria-sort="none" data-sort-key={c.key}>
+                      <button
+                        type="button"
+                        class="signals-sort"
+                        data-sort={c.key}
+                        data-label={c.label.toLowerCase()}
+                        data-observed={r ? r.to : ''}
+                      >
+                        {c.label}
+                      </button>
+                      <span class="signals-src">
+                        <a href={c.sourceUrl} rel="noopener">
+                          {c.source}
+                        </a>
+                        <br />
+                        {r
+                          ? r.from === r.to
+                            ? `observed ${r.to}`
+                            : `observed ${r.from} to ${r.to}`
+                          : 'not observed'}
+                      </span>
+                    </th>
+                  );
+                })}
+              </tr>
+            </thead>
+            <tbody data-signals-body>
+              {rows.map((row) => (
+                <tr
+                  data-name={row.name.toLowerCase()}
+                  data-stars={cellValue(row, 'stars')}
+                  data-last-push={cellValue(row, 'lastPush')}
+                  data-latest-release={cellValue(row, 'latestRelease')}
+                  data-npm-weekly={cellValue(row, 'npmWeekly')}
+                >
+                  <th scope="row">
+                    <a href={prefix + '/tools/' + row.toolId + '/'}>{row.name}</a>
+                  </th>
+                  {SIGNAL_COLUMNS.map((c) => {
+                    const s = row[c.key];
+                    return (
+                      <td>
+                        {s ? (
+                          <>
+                            <a href={s.evidenceUrl} rel="noopener">
+                              {'count' in s ? n(s.count) : s.date}
+                            </a>
+                            <small>
+                              {'label' in s && s.label ? s.label + ', ' : ''}observed {s.observedAt}
+                            </small>
+                          </>
+                        ) : (
+                          <span class="signals-none">not observed</span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="dash-section" aria-labelledby="rules-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="rules-title">Inclusion rules and limits</h2>
+        <p>Proposed rules are marked separately.</p>
+      </div>
+      <div class="dash-cols">
+        <div class="panel">
+          <h3>Rules</h3>
+          <ul class="signals-list">
+            <li>
+              A tool appears only if the signal is read from a public source on the stated date, the
+              same way for every tool. Enforced: values come only from identity-confirmed enrichment
+              proposals.
+            </li>
+            <li>
+              Self-reported figures are never used. Enforced: only the GitHub and npm APIs are read.
+            </li>
+            <li>
+              A tool without a signal is shown as not observed, never as zero or last. Enforced.
+            </li>
+            <li>
+              Sorting by a signal is a reader action only. It is never the default and never used in
+              feeds, cards or social images. Enforced.
+            </li>
+            <li>
+              Planned, not yet enforced: record verified within 180 days, an official URL that
+              loads, an evidence link, and at least {MIN_SAMPLE} tools with the signal in a view.
+            </li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Known biases</h3>
+          <ul class="signals-list">
+            <li>Popular signals favour older, English-language, developer-oriented tools.</li>
+            <li>Star and download counts can be inflated and say nothing about quality or fit.</li>
+            <li>Open-source tools expose more signals, so closed tools are undercounted.</li>
+            <li>The catalog is submission-driven; absence is not absence from the market.</li>
+            <li>These are snapshots and they move. A signal view cannot say which tool is best.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../../scripts/signals';
+  </script>
+</BaseLayout>

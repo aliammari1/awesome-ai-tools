@@ -2,14 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import {
-  additionsByMonth,
-  countByCategory,
-  getCatalog,
-  newestCatalogDate,
-} from '../../lib/catalog';
+import { countByCategory, getCatalog, newestCatalogDate, toolDate } from '../../lib/catalog';
 import { formatDate, formatNumber, useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
+import '../../styles/insights.css';
+import '../../styles/health.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -22,15 +19,30 @@ const prefix = '/' + locale;
 const t = useTranslations(locale);
 const n = (value: number) => formatNumber(locale, value);
 const { tools, categories } = await getCatalog();
+const total = tools.length;
 const counts = countByCategory(tools);
 const ranked = [...categories].sort(
   (a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0) || a.name.localeCompare(b.name, 'en'),
 );
 const maxCount = Math.max(1, ...ranked.map((category) => counts[category.id] ?? 0));
 const openSource = tools.filter((tool) => tool.openSource === true).length;
-const closedOrUnknown = tools.length - openSource;
-const recordedLicense = tools.filter((tool) => tool.openSource !== null).length;
-const months = additionsByMonth(tools);
+const closed = tools.filter((tool) => tool.openSource === false).length;
+const unknown = tools.filter((tool) => tool.openSource === null).length;
+const pct = (value: number) => Math.round((value / Math.max(1, total)) * 100) + '%';
+
+// Additions by month: the one-off README migration is a single date, so it is counted apart
+// and left out of the bars instead of flattening every other month.
+const migrated = tools.filter((tool) => tool.source.kind === 'readme-migration');
+const migratedDate = migrated.length > 0 ? toolDate(migrated[0]!) : null;
+const monthCounts = new Map<string, number>();
+for (const tool of tools) {
+  if (tool.source.kind === 'readme-migration') continue;
+  const month = toolDate(tool).slice(0, 7);
+  monthCounts.set(month, (monthCounts.get(month) ?? 0) + 1);
+}
+const months = [...monthCounts.entries()]
+  .sort((a, b) => b[0].localeCompare(a[0]))
+  .map(([month, count]) => ({ month, count }));
 const maxMonth = Math.max(1, ...months.map((entry) => entry.count));
 const lastUpdated = formatDate(locale, newestCatalogDate(tools));
 ---
@@ -46,99 +58,128 @@ const lastUpdated = formatDate(locale, newestCatalogDate(tools));
     title={t('page.insights.title')}
     lead={t('page.insights.description')}
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
-  >
-    <dl class="facts">
-      <div>
-        <dt>{t('hero.statTools')}</dt>
-        <dd>{n(tools.length)}</dd>
-      </div>
-      <div>
-        <dt>{t('hero.statDomains')}</dt>
-        <dd>{n(categories.length)}</dd>
-      </div>
-      <div>
-        <dt>{t('hero.statOpenSource')}</dt>
-        <dd>{n(openSource)}</dd>
-      </div>
-    </dl>
-    <p class="page-lead">{t('common.lastUpdated', { date: lastUpdated })}</p>
-  </PageHeader>
+  />
 
-  <section class="section" aria-labelledby="domain-counts-title">
-    <div class="shell prose-grid">
+  <section class="finding" aria-labelledby="finding-title">
+    <div class="shell finding-grid">
       <div>
+        <h2 id="finding-title">
+          <em>{n(openSource)}</em> of {n(total)} tools are recorded as open source
+        </h2>
+        <p>
+          {n(closed)} are recorded as closed and {n(unknown)} have no recorded answer, which is not
+          counted as either. {t('common.lastUpdated', { date: lastUpdated })}
+        </p>
+      </div>
+      <div class="finding-meter">
+        <progress
+          max={total}
+          value={openSource}
+          aria-label={'Recorded open source: ' + n(openSource) + ' of ' + n(total)}
+        ></progress>
+        <div class="finding-meter-scale">
+          <span>{n(openSource)} open source</span>
+          <span>{n(total)} tools</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="open-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="open-title">Open-source status</h2>
+        <p>Three states, counted separately. Unknown stays unknown.</p>
+      </div>
+      <ul class="bars bars-quiet">
+        <li>
+          <span class="bar-label">Recorded open source</span>
+          <progress class="bar" max={total} value={openSource} aria-hidden="true"></progress>
+          <span class="bar-value">
+            {n(openSource)}
+            <small>{pct(openSource)}</small>
+          </span>
+        </li>
+        <li>
+          <span class="bar-label">Recorded closed</span>
+          <progress class="bar" max={total} value={closed} aria-hidden="true"></progress>
+          <span class="bar-value">
+            {n(closed)}
+            <small>{pct(closed)}</small>
+          </span>
+        </li>
+        <li>
+          <span class="bar-label">Not recorded</span>
+          <progress class="bar" max={total} value={unknown} aria-hidden="true"></progress>
+          <span class="bar-value">
+            {n(unknown)}
+            <small>{pct(unknown)}</small>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="domain-counts-title">
+    <div class="shell">
+      <div class="dash-head">
         <h2 id="domain-counts-title">Tools by domain</h2>
         <p>
           Each tool is filed under one primary domain. Counts come from the catalog, not from
-          traffic.
+          traffic, and the order is by count only.
         </p>
-        <ul class="insight-list">
-          {ranked.map((category) => {
-            const count = counts[category.id] ?? 0;
-            const width = Math.round((count / maxCount) * 100);
-            return (
-              <li>
-                <a href={prefix + '/categories/' + category.id + '/'}>{category.name}</a>
-                <span class="insight-track" aria-hidden="true">
-                  <span class="insight-fill" style={`width: ${width}%`} />
-                </span>
-                <span class="tnum">{n(count)}</span>
-              </li>
-            );
-          })}
-        </ul>
       </div>
-      <div>
-        <h2>Open-source share</h2>
-        <p>
-          {n(openSource)} of {n(tools.length)} listed tools are recorded as open source.
-          {recordedLicense < tools.length
-            ? ` ${n(tools.length - recordedLicense)} entries do not record a license, so they are not counted as open source.`
-            : ''}
-        </p>
-        <ul class="insight-list">
-          <li>
-            <span>Open source</span>
-            <span class="insight-track" aria-hidden="true">
-              <span
-                class="insight-fill"
-                style={`width: ${Math.round((openSource / Math.max(tools.length, 1)) * 100)}%`}
+      <ul class="bars bars-quiet">
+        {ranked.map((category) => {
+          const count = counts[category.id] ?? 0;
+          return (
+            <li>
+              <a href={prefix + '/categories/' + category.id + '/'}>{category.name}</a>
+              <progress
+                class="bar"
+                max={maxCount}
+                value={count}
+                aria-label={category.name + ': ' + n(count) + ' tools'}
               />
-            </span>
-            <span class="tnum">{n(openSource)}</span>
-          </li>
-          <li>
-            <span>Not recorded as open source</span>
-            <span class="insight-track" aria-hidden="true">
-              <span
-                class="insight-fill insight-fill-muted"
-                style={`width: ${Math.round((closedOrUnknown / Math.max(tools.length, 1)) * 100)}%`}
-              />
-            </span>
-            <span class="tnum">{n(closedOrUnknown)}</span>
-          </li>
-        </ul>
+              <span class="bar-value">{n(count)}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
 
-        <h2>Additions over time</h2>
+  <section class="dash-section" aria-labelledby="additions-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="additions-title">Additions over time</h2>
         <p>
-          Grouped by the recorded source date (community <code>addedAt</code> or migration{' '}
-          <code>migratedAt</code>).
+          Community additions by month of the recorded <code>addedAt</code> date.
+          {migrated.length > 0 &&
+            migratedDate &&
+            ` The ${n(migrated.length)} records from the one-off README migration on ${migratedDate} are not drawn, so they do not flatten the other months.`}
         </p>
-        <ul class="insight-list">
+      </div>
+      {months.length > 0 ? (
+        <ul class="bars">
           {months.map((entry) => (
             <li>
-              <time datetime={entry.month}>{entry.month}</time>
-              <span class="insight-track" aria-hidden="true">
-                <span
-                  class="insight-fill"
-                  style={`width: ${Math.round((entry.count / maxMonth) * 100)}%`}
-                />
-              </span>
-              <span class="tnum">{n(entry.count)}</span>
+              <time class="bar-label" datetime={entry.month}>
+                {entry.month}
+              </time>
+              <progress
+                class="bar"
+                max={maxMonth}
+                value={entry.count}
+                aria-label={entry.month + ': ' + n(entry.count) + ' additions'}
+              />
+              <span class="bar-value">{n(entry.count)}</span>
             </li>
           ))}
         </ul>
-      </div>
+      ) : (
+        <p class="health-note">No community additions are recorded yet.</p>
+      )}
     </div>
   </section>
 </BaseLayout>

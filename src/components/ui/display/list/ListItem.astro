@@ -1,0 +1,23 @@
+---
+// src/components/ui/display/list/ListItem.astro — List compound part (see ../../README.md).
+// Plain <li>. Drop an icon in the `icon` slot (the "checked list" pattern) and the item reports
+// `data-icon="true"` so a theme can switch it to a row — the switch is slot-driven, never a prop,
+// because `icon={false}` alongside a provided slot would be a silently wrong state.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"li">;
+
+const { class: className, ...rest } = Astro.props;
+const hasIcon = Astro.slots.has("icon");
+---
+
+<li class={className} data-slot="list-item" data-icon={hasIcon ? "true" : undefined} {...rest}>
+  {
+    hasIcon && (
+      <span data-slot="list-item-icon" aria-hidden="true">
+        <slot name="icon" />
+      </span>
+    )
+  }
+  <slot />
+</li>

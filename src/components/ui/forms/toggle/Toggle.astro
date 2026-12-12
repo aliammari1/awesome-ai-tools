@@ -1,0 +1,50 @@
+---
+// src/components/ui/forms/toggle/Toggle.astro — headless primitive (see ../../README.md).
+// A two-state button (bold, mute, pin). The script flips `aria-pressed` and that is ALL it does —
+// the state lives in the attribute the button already needs for assistive tech, so a theme paints it
+// with `[data-slot="toggle"][aria-pressed="true"]` and no class is ever touched (contract rule 4).
+// That is the PasswordInput lesson applied: one source of truth, already in the DOM.
+//
+// Not a checkbox: a toggle button acts immediately, a checkbox is a value you submit with a form.
+// If the state is part of the form, use Switch or Checkbox instead.
+// Carries Button's `data-variant` / `data-size` surface so one theme rule set styles them together.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+  variant?: "primary" | "secondary" | "outline" | "ghost";
+  size?: "sm" | "md" | "lg";
+  pressed?: boolean;
+};
+
+const {
+  variant = "outline",
+  size = "md",
+  pressed = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class={className}
+  data-slot="toggle"
+  data-variant={variant}
+  data-size={size}
+  aria-pressed={pressed ? "true" : "false"}
+  {...rest}
+>
+  <slot />
+</button>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  function wire(button: HTMLElement) {
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    });
+  }
+
+  onReadyOnce('[data-slot="toggle"]', wire);
+</script>

@@ -1,0 +1,124 @@
+---
+// src/components/ui/display/code/CodeCopyButton.astro — Code compound part (see ../../README.md).
+// The copy button on a code block. Three things make it behavior rather than a styled button, and
+// all three are the things hand-rolled versions miss:
+//
+//   • IT ANNOUNCES. Copying moves no focus and changes nothing on screen that a screen reader
+//     notices, so the usual "swap the icon to a tick" is a silent success. The status here is a live
+//     region OUTSIDE the button — inside, its text would become part of the button's own accessible
+//     name, and the control would rename itself to "Copy Copied" the moment it worked.
+//   • IT KEEPS FOCUS. The button stays focused and keeps its name, so a keyboard user can copy a
+//     second time without hunting for it. `data-copied` is the hook for a theme's tick glyph; it
+//     clears itself, because a button that says "Copied" forever is lying by the next paragraph.
+//   • IT HANDLES THE FAILURE. `navigator.clipboard` is undefined on a plain-http origin and can be
+//     refused by permissions policy in an iframe, so the promise rejects for reasons that have
+//     nothing to do with the user. A swallowed rejection is a button that does nothing, forever,
+//     with no clue why — so the catch announces the failure and marks `data-copied="false"`.
+//
+// It finds its block by walking up from itself to the nearest ancestor that contains one, so the
+// ordinary case needs no wiring at all:
+//
+//   <div>
+//     <CodeCopyButton />
+//     <CodeBlock>pnpm add astrocraft-ui</CodeBlock>
+//   </div>
+//
+// Point it somewhere explicitly with `for={id}` when the button is not near its block — a toolbar
+// above a tabbed set of them, say.
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+  /** The `id` of the CodeBlock to copy. Omit to use the nearest one. */
+  for?: string;
+  label?: string;
+  /** Announced on success. */
+  copiedText?: string;
+  /** Announced when the clipboard refuses — an insecure origin, or a blocked permission. */
+  failedText?: string;
+};
+
+const {
+  for: controls,
+  label = "Copy code",
+  copiedText = "Copied",
+  failedText = "Copy failed",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<button
+  type="button"
+  aria-controls={controls}
+  aria-label={Astro.slots.has("default") ? undefined : label}
+  class={className}
+  data-slot="code-copy-button"
+  data-copied-text={copiedText}
+  data-failed-text={failedText}
+  {...rest}
+>
+  <slot />
+</button>
+{/* The live region that speaks. Visually hidden by structure.css — the tick is the theme's job. */}
+<span role="status" aria-live="polite" data-slot="code-copy-status"></span>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  /** How long `data-copied` stays on the button — long enough to read, short enough not to lie. */
+  const FEEDBACK_MS = 2000;
+
+  /** The block this button copies: the one it points at, else the nearest one that contains it. */
+  function blockFor(button: HTMLElement): HTMLElement | null {
+    const id = button.getAttribute("aria-controls");
+    if (id) return document.getElementById(id);
+    for (let el = button.parentElement; el; el = el.parentElement) {
+      const found = el.querySelector<HTMLElement>('[data-slot="code-block"]');
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function wire(button: HTMLElement) {
+    // The live region this button owns — its own next sibling, not a lookup that could find the one
+    // belonging to the next code block along.
+    const sibling = button.nextElementSibling;
+    const status =
+      sibling instanceof HTMLElement && sibling.dataset.slot === "code-copy-status"
+        ? sibling
+        : null;
+    let clear: ReturnType<typeof setTimeout> | undefined;
+
+    const report = (ok: boolean) => {
+      button.dataset.copied = String(ok);
+      if (status) {
+        // Re-assigning the same string does not re-announce, so the region is emptied first.
+        status.textContent = "";
+        status.textContent = (ok ? button.dataset.copiedText : button.dataset.failedText) ?? "";
+      }
+      clearTimeout(clear);
+      clear = setTimeout(() => delete button.dataset.copied, FEEDBACK_MS);
+    };
+
+    button.addEventListener("click", async () => {
+      const block = blockFor(button);
+      // `navigator.clipboard` is undefined outright on a plain-http origin, so this is a check
+      // rather than a catch: reading `.writeText` off it would throw before any try block could
+      // mean anything.
+      if (!block || !navigator.clipboard) return report(false);
+      try {
+        await navigator.clipboard.writeText(block.textContent ?? "");
+        report(true);
+      } catch {
+        // Deliberately not rethrown: a refused clipboard is a normal condition of the page's origin
+        // or its permissions policy, not a bug to surface in the console. The user is told, which is
+        // what matters.
+        report(false);
+      }
+    });
+  }
+
+  onReadyOnce('[data-slot="code-copy-button"]', wire);
+</script>

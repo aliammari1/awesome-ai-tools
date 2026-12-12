@@ -1,0 +1,28 @@
+{
+  "$comment": "Exceptions for scripts/find-duplicates.mjs. Maintainers edit this file; it is read from the trusted base branch, never from a PR.",
+  "sharedHosts": [
+    "github.com",
+    "gitlab.com",
+    "huggingface.co",
+    "pypi.org",
+    "npmjs.com",
+    "chromewebstore.google.com",
+    "apps.apple.com",
+    "play.google.com",
+    "marketplace.visualstudio.com",
+    "docs.google.com",
+    "medium.com",
+    "substack.com",
+    "producthunt.com"
+  ],
+  "vendorAliases": {
+    "openai": ["openai.com", "chatgpt.com", "sora.com"],
+    "google": ["google.com", "ai.google", "deepmind.google", "withgoogle.com", "labs.google"],
+    "microsoft": ["microsoft.com", "azure.com", "bing.com", "copilot.microsoft.com"],
+    "amazon": ["amazon.com", "aws.amazon.com", "amazonaws.com"],
+    "meta": ["meta.com", "ai.meta.com", "llama.com"],
+    "anthropic": ["anthropic.com", "claude.ai"]
+  },
+  "allowedDomains": [],
+  "allowedPairs": []
+}

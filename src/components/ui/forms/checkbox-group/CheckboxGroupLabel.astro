@@ -1,0 +1,13 @@
+---
+// src/components/ui/forms/checkbox-group/CheckboxGroupLabel.astro — CheckboxGroup compound part (see ../../README.md).
+// The group's <legend> — what names the set for a screen reader, so each box is announced as part of
+// "Notifications" rather than on its own. It must be the FIRST child of the CheckboxGroup; HTML only
+// treats a <legend> as the fieldset's caption in that position.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"legend">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<legend class={className} data-slot="checkbox-group-label" {...rest}><slot /></legend>

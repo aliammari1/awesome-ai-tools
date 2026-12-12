@@ -2,9 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { STORAGE_DESCRIPTIONS, STORAGE_KEYS } from '../../lib/workspace';
+import { STORAGE_DESCRIPTIONS, STORAGE_KEYS, MAX_COMPARE_TOOLS } from '../../lib/workspace';
 import { useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
+import { Button } from '../../components/ui/forms/button';
+import '../../styles/prose-pages.css';
+import { Table } from '../../components/ui/display/table';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -32,22 +35,65 @@ const keys = STORAGE_DESCRIPTIONS.map((entry) => entry.key);
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
   >
     <div class="actions-row">
-      <button class="btn" type="button" data-wipe-storage>
+      <Button variant="primary" type="button" data-wipe-storage>
         Wipe local data
-      </button>
+      </Button>
     </div>
   </PageHeader>
 
-  <section class="section" aria-labelledby="storage-title">
+  <section class="section pp-summary-section" aria-labelledby="summary-title">
     <div class="shell">
-      <h2 id="storage-title">What this browser stores</h2>
-      <p>
-        Nothing is sent to a server. Saved tools, notes, comparison selections and display
-        preferences stay in <code>localStorage</code> under the keys below. The comparison tray
-        never holds more than three tool ids (<code>{STORAGE_KEYS.COMPARE}</code>).
+      <h2 id="summary-title" class="pp-h2">
+        The short version
+      </h2>
+      <div class="pp-summary">
+        <div class="pp-panel pp-panel-yes">
+          <h3 id="does-title">What this site keeps</h3>
+          <ul class="pp-list pp-list-yes" aria-labelledby="does-title">
+            <li>
+              Your saved tools, notes, lists and display settings, in this browser only, under the
+              keys listed below.
+            </li>
+            <li>
+              A comparison tray of at most {MAX_COMPARE_TOOLS} tool ids, so it survives a reload.
+            </li>
+            <li>Nothing else: no account, because there is no sign-in.</li>
+          </ul>
+        </div>
+        <div class="pp-panel pp-panel-no">
+          <h3 id="never-title">What it never does</h3>
+          <ul class="pp-list pp-list-no" aria-labelledby="never-title">
+            <li>Send your saved tools, notes or searches to a server.</li>
+            <li>Load analytics, advertising or tracking scripts.</li>
+            <li>Put anything beyond tool ids and a list title into a share link.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="pp-note">
+        The host that serves these static files may keep ordinary request logs, as any web host
+        does. The site's own code does not add to them.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pp-detail" aria-labelledby="storage-title">
+    <div class="shell">
+      <h2 id="storage-title" class="pp-h2">
+        What this browser stores, exactly
+      </h2>
+      <p class="pp-intro">
+        Saved tools, notes, comparison selections and display preferences stay in
+        <code>localStorage</code> under the keys below. The comparison tray never holds more than{' '}
+        {MAX_COMPARE_TOOLS} tool ids (<code>{STORAGE_KEYS.COMPARE}</code>).
+      </p>
+      <p class="pp-intro">
+        Share links from the Saved page put only tool ids and an optional list title in the URL
+        fragment (the part after <code>#</code>), which browsers never send to a server. Opening a
+        shared link saves nothing until you choose to import it. The last column is read live from
+        your browser each time this page loads.
       </p>
       <div class="table-wrap" tabindex="0">
-        <table class="data-table">
+        <Table class="data-table">
           <thead>
             <tr>
               <th scope="col">Key</th>
@@ -69,7 +115,7 @@ const keys = STORAGE_DESCRIPTIONS.map((entry) => entry.key);
               </tr>
             ))}
           </tbody>
-        </table>
+        </Table>
       </div>
     </div>
   </section>
@@ -109,6 +155,10 @@ const keys = STORAGE_DESCRIPTIONS.map((entry) => entry.key);
           /* storage may be blocked */
         }
       }
+      document.dispatchEvent(new CustomEvent('awt:saved-changed'));
+      document.dispatchEvent(new CustomEvent('awt:compare-changed'));
+      document.dispatchEvent(new CustomEvent('awt:workspace-changed'));
+      document.dispatchEvent(new CustomEvent('awt:hidden-changed'));
       render();
     });
     render();

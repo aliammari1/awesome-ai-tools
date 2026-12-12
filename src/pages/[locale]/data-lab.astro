@@ -1,0 +1,122 @@
+---
+import '../../styles/data-lab.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { locales, isLocale } from '../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const english = locale !== 'en' ? 'en' : undefined;
+---
+
+<BaseLayout
+  title="Data lab"
+  description="Explore the open catalog data in your browser: pick columns, filter on recorded values, group and count, then export CSV or copy the DuckDB SQL."
+  locale={locale}
+  noindex={true}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Data lab"
+    lead="Query the open catalog.parquet in your browser. Nothing is uploaded and there is no server. Missing values stay visible as not recorded."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+  <section
+    class="section data-lab"
+    aria-labelledby="lab-title"
+    data-lab
+    lang={english}
+    dir={english ? 'ltr' : undefined}
+  >
+    <div class="shell">
+      <h2 id="lab-title" class="sr-only">
+        Explore the catalog data
+      </h2>
+      <p class="lab-status" role="status" aria-live="polite" data-lab-status>
+        Loading catalog.parquet. This page needs JavaScript.
+      </p>
+
+      <div class="lab-grid" data-lab-app hidden>
+        <form class="lab-controls" data-lab-form>
+          <section class="lab-block" aria-labelledby="lab-examples-title">
+            <h3 id="lab-examples-title">Start from an example</h3>
+            <div class="lab-examples" data-lab-examples></div>
+          </section>
+
+          <fieldset class="lab-block">
+            <legend>Columns to show</legend>
+            <div class="lab-columns" data-lab-columns></div>
+          </fieldset>
+
+          <fieldset class="lab-block">
+            <legend>Filters</legend>
+            <p class="lab-hint">
+              Filters match recorded values. A cell with no value is “not recorded” and is never
+              treated as false, free or empty.
+            </p>
+            <div class="lab-filters" data-lab-filters></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-lab-add-filter>
+              Add filter
+            </button>
+          </fieldset>
+
+          <div class="lab-block">
+            <label for="lab-group" class="lab-label">
+              Group by (count tools)
+            </label>
+            <select id="lab-group" data-lab-group></select>
+          </div>
+        </form>
+
+        <div class="lab-result">
+          <div class="lab-bar">
+            <p class="lab-summary" data-lab-summary></p>
+            <div class="lab-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-lab-csv>
+                Download CSV of this result
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-lab-copy>
+                Copy SQL
+              </button>
+            </div>
+          </div>
+          <div class="lab-table-wrap" tabindex="0" role="region" aria-label="Result preview">
+            <table class="lab-table" data-lab-table></table>
+          </div>
+          <div class="lab-more" data-lab-more hidden>
+            <button type="button" class="btn btn-secondary btn-sm" data-lab-show-more>
+              Show more rows
+            </button>
+          </div>
+
+          <section class="lab-block" aria-labelledby="lab-sql-title">
+            <h3 id="lab-sql-title">Reproduce this in DuckDB</h3>
+            <p class="lab-hint">
+              Same query as above, written like the files in <code>reports/sql/</code>. Run it from
+              the repository root with <code>duckdb -markdown</code>, or point the path at a
+              downloaded copy of <code>catalog.parquet</code>.
+            </p>
+            <pre class="lab-sql"><code data-lab-sql></code></pre>
+          </section>
+        </div>
+      </div>
+
+      <p class="lab-foot">
+        Data: <a href="/data/latest/catalog.parquet">catalog.parquet</a> (CC0-1.0),{' '}
+        <span data-lab-version></span>. This lab reads the file with a small pure-JavaScript reader.
+      </p>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/data-lab';
+  </script>
+</BaseLayout>

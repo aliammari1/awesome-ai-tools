@@ -1,0 +1,25 @@
+---
+// src/components/ui/forms/select/Select.astro — headless primitive (see ../../README.md).
+// Native <select> with the shared `data-size` / `data-state` field surface. Pass <option>s as
+// children. Zero-JS. The chevron ships as a sibling so a theme that sets `appearance: none` has one
+// to show; a theme that leaves the native control alone should hide it
+// (`[data-slot="select-root"] [data-slot="chevron"] { display: none }`) — the UA draws its own.
+// For a searchable/custom-dropdown select see ComboBox / AdvancedSelect.
+import type { HTMLAttributes } from "astro/types";
+
+import Chevron from "../../_Chevron.astro";
+
+type Props = HTMLAttributes<"select"> & {
+  size?: "sm" | "md" | "lg";
+  state?: "default" | "error" | "success";
+};
+
+const { size = "md", state = "default", class: className, ...rest } = Astro.props;
+---
+
+<div data-slot="select-root">
+  <select class={className} data-slot="select" data-size={size} data-state={state} {...rest}>
+    <slot />
+  </select>
+  <slot name="chevron"><Chevron /></slot>
+</div>

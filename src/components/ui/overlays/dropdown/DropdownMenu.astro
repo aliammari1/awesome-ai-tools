@@ -1,0 +1,25 @@
+---
+// src/components/ui/overlays/dropdown/DropdownMenu.astro — Dropdown compound part (see ../../README.md).
+// Top-layer menu via the native Popover API (`popover="auto"`): hidden until its DropdownTrigger
+// (`popovertarget` = this menu's `id`) toggles it, with native light-dismiss + Escape. `id` is
+// required (the trigger references it). `align` tells the Dropdown script which trigger edge to anchor
+// to; the script sets `top`/`left` (the menu is `fixed`). role="menu".
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & { id: string; align?: "start" | "end" };
+
+const { align = "start", class: className, ...rest } = Astro.props;
+---
+
+<div
+  popover="auto"
+  role="menu"
+  data-slot="dropdown-menu"
+  data-align={align}
+  class={className}
+  {...rest}
+>
+  <slot />
+</div>

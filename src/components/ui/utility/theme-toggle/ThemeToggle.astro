@@ -1,0 +1,102 @@
+---
+// src/components/ui/utility/theme-toggle/ThemeToggle.astro — headless primitive (see ../../README.md).
+// A manual light/dark override. The sun/moon flip is CSS-only, keyed on the `.dark` class on <html>
+// (structure.css carries those two display rules) — so it is correct pre-paint with no flash, given a
+// pre-paint script that sets `.dark` before first render. Only the click needs JS: toggle `.dark`,
+// persist the pick to localStorage("colorTheme"), and keep `aria-pressed` accurate.
+//
+// `.dark` is the ONE class this library touches, and deliberately so: it is a plain convention on the
+// root element that every CSS system can hook, not a Tailwind utility. Do not "headless" it into a
+// data attribute — that breaks every consumer's muscle memory for no gain. It is also the one
+// expected `classList` hit in the no-classes-from-JS check (see ../../README.md).
+//
+// Pair it with a pre-paint inline script in your <head> that reads localStorage("colorTheme") and
+// falls back to `prefers-color-scheme` — `src/layouts/BaseLayout.astro` has a copyable one.
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+  variant?: "primary" | "secondary" | "outline" | "ghost";
+  size?: "sm" | "md" | "lg";
+};
+
+const { variant = "ghost", size = "sm", class: className, ...rest } = Astro.props;
+---
+
+<button
+  type="button"
+  data-slot="theme-toggle"
+  data-variant={variant}
+  data-size={size}
+  aria-label="Toggle color theme"
+  class={className}
+  {...rest}
+>
+  <slot name="sun"
+    ><svg
+      data-slot="theme-toggle-sun"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2"></path>
+      <path d="M12 20v2"></path>
+      <path d="m4.93 4.93 1.41 1.41"></path>
+      <path d="m17.66 17.66 1.41 1.41"></path>
+      <path d="M2 12h2"></path>
+      <path d="M20 12h2"></path>
+      <path d="m6.34 17.66-1.41 1.41"></path>
+      <path d="m19.07 4.93-1.41 1.41"></path>
+    </svg></slot
+  >
+  <slot name="moon"
+    ><svg
+      data-slot="theme-toggle-moon"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg></slot
+  >
+</button>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  // `aria-pressed` is intentionally NOT in the static markup: the initial theme is client-determined
+  // pre-paint (BaseHead), so any SSR value would be wrong for dark-mode users. `sync()` sets the truthful
+  // value on wire (load + each astro:after-swap). Don't "fix" this by hardcoding aria-pressed="false".
+  function wire(btn: HTMLElement) {
+    const sync = () =>
+      btn.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark")));
+    sync();
+    btn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const dark = root.classList.toggle("dark");
+      // The palette follows `color-scheme`, which the site sets from `data-theme`. Without this an
+      // explicit "light" pick on a dark-mode OS would flip the class but leave the page dark.
+      root.dataset.theme = dark ? "dark" : "light";
+      try {
+        localStorage.setItem("colorTheme", dark ? "dark" : "light");
+      } catch {
+        // storage blocked (sandboxed iframe, site data off) — the visual toggle still applies for this
+        // session; it just won't persist across navigations. Fall through so aria-pressed stays in sync.
+      }
+      sync();
+    });
+  }
+  onReadyOnce('[data-slot="theme-toggle"]', wire);
+</script>

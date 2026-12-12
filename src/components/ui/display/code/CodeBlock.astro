@@ -1,0 +1,40 @@
+---
+// src/components/ui/display/code/CodeBlock.astro — Code compound part (see ../../README.md).
+// `<pre><code>`, the pair the platform requires: `<pre>` preserves the whitespace, `<code>` supplies
+// the semantics. Either alone is wrong, which is exactly the kind of thing a primitive should settle
+// once.
+//
+// `tabindex="0"` IS THE POINT, and it is not decoration. A code block that overflows is a scrollable
+// region, and a scrollable region that cannot be reached by keyboard hides its content from anyone
+// not using a mouse — a WCAG 2.1.1 failure that is invisible in every review because the content is
+// right there on screen. The cost is one extra tab stop per block, which is the trade every docs site
+// that has thought about it makes. (Recent Chrome makes scroll containers focusable on its own; this
+// covers every other engine, and costs nothing where it does not.)
+//
+// `label` additionally makes the block a NAMED region, so a screen reader announces what it is
+// before reading it. It is opt-in rather than the default because `role="region"` is a landmark, and
+// thirty landmarks called "Code" on a docs page is noise rather than help — name the blocks that
+// matter.
+//
+// Highlighting is not ours. Pass already-highlighted markup into the slot (Shiki, Prism, a server
+// renderer) and it lands inside the `<code>` untouched.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"pre"> & {
+  /** Names the block as a region — for the blocks worth announcing by name. */
+  label?: string;
+  /** Soft-wrap instead of scrolling. The theme reads `data-wrap`; this library sets no `white-space`. */
+  wrap?: boolean;
+};
+
+const { label, wrap = false, class: className, ...rest } = Astro.props;
+---
+
+<pre
+  tabindex="0"
+  role={label ? "region" : undefined}
+  aria-label={label}
+  class={className}
+  data-slot="code-block"
+  data-wrap={wrap ? "true" : undefined}
+  {...rest}><code data-slot="code-block-code"><slot /></code></pre>

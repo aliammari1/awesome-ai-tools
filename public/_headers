@@ -16,3 +16,25 @@
 
 /api/*
   Cache-Control: public, max-age=3600
+
+# Pagefind index files are rebuilt with every deploy; let browsers revalidate rather than pin them.
+/pagefind/*
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Static open-data endpoints (see docs/data.md). Public, read-only, CORS-open.
+/data/*
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+
+# Cache-Control is set per path (not on /data/*) because matching rules are merged.
+/data/latest/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/schema/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/releases.json
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/data/releases/*
+  Cache-Control: public, max-age=86400

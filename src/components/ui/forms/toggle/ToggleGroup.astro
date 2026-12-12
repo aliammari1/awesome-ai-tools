@@ -1,0 +1,97 @@
+---
+// src/components/ui/forms/toggle/ToggleGroup.astro — headless primitive (see ../../README.md).
+// A row of toggle buttons: `type="single"` is a segmented control (picking one clears the rest),
+// `type="multiple"` lets any number be pressed. State is each item's `aria-pressed`; nothing else.
+//
+// The script adds the two things a plain row of buttons does not have:
+//   • roving tabindex — the group is ONE tab stop and the arrow keys move within it, which is what
+//     the toolbar pattern asks for. Until it runs every item is individually tabbable, so the group
+//     is still fully operable with JavaScript off.
+//   • exclusivity in `single` mode, which nothing in HTML provides for buttons.
+//
+// `aria-pressed` rather than `role="radio"` in single mode, deliberately: these are buttons that act
+// on the spot, not a value being chosen for submission. A radio group that submits is RadioGroup.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+  type?: "single" | "multiple";
+  orientation?: "horizontal" | "vertical";
+};
+
+const { type = "single", orientation = "horizontal", class: className, ...rest } = Astro.props;
+---
+
+<div
+  class={className}
+  role="group"
+  data-slot="toggle-group"
+  data-type={type}
+  data-orientation={orientation}
+  {...rest}
+>
+  <slot />
+</div>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  function wire(root: HTMLElement) {
+    const items = [...root.querySelectorAll<HTMLElement>('[data-slot="toggle-group-item"]')];
+    if (items.length === 0) return;
+    const single = root.dataset.type !== "multiple";
+
+    const rove = (to: HTMLElement) => {
+      for (const item of items) item.tabIndex = item === to ? 0 : -1;
+      to.focus();
+    };
+
+    // One tab stop into the group: the pressed item if there is one, otherwise the first.
+    const entry = items.find((i) => i.getAttribute("aria-pressed") === "true") ?? items[0];
+    for (const item of items) item.tabIndex = item === entry ? 0 : -1;
+
+    items.forEach((item, i) => {
+      item.addEventListener("click", () => {
+        // The tab stop follows the CLICK, and before the early return below. A click focuses the
+        // item, and the toolbar pattern is "one tab stop, restored to whatever last had focus" — so
+        // without this, clicking the second option left the tab stop on the first: tab away, tab
+        // back, and you land on an item that is not the one you chose. Only `rove()` moved it
+        // before, and `rove()` only runs on arrow keys, so this was invisible to keyboard testing
+        // and to every mouse user who never pressed Tab afterwards.
+        for (const other of items) other.tabIndex = other === item ? 0 : -1;
+
+        const pressed = item.getAttribute("aria-pressed") === "true";
+        // In single mode the pressed item stays pressed when clicked again — a segmented control
+        // always has a selection, and clearing it leaves the control saying nothing.
+        if (single && pressed) return;
+        item.setAttribute("aria-pressed", String(!pressed));
+        if (!single) return;
+        for (const other of items) {
+          if (other !== item) other.setAttribute("aria-pressed", "false");
+        }
+      });
+
+      item.addEventListener("keydown", (event) => {
+        const moves: Record<string, number | "home" | "end"> = {
+          ArrowRight: 1,
+          ArrowDown: 1,
+          ArrowLeft: -1,
+          ArrowUp: -1,
+          Home: "home",
+          End: "end",
+        };
+        const move = moves[event.key];
+        if (move === undefined) return;
+        event.preventDefault();
+        const next =
+          move === "home"
+            ? 0
+            : move === "end"
+              ? items.length - 1
+              : (i + move + items.length) % items.length;
+        rove(items[next]);
+      });
+    });
+  }
+
+  onReadyOnce('[data-slot="toggle-group"]', wire);
+</script>

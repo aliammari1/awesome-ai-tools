@@ -1,0 +1,207 @@
+---
+import '../../styles/builder.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { Button } from '../../components/ui/forms/button';
+import { Select } from '../../components/ui/forms/select';
+import { getCatalog } from '../../lib/catalog';
+import { slotsFor, type BuilderGoal, type BuilderTool } from '../../lib/builder';
+import { buildStartGoals, goalRule, toolsForGoal } from '../../lib/hubs';
+import { guidedGoals } from '../../lib/collections';
+import { pricingLabels } from '../../lib/pricing';
+import { locales, isLocale } from '../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const { tools, categories } = await getCatalog();
+const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+
+const goals: BuilderGoal[] = buildStartGoals(guidedGoals).map((goal) => ({
+  id: goal.id,
+  label: goal.label,
+  description: goal.description,
+  rule: goalRule(goal),
+  slots: slotsFor(
+    toolsForGoal(tools, goal).map((t) => ({
+      id: t.id,
+      category: t.category,
+      subcategory: t.subcategory,
+    })),
+    categoryNames,
+  ),
+}));
+
+const deploymentKeys = ['cloud', 'local', 'selfHosted', 'onPrem', 'localFirst'] as const;
+const deploymentLabels = {
+  cloud: 'Cloud',
+  local: 'Local',
+  selfHosted: 'Self-hosted',
+  onPrem: 'On-premises',
+  localFirst: 'Local-first',
+} as const;
+const toolData: BuilderTool[] = tools.map((tool) => {
+  const entry: BuilderTool = {
+    id: tool.id,
+    name: tool.name,
+    url: tool.url,
+    c: tool.category,
+    s: tool.subcategory?.id ?? null,
+  };
+  if (tool.pricing) entry.pricing = tool.pricing;
+  if (tool.openSource !== null) entry.openSource = tool.openSource;
+  if (tool.openness?.license) entry.license = tool.openness.license;
+  if (tool.interfaces?.length) entry.interfaces = [...tool.interfaces];
+  if (tool.platforms?.length) entry.platforms = [...tool.platforms];
+  const deployed = deploymentKeys.filter((key) => tool.deployment?.[key] === true);
+  if (deployed.length) entry.deployment = deployed.map((key) => deploymentLabels[key]);
+  if (tool.protocols?.length) entry.protocols = tool.protocols.map((p) => p.kind);
+  if (tool.verification) entry.verifiedAt = tool.verification.retrievedAt;
+  if (tool.lastChecked) entry.lastChecked = tool.lastChecked;
+  return entry;
+});
+const serialized = JSON.stringify({
+  goals,
+  tools: toolData,
+  categories: categoryNames,
+}).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title="Stack builder"
+  description="Pick a goal, choose one catalog tool for each slot and compare their recorded facts side by side. Share the stack as a link or Markdown."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Stack builder"
+    lead="Pick a goal, choose a tool for each slot and compare what the catalog has recorded. Slots come from catalog subcategories; nothing is scored or recommended."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+
+  <section class="section sb-page" aria-labelledby="sb-goal-title">
+    <div class="shell">
+      <noscript>
+        <p class="sb-note">
+          The builder needs JavaScript to run in your browser. You can still browse each goal in{' '}
+          <a href={prefix + '/start/'}>Start Here</a>.
+        </p>
+      </noscript>
+
+      <div class="sb-step">
+        <div class="section-head">
+          <h2 id="sb-goal-title">1. Choose a goal</h2>
+          <p>
+            Goals use the same selection rules as <a href={prefix + '/start/'}>Start Here</a>. Slots
+            are the subcategories the catalog records inside that goal.
+          </p>
+        </div>
+        <div class="sb-controls">
+          <label class="sb-field">
+            <span class="sb-label">Goal</span>
+            <Select id="sb-goal">
+              {goals.map((goal) => (
+                <option value={goal.id}>{goal.label}</option>
+              ))}
+            </Select>
+          </label>
+          <label class="sb-field">
+            <span class="sb-label">Pricing</span>
+            <Select id="sb-pricing">
+              <option value="">Any recorded pricing</option>
+              {Object.entries(pricingLabels).map(([value, label]) => (
+                <option value={value}>{label}</option>
+              ))}
+            </Select>
+          </label>
+          <label class="sb-check">
+            <input type="checkbox" id="sb-oss" />
+            <span>Recorded as open source only</span>
+          </label>
+        </div>
+        <p id="sb-rule" class="sb-note"></p>
+        <p class="sb-note">
+          Filters keep only tools whose recorded value matches. A tool with no recorded value is
+          left out of a filtered list, which does not mean it fails the requirement.
+        </p>
+      </div>
+
+      <div class="sb-step">
+        <div class="section-head">
+          <h2>2. Choose a tool per slot</h2>
+          <p id="sb-slots-summary"></p>
+        </div>
+        <ul id="sb-slots" class="sb-slots"></ul>
+        <div id="sb-add-slot" class="sb-add" hidden>
+          <label class="sb-field">
+            <span class="sb-label">Add another slot</span>
+            <Select id="sb-add-slot-select" />
+          </label>
+        </div>
+      </div>
+
+      <div class="sb-step">
+        <div class="section-head">
+          <h2>3. Compare and share</h2>
+          <p>Recorded facts only. “Not recorded” means the catalog has no data.</p>
+        </div>
+        <div id="sb-empty" class="sb-empty">
+          <p>Choose at least one tool above and its recorded facts appear here.</p>
+        </div>
+        <div id="sb-result" hidden>
+          <div class="sb-toolbar">
+            <label class="sb-check">
+              <input type="checkbox" id="sb-hide-empty" />
+              <span>Hide rows with no recorded data</span>
+            </label>
+            <div class="actions-row">
+              <Button variant="primary" size="sm" type="button" data-sb-save>
+                Save to a list
+              </Button>
+              <Button variant="secondary" size="sm" type="button" data-sb-share>
+                Copy share link
+              </Button>
+              <Button variant="secondary" size="sm" type="button" data-sb-markdown>
+                Copy Markdown
+              </Button>
+              <Button variant="secondary" size="sm" type="button" data-sb-json>
+                Copy JSON
+              </Button>
+            </div>
+          </div>
+          <div id="sb-fallback" class="sb-fallback" hidden>
+            <p>Automatic copy is not available. Copy this text yourself.</p>
+            <label>
+              <span class="sr-only">Text to copy</span>
+              <textarea id="sb-fallback-text" class="sb-fallback-text" readonly rows="4"></textarea>
+            </label>
+          </div>
+          <div class="sb-table-wrap" tabindex="0" role="region" aria-label="Side-by-side facts">
+            <table class="sb-table">
+              <thead id="sb-thead"></thead>
+              <tbody id="sb-tbody"></tbody>
+            </table>
+          </div>
+          <p class="sb-note">
+            Share links carry only tool ids in the address fragment. Nothing is sent to a server.
+            The saved list opens in <a href={prefix + '/saved/'}>Saved</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="sb-data" set:html={serialized} />
+  <script>
+    import { initBuilder } from '../../scripts/builder';
+    initBuilder();
+  </script>
+</BaseLayout>

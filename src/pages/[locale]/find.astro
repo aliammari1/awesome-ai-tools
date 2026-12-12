@@ -1,0 +1,163 @@
+---
+import '../../styles/find.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { platformValues, protocolKindValues } from '../../lib/catalog-schema';
+import { protocolLabels } from '../../lib/install';
+import { pricingLabels } from '../../lib/pricing';
+import { tagLabels, tagValues } from '../../lib/tags';
+import type { Taxonomy } from '../../lib/find-intent';
+import { locales, isLocale } from '../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const { tools, categories } = await getCatalog();
+
+const subs = new Map<string, { id: string; name: string; category: string }>();
+for (const tool of tools)
+  if (tool.subcategory)
+    subs.set(tool.subcategory.id, {
+      id: tool.subcategory.id,
+      name: tool.subcategory.name,
+      category: tool.category,
+    });
+
+const platformLabels: Record<(typeof platformValues)[number], string> = {
+  windows: 'Windows',
+  macos: 'macOS',
+  linux: 'Linux',
+  ios: 'iOS',
+  android: 'Android',
+  web: 'Web',
+};
+
+const taxonomy: Taxonomy = {
+  categories: categories.map((c) => ({ id: c.id, name: c.name })),
+  subcategories: [...subs.values()],
+  tags: tagValues.map((id) => ({
+    id,
+    label: tagLabels[id],
+    count: tools.filter((t) => (t.tags ?? []).includes(id)).length,
+  })),
+  pricing: (Object.keys(pricingLabels) as Array<keyof typeof pricingLabels>).map((id) => ({
+    id,
+    label: pricingLabels[id],
+    count: tools.filter((t) => t.pricing === id).length,
+  })),
+  protocols: protocolKindValues.map((id) => ({
+    id,
+    label: protocolLabels[id] ?? id,
+    count: tools.filter((t) => (t.protocols ?? []).some((p) => p.kind === id)).length,
+  })),
+  platforms: platformValues.map((id) => ({
+    id,
+    label: platformLabels[id],
+    count: tools.filter((t) => (t.platforms ?? []).includes(id)).length,
+  })),
+  privacyRecorded: tools.filter((t) => Boolean(t.privacy?.claims?.length)).length,
+  total: tools.length,
+  openSourceRecorded: tools.filter((t) => t.openSource !== null).length,
+};
+const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
+const examples = [
+  'free open source coding assistant that runs locally',
+  'paid video editor',
+  'freemium chatbot builder',
+  'open source llm',
+];
+---
+
+<BaseLayout
+  title="Find my tool"
+  description="Describe what you need in plain words. A fixed parser turns it into filters over the catalog's recorded fields and shows what it understood and what it could not check."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Find my tool"
+    lead="Describe what you need. A fixed parser, not a chatbot, turns the words into filters on recorded fields and says what it ignored."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+  <section class="section find-page" aria-labelledby="find-title" data-find data-prefix={prefix}>
+    <div class="shell">
+      <h2 id="find-title" class="sr-only">
+        Describe the tool you need
+      </h2>
+      <form class="find-form" role="search" data-find-form>
+        <label for="find-input">What do you need?</label>
+        <div class="find-field">
+          <input
+            id="find-input"
+            type="text"
+            name="q"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="free open source coding assistant that runs locally"
+            data-find-input
+          />
+          <button type="submit" class="find-go">
+            Find
+          </button>
+        </div>
+        <p class="find-examples">
+          Try:
+          {examples.map((example) => (
+            <button type="button" class="find-example" data-find-example={example}>
+              {example}
+            </button>
+          ))}
+        </p>
+      </form>
+
+      <div class="find-understood" data-find-understood hidden>
+        <h3>What I understood</h3>
+        <ul class="find-chips" data-find-chips></ul>
+        <p class="find-note" data-find-notes></p>
+      </div>
+      <div class="find-ignored" data-find-ignored hidden>
+        <h3>What I ignored</h3>
+        <ul data-find-ignored-list></ul>
+      </div>
+
+      <div class="find-status" role="status" aria-live="polite">
+        <p class="find-count" data-find-count>
+          Type a sentence above. Matching uses only the catalog's recorded fields: domain, type,
+          open source, pricing and tags, plus words in names and descriptions.
+        </p>
+        <a class="find-directory" data-find-directory hidden href={prefix + '/#directory'}>
+          Open this search in the directory
+        </a>
+      </div>
+
+      <div class="tool-list find-results" data-view="grid" data-find-results></div>
+      <div data-find-near-wrap hidden>
+        <h3 class="find-near-title">Near matches</h3>
+        <p class="find-note">
+          These meet all but one thing you asked for. The unmet part is stated.
+        </p>
+        <div class="tool-list find-results" data-view="grid" data-find-near></div>
+      </div>
+
+      <div hidden data-find-pool>
+        {tools.map((tool) => (
+          <ToolCard tool={tool} locale={locale} categoryName={categoryName(tool.category)} />
+        ))}
+      </div>
+      <script type="application/json" id="find-taxonomy" set:html={JSON.stringify(taxonomy)} />
+    </div>
+  </section>
+  <script>
+    import '../../scripts/find';
+  </script>
+</BaseLayout>

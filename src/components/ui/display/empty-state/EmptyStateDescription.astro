@@ -1,0 +1,11 @@
+---
+// src/components/ui/display/empty-state/EmptyStateDescription.astro — EmptyState compound part
+// (see ../../README.md). The sentence under the title. Say what to do next, not just what is missing.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"p">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<p class={className} data-slot="empty-state-description" {...rest}><slot /></p>

@@ -1,0 +1,18 @@
+---
+// src/components/ui/display/table/Table.astro — headless primitive (see ../../README.md).
+// Static <table> in a wrapper meant to scroll horizontally. Compose TableHeader / TableBody /
+// TableFooter / TableRow / TableHead / TableCell / TableCaption. (Sorting / data-grid behavior is out
+// of scope.) The wrapper is the one place a theme should put `overflow-x: auto` — a table is the
+// classic element that must be allowed to out-width its column while the page body never does.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"table">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div data-slot="table-container">
+  <table class={className} data-slot="table" {...rest}>
+    <slot />
+  </table>
+</div>

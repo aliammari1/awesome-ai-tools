@@ -5,7 +5,10 @@ export const prerender = true;
 
 const escapeCsv = (value: string | number | boolean | null | undefined) => {
   if (value === null || value === undefined) return '';
-  const str = String(value);
+  let str = String(value);
+  if (/^[=+\-@]/.test(str)) {
+    str = "'" + str;
+  }
   if (/[",\r\n]/.test(str)) {
     return '"' + str.replace(/"/g, '""') + '"';
   }
@@ -27,9 +30,23 @@ export const GET: APIRoute = async () => {
     'subcategory_name',
     'pricing',
     'open_source',
+    'tags',
+    'last_checked',
+    'metadata_source_url',
     'status',
     'source_kind',
     'source_date',
+    'entity_type',
+    'openness_kind',
+    'license',
+    'lifecycle_status',
+    'protocols',
+    'interfaces',
+    'platforms',
+    'capabilities',
+    'use_cases',
+    'verified',
+    'awesome_pick',
   ];
 
   const rows = tools.map((tool) =>
@@ -44,9 +61,23 @@ export const GET: APIRoute = async () => {
       tool.subcategory?.name ?? '',
       tool.pricing ?? '',
       tool.openSource === null ? '' : String(tool.openSource),
+      (tool.tags ?? []).join(';'),
+      tool.lastChecked ?? '',
+      tool.metadataSourceUrl ?? '',
       tool.status,
       tool.source.kind,
       toolDate(tool),
+      tool.entityType ?? '',
+      tool.openness?.kind ?? '',
+      tool.openness?.license ?? '',
+      tool.lifecycle?.status ?? '',
+      (tool.protocols ?? []).map((p) => p.kind).join(';'),
+      (tool.interfaces ?? []).join(';'),
+      (tool.platforms ?? []).join(';'),
+      (tool.capabilities ?? []).join(';'),
+      (tool.useCases ?? []).join(';'),
+      tool.verification ? 'true' : '',
+      tool.awesomePick ? 'true' : '',
     ]
       .map(escapeCsv)
       .join(','),

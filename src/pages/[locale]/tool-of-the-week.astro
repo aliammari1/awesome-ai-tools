@@ -1,0 +1,155 @@
+---
+import '../../styles/find.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { getCatalog } from '../../lib/catalog';
+import { weeklyPicks, weekStart, weekEnd, type WeeklyPick } from '../../lib/editorial';
+import { formatDate } from '../../lib/i18n';
+import { locales, isLocale } from '../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const { tools, categories } = await getCatalog();
+const picks = weeklyPicks()
+  .map((pick) => ({ pick, tool: tools.find((t) => t.id === pick.toolId) }))
+  .filter((row): row is { pick: WeeklyPick; tool: NonNullable<typeof row.tool> } => !!row.tool);
+const [current, ...archive] = picks;
+const categoryName = (id: string) => categories.find((c) => c.id === id)?.name ?? id;
+const range = (week: string) =>
+  `${formatDate(locale, weekStart(week))} to ${formatDate(locale, weekEnd(week))}`;
+---
+
+<BaseLayout
+  title="Tool of the Week"
+  description="One catalog entry a week, chosen from recorded facts and published with its reason, reviewer and any conflict of interest. Not an endorsement and cannot be bought."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Tool of the Week"
+    lead="One catalog entry a week, with the reason written down. It is a documented pick from recorded facts, not a ranking and not an endorsement."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+
+  <section class="section" aria-labelledby="current-title">
+    <div class="shell totw">
+      <h2 id="current-title">This week</h2>
+      {current ? (
+        <>
+          <p class="totw-week">
+            Week {current.pick.week} ({range(current.pick.week)})
+          </p>
+          {current.pick.illustrativeSeed && (
+            <p class="totw-seed">
+              Illustrative seed: this entry shows the format and is not a real editorial selection.
+            </p>
+          )}
+          <div class="tool-list" data-view="grid">
+            <ToolCard
+              tool={current.tool}
+              locale={locale}
+              categoryName={categoryName(current.tool.category)}
+            />
+          </div>
+          <dl class="totw-facts">
+            <div>
+              <dt>Why this entry</dt>
+              <dd lang="en">{current.pick.reason}</dd>
+            </div>
+            <div>
+              <dt>Reviewer</dt>
+              <dd>{current.pick.reviewer}</dd>
+            </div>
+            <div>
+              <dt>Conflict of interest</dt>
+              <dd>
+                {current.pick.conflictOfInterest === 'declared'
+                  ? 'Declared: ' + (current.pick.disclosure ?? '')
+                  : 'None declared'}
+              </dd>
+            </div>
+          </dl>
+        </>
+      ) : (
+        <p class="history-note">No selection has been published yet.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="criteria-title">
+    <div class="shell totw">
+      <h2 id="criteria-title">How an entry is chosen</h2>
+      <ul class="totw-criteria">
+        <li>
+          Recorded facts only. The reason cites fields in the catalog record, such as domain,
+          open-source flag, pricing or check date. No claims beyond the record.
+        </li>
+        <li>
+          No rankings and no superlatives. A pick is new, interesting or useful to document. It is
+          never called the best, and nothing is compared as better than another tool.
+        </li>
+        <li>
+          It cannot be bought. Payment, sponsorship, or a request from the maker is never a
+          criterion, and a maker cannot ask to be featured.
+        </li>
+        <li>
+          Rotation. A tool is not featured again within 26 weeks, and the pick is checked against
+          the archive before publishing.
+        </li>
+        <li>
+          Conflicts are disclosed. The reviewer states whether they have any affiliation with the
+          tool. If they do, the disclosure is published with the pick.
+        </li>
+        <li>
+          Not an endorsement. Being picked says the record was reviewed that week. It says nothing
+          about quality, safety or fit for your use.
+        </li>
+      </ul>
+      <p class="history-note">
+        Follow along with the <a href="/feeds/tool-of-the-week.xml">Atom feed</a>. The data is in{' '}
+        <code>catalog/editorial/tool-of-the-week.json</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="archive-title">
+    <div class="shell totw">
+      <h2 id="archive-title">Archive</h2>
+      {archive.length === 0 ? (
+        <p class="history-note">Earlier selections will appear here.</p>
+      ) : (
+        <ol class="history-list">
+          {archive.map(({ pick, tool }) => (
+            <li>
+              <span>{pick.week}</span>
+              <div>
+                <strong>
+                  <a href={prefix + '/tools/' + tool.id + '/'} lang="en">
+                    {tool.name}
+                  </a>
+                </strong>
+                <span lang="en">{pick.reason}</span>
+                <span>
+                  Reviewer: {pick.reviewer}.{' '}
+                  {pick.conflictOfInterest === 'declared'
+                    ? 'Conflict of interest declared: ' + (pick.disclosure ?? '')
+                    : 'No conflict of interest declared.'}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+</BaseLayout>

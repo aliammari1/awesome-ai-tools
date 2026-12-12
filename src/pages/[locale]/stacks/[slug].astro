@@ -1,0 +1,128 @@
+---
+import '../../../styles/landing.css';
+import '../../../styles/collections.css';
+import '../../../styles/stacks.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { isIndexableFacet } from '../../../lib/seo';
+import { buildCollectionPageJsonLd } from '../../../lib/structured-data';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ToolCard from '../../../components/ToolCard.astro';
+import Facts from '../_landing/Facts.astro';
+import Marks from '../_landing/Marks.astro';
+import { Button } from '../../../components/ui/forms/button';
+import { getCatalog } from '../../../lib/catalog';
+import { loadStacks, toolsForStack } from '../../../lib/stacks';
+import { buildShareFragment } from '../../../lib/share';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    loadStacks().map((stack) => ({ params: { locale, slug: stack.slug } })),
+  );
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const stack = loadStacks().find((entry) => entry.slug === Astro.params.slug);
+if (!stack) throw new Error('Unknown stack');
+const { tools, categories } = await getCatalog();
+const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
+const members = toolsForStack(stack, tools);
+const openSourceCount = members.filter((tool) => tool.openSource === true).length;
+const domainCount = new Set(members.map((tool) => tool.category)).size;
+const forkHref = prefix + '/saved/' + buildShareFragment(stack.title, stack.toolIds);
+const authorUrl = stack.author.github ? 'https://github.com/' + stack.author.github : null;
+---
+
+<BaseLayout
+  title={stack.title}
+  description={stack.summary}
+  locale={locale}
+  noindex={!isIndexableFacet(members.length)}
+  jsonLd={buildCollectionPageJsonLd({
+    locale,
+    path: Astro.url.pathname,
+    name: stack.title,
+    description: stack.summary,
+    items: members,
+    crumbs: [
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Stacks', href: prefix + '/stacks/' },
+    ],
+  })}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title={stack.title}
+    lead={stack.summary}
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Stacks', href: prefix + '/stacks/' },
+    ]}
+  >
+    <Facts
+      items={[
+        { value: n(members.length), label: 'tools' },
+        { value: n(openSourceCount), label: 'recorded as open source' },
+        { value: n(domainCount), label: domainCount === 1 ? 'domain' : 'domains' },
+      ]}
+    />
+  </PageHeader>
+
+  <section class="col-how" aria-labelledby="stack-how-title">
+    <div class="shell">
+      <div class="col-how-panel">
+        <div>
+          <h2 id="stack-how-title">How this stack was put together</h2>
+          <Marks tools={members} max={8} />
+        </div>
+        <div>
+          <p class="stack-meta">
+            {members.length} tools · curated by{' '}
+            {authorUrl ? (
+              <a href={authorUrl} rel="noopener noreferrer">
+                {stack.author.name}
+              </a>
+            ) : (
+              stack.author.name
+            )}
+            · added <time datetime={stack.createdAt}>{stack.createdAt}</time>
+          </p>
+          <p class="stack-note">
+            Listing is not an endorsement, and the order shown is not a ranking. This stack stores
+            catalog IDs only; descriptions come from the catalog entries.
+          </p>
+          <div class="stack-actions">
+            <Button variant="primary" size="sm" href={forkHref}>
+              Copy to my lists
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-tools-title">
+    <div class="shell">
+      <h2 id="stack-tools-title" class="lp-section-title">
+        Tools in this stack
+      </h2>
+      <div class="tool-list" data-view="list">
+        {members.map((tool) => (
+          <ToolCard
+            tool={tool}
+            locale={locale}
+            categoryName={categoryNames[tool.category] ?? tool.category}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
