@@ -51,6 +51,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Open standard for connecting AI agents to tools and data sources.
 - [API.market MCP Gateway](https://api.market/mcp) - Hosted MCP gateway connecting AI agents to 1,500+ APIs for tool discovery, execution, usage checks, and subscriptions.
 - [Datacircle](https://datacircle.dev/) - Benchmark directory and keyless MCP server for comparing Go-To-Market (GTM) APIs by accuracy, speed, and pricing.
+- [IMBA Wallet Agent MCP](https://github.com/IMBAwallet/agent-mcp) - MIT-licensed MCP servers (keyless docs and Ed25519 prepaid spend), OpenAPI 3.0.3, and Agent Skill for virtual Visa/Mastercard cards, travel eSIMs in 150+ countries, and 20,000+ gift cards with zero crypto-withdrawal endpoints.
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
