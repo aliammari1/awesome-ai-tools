@@ -1,0 +1,18 @@
+{
+  "name": "HumanPen",
+  "url": "https://humanpen.net/",
+  "description": "Rewrites whole DOCX and PPTX documents in place in the document's original language across 35 languages including Arabic.",
+  "category": "communication-and-writing",
+  "subcategory": {
+    "id": "writing-assistants",
+    "name": "Writing Assistants"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-08"
+  }
+}
