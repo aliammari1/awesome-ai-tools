@@ -559,6 +559,7 @@ Educational assistants, learning tools, academic research, and research platform
 - [Brainly](https://brainly.com/) - Homework help with AI explanations and expert answers.
 - [Synthesis](https://www.synthesis.com/) - AI math tutoring for kids with problem-solving focus.
 - [Cognii](https://www.cognii.com/) - AI tutoring with natural language assessment.
+- [EndSchool](https://endschool.today/) - AI humanizer and detector for students, with proof that your text passes before you submit and side-by-side before/after comparison.
 - [Carnegie Learning](https://www.carnegielearning.com/) - AI-powered math and literacy solutions for schools.
 - [CitePod](https://citepod.com/) - Turns study notes into an AI-generated study podcast with transcript, topic coverage, and recall questions.
 - [Elispeak](https://app.elispeak.com/) - AI English speaking coach for live voice conversations on everyday, work, travel, and IELTS/TOEFL topics.
