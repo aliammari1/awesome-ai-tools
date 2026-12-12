@@ -1,0 +1,18 @@
+{
+  "name": "unbottled.ai",
+  "url": "https://unbottled.ai/",
+  "description": "Uncensored AI chat with mainstream, open and uncensored models; you choose your own filtering level.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "general-purpose-llms",
+    "name": "General Purpose LLMs"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-07"
+  }
+}
