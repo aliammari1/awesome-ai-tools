@@ -1,0 +1,95 @@
+name: Help verify a record
+description: Report what you checked on one catalog record (official URL, pricing, licence, protocols, taxonomy).
+title: '[VERIFY] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking a record. Verification is the most valuable contribution to this catalog.
+        Use only official or primary sources. Do not use affiliate or tracking links.
+        Disclose any affiliation with the tool in your findings.
+        If the destination looks hijacked or malicious, follow [SECURITY.md](https://github.com/aliammari1/awesome-ai-tools/blob/main/SECURITY.md) and do not post it publicly.
+  - type: input
+    id: tool
+    attributes:
+      label: Record (slug or catalog path)
+      placeholder: e.g. ollama or catalog/tools/ollama.json
+    validations:
+      required: true
+  - type: input
+    id: checked_on
+    attributes:
+      label: Date you checked (YYYY-MM-DD)
+      description: Use the day you checked the sources.
+      placeholder: '2026-11-22'
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: What you checked
+      options:
+        - label: Official URL works and still points to this tool
+        - label: Tool is still offered (not shut down, renamed or acquired)
+        - label: Pricing model (free, freemium or paid)
+        - label: Open-source status and licence
+        - label: Supported protocols or integrations (for example MCP)
+        - label: Category and subcategory fit
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings
+      description: For each field, give current catalog value, what you found, and the evidence. Write "no change" where the record is correct. Write "could not determine" rather than guessing.
+      placeholder: |
+        - Official URL: ok (200, https://example.com/)
+        - Pricing: catalog unknown, found "freemium" at https://example.com/pricing
+        - Licence: Apache-2.0, https://github.com/example/example/blob/main/LICENSE
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence URLs
+      description: One per line. Official pricing page, licence file, changelog or repository. HTTPS, no tracking parameters.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Record is correct as it is
+        - Record needs changes (described above)
+        - Link is dead or the tool is gone
+        - Could not verify
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Affiliation disclosure
+      options:
+        - No affiliation with this tool or its vendor
+        - I work on, own, or am paid by this tool or its vendor
+        - Other relationship (explain in the findings)
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      description: Credit is generated from public commit metadata. Names are never added without your choice.
+      options:
+        - Credit me by my GitHub profile name
+        - Do not list me in CONTRIBUTORS
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Every finding is backed by an official or primary source linked above.
+          required: true
+        - label: I checked the live page myself on the date given.
+          required: true

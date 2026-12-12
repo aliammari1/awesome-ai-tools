@@ -1,0 +1,16 @@
+name: Report a bug
+description: Report a problem with the directory, data exports or developer tools.
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the affected page or command. Remove private information.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
