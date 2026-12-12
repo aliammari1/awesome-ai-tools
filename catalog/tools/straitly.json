@@ -1,0 +1,18 @@
+{
+  "name": "Straitly",
+  "url": "https://straitly.ai/",
+  "description": "OpenAI-compatible AI gateway that reaches models from multiple providers, including Claude, GPT, Gemini, Grok and DeepSeek, through one API key.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 266,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-26"
+  }
+}
