@@ -428,7 +428,7 @@ export function parseIntent(query: string, taxonomy: Taxonomy): Parse {
       }
     }
     if (hit.kind === 'privacy') {
-      if (!taxonomy.privacyRecorded || taxonomy.privacyRecorded === 0) {
+      if (!taxonomy.privacyRecorded) {
         ignored.push({
           phrase,
           reason: `The catalog supports privacy claims, but no tool records them yet, so “${phrase}” cannot be checked.`,

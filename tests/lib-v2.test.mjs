@@ -104,6 +104,17 @@ const SAMPLE_TAXONOMY = {
   openSourceRecorded: 40,
 };
 
+test('privacy search only filters when the catalog has recorded claims', () => {
+  for (const privacyRecorded of [undefined, 0, 1]) {
+    const result = parseIntent('privacy', { ...SAMPLE_TAXONOMY, privacyRecorded });
+    assert.equal(
+      result.constraints.some((c) => c.kind === 'privacy'),
+      privacyRecorded === 1,
+    );
+    assert.equal(result.ignored.length, privacyRecorded === 1 ? 0 : 1);
+  }
+});
+
 test('find-intent: parses constraints, flags unsupported phrases, and matches records', () => {
   assert.deepEqual(tokenize('Café Assistants!'), ['cafe', 'assistant']);
 
