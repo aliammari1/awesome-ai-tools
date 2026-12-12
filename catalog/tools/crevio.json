@@ -1,0 +1,18 @@
+{
+  "name": "Crevio",
+  "url": "https://crevio.co/",
+  "description": "AI agent that builds a small business's website and then runs its day-to-day work, from customer replies and bookings to invoices and social posts, asking before anything that moves money.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "autonomous-agents",
+    "name": "Autonomous Agents"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-03"
+  }
+}
