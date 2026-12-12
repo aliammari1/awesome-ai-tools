@@ -76,9 +76,9 @@ export const es: Record<MessageKey, string> = {
     'Tu espacio de trabajo personal. Las listas, notas, etiquetas y herramientas viven solo en este navegador y nunca se envían a ningún servidor.',
   'page.compare.title': 'Comparar herramientas',
   'page.compare.description':
-    'Compara hasta tres herramientas de IA lado a lado usando los metadatos registrados.',
+    'Compara hasta cuatro herramientas de IA lado a lado usando los metadatos registrados.',
   'page.compare.lead':
-    'Coloca hasta tres herramientas lado a lado con los metadatos del catálogo. La dirección de la página guarda tu selección para compartirla.',
+    'Coloca hasta cuatro herramientas lado a lado con los metadatos del catálogo. La dirección de la página guarda tu selección para compartirla.',
   'page.contribute.title': 'Sugerir una herramienta',
   'page.contribute.description':
     'Sugiere una herramienta de IA o contribuye una entrada al catálogo.',

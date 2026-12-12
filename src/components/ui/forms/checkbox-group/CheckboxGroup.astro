@@ -31,7 +31,7 @@ const { orientation = "vertical", class: className, ...rest } = Astro.props;
     if (!all || boxes.length === 0) return;
 
     const sync = () => {
-      const state = groupState(boxes.map((box) => box.checked));
+      const state = groupState(boxes.filter((box) => !box.disabled).map((box) => box.checked));
       all.checked = state === "all";
       all.indeterminate = state === "some";
     };

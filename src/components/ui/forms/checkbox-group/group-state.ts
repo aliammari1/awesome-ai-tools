@@ -1,5 +1,5 @@
 // src/components/ui/forms/checkbox-group/group-state.ts — the tri-state rule behind CheckboxGroup's
-// select-all box, in a plain module so it is unit-checkable (see group-state.test.ts) without a DOM.
+// select-all box, in a plain module so it is unit-checkable without a DOM.
 
 export type GroupState = "none" | "some" | "all";
 

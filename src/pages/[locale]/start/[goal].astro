@@ -58,10 +58,6 @@ const closedCount = matched.length - openCount - unknownCount;
     name: goal.title,
     description: goal.description,
     items: matched,
-    crumbs: [
-      { label: 'Directory', href: prefix + '/#directory' },
-      { label: 'Start Here', href: prefix + '/start/' },
-    ],
   })}
 >
   <LegacyLocaleNotice locale={locale} />

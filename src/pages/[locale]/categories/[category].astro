@@ -63,7 +63,6 @@ const siblings = categories.filter((entry) => entry.id !== category.id);
     name: category.name,
     description: category.description,
     items: categoryTools,
-    crumbs: [{ label: 'Directory', href: '/' + locale + '/' }],
   })}
 >
   <LegacyLocaleNotice locale={locale} />

@@ -632,6 +632,7 @@ export function initDirectory() {
   };
 
   const apply = (resetBatch = true, updateHistory = true) => {
+    search?.dispatchEvent(new Event('search-sync'));
     if (resetBatch) {
       batches = 1;
       kbFocusIndex = -1;

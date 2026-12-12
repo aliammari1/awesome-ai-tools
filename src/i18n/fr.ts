@@ -76,9 +76,9 @@ export const fr: Record<MessageKey, string> = {
     'Votre espace personnel. Vos listes, notes, étiquettes et outils utilisés restent dans ce navigateur et ne sont jamais envoyés ailleurs.',
   'page.compare.title': 'Comparer des outils',
   'page.compare.description':
-    'Comparez jusqu’à trois outils d’IA côte à côte à partir des métadonnées du catalogue.',
+    'Comparez jusqu’à quatre outils d’IA côte à côte à partir des métadonnées du catalogue.',
   'page.compare.lead':
-    'Mettez jusqu’à trois outils côte à côte avec les métadonnées enregistrées dans le catalogue. L’adresse de la page conserve votre sélection.',
+    'Mettez jusqu’à quatre outils côte à côte avec les métadonnées enregistrées dans le catalogue. L’adresse de la page conserve votre sélection.',
   'page.contribute.title': 'Proposer un outil',
   'page.contribute.description':
     'Proposez un outil d’IA pour le répertoire ou contribuez une fiche.',

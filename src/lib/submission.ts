@@ -11,7 +11,10 @@ export function productKey(value: string, shared: string[]) {
         host === 'huggingface.co' && ['spaces', 'datasets'].includes(parts[0] ?? '') ? 3 : 2,
       );
     }
-    if (host === 'play.google.com') return host + '/' + (url.searchParams.get('id') || '');
+    if (host === 'play.google.com' || host === 'marketplace.visualstudio.com') {
+      const id = url.searchParams.get(host === 'play.google.com' ? 'id' : 'itemName');
+      return id ? host + '/' + id : '';
+    }
     return [host, ...parts]
       .join('/')
       .replace(/\.git$/i, '')

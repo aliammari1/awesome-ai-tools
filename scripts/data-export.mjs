@@ -332,7 +332,7 @@ function csvCell(value) {
   if (value === null || value === undefined) return '';
   const text = Array.isArray(value) ? value.join('|') : String(value);
   // Neutralise spreadsheet formula injection while keeping RFC 4180 quoting.
-  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  const safe = /^\s*[=+\-@\t\r]/.test(text) ? `'${text}` : text;
   return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
@@ -373,12 +373,7 @@ export function toParquet(catalog) {
   return new Uint8Array(buffer);
 }
 
-/**
- * Added tools per date from the canonical source, plus a diff against the newest
- * earlier release snapshot when one exists. Removals and edits before the first
- * snapshot are only available in git history.
- */
-export function buildChanges(catalog, previous) {
+export function buildChanges(catalog) {
   const byDate = new Map();
   for (const tool of catalog.tools) {
     const date = toolDate(tool);
@@ -393,26 +388,15 @@ export function buildChanges(catalog, previous) {
     generatedAt: catalog.generatedAt,
     license: catalog.license,
     addedByDate: added,
-    sincePrevious: null,
-    note: 'sincePrevious compares against the newest earlier release snapshot; history before the first snapshot lives in git.',
+    note: 'For removals and edits, see the catalog history on GitHub.',
   };
-  if (previous) {
-    const old = new Map(previous.tools.map((t) => [t.id, JSON.stringify(t)]));
-    const now = new Map(catalog.tools.map((t) => [t.id, JSON.stringify(t)]));
-    changes.sincePrevious = {
-      dataVersion: previous.dataVersion,
-      added: [...now.keys()].filter((id) => !old.has(id)).sort(),
-      removed: [...old.keys()].filter((id) => !now.has(id)).sort(),
-      changed: [...now.keys()].filter((id) => old.has(id) && old.get(id) !== now.get(id)).sort(),
-    };
-  }
   return changes;
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 /** Everything one release folder contains, as name -> string | Uint8Array. */
-export function buildArtifacts(catalogSource, previous) {
+export function buildArtifacts(catalogSource) {
   const catalog = buildCatalog(catalogSource);
   const schemas = buildSchemas();
   const files = {
@@ -426,7 +410,7 @@ export function buildArtifacts(catalogSource, previous) {
     'taxonomy.schema.json': toJson(schemas.taxonomy),
     'taxonomy.json': toJson(buildTaxonomy()),
     'relationships.json': toJson(buildRelationships(catalog)),
-    'changes.json': toJson(buildChanges(catalog, previous)),
+    'changes.json': toJson(buildChanges(catalog)),
   };
   const manifest = {
     schemaVersion: catalog.schemaVersion,

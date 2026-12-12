@@ -9,8 +9,8 @@ const { items, class: className } = Astro.props;
 <dl class:list={['lp-facts', className]}>
   {items.map((item) => (
     <div>
-      <dd>{item.value}</dd>
       <dt>{item.label}</dt>
+      <dd>{item.value}</dd>
     </div>
   ))}
 </dl>

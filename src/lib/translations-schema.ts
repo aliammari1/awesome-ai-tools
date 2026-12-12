@@ -29,7 +29,11 @@ export const translationSchema = z
     reviewedAt: z
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .refine((value) => !Number.isNaN(Date.parse(value)), 'Use a real date in YYYY-MM-DD format'),
+      .refine(
+        (value) =>
+          !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value,
+        'Use a real date in YYYY-MM-DD format',
+      ),
     /** hashDescription() of the English description this text translates. */
     sourceHash: z.string().regex(/^[a-f0-9]{64}$/, 'Expected a SHA-256 hex digest'),
     /**

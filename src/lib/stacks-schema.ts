@@ -3,7 +3,7 @@ import { slugSchema } from './catalog-schema.ts';
 
 /** Words that turn a factual description into a ranking or endorsement. */
 export const PROMOTIONAL_PATTERN =
-  /\b(best|top|#1|no\.?\s?1|number one|ultimate|greatest|leading|must[- ]have|unbeatable|superior|recommended|sponsored|affiliate)\b/i;
+  /#1\b|\b(best|top|no\.?\s?1|number one|ultimate|greatest|leading|must[- ]have|unbeatable|superior|recommended|sponsored|affiliate)\b/i;
 
 const plain = (min: number, max: number) =>
   z

@@ -12,10 +12,9 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const GET: APIRoute = async ({ params }) => {
-  const { tools, categories } = await getCatalog();
+  const { tools } = await getCatalog();
   const tool = tools.find((entry) => entry.id === params.tool);
   if (!tool) return new Response('Not found', { status: 404 });
-  const category = categories.find((entry) => entry.id === tool.category)?.name ?? tool.category;
 
   // The panel shows the same four facts as the tool page; unknown ones read "Not recorded".
   const rows = [
@@ -24,7 +23,7 @@ export const GET: APIRoute = async ({ params }) => {
       left: 'Open source',
       right: tool.openSource === true ? 'Yes' : tool.openSource === false ? 'No' : null,
     },
-    { left: 'Type', right: tool.subcategory?.name ?? category },
+    { left: 'Type', right: tool.subcategory?.name ?? null },
     { left: 'Last checked', right: tool.lastChecked ?? null },
   ];
 

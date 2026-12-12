@@ -50,7 +50,7 @@ test('one feed per category, and no changes are invented without history', () =>
   assert.equal(feeds.find((f) => f.slug === 'checked').entries.length, 0);
   assert.deepEqual(
     feeds.find((f) => f.slug === 'open-source').entries.map((e) => e.id),
-    [tagId('tool', 'y')],
+    ['https://docs.aliammari.dev/en/tools/y/'],
   );
   assert.equal(feeds.find((f) => f.slug === 'category-b').entries.length, 1);
 });

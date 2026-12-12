@@ -279,3 +279,41 @@ test('builder: groups slots, filters constraints, and renders stack exports', ()
   assert.equal(json.goal, 'build-agents');
   assert.deepEqual(json.slots, [{ slot: 'Coding Agents', id: 't1' }]);
 });
+
+test('saved CSV protects notes with whitespace before a formula', () => {
+  const csv = exportListCsv([
+    {
+      id: 'example',
+      name: 'Example',
+      url: 'https://example.org',
+      category: 'coding',
+      description: 'Tool',
+      note: ' \t=1+1',
+    },
+  ]);
+  assert.ok(csv.includes("' \t=1+1"));
+});
+
+test('hyphenated taxonomy aliases resolve using the same tokens as queries', async () => {
+  const { createAliasExpander } = await import('../src/lib/taxonomy-search.ts');
+  const expand = createAliasExpander({
+    aliases: [['no-code', 'useCases:app-building']],
+    labels: {},
+  });
+  assert.deepEqual(expand('no-code'), ['useCases:app-building']);
+  assert.deepEqual(expand('no code'), ['useCases:app-building']);
+});
+
+test('editorial picks require a disclosure when a conflict is declared', async () => {
+  const { validateEntries } = await import('../scripts/validate-editorial.mjs');
+  const pick = {
+    week: '2026-W47',
+    toolId: 'aider',
+    reviewer: 'reviewer',
+    reason: 'A terminal interface for working with a repository.',
+    conflictOfInterest: 'declared',
+  };
+  const ids = new Set(['aider']);
+  assert.match(validateEntries([pick], ids).join(' '), /disclosure/);
+  assert.deepEqual(validateEntries([{ ...pick, disclosure: 'I work on this tool.' }], ids), []);
+});

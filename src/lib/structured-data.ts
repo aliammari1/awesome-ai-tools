@@ -124,7 +124,6 @@ export function buildCollectionPageJsonLd(opts: {
   description: string;
   items?: ListEntry[];
   /** Parent pages from the top: label + site path. The current page is appended. */
-  crumbs?: Array<{ label: string; href: string }>;
 }): Record<string, unknown> {
   const baseUrl = (opts.origin ?? SITE_URL).replace(/\/$/, '');
   const url = `${baseUrl}${opts.path}`;
@@ -138,8 +137,7 @@ export function buildCollectionPageJsonLd(opts: {
     inLanguage: htmlLang[opts.locale],
     isPartOf: { '@type': 'WebSite', name: 'Awesome AI Tools', url: `${baseUrl}/${opts.locale}/` },
   };
-  if (opts.crumbs)
-    page.breadcrumb = buildBreadcrumbJsonLd(baseUrl, opts.crumbs, opts.name, opts.path);
+
   if (opts.items && opts.items.length) {
     page.mainEntity = {
       '@type': 'ItemList',

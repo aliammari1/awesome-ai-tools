@@ -9,6 +9,13 @@
 // an ES singleton, so the listener is attached exactly once however many <dialog>s are on the page.
 // The entry/exit animations and the modal scroll-lock are CSS — see `_overlay.css`.
 
+let backdrop: HTMLDialogElement | null = null;
+document.addEventListener("pointerdown", (event) => {
+  backdrop = null;
+  if (!(event.target instanceof HTMLDialogElement)) return;
+  const r = event.target.getBoundingClientRect();
+  if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) backdrop = event.target;
+});
 function handleClick(event: MouseEvent): void {
   const target = event.target;
   if (!(target instanceof Element)) return;
@@ -35,7 +42,7 @@ function handleClick(event: MouseEvent): void {
       event.clientX <= r.right &&
       event.clientY >= r.top &&
       event.clientY <= r.bottom;
-    if (!inside) target.close();
+    if (!inside && target === backdrop) target.close();
   }
 }
 

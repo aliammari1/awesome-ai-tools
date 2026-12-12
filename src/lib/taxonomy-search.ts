@@ -19,6 +19,10 @@ export interface TaxonomySearchPayload {
 const normalize = (value: string) =>
   value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').trim();
 
+const tokenize = (text: string) =>
+  normalize(text)
+    .split(/[^\p{L}\p{N}+#.]+/u)
+    .filter(Boolean);
 const MAX_PHRASE_WORDS = 4;
 
 /** Returns the term keys a query's words or phrases resolve to. Empty when nothing matches. */
@@ -28,15 +32,13 @@ export function createAliasExpander(
   if (!payload || payload.aliases.length === 0) return () => [];
   const byAlias = new Map<string, string[]>();
   for (const [alias, key] of payload.aliases) {
-    const normalized = normalize(alias);
+    const normalized = tokenize(alias).join(' ');
     const list = byAlias.get(normalized) ?? [];
     if (!list.includes(key)) list.push(key);
     byAlias.set(normalized, list);
   }
   return (query: string) => {
-    const words = normalize(query)
-      .split(/[^\p{L}\p{N}+#.]+/u)
-      .filter(Boolean);
+    const words = tokenize(query);
     const found = new Set<string>();
     for (let start = 0; start < words.length; start++) {
       for (let size = 1; size <= MAX_PHRASE_WORDS && start + size <= words.length; size++) {

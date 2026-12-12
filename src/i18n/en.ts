@@ -79,9 +79,9 @@ export const en = {
     'Your personal workspace. Lists, notes, tags and stack markers live only in this browser and are never sent anywhere.',
   'page.compare.title': 'Compare tools',
   'page.compare.description':
-    'Compare up to three AI tools side by side using recorded catalog metadata.',
+    'Compare up to four AI tools side by side using recorded catalog metadata.',
   'page.compare.lead':
-    'Put up to three tools side by side using the metadata recorded in the catalog. The page address holds your selection, so you can share it.',
+    'Put up to four tools side by side using the metadata recorded in the catalog. The page address holds your selection, so you can share it.',
   'page.contribute.title': 'Suggest a tool',
   'page.contribute.description':
     'Suggest an AI tool for the directory or contribute a catalog entry.',

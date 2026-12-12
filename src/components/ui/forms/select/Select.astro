@@ -18,7 +18,7 @@ const { size = "md", state = "default", class: className, ...rest } = Astro.prop
 ---
 
 <div data-slot="select-root">
-  <select class={className} data-slot="select" data-size={size} data-state={state} {...rest}>
+  <select class={className} data-slot="select" data-size={size} data-state={state} aria-invalid={state === "error" ? "true" : undefined} {...rest}>
     <slot />
   </select>
   <slot name="chevron"><Chevron /></slot>

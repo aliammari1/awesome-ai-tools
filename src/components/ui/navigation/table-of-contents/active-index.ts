@@ -1,5 +1,5 @@
 // src/components/ui/navigation/table-of-contents/active-index.ts — the one decision ScrollSpy has to make, in a
-// plain module so it is checkable without a browser (see active-index.test.ts).
+// plain module so it is checkable without a browser.
 //
 // "Which heading am I reading?" has no answer from an IntersectionObserver alone. The observer knows
 // which headings are inside the spy band — a thin strip across the top of the viewport — and that

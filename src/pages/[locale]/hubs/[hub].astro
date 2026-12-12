@@ -78,10 +78,6 @@ const related = hub.related.map((slug) => hubBySlug(slug)).filter((entry) => ent
     name: hub.title,
     description: hub.lead,
     items: matched.filter((tool) => listedIds.has(tool.id)),
-    crumbs: [
-      { label: 'Directory', href: prefix + '/#directory' },
-      { label: 'Hubs', href: prefix + '/hubs/' },
-    ],
   })}
 >
   <LegacyLocaleNotice locale={locale} />

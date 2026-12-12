@@ -18,7 +18,7 @@ export const curatedCollections: CuratedCollection[] = [
       tool.openSource === true &&
       (tool.category === 'code-generation-and-development' ||
         tool.category === 'ai-agents' ||
-        tool.category === 'data-and-analytics'),
+        tool.category === 'data-science-and-analytics'),
   },
   {
     slug: 'open-source-all',
@@ -31,27 +31,26 @@ export const curatedCollections: CuratedCollection[] = [
     slug: 'ai-agents-and-workflows',
     title: 'Autonomous Agents & Workflow Automation',
     lead: 'Multi-step agent frameworks, browser orchestration and task automation platforms.',
-    filterQuery: 'category=ai-agents,workflow-and-automation',
-    match: (tool) => tool.category === 'ai-agents' || tool.category === 'workflow-and-automation',
+    filterQuery: 'category=ai-agents',
+    match: (tool) => tool.category === 'ai-agents',
   },
   {
     slug: 'research-and-search',
     title: 'AI Search, Citations & Research',
     lead: 'Literature review assistants, answer engines and synthesis tools for technical and academic research.',
-    filterQuery: 'category=ai-search-and-research,education-and-learning',
+    filterQuery: 'category=ai-search-and-research,research-and-education',
     match: (tool) =>
-      tool.category === 'ai-search-and-research' || tool.category === 'education-and-learning',
+      tool.category === 'ai-search-and-research' || tool.category === 'research-and-education',
   },
   {
     slug: 'creative-media-studio',
     title: 'Image, Video & Audio Generation',
     lead: 'Design, visual synthesis, video editing, voice cloning and music generation tools.',
-    filterQuery:
-      'category=creativity-and-design,video-generation-and-editing,music-and-audio-generation',
+    filterQuery: 'category=creativity-and-design,video-and-media,audio-and-music',
     match: (tool) =>
       tool.category === 'creativity-and-design' ||
-      tool.category === 'video-generation-and-editing' ||
-      tool.category === 'music-and-audio-generation',
+      tool.category === 'video-and-media' ||
+      tool.category === 'audio-and-music',
   },
   {
     slug: 'recent-community-additions',

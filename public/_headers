@@ -19,7 +19,7 @@
 
 # Pagefind index files are rebuilt with every deploy; let browsers revalidate rather than pin them.
 /pagefind/*
-  Cache-Control: public, max-age=3600, must-revalidate
+  Cache-Control: public, no-cache
 
 # Static open-data endpoints (see docs/data.md). Public, read-only, CORS-open.
 /data/*

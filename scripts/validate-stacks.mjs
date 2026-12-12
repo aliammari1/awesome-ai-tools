@@ -39,7 +39,7 @@ export async function readStacks({ dir = stacksDir, knownIds } = {}) {
   return stacks;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.main) {
   try {
     const stacks = await readStacks();
     console.log(`Stacks valid: ${stacks.length} stacks.`);

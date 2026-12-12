@@ -90,6 +90,13 @@
   background: var(--bg);
 }
 .lab-block select,
+.lab-sort-btn {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: inherit;
+}
+.lab-block input[type='number'],
 .lab-block input[type='text'] {
   width: 100%;
   min-width: 0;

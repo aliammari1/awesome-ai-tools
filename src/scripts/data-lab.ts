@@ -73,7 +73,7 @@ function lit(value: string): string {
 }
 function missingSql(column: Column): string {
   return column.kind === 'tags'
-    ? `json_array_length(${ident(column.name)}) = 0`
+    ? `len(${ident(column.name)}) = 0`
     : `NULLIF(CAST(${ident(column.name)} AS VARCHAR), '') IS NULL`;
 }
 function filterSql(filter: Filter, column: Column): string {
@@ -90,8 +90,8 @@ function filterSql(filter: Filter, column: Column): string {
   if (filter.value === MISSING)
     return filter.mode === 'is' ? missingSql(column) : `NOT (${missingSql(column)})`;
   if (column.kind === 'tags') {
-    const has = `list_contains(from_json(${id}, '["VARCHAR"]'), ${lit(filter.value)})`;
-    return filter.mode === 'is' ? has : `(json_array_length(${id}) > 0 AND NOT ${has})`;
+    const has = `list_contains(${id}, ${lit(filter.value)})`;
+    return filter.mode === 'is' ? has : `(len(${id}) > 0 AND NOT ${has})`;
   }
   const bool = isBoolColumn(column);
   const rhs = bool ? filter.value : lit(filter.value);
@@ -129,7 +129,7 @@ function buildSql(state: State, columns: Map<string, Column>, locale = 'en'): st
           ? `ORDER BY tag ${dir}, tools DESC`
           : 'ORDER BY tools DESC, tag';
     body =
-      `SELECT tag, count(*) AS tools\nFROM (\n  SELECT unnest(CASE WHEN json_array_length(${gIdent}) = 0 THEN ['${NOT_RECORDED}']\n                     ELSE from_json(${gIdent}, '["VARCHAR"]') END) AS tag\n  FROM c\n)\n` +
+      `SELECT tag, count(*) AS tools\nFROM (\n  SELECT unnest(CASE WHEN len(${gIdent}) = 0 THEN ['${NOT_RECORDED}']\n                     ELSE ${gIdent} END) AS tag\n  FROM c\n)\n` +
       `GROUP BY tag\n${orderClause};`;
   } else if (group) {
     const orderClause =

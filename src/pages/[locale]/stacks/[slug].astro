@@ -14,7 +14,8 @@ import { Button } from '../../../components/ui/forms/button';
 import { getCatalog } from '../../../lib/catalog';
 import { loadStacks, toolsForStack } from '../../../lib/stacks';
 import { buildShareFragment } from '../../../lib/share';
-import { formatNumber } from '../../../lib/i18n';
+import { isOpenSource } from '../../../lib/tool-state';
+import { formatNumber, useTranslations } from '../../../lib/i18n';
 import { locales, isLocale } from '../../../lib/locales';
 
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ export function getStaticPaths() {
 const requested = Astro.params.locale;
 if (!isLocale(requested)) throw new Error('Unsupported locale');
 const locale = requested;
+const t = useTranslations(locale);
 const prefix = '/' + locale;
 const n = (value: number) => formatNumber(locale, value);
 const stack = loadStacks().find((entry) => entry.slug === Astro.params.slug);
@@ -33,7 +35,7 @@ if (!stack) throw new Error('Unknown stack');
 const { tools, categories } = await getCatalog();
 const categoryNames = Object.fromEntries(categories.map((c) => [c.id, c.name]));
 const members = toolsForStack(stack, tools);
-const openSourceCount = members.filter((tool) => tool.openSource === true).length;
+const openSourceCount = members.filter(isOpenSource).length;
 const domainCount = new Set(members.map((tool) => tool.category)).size;
 const forkHref = prefix + '/saved/' + buildShareFragment(stack.title, stack.toolIds);
 const authorUrl = stack.author.github ? 'https://github.com/' + stack.author.github : null;
@@ -50,10 +52,6 @@ const authorUrl = stack.author.github ? 'https://github.com/' + stack.author.git
     name: stack.title,
     description: stack.summary,
     items: members,
-    crumbs: [
-      { label: 'Directory', href: prefix + '/#directory' },
-      { label: 'Stacks', href: prefix + '/stacks/' },
-    ],
   })}
 >
   <LegacyLocaleNotice locale={locale} />
@@ -63,15 +61,15 @@ const authorUrl = stack.author.github ? 'https://github.com/' + stack.author.git
     leadLang="en"
     leadDir="ltr"
     crumbs={[
-      { label: 'Directory', href: prefix + '/#directory' },
-      { label: 'Stacks', href: prefix + '/stacks/' },
+      { label: t('nav.directory'), href: prefix + '/#directory' },
+      { label: t('nav.stacks'), href: prefix + '/stacks/' },
     ]}
   >
     <Facts
       items={[
-        { value: n(members.length), label: 'tools' },
-        { value: n(openSourceCount), label: 'recorded as open source' },
-        { value: n(domainCount), label: domainCount === 1 ? 'domain' : 'domains' },
+        { value: n(members.length), label: t('hero.statTools') },
+        { value: n(openSourceCount), label: t('hero.statOpenSource') },
+        { value: n(domainCount), label: t('hero.statDomains') },
       ]}
     />
   </PageHeader>

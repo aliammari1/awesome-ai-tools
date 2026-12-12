@@ -69,18 +69,23 @@ const { band = 30, class: className, ...rest } = Astro.props;
     // The band is the top `data-band`% of the viewport: everything below it is cropped away by the
     // negative bottom margin, so `isIntersecting` means "inside the reading strip".
     const band = Number(root.dataset.band) || 30;
-    const observer = new IntersectionObserver(
-      (entries) => {
+    let observer: IntersectionObserver;
+    const refresh = () => {
+      observer?.disconnect();
+      inBand.clear();
+      const crop = Math.round(window.innerHeight * (100 - band) / 100);
+      observer = new IntersectionObserver((entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) inBand.add(entry.target);
           else inBand.delete(entry.target);
         }
         mark();
-      },
-      { rootMargin: `0px 0px -${100 - band}% 0px` },
-    );
-    for (const pair of pairs) observer.observe(pair.target);
-    mark();
+      }, { rootMargin: `0px 0px -${crop}px 0px` });
+      for (const pair of pairs) observer.observe(pair.target);
+      mark();
+    };
+    refresh();
+    window.addEventListener("resize", refresh);
   }
 
   onReadyOnce('[data-slot="scroll-spy"]', wire);

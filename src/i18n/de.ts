@@ -77,9 +77,9 @@ export const de: Record<MessageKey, string> = {
     'Dein persönlicher Arbeitsbereich. Listen, Notizen, Tags und genutzte Tools bleiben ausschließlich in diesem Browser.',
   'page.compare.title': 'Tools vergleichen',
   'page.compare.description':
-    'Vergleiche bis zu drei KI-Tools direkt nebeneinander anhand der erfassten Katalogdaten.',
+    'Vergleiche bis zu vier KI-Tools direkt nebeneinander anhand der erfassten Katalogdaten.',
   'page.compare.lead':
-    'Stelle bis zu drei Tools nebeneinander. Die Seitenadresse speichert deine Auswahl zum Teilen.',
+    'Stelle bis zu vier Tools nebeneinander. Die Seitenadresse speichert deine Auswahl zum Teilen.',
   'page.contribute.title': 'Tool vorschlagen',
   'page.contribute.description':
     'Schlage ein KI-Tool für das Verzeichnis vor oder reiche einen Eintrag ein.',

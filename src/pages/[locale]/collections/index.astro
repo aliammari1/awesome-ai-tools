@@ -40,15 +40,15 @@ const openSourceCount = tools.filter((tool) => tool.openSource === true).length;
   >
     <Facts
       items={[
-        { value: n(curatedCollections.length), label: 'collections' },
-        { value: n(tools.length), label: 'tools they draw from' },
-        { value: n(openSourceCount), label: 'recorded as open source' },
-        { value: n(categories.length), label: 'domains' },
+        { value: n(curatedCollections.length), label: t('nav.collections') },
+        { value: n(tools.length), label: t('hero.statTools') },
+        { value: n(openSourceCount), label: t('hero.statOpenSource') },
+        { value: n(categories.length), label: t('hero.statDomains') },
       ]}
     />
   </PageHeader>
 
-  <section class="col-sets" aria-labelledby="collections-list-title">
+  <section lang="en" dir="ltr" class="col-sets" aria-labelledby="collections-list-title">
     <div class="shell">
       <h2 id="collections-list-title" class="lp-section-title">
         Sets of tools, each with a stated rule
@@ -80,7 +80,7 @@ const openSourceCount = tools.filter((tool) => tool.openSource === true).length;
     </div>
   </section>
 
-  <section class="col-finder" aria-labelledby="finder-title">
+  <section lang="en" dir="ltr" class="col-finder" aria-labelledby="finder-title">
     <div class="shell">
       <h2 id="finder-title" class="lp-section-title">
         Guided finder

@@ -1,3 +1,4 @@
+import { isVerified, isAwesomePick } from '../../lib/provenance';
 import type { APIRoute } from 'astro';
 import { getCatalog, toolDate } from '../../lib/catalog';
 
@@ -76,8 +77,8 @@ export const GET: APIRoute = async () => {
       (tool.platforms ?? []).join(';'),
       (tool.capabilities ?? []).join(';'),
       (tool.useCases ?? []).join(';'),
-      tool.verification ? 'true' : '',
-      tool.awesomePick ? 'true' : '',
+      isVerified(tool) ? 'true' : '',
+      isAwesomePick(tool) ? 'true' : '',
     ]
       .map(escapeCsv)
       .join(','),

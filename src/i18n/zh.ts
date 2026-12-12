@@ -75,9 +75,9 @@ export const zh: Record<MessageKey, string> = {
   'page.saved.lead':
     '你的个人工作台。清单、备注、标签和常用标记仅保存在此浏览器中，绝不会发送到任何服务器。',
   'page.compare.title': '对比工具',
-  'page.compare.description': '使用目录记录的元数据并排对比最多三款 AI 工具。',
+  'page.compare.description': '使用目录记录的元数据并排对比最多四款 AI 工具。',
   'page.compare.lead':
-    '使用目录中记录的元数据将最多三款工具并排展示。页面地址包含你的选择，方便直接分享。',
+    '使用目录中记录的元数据将最多四款工具并排展示。页面地址包含你的选择，方便直接分享。',
   'page.contribute.title': '推荐工具',
   'page.contribute.description': '为目录推荐 AI 工具或提交新的目录记录。',
   'page.contribute.lead':

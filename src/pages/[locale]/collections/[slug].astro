@@ -52,10 +52,6 @@ const domainCounts = usedCategories.map((category) => ({
     name: collection.title,
     description: collection.lead,
     items: matched,
-    crumbs: [
-      { label: t('nav.directory'), href: prefix + '/#directory' },
-      { label: t('nav.collections'), href: prefix + '/collections/' },
-    ],
   })}
 >
   <LegacyLocaleNotice locale={locale} />

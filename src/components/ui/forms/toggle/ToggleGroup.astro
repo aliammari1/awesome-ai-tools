@@ -36,7 +36,7 @@ const { type = "single", orientation = "horizontal", class: className, ...rest }
   import { onReadyOnce } from "../../_once";
 
   function wire(root: HTMLElement) {
-    const items = [...root.querySelectorAll<HTMLElement>('[data-slot="toggle-group-item"]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-slot="toggle-group-item"]:not(:disabled)')];
     if (items.length === 0) return;
     const single = root.dataset.type !== "multiple";
 
@@ -79,6 +79,7 @@ const { type = "single", orientation = "horizontal", class: className, ...rest }
           Home: "home",
           End: "end",
         };
+        if (root.dataset.orientation === "vertical" ? /Arrow(Left|Right)/.test(event.key) : /Arrow(Up|Down)/.test(event.key)) return;
         const move = moves[event.key];
         if (move === undefined) return;
         event.preventDefault();

@@ -287,7 +287,7 @@ export function buildFeedSet(input: BuildInput) {
   const link = (id: string) => `https://${TAG_AUTHORITY}/en/tools/${id}/`;
 
   const addition = (tool: FeedTool): AtomEntry => ({
-    id: tagId('tool', tool.id),
+    id: link(tool.id),
     title: `${tool.name} added`,
     published: dayToIso(toolDate(tool)),
     updated: dayToIso(toolDate(tool)),
@@ -389,9 +389,11 @@ export function buildFeedSet(input: BuildInput) {
       'open-source',
       'Awesome AI Tools: new open-source tools',
       'Newly added tools whose record says they are open source.',
-      additions,
+      tools
+        .filter((tool) => tool.openSource === true)
+        .map(addition)
+        .sort(byUpdatedDesc),
       '/feeds/open-source.xml',
-      (e) => byId.get(e.id.split('/').pop()!)?.openSource === true,
     ),
   ];
 
@@ -411,4 +413,4 @@ export function buildFeedSet(input: BuildInput) {
   return { feeds, history };
 }
 
-export const RESERVED_FEED_SLUGS = ['new', 'updated', 'checked', 'open-source'];
+export const RESERVED_FEED_SLUGS = ['new', 'updated', 'checked', 'open-source', 'tool-of-the-week'];

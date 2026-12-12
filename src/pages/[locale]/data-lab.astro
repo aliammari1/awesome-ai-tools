@@ -46,7 +46,7 @@ const english = locale !== 'en' ? 'en' : undefined;
       </p>
 
       <div class="lab-grid" data-lab-app hidden>
-        <form class="lab-controls" data-lab-form>
+        <div class="lab-controls" data-lab-form>
           <section class="lab-block" aria-labelledby="lab-examples-title">
             <h3 id="lab-examples-title">Start from an example</h3>
             <div class="lab-examples" data-lab-examples></div>
@@ -75,7 +75,7 @@ const english = locale !== 'en' ? 'en' : undefined;
             </label>
             <select id="lab-group" data-lab-group></select>
           </div>
-        </form>
+        </div>
 
         <div class="lab-result">
           <div class="lab-bar">
@@ -101,9 +101,9 @@ const english = locale !== 'en' ? 'en' : undefined;
           <section class="lab-block" aria-labelledby="lab-sql-title">
             <h3 id="lab-sql-title">Reproduce this in DuckDB</h3>
             <p class="lab-hint">
-              Same query as above, written like the files in <code>reports/sql/</code>. Run it from
-              the repository root with <code>duckdb -markdown</code>, or point the path at a
-              downloaded copy of <code>catalog.parquet</code>.
+              Run the query after <code>bun run generate:data</code> from the repository root with{' '}
+              <code>duckdb -markdown</code>, or point the path at a downloaded copy of{' '}
+              <code>catalog.parquet</code>.
             </p>
             <pre class="lab-sql"><code data-lab-sql></code></pre>
           </section>

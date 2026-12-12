@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { readCatalog } from './catalog.mjs';
 import { SCHEMA_MAJOR, buildArtifacts } from './data-export.mjs';
 
@@ -7,70 +7,17 @@ const check = process.argv.includes('--check');
 
 const asBytes = (content) => (typeof content === 'string' ? Buffer.from(content) : content);
 
-async function readOptionalJson(url) {
-  try {
-    return JSON.parse(await readFile(url, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  }
-}
-
-async function releaseVersions() {
-  try {
-    const entries = await readdir(new URL('releases/', dataRoot), { withFileTypes: true });
-    return entries
-      .filter((e) => e.isDirectory() && /^\d{4}\.\d{2}\.\d{2}$/.test(e.name))
-      .map((e) => e.name)
-      .sort();
-  } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
-}
-
 const source = await readCatalog();
-const listed = await releaseVersions();
-const draft = buildArtifacts(source, null);
-const version = draft.catalog.dataVersion;
-if (listed.at(-1) > version) {
-  throw new Error(
-    'Refusing to overwrite a historical release. Check the dates of changed records.',
-  );
-}
-// Diff against the newest snapshot strictly older than this release.
-const previousVersion = listed.filter((v) => v < version).at(-1);
-const previous = previousVersion
-  ? await readOptionalJson(new URL(`releases/${previousVersion}/catalog.json`, dataRoot))
-  : null;
-const { files } = buildArtifacts(source, previous);
+const { files, catalog } = buildArtifacts(source);
+const version = catalog.dataVersion;
 
 const targets = [
   ...Object.entries(files).map(([name, content]) => [`latest/${name}`, content]),
-  ...Object.entries(files).map(([name, content]) => [`releases/${version}/${name}`, content]),
   ...['catalog', 'tool', 'category', 'taxonomy'].map((name) => [
     `schema/v${SCHEMA_MAJOR}/${name}.schema.json`,
     files[`${name}.schema.json`],
   ]),
 ];
-const releases = [...new Set([...listed, version])].sort().reverse();
-targets.push([
-  'releases.json',
-  JSON.stringify(
-    {
-      schemaVersion: draft.catalog.schemaVersion,
-      latest: version,
-      license: draft.catalog.license,
-      releases: releases.map((v) => ({
-        dataVersion: v,
-        manifest: `/data/releases/${v}/manifest.json`,
-      })),
-    },
-    null,
-    2,
-  ) + '\n',
-]);
-
 const stale = [];
 for (const [path, content] of targets) {
   const url = new URL(path, dataRoot);

@@ -14,13 +14,9 @@ export async function loadToolDir(root) {
   const dir = path.join(root, 'catalog', 'tools');
   const tools = new Map();
   const problems = [];
-  let entries;
-  try {
-    entries = await readdir(dir, { withFileTypes: true });
-  } catch {
-    return { tools, problems };
-  }
-  for (const entry of entries.slice(0, MAX_FILES)) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  if (entries.length > MAX_FILES) throw new Error('Catalog exceeds duplicate scan limit');
+  for (const entry of entries) {
     if (!entry.name.endsWith('.json')) continue;
     const id = entry.name.slice(0, -5);
     const file = path.join(dir, entry.name);

@@ -13,7 +13,7 @@ export const GET: APIRoute = async () => {
       title: `${tools.length} AI tools, plainly described.`,
       description: `An open catalog across ${categories.length} domains. No rankings, no sponsored slots.`,
       rowsTitle: 'Newest additions',
-      rows: recentTools(tools, 4).map((tool) => listRows([tool], 1)[0]),
+      rows: listRows(recentTools(tools, 4), 4),
       footer: SITE_HOST,
     }),
   );

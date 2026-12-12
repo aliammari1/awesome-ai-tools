@@ -36,6 +36,8 @@ test('public selection hides discontinued and deprecated records', () => {
 async function fixture(t, records) {
   const dir = await mkdtemp(path.join(tmpdir(), 'catalog-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(path.join(dir, 'catalog/editorial'), { recursive: true });
+  await writeFile(path.join(dir, 'catalog/editorial/tool-of-the-week.json'), '[]');
   await cp(new URL('scripts', root), path.join(dir, 'scripts'), { recursive: true });
   await cp(new URL('src', root), path.join(dir, 'src'), { recursive: true });
   await cp(

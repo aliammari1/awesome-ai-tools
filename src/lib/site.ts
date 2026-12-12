@@ -4,9 +4,9 @@
 // directly (astro.config.mjs and the maintenance scripts do).
 //
 // Override for previews or a domain migration with the SITE_URL environment variable, for
-// example `SITE_URL=https://staging.example.org bun run build`. See docs/domain-and-identity.md.
+// example `SITE_URL=https://staging.example.org bun run build`.
 
-/** The live production origin. Do not change this until the migration checklist is done. */
+/** The live production origin. */
 export const DEFAULT_SITE_URL = 'https://docs.aliammari.dev';
 
 function normalise(raw: string | undefined): string {
@@ -20,6 +20,8 @@ function normalise(raw: string | undefined): string {
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:')
     throw new Error(`SITE_URL must be http(s): ${value}`);
+  if (url.pathname !== '/' || url.search || url.hash || url.username || url.password)
+    throw new Error('SITE_URL must be an origin without a path, credentials, query or fragment');
   return url.origin;
 }
 

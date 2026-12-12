@@ -1,7 +1,11 @@
+import { validateEntries } from './validate-editorial.mjs';
+import picks from '../catalog/editorial/tool-of-the-week.json' with { type: 'json' };
 import { readCatalog } from './catalog.mjs';
 
 try {
   const { tools, categories, warnings } = await readCatalog();
+  const errors = validateEntries(picks, new Set(tools.map((t) => t.id)));
+  if (errors.length) throw new Error(errors.join('\n'));
   console.log(`Catalog valid: ${tools.length} tools across ${categories.length} categories.`);
   if (warnings.length) {
     console.log(

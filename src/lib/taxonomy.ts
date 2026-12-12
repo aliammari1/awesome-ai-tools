@@ -49,8 +49,9 @@ export function termIndex(id: TaxonomyId): Map<string, TaxonomyTerm> {
 export function aliasIndex(id: TaxonomyId): Map<string, string> {
   const map = new Map<string, string>();
   for (const t of taxonomyFiles[id].terms) {
+    if (t.status === 'deprecated' && !t.replacedBy) continue;
     for (const key of [t.id.replaceAll('-', ' '), t.label, ...t.aliases])
-      map.set(key.trim().toLowerCase(), t.id);
+      map.set(key.trim().toLowerCase(), t.replacedBy ?? t.id);
   }
   return map;
 }

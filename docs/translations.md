@@ -49,5 +49,5 @@ Indexing follows the same flag: a localized page for a tool is listed in hreflan
 ### Where the rule is implemented
 
 - `src/layouts/BaseLayout.astro`: for `/<locale>/tools/<id>/` it computes the reviewed locales with `hasReviewedTranslation`. Only those locales (plus English and `x-default`) appear as hreflang alternates, each page lists itself, and a non-English tool page without a reviewed translation is `noindex` with its canonical pointing to the English page.
-- `src/lib/sitemap-options.mjs`: applies the same rule from `catalog/translations` (valid, current, non-illustrative), so fallback tool pages are not in the sitemap and the sitemap `xhtml:link` alternates for a tool list only reviewed locales. With no reviewed translations today, only the 499 English tool pages are in the sitemap.
+- `src/lib/sitemap-options.mjs`: applies the same rule from `catalog/translations` (valid, current, non-illustrative), so fallback tool pages are not in the sitemap and the sitemap `xhtml:link` alternates for a tool list only reviewed locales. With no reviewed translations today, only the English tool pages are in the sitemap.
 - Other pages (home, categories, hubs, ...) keep the site-wide behaviour.

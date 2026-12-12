@@ -83,6 +83,11 @@ const { variant = "ghost", size = "sm", class: className, ...rest } = Astro.prop
     const sync = () =>
       btn.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark")));
     sync();
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+      if (!btn.isConnected || document.documentElement.dataset.theme) return;
+      document.documentElement.classList.toggle("dark", event.matches);
+      sync();
+    });
     btn.addEventListener("click", () => {
       const root = document.documentElement;
       const dark = root.classList.toggle("dark");

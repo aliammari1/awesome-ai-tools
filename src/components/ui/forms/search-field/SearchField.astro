@@ -79,8 +79,9 @@ const {
     };
 
     field.addEventListener("input", sync);
+    field.addEventListener("search-sync", sync);
     field.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || !field.value) return;
       // Stop here: an Escape inside a dialog or a popover would otherwise close it out from under
       // someone who only meant to empty the field.
       event.stopPropagation();

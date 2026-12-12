@@ -6,10 +6,10 @@
 //
 // It is built ON Dropdown rather than beside it: the panel IS a DropdownMenu, so `_popover.ts` places
 // it under the trigger, reflows it on scroll, roves its items with the arrow keys and syncs
-// `aria-expanded` — none of which is reimplemented here. Fill the slot with DropdownItems.
+// `aria-expanded` — none of which is reimplemented here. Use links marked as dropdown items.
 //
 //   <BreadcrumbEllipsis for="crumbs">
-//     <DropdownItem href="/docs">Docs</DropdownItem>
+//     <a data-slot="dropdown-item" href="/docs">Docs</a>
 //   </BreadcrumbEllipsis>
 //
 // The trigger's own name is a visually-hidden string, not the "…" glyph, which is `aria-hidden`:

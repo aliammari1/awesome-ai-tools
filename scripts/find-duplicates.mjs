@@ -270,7 +270,9 @@ async function main() {
   const config = await loadAllowlist(
     path.resolve(options.allowlist ?? '.github/duplicate-allowlist.json'),
   );
-  const { tools } = await loadToolDir(root);
+  const { tools, problems } = await loadToolDir(root);
+  if (problems.length)
+    throw new Error(problems.map(({ id, message }) => id + ': ' + message).join('\n'));
   const entries = [...tools].map(([id, tool]) => ({ id, ...tool }));
   if (options.all) {
     // Audit mode: compare every entry against every other (each pair once).

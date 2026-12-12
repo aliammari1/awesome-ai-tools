@@ -21,7 +21,7 @@ export const GET: APIRoute = async () => {
     await renderCard({
       kind: 'weekly',
       title: 'What changed this week',
-      description: 'Additions and corrections, each linked to the commit that made it.',
+      description: 'Recent additions and corrections to the catalog.',
       rowsTitle: `Data as of ${newest}`,
       rows: [
         { left: 'Added', right: `${added}` },

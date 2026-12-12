@@ -146,7 +146,7 @@ export function exportListMarkdown(listName: string, tools: ExportableTool[]): s
 }
 
 const escapeCsvCell = (value: string) => {
-  const safe = /^[=+\-@]/.test(value) ? "'" + value : value;
+  const safe = /^\s*[=+\-@]/.test(value) ? "'" + value : value;
   if (/[",\r\n]/.test(safe)) return '"' + safe.replace(/"/g, '""') + '"';
   return safe;
 };

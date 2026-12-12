@@ -28,7 +28,10 @@ export const GET: APIRoute = async () => {
     await renderCard({
       kind: 'totw',
       title: tool.name,
-      description: clip(pick.reason, 96),
+      description: clip(
+        pick.conflictOfInterest === 'declared' ? 'Disclosure: ' + pick.disclosure : pick.reason,
+        96,
+      ),
       rowsTitle: 'Tool of the Week',
       rows: [
         { left: 'Week', right: pick.week },

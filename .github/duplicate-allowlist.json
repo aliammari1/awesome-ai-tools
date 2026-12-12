@@ -2,6 +2,9 @@
   "$comment": "Exceptions for scripts/find-duplicates.mjs. Maintainers edit this file; it is read from the trusted base branch, never from a PR.",
   "sharedHosts": [
     "github.com",
+    "github.io",
+    "vercel.app",
+    "netlify.app",
     "gitlab.com",
     "huggingface.co",
     "pypi.org",
