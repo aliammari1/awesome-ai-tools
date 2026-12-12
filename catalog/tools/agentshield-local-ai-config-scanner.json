@@ -1,0 +1,18 @@
+{
+  "name": "AgentShield Local AI Config Scanner",
+  "url": "https://aa8601213213.github.io/offline-pro-tools/agentshield-scanner.html",
+  "description": "Free client-side static security scanner that audits .claude/settings.json, .mcp.json, .vscode/tasks.json, .env, and setup.mjs locally in the browser with zero data upload.",
+  "category": "ai-safety-and-ethics",
+  "subcategory": {
+    "id": "ai-safety-tools",
+    "name": "AI Safety Tools"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  }
+}
