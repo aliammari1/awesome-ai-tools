@@ -171,6 +171,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [Kittl](https://www.kittl.com/) - AI design with vectorization, templates, and print-ready exports.
 - [Penpot](https://penpot.app/) - Open-source design platform with AI features and collaboration.
 - [Spline](https://spline.design/) - 3D design with AI generation and web export.
+- [Modelfy 3D](https://modelfy.art/) - Browser-based AI Image-to-3D model generator, photo-to-STL for 3D printing, and free 128-format 3D file converter.
 - [Mockup Photos](https://mockup.photos/) - AI-generated mockups with templates.
 - [LogoAI](https://www.logoai.com/) - AI logo generator with brand kit creation.
 - [Brandmark](https://brandmark.io/) - AI brand identity generator with color palettes.
