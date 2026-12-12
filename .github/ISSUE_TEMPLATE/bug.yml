@@ -1,6 +1,10 @@
 name: Report a bug
 description: Report a problem with the directory, data exports or developer tools.
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Please report security vulnerabilities and suspected malicious links privately using [SECURITY.md](https://github.com/aliammari1/awesome-ai-tools/blob/main/SECURITY.md). Keep credentials and personal data out of issues.
   - type: textarea
     id: reproduce
     attributes:

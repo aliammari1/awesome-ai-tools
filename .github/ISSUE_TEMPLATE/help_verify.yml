@@ -74,16 +74,6 @@ body:
         - Other relationship (explain in the findings)
     validations:
       required: true
-  - type: dropdown
-    id: credit
-    attributes:
-      label: Credit
-      description: Credit is generated from public commit metadata. Names are never added without your choice.
-      options:
-        - Credit me by my GitHub profile name
-        - Do not list me in CONTRIBUTORS
-    validations:
-      required: true
   - type: checkboxes
     id: checklist
     attributes:
