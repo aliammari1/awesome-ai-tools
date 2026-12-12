@@ -87,6 +87,11 @@ const keys = STORAGE_DESCRIPTIONS.map((entry) => entry.key);
         {MAX_COMPARE_TOOLS} tool ids (<code>{STORAGE_KEYS.COMPARE}</code>).
       </p>
       <p class="pp-intro">
+        The directory remembers your scroll position for this tab in <code>sessionStorage</code>{' '}
+        under <code>awt:scroll:</code> followed by the page path. Builder links can include the
+        selected goal.
+      </p>
+      <p class="pp-intro">
         Share links from the Saved page put only tool ids and an optional list title in the URL
         fragment (the part after <code>#</code>), which browsers never send to a server. Opening a
         shared link saves nothing until you choose to import it. The last column is read live from

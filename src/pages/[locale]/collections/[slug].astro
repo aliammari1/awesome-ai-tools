@@ -1,4 +1,5 @@
 ---
+import { isOpenSource } from '../../../lib/tool-state';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { isIndexableFacet } from '../../../lib/seo';
 import { buildCollectionPageJsonLd } from '../../../lib/structured-data';
@@ -34,7 +35,7 @@ const { tools, categories } = await getCatalog();
 const matched = toolsForCollection(tools, collection);
 const usedCategoryIds = new Set(matched.map((tool) => tool.category));
 const usedCategories = categories.filter((category) => usedCategoryIds.has(category.id));
-const openSourceCount = matched.filter((tool) => tool.openSource === true).length;
+const openSourceCount = matched.filter(isOpenSource).length;
 const domainCounts = usedCategories.map((category) => ({
   category,
   count: matched.filter((tool) => tool.category === category.id).length,

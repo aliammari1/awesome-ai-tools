@@ -475,7 +475,7 @@ export function toolsForGoal(tools: Tool[], goal: StartGoal): Tool[] {
   return tools.filter(
     (tool) =>
       (goal.categories.length === 0 || goal.categories.includes(tool.category)) &&
-      (goal.openSource === undefined || tool.openSource === goal.openSource),
+      (goal.openSource === undefined || isOpenSource(tool) === goal.openSource),
   );
 }
 

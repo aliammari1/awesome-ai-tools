@@ -25,7 +25,12 @@ function parseArgs(argv) {
     throw new Error('--limit must be a positive integer');
   if (!Number.isInteger(opts.staleDays) || opts.staleDays < 1)
     throw new Error('--stale-days must be a positive integer');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(opts.today)) throw new Error('--today must be YYYY-MM-DD');
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(opts.today) ||
+    !Number.isFinite(Date.parse(opts.today)) ||
+    new Date(opts.today).toISOString().slice(0, 10) !== opts.today
+  )
+    throw new Error('--today must be YYYY-MM-DD');
   if (!['md', 'json', 'both'].includes(opts.format))
     throw new Error('--format must be md, json or both');
   return opts;

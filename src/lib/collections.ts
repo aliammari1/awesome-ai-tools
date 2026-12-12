@@ -1,3 +1,4 @@
+import { isOpenSource } from './tool-state.ts';
 import { toolDate, type Tool } from './catalog';
 
 export interface CuratedCollection {
@@ -15,7 +16,7 @@ export const curatedCollections: CuratedCollection[] = [
     lead: 'Open-source coding agents, IDE extensions, code search and developer utilities recorded in the catalog.',
     filterQuery: 'category=code-generation-and-development&openSource=true',
     match: (tool) =>
-      tool.openSource === true &&
+      isOpenSource(tool) &&
       (tool.category === 'code-generation-and-development' ||
         tool.category === 'ai-agents' ||
         tool.category === 'data-science-and-analytics'),
@@ -25,7 +26,7 @@ export const curatedCollections: CuratedCollection[] = [
     title: 'All Open-Source AI Tools',
     lead: 'Every catalog entry explicitly verified as open source across all domains.',
     filterQuery: 'openSource=true',
-    match: (tool) => tool.openSource === true,
+    match: (tool) => isOpenSource(tool),
   },
   {
     slug: 'ai-agents-and-workflows',

@@ -1,4 +1,5 @@
 ---
+import { isOpenSource } from '../../../lib/tool-state';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../../components/PageHeader.astro';
@@ -23,7 +24,7 @@ const prefix = '/' + locale;
 const t = useTranslations(locale);
 const n = (value: number) => formatNumber(locale, value);
 const { tools, categories } = await getCatalog();
-const openSourceCount = tools.filter((tool) => tool.openSource === true).length;
+const openSourceCount = tools.filter(isOpenSource).length;
 ---
 
 <BaseLayout

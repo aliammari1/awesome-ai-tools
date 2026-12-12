@@ -77,7 +77,8 @@ const nextTool = domainIndex >= 0 ? domainTools[domainIndex + 1] : undefined;
 const related = similarTools(tools, tool, 6);
 const hasAlternativesPage = alternativesFor(tools, tool) !== null;
 const addedOn = toolDate(tool);
-const history = toolHistory(tool.id, addedOn);
+const history = toolHistory(tool.id);
+const dateLabel = tool.source.kind === 'community' ? 'Added on' : 'Imported on';
 const sourceLabel = tool.source.kind === 'community' ? 'Community addition' : 'Catalog migration';
 const origin = (Astro.site ?? Astro.url.origin).toString().replace(/\/$/, '');
 const pagePath = prefix + '/tools/' + tool.id + '/';
@@ -429,8 +430,7 @@ const english = locale !== 'en' ? 'en' : undefined;
           <div class="note reliability">
             <h3>How reliable is this?</h3>
             <p>
-              Added on {formatDate(locale, addedOn)} as a {sourceLabel.toLowerCase()}. A recorded
-              date shows when the entry was added. It is not independent verification of pricing,
+              {dateLabel} {formatDate(locale, addedOn)}. This date does not verify pricing,
               availability or product claims.
               {tool.lastChecked && (
                 <>
@@ -577,7 +577,7 @@ const english = locale !== 'en' ? 'en' : undefined;
               </DescriptionDetails>
             </div>
             <div>
-              <DescriptionTerm>Added on</DescriptionTerm>
+              <DescriptionTerm>{dateLabel}</DescriptionTerm>
               <DescriptionDetails>
                 <time datetime={addedOn}>{formatDate(locale, addedOn)}</time>
               </DescriptionDetails>

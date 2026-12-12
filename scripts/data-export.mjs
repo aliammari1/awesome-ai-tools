@@ -263,7 +263,7 @@ export function buildCatalog({ tools, categories }) {
     generatedAt: `${dataVersion.replaceAll('.', '-')}T00:00:00.000Z`,
     license: LICENSE,
     licenseUrl: LICENSE_URL,
-    citation: `${REPOSITORY}/blob/main/CITATION.cff`,
+    citation: REPOSITORY,
     count: records.length,
     categories: cats,
     tools: records,

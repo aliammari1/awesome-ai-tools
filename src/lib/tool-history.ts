@@ -72,7 +72,7 @@ function describe(changes: FieldChange[]): { title: string; detail: string } {
 
 const cache = new Map<string, ToolHistory>();
 
-export function toolHistory(id: string, addedOn: string): ToolHistory {
+export function toolHistory(id: string): ToolHistory {
   const hit = cache.get(id);
   if (hit) return hit;
   const history = sharedHistory();
@@ -93,8 +93,8 @@ export function toolHistory(id: string, addedOn: string): ToolHistory {
       if (event.status === 'A') {
         items.push({
           ...base,
-          title: 'Added to the catalog',
-          detail: `Record created (${addedOn}).`,
+          title: 'Catalog record created',
+          detail: '',
         });
       } else if (event.status === 'D') {
         items.push({ ...base, title: 'Record removed', detail: '' });
