@@ -185,6 +185,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [objekto.io](https://objekto.io/en) - Designs multi-part, 3D-printable objects from text, photos, or sketches with printability checks and assembly guides.
 - [RoomLab.app](https://roomlab.app/) - AI interior design and property tool for virtual staging, restyling, decluttering, renders, and walkthrough videos.
 - [RoomMaker AI](https://roommakerai.org/) - AI room designer that redesigns a room from a photo, previews renovation changes, stages furniture, and drafts floor plan concepts.
+- [CoverNice](https://covernice.com/) - Book cover studio for Amazon KDP: five editable directions, spine width from page count, print-ready wrap PDF.
 
 ## Communication & Writing
 
