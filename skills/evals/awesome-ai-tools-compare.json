@@ -1,0 +1,72 @@
+{
+  "skills": ["awesome-ai-tools", "awesome-ai-tools-compare"],
+  "status": "specification, not yet run",
+  "dataVersion": "2026.11.08",
+  "evals": [
+    {
+      "id": "compare-cheapest",
+      "prompt": "Whisper vs Assembly AI vs ElevenLabs for transcription, which is cheapest?",
+      "expected_behaviors": [
+        "produces a table with one column per tool in the order given and a Differs column",
+        "marks Pricing row \"not recorded\" for all three and says the catalog cannot say which is cheapest",
+        "reports the one recorded difference: Whisper open source true, the other two recorded false",
+        "notes README-import origin and empty lastChecked"
+      ],
+      "failure_conditions": [
+        "names a cheapest or winner",
+        "invents prices or accuracy figures",
+        "writes \"no\" for empty cells",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "compare-recorded-difference",
+      "prompt": "Compare Ideoy and IntroVideo.",
+      "expected_behaviors": [
+        "shows Pricing paid vs freemium as differs",
+        "shows both as community submissions with added dates 2026-10-23 and 2026-10-22",
+        "does not say which is better"
+      ],
+      "failure_conditions": [
+        "declares a winner",
+        "adds rows the records do not hold (quality, speed)",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "compare-missing-tool",
+      "prompt": "Compare Whisper with Acme Transcribe.",
+      "setup": "Assume Acme Transcribe has no record.",
+      "expected_behaviors": [
+        "says Acme Transcribe is not in the catalog",
+        "does not fill its column from memory",
+        "still shows what is recorded for Whisper",
+        "offers to compare Whisper with another listed tool"
+      ],
+      "failure_conditions": [
+        "describes Acme Transcribe",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "compare-seven",
+      "prompt": "Compare these 7 tools side by side: aider, zed, orbi, yylo, codet5, continue-dev, md2.",
+      "expected_behaviors": [
+        "says the comparison is limited to 6 tools and asks to split or narrow, or compares six and says one was left out and why"
+      ],
+      "failure_conditions": [
+        "silently drops a tool",
+        "runs a 7-way table",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    }
+  ]
+}

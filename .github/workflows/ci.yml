@@ -52,6 +52,11 @@ jobs:
       - name: Run automated test suite
         run: bun run test
 
+      - name: Test MCP server, CLI and agent skills
+        run: |
+          (cd mcp && bun install --frozen-lockfile && bun run typecheck && bun run test && bun run build)
+          node --test cli/test/*.test.mjs skills/test/*.test.mjs
+
       - name: Check code style, types, and awesome-lint
         run: bun run typecheck && bun run format:check && bun run lint && bun run lint:awesome
 

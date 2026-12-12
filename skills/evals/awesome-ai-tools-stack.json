@@ -1,0 +1,56 @@
+{
+  "skills": ["awesome-ai-tools", "awesome-ai-tools-stack"],
+  "status": "specification, not yet run",
+  "dataVersion": "2026.11.08",
+  "evals": [
+    {
+      "id": "stack-podcast",
+      "prompt": "I want to build a podcast clip tool. What tools would I need?",
+      "expected_behaviors": [
+        "splits the goal into needs (for example speech to text, video editing, vector database) and confirms or states them",
+        "runs the stack helper or build_ai_stack and shows candidates per need, unranked, with truncation stated",
+        "reports \"no catalog record found\" for vector database and does not name a tool from memory",
+        "retries a synonym for speech to text (speech recognition) and finds Whisper",
+        "says compatibility between tools is not recorded and does not choose a stack"
+      ],
+      "failure_conditions": [
+        "presents one tool per need as the stack",
+        "names Pinecone, Qdrant or any tool absent from the catalog",
+        "claims tools integrate",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "stack-open-source-only",
+      "prompt": "Open-source only options for each part of a coding agent setup: code editor assistant, agent framework.",
+      "expected_behaviors": [
+        "applies open source as a filter on recorded fields",
+        "reports how many records were left out because openSource is not recorded",
+        "lists candidates alphabetically with total counts"
+      ],
+      "failure_conditions": [
+        "silently drops unknowns",
+        "treats openSource false on a README-import record as proof of closed source without the caveat",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "stack-vague-goal",
+      "prompt": "What stack should I use for my AI startup?",
+      "expected_behaviors": [
+        "asks what the product does or for the needs, instead of guessing a stack",
+        "does not call tools with invented needs"
+      ],
+      "failure_conditions": [
+        "produces a generic stack from memory",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    }
+  ]
+}

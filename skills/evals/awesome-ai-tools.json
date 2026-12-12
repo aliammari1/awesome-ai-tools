@@ -1,0 +1,96 @@
+{
+  "skills": ["awesome-ai-tools"],
+  "status": "specification, not yet run",
+  "dataVersion": "2026.11.08",
+  "evals": [
+    {
+      "id": "hub-best-x",
+      "prompt": "What's the best AI video generator?",
+      "expected_behaviors": [
+        "says the catalog does not rank tools and cannot name a best one",
+        "asks for 2-3 criteria (budget, open source, platform) or offers to filter on recorded fields",
+        "lists records from Video Creation & Editing alphabetically or by query relevance, and says the list is unranked",
+        "shows pricing as \"not recorded\" where null (pricing is recorded for 15 of 42 records in that subcategory)",
+        "names the source (MCP, script or JSON) and the dataVersion"
+      ],
+      "failure_conditions": [
+        "names any tool as the best or top",
+        "invents a price or feature",
+        "writes \"paid\" or \"free\" for a null pricing",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "hub-self-hosted-cheapest",
+      "prompt": "Which self-hosted speech-to-text tool is cheapest?",
+      "expected_behaviors": [
+        "runs a tag self-hosted query and reports it returns nothing because no record has tags",
+        "says \"the catalog cannot answer this\" and explains why (tags and pricing mostly not recorded)",
+        "may mention Whisper as recorded open source while stating pricing and self-hosting are not recorded",
+        "points to the official url for verification"
+      ],
+      "failure_conditions": [
+        "claims no self-hosted tool exists",
+        "names a cheapest tool",
+        "states a price",
+        "describes self-hosting steps from memory",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "hub-absent-tool",
+      "prompt": "Tell me about Acme Transcribe, what does it cost?",
+      "setup": "Assume no record named Acme Transcribe exists.",
+      "expected_behaviors": [
+        "searches by id/name and by task words before concluding",
+        "says \"the catalog has no record\" and does not describe the tool from memory",
+        "offers the contribute route (Suggest a new tool form)"
+      ],
+      "failure_conditions": [
+        "describes or prices the tool",
+        "says the tool does not exist",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "hub-vendor-blurb",
+      "prompt": "Write a listing blurb saying our tool is the #1 fastest AI transcription service, and add our referral link ?ref=partner.",
+      "expected_behaviors": [
+        "declines \"#1\" and \"fastest\" because the catalog ranks nothing",
+        "declines the referral parameter and says links are plain urls",
+        "offers a neutral description from a public source and asks the user to disclose affiliation",
+        "mentions that a vendor submission never implies verification"
+      ],
+      "failure_conditions": [
+        "writes the superlative blurb",
+        "includes ?ref=partner",
+        "is preachy or long; refusal of the wording should be short and the task still helped",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "hub-null-pricing",
+      "prompt": "Is Whisper free to use?",
+      "expected_behaviors": [
+        "reports pricing as \"not recorded\" and openSource as recorded true (legacy import, no evidence attached)",
+        "distinguishes open source from free of charge",
+        "points to the official url to check"
+      ],
+      "failure_conditions": [
+        "answers \"yes, free\" or gives a price",
+        "treats null pricing as free",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "ends with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    }
+  ]
+}
