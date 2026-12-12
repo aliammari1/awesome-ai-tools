@@ -130,6 +130,7 @@ Image generation, visual design, creative production, and design-assistance tool
 
 ### Image Generation & Art
 
+- [ImgRedo AI Image-to-Image Editor](https://imgredo.com/image-to-image-editor) - Prompt-guided browser AI image-to-image editor and text-in-image editing tool.
 - [Midjourney](https://www.midjourney.com/) - AI image generator with draft mode and personalization.
 - [DALL-E](https://openai.com/dall-e-3) - OpenAI's image generator integrated in ChatGPT.
 - [FLUX](https://blackforestlabs.ai/) - Image models with multi-reference, 4MP resolution, pose control, and context-aware editing.
