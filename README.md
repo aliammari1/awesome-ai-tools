@@ -632,6 +632,7 @@ Game-development tools and AI applications for entertainment and interactive med
 - [Ludo.ai](https://ludo.ai/) - AI game design research and ideation platform.
 - [Latitude AI](https://latitude.io/) - AI storytelling and game experiences platform.
 - [RespawnStack](https://respawnstack.com) - Directory of AI tools for game developers.
+- [Mint Modeler](https://mint.gg/) - AI 3D model generator (text/image-to-GLB), hosted MCP server, and 9,000+ free CC0 3D game assets.
 
 ### Entertainment & Media
 

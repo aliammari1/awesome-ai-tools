@@ -1,0 +1,18 @@
+{
+  "name": "Mint Modeler",
+  "url": "https://mint.gg/",
+  "description": "AI 3D model generator (text/image-to-GLB), hosted MCP server, and 9,000+ free CC0 3D game assets.",
+  "category": "gaming-and-entertainment",
+  "subcategory": {
+    "id": "game-development",
+    "name": "Game Development"
+  },
+  "order": 317,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-10"
+  }
+}
