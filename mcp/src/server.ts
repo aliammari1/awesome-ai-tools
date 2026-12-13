@@ -38,7 +38,7 @@ export function isCalendarDate(value: string): boolean {
 }
 
 export function createServer(catalog: Catalog, version = PKG_VERSION): McpServer {
-  const server = new McpServer({ name: 'awesome-ai-tools', version });
+  const server = new McpServer({ name: 'aifind', version });
   const readOnly = {
     readOnlyHint: true,
     destructiveHint: false,

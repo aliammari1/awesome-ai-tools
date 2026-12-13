@@ -80,8 +80,8 @@ MCP client config:
 }
 ```
 
-Once published to npm (not yet): `npx -y @aliammari/awesome-ai-tools-mcp`, or in Claude Code
-`claude mcp add awesome-ai-tools -- npx -y @aliammari/awesome-ai-tools-mcp`. Outside a checkout it
+Once published to npm (not yet): `npx -y aifind-mcp`, or in Claude Code
+`claude mcp add aifind -- npx -y aifind-mcp`. Outside a checkout it
 reads the published dataset `https://docs.aliammari.dev/data/latest/catalog.json` (falling back to
 `/api/tools.json`).
 

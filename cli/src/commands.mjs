@@ -74,14 +74,14 @@ function findTool(catalog, id) {
   const hit =
     catalog.tools.find((t) => t.id === key) ??
     catalog.tools.find((t) => t.name.toLowerCase() === key);
-  if (!hit) throw new CliError(`No tool with id "${id}". Try: aitools search ${id}`);
+  if (!hit) throw new CliError(`No tool with id "${id}". Try: aifind search ${id}`);
   return hit;
 }
 
 function findCategory(catalog, value) {
   const key = value.toLowerCase();
   const cat = catalog.categories.find((c) => c.id === key || c.name.toLowerCase() === key);
-  if (!cat) throw new CliError(`Unknown category "${value}". Run: aitools categories`);
+  if (!cat) throw new CliError(`Unknown category "${value}". Run: aifind categories`);
   return cat.id;
 }
 
@@ -124,13 +124,13 @@ export function search(ctx, catalog, { positionals, values }) {
 const MATCH_NOTE = {
   all: 'Every tool below meets the whole request.',
   partial: 'No tool meets the whole request. These meet the most of it.',
-  none: 'Nothing in the request matched the catalog. Try other words, or: aitools search <words>',
+  none: 'Nothing in the request matched the catalog. Try other words, or: aifind search <words>',
 };
 
 export function find(ctx, catalog, { positionals, values }) {
   const request = positionals.join(' ').trim();
   if (!request)
-    throw new CliError('Say what you need, e.g. aitools find "free tool to transcribe meetings"');
+    throw new CliError('Say what you need, e.g. aifind find "free tool to transcribe meetings"');
   const limit = parseLimit(values.limit, 20);
   const r = findTools(catalog, request);
   const tools = r.tools.slice(0, limit);
@@ -160,7 +160,7 @@ export function find(ctx, catalog, { positionals, values }) {
     ...lines,
     ...table(tools, COLS, { color: ctx.color }),
     '',
-    `${tools.length} of ${r.tools.length} record(s). Details: aitools show <id>. ${NOTE}`,
+    `${tools.length} of ${r.tools.length} record(s). Details: aifind show <id>. ${NOTE}`,
   ].join('\n');
 }
 
@@ -372,9 +372,7 @@ export async function pick(ctx, catalog, args, io = {}) {
   const stdout = io.stdout ?? process.stdout;
   if (ctx.json || !canPick(io.stdin, stdout)) {
     if (!ctx.json)
-      process.stderr.write(
-        'aitools: pick needs an interactive terminal; showing search results.\n',
-      );
+      process.stderr.write('aifind: pick needs an interactive terminal; showing search results.\n');
     return search(ctx, catalog, args);
   }
   const filtered = filterTools(catalog, args.values ?? {});

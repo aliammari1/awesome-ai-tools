@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.aliammari1/awesome-ai-tools",
+  "name": "io.github.aliammari1/aifind",
   "title": "Awesome AI Tools",
   "description": "Read-only search and comparison over the Awesome AI Tools catalog. Records, not endorsements.",
   "repository": {
@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@aliammari/awesome-ai-tools-mcp",
+      "identifier": "aifind-mcp",
       "version": "0.1.0",
       "runtimeHint": "npx",
       "transport": { "type": "stdio" },
