@@ -515,6 +515,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [RankedAITool](https://rankedaitool.com/) - Compares AI tools by starting price and reports hands-on tests of free tiers.
 - [Slashspace](https://www.slashspace.ai/) - Local-first desktop AI canvas for research with branching chats, source context and side-by-side model comparison.
 - [Scientific Figure](https://scientificfigure.com/) - Draws scientific illustrations, graphical abstracts, data plots, and conference posters from a text prompt, sketch, or paper PDF, with SVG and PPTX export at journal column widths.
+- - [FreeSoftis](https://freesoftis.com) - Free, no-sign-up hub of 676 online tools and calculators, including a directory of 300 free AI tools and 53 free courses with certificates.
 
 ## Large Language Models
 
