@@ -2,7 +2,7 @@
 name: awesome-ai-tools-compare
 description: Builds a side-by-side table of 2 to 6 named AI tools from the Awesome AI Tools catalog, with a "Differs" column and "not recorded" wherever the record is empty, and declares no winner. Use when the user asks "A vs B", "compare X and Y", "difference between", "which of these should I pick", or "which is cheaper or better" between tools they have named. Reports only recorded facts; for tools the user has not named, use awesome-ai-tools or awesome-ai-tools-alternatives.
 license: CC0-1.0
-compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (shared loader and references), or an MCP client with the awesome-ai-tools server (compare_tools). Network once for the published catalog; --file works offline.
+compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (shared loader and references), or an MCP client with the aifind server (compare_tools). Network once for the published catalog; --file works offline.
 metadata:
   homepage: https://docs.aliammari.dev
   source: https://github.com/aliammari1/awesome-ai-tools

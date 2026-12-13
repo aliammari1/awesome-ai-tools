@@ -80,8 +80,9 @@ MCP client config:
 }
 ```
 
-Once published to npm (not yet): `npx -y @aliammari/awesome-ai-tools-mcp`, or in Claude Code
-`claude mcp add awesome-ai-tools -- npx -y @aliammari/awesome-ai-tools-mcp`. Outside a checkout it
+Install from npm: `npx -y aifind-mcp`, or in Claude Code
+`claude mcp add aifind -- npx -y aifind-mcp`. It is listed in the
+[MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.aliammari1/aifind`. Outside a checkout it
 reads the published dataset `https://docs.aliammari.dev/data/latest/catalog.json` (falling back to
 `/api/tools.json`).
 
@@ -94,7 +95,7 @@ scoring beyond text matching, no copies of the data.
 ## Remote hosting
 
 Not built. The server is stdio-only. A Streamable HTTP wrapper around `createServer()` from
-`src/server.ts` is the intended path; see `PUBLISHING.md`.
+`src/server.ts` is the intended path; it would also need a `remotes` entry in `server.json`.
 
 ## Develop
 

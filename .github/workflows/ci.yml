@@ -58,7 +58,10 @@ jobs:
 
       - name: Test and build the CLI
         working-directory: cli
-        run: bun run build && node --test test/*.test.mjs && node dist/aitools.js --version
+        run: bun run build && node --test test/*.test.mjs && node dist/aifind.js --version
+
+      - name: Lint the CLI and MCP packages
+        run: bun run lint:packages
 
       - name: Test the agent skills
         run: node --test skills/test/*.test.mjs
@@ -68,6 +71,22 @@ jobs:
 
       - name: Build site
         run: bun run build
+
+      - name: Test browser workflows and accessibility
+        env:
+          E2E_PREBUILT: '1'
+        run: |
+          bunx playwright install --with-deps chromium
+          bun run test:e2e
+
+      - name: Keep browser traces for failed runs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
   dependency-review:
     name: Dependency security

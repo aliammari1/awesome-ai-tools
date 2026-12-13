@@ -1,5 +1,6 @@
 // Shared helpers for the intake scripts (review-submission, catalog-diff, find-duplicates).
 // Everything here treats catalog and PR text as untrusted data: nothing is executed or fetched.
+import { isDeepStrictEqual } from 'node:util';
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -30,7 +31,10 @@ export async function loadToolDir(root) {
       continue;
     }
     try {
-      tools.set(id, JSON.parse(await readFile(file, 'utf8')));
+      const tool = JSON.parse(await readFile(file, 'utf8'));
+      if (!tool || typeof tool !== 'object' || Array.isArray(tool))
+        problems.push({ id, message: 'Expected a JSON object' });
+      else tools.set(id, tool);
     } catch (error) {
       problems.push({ id, message: `invalid JSON: ${error.message}` });
     }
@@ -45,7 +49,7 @@ export function compareToolMaps(base, head) {
   const changed = [];
   for (const [id, tool] of head) {
     if (!base.has(id)) added.push(id);
-    else if (JSON.stringify(base.get(id)) !== JSON.stringify(tool)) changed.push(id);
+    else if (!isDeepStrictEqual(base.get(id), tool)) changed.push(id);
   }
   for (const id of base.keys()) if (!head.has(id)) removed.push(id);
   return { added: added.sort(), removed: removed.sort(), changed: changed.sort() };

@@ -52,8 +52,7 @@ npx skills add aliammari1/awesome-ai-tools --skill awesome-ai-tools --skill awes
 npx skills add ./path/to/awesome-ai-tools --list           # from a local checkout
 ```
 
-Optional but useful: connect the catalog MCP server (`mcp/README.md`; a local checkout today, the npm package is
-not published yet). The skills work without it, using `scripts/catalog-query.mjs` and the static JSON.
+Optional but useful: connect the catalog MCP server: `claude mcp add aifind -- npx -y aifind-mcp` (see `mcp/README.md`). The skills work without it, using `scripts/catalog-query.mjs` and the static JSON.
 
 ## Compatibility
 

@@ -76,7 +76,7 @@ export async function loadCatalog(opts = {}, fetchImpl = globalThis.fetch) {
     const payload = JSON.parse(await readFile(opts.file, 'utf8'));
     return { payload, tools: toTools(payload), source: `file:${opts.file}`, warnings };
   }
-  const url = opts.url || process.env.AITOOLS_CATALOG_URL || DEFAULT_URL;
+  const url = opts.url || process.env.AIFIND_CATALOG_URL || DEFAULT_URL;
   const dir = cacheDir(opts);
   const cachePath = cacheFileFor(dir, url);
   let cached = null;
@@ -102,7 +102,7 @@ export async function loadCatalog(opts = {}, fetchImpl = globalThis.fetch) {
       '--offline was given but no cached catalog exists. Run once online or pass --file.',
     );
   try {
-    const candidates = opts.url || process.env.AITOOLS_CATALOG_URL ? [url] : [url, FALLBACK_URL];
+    const candidates = opts.url || process.env.AIFIND_CATALOG_URL ? [url] : [url, FALLBACK_URL];
     let payload;
     let used = url;
     let lastErr;

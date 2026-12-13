@@ -1,11 +1,11 @@
 {
-  "name": "awesome-ai-tools-cli",
+  "name": "aifind",
   "version": "0.1.0",
   "description": "Find AI tools from the terminal: describe what you need in plain words. Catalog records, not endorsements.",
   "type": "module",
   "license": "CC0-1.0",
   "bin": {
-    "aitools": "./dist/aitools.js"
+    "aifind": "dist/aifind.js"
   },
   "files": [
     "dist",
@@ -15,7 +15,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "bun build bin/aitools.mjs --target node --outfile dist/aitools.js",
+    "build": "bun build bin/aifind.mjs --target node --outfile dist/aifind.js",
     "test": "node --test test/*.test.mjs",
     "prepack": "bun run build"
   },
