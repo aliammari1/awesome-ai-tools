@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TulipFarm",
+  "url": "https://tulipfarm.ai/",
+  "description": "Open-source workspace where AI agents run business operations on shared data tables, files, and workflows, with human approval for chosen steps.",
+  "category": "miscellaneous",
+  "subcategory": {
+    "id": "ai-agents-and-automation",
+    "name": "AI Agents & Automation"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  }
+}
