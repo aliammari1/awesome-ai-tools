@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Unhidea",
+  "url": "https://unhidea.com/en/mcp",
+  "description": "Wall Street institutional equity research platform and remote Streamable HTTP MCP server providing 14 equity research tools for AI agents.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "freemium",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-13"
+  }
+}
