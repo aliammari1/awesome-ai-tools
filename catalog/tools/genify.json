@@ -1,0 +1,18 @@
+{
+  "name": "Genify",
+  "url": "https://gogenify.com",
+  "description": "AI tool that turns text into illustrated stories and storyboards with the same character consistent on every page.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "image-generation-and-art",
+    "name": "Image Generation & Art"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-03"
+  }
+}
