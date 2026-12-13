@@ -95,7 +95,7 @@ scoring beyond text matching, no copies of the data.
 ## Remote hosting
 
 Not built. The server is stdio-only. A Streamable HTTP wrapper around `createServer()` from
-`src/server.ts` is the intended path; see `PUBLISHING.md`.
+`src/server.ts` is the intended path; it would also need a `remotes` entry in `server.json`.
 
 ## Develop
 
