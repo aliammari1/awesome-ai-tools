@@ -26,6 +26,8 @@
     "bun": ">=1.4.3"
   },
   "scripts": {
+    "inbox": "node scripts/triage-backlog.mjs",
+    "batch": "node scripts/prepare-batch.mjs",
     "dev": "bun run generate:data && astro dev",
     "build": "bun run generate:data && astro build && pagefind --site dist",
     "preview": "astro preview",

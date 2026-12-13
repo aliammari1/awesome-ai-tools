@@ -48,3 +48,11 @@ The repository contains a Cloudflare Pages project name and `dist` output direct
 - preview deployment permissions and the last successful production deployment.
 
 Record the verified deployment mode and rollback steps here when they are known. If Git integration is active, confirm that a merged change produces the expected production deployment. If direct upload is active, document the trusted workflow and credential scope before changing it. For a bad release, use the Pages deployment history to restore the last known good deployment, then fix the source and rerun CI. Do not point production at an unreviewed PR build.
+
+## Review submissions locally
+
+Run `bun run inbox` with GitHub CLI authenticated. Open `.maintainer/inbox.html` to filter up to 300 open PRs and 300 issues. The Markdown, CSV and issue snapshot sit beside it. Keep these files private. The command reads GitHub without posting or editing anything.
+
+The **Contributor replied** filter looks for a submitter comment after a maintainer comment or review. Check the thread before responding. Inline replies, edits, new commits and long threads may require manual inspection. Duplicate and wording flags are prompts for review. Direct PRs and issue submissions are both welcome.
+
+Run `bun run batch 123 456` with selected issue numbers to prepare a local draft. Check the live issues, affiliation, evidence and duplicates before copying any records. Refresh the inbox first if the snapshot is stale. The draft stays under `.maintainer/` until you decide to use it.
