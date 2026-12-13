@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Holosol SuperRPC MCP",
+  "url": "https://holosol.xyz/",
+  "description": "Remote Streamable HTTP MCP server and multi-chain RPC gateway across Solana and 13 EVM chains with pay-per-request x402 USDC billing and no signup.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  }
+}
