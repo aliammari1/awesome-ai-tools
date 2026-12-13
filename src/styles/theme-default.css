@@ -3599,10 +3599,9 @@ textarea[data-slot="form-control"][data-size] {
   display: none;
 }
 
-/* ── TableOfContents / ScrollSpy ────────────────────────────────────────────────────────────────
-   The active entry is `aria-current="location"` — `location`, not `page`, because the page has not
-   changed; the position within it has. Indentation comes from `data-level`, which is the heading's
-   own depth, rather than from a second nested list. */
+/* ── TableOfContents ────────────────────────────────────────────────────────────────────────────
+   Indentation comes from `data-level`, which is the heading's own depth, rather than from a second
+   nested list. */
 [data-slot="table-of-contents"] > ol {
   display: flex;
   flex-direction: column;
@@ -3630,11 +3629,6 @@ textarea[data-slot="form-control"][data-size] {
 }
 [data-slot="toc-link"]:hover {
   color: var(--foreground);
-}
-[data-slot="toc-link"][aria-current="location"] {
-  border-left-color: var(--primary);
-  color: var(--foreground);
-  font-weight: 500;
 }
 
 /* ── Timeline ───────────────────────────────────────────────────────────────────────────────────
