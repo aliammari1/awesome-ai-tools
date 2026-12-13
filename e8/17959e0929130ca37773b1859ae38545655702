@@ -1,0 +1,39 @@
+.github/workflows/ci.yml
+  s_93894165417eed::t_6c90dc5c7b20b5 72-78
+.gitignore
+  s_93894165417eed::t_24c5cc00447fa9 17-19
+.prettierignore
+  s_93894165417eed::t_6865609b836ffc 21-23
+bun.lock
+  s_93894165417eed::t_8f477dcf8e64c4 21,23,81-82,269-270,461-462,1047-1050
+package.json
+  s_93894165417eed::t_a3b40273c3df7e 41,65,67,73-74,78
+playwright.config.ts
+  s_93894165417eed::t_2f5b8816fd2689 1-43
+tests/e2e/a11y.spec.ts
+  s_93894165417eed::t_4bd56bfda9c560 1-56
+tests/e2e/directory.spec.ts
+  s_93894165417eed::t_f44690717abbdd 1-115
+tests/e2e/helpers.ts
+  s_93894165417eed::t_cff7f199b51191 1-42
+tests/e2e/site.spec.ts
+  s_93894165417eed::t_b266252878f256 1-128
+tests/e2e/workspace.spec.ts
+  s_93894165417eed::t_ee6418f5864c25 1-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e817959e0929130ca37773b1859ae38545655702",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
