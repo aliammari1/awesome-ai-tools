@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "RankedAITool",
+  "url": "https://rankedaitool.com/",
+  "description": "Compares AI tools by starting price and reports hands-on tests of free tiers.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-03"
+  }
+}
