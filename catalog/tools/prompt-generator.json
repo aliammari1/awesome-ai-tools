@@ -1,7 +1,7 @@
 {
   "name": "Prompt Generator",
   "url": "https://trypromptgenerator.com",
-  "description": "Writes prompts in the syntax of the chosen AI tool, such as ChatGPT, Claude, Gemini, Midjourney, Nano Banana, Veo and Sora, with a free daily allowance and no sign-up.",
+  "description": "Rewrites one request in the prompt structure each AI tool follows best, such as XML tags for Claude or --ar and --stylize parameters for Midjourney, with a free daily allowance and no sign-up.",
   "category": "communication-and-writing",
   "subcategory": {
     "id": "writing-assistants",
