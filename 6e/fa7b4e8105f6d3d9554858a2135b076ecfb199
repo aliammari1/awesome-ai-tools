@@ -1,0 +1,76 @@
+.github/ISSUE_TEMPLATE/tool_addition.yml
+  s_93894165417eed::t_06043dd4b91097 1-2,9-12,16-17,25,33,56-71,75-76,81,83-84,90-91,101-102,108-116,118-125,128-133,137,139-140,144,150,152,154
+  s_93894165417eed::t_2fd0f32390bed2 117,148-149
+.github/pull_request_template.md
+  s_93894165417eed::t_aba85fc304e05f 5-10
+MAINTAINING.md
+  s_93894165417eed::t_d02fdc3b1e3a1a 51-58
+  s_93894165417eed::t_90a799584d3c91 59-64
+package.json
+  s_93894165417eed::t_68999db96568e5 29-30
+scripts/catalog-diff.mjs
+  s_93894165417eed::t_966699218b8b67 1-6,8-18,20-26,29-34,36-44,48-62,84-124,125-129,131-139,146-153
+  s_93894165417eed::t_72e6aec65788fc 19,27-28,45-47,63-79,130,140-145
+  s_9cee189029a9c3::t_aaeb214d03d8d8 7,35,80-83
+scripts/issue-to-record.mjs
+  s_93894165417eed::t_7f8c311f71ec6d 1-32,41-58,59-60,63-96,99-155,163-172,178-279,281-320
+  s_93894165417eed::t_e43b8105e77e10 35-40,61-62,97-98,156-162,173-177,280
+  s_9cee189029a9c3::t_bd27da631980cb 33-34
+scripts/maintainer-inbox.mjs
+  s_93894165417eed::t_199d048ce139c0 2-38,65,78-82,94,96-98,100-107,109-117,121-135
+  s_93894165417eed::t_2577ff453749ae 1,54,57-58,63-64
+  s_9cee189029a9c3::t_b8112371d6101c 55-56,59-62,66-77,83-93,95,99
+  s_9cee189029a9c3::t_e53811185ecf04 39-53,108,118-120
+scripts/prepare-batch.mjs
+  s_93894165417eed::t_186984577953bb 1-20,27-41,45,49-50,60-86
+  s_93894165417eed::t_d476dbc46baf29 21-26,46-47,52-54
+  s_9cee189029a9c3::t_7fd0621592882c 43-44,48,51
+  s_9cee189029a9c3::t_1a8df5ec819101 42,55-59
+scripts/review-submission.mjs
+  s_93894165417eed::t_c48700f268bcf6 1-117,119-123,125-245,247-249,251-272,274-275,277-314
+  s_93894165417eed::t_bcaf76249dfb64 118,124,246,250,273,276
+scripts/triage-backlog.mjs
+  s_93894165417eed::t_2629f79c19523c 1-18,20,22-45,47-54,57-88,90-115,119-139,141-177,179-193,195-203,205-216,219-236,238-252,254-280,283-284,285,287-298,308-318,320-399,402-406,408-416,418
+  s_93894165417eed::t_9e430de2c13408 19,21,46,55-56,116-118,140,178,194,204,217-218,237,253,281-282,286,299-307,319,417
+  s_9cee189029a9c3::t_01cf6c1c58c3ec 89,400-401,407
+tests/fixtures/intake-issue.md
+  s_93894165417eed::t_771654cd772036 1-54
+  s_93894165417eed::t_e87219e107e5fe 55-59
+tests/intake-scripts.test.mjs
+  s_93894165417eed::t_36b28980db907b 1-5,7-16,18-236,239-261,271-288,297-314
+  s_93894165417eed::t_a038315a844502 237-238,315-341
+  s_9cee189029a9c3::t_2a7833fb52478d 6,17,262-270,289-296,342-350
+tests/maintainer-inbox.test.mjs
+  s_93894165417eed::t_1a3a42443dec12 1-4,6-119,125-129,131-132
+  s_93894165417eed::t_04b90435cddc10 120-124,130,133-148
+  s_9cee189029a9c3::t_2658c67ba63e08 149-165,174-178
+  s_9cee189029a9c3::t_719af35d13f471 5,166-173
+scripts/intake-lib.mjs
+  s_93894165417eed::t_f8eb8d94b9a2c6 3,34-37,52
+.github/workflows/catalog-review.yml
+  s_93894165417eed::t_f5c6249c0e3eae 1-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6efa7b4e8105f6d3d9554858a2135b076ecfb199",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    },
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
