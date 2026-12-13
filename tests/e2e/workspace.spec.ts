@@ -43,8 +43,8 @@ test.describe('save and compare persistence', () => {
     await page.locator('[data-compare-link]').click();
     await expect(page).toHaveURL(/\/en\/compare\//);
     await expect(page.locator('.compare-table')).toBeVisible();
-    expect(ids).toHaveLength(2);
-    expect(await page.locator('.compare-table').innerHTML()).toBeTruthy();
+    for (const id of ids)
+      await expect(page.locator('#compare-head a[href="/en/tools/' + id + '/"]')).toBeVisible();
     await expect(page.locator('.compare-table thead th')).toHaveCount(3); // label + 2 tools
   });
 

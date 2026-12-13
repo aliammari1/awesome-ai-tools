@@ -107,7 +107,7 @@ for (const scheme of ['dark', 'light'] as const) {
   });
 }
 
-test('tool pages link to listing history in each language', async ({ page }) => {
+test('tool pages link to listing history across languages', async ({ page }) => {
   for (const [lang, id, reference] of [
     ['en', 'launch-automation-redesign', 'pull/579'],
     ['fr', 'comfyui', 'issues/11'],
@@ -116,7 +116,7 @@ test('tool pages link to listing history in each language', async ({ page }) => 
   ]) {
     await page.goto('/' + lang + '/tools/' + id + '/');
     const link = page.locator(
-      '.spec a[lang="' +
+      'a[lang="' +
         lang +
         '"][href^="https://github.com/aliammari1/awesome-ai-tools/' +
         reference +

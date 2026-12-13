@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openDirectory, readMatchCount, settle } from './helpers';
+import { openDirectory, readMatchCount } from './helpers';
 
 test.describe('directory search and filters', () => {
   test('typing narrows results (Pagefind) and clearing restores them', async ({ page }) => {
@@ -38,27 +38,19 @@ test.describe('directory search and filters', () => {
     await page.locator('#tool-search').fill('midjourny');
     const hint = page.locator('[data-did-you-mean]');
     await expect(hint).toBeVisible();
-    await settle(page);
     await expect(page.locator('#empty-results')).toBeVisible();
     const option = hint.locator('[data-did-you-mean-option]').first();
     await expect(option).toBeVisible();
-    await expect(async () => {
-      await page.locator('[data-did-you-mean] [data-did-you-mean-option]').first().click();
-      await expect.poll(() => readMatchCount(page), { timeout: 1500 }).toBeGreaterThan(0);
-    }).toPass({ timeout: 15_000 });
+    await option.click();
+    await expect.poll(() => readMatchCount(page)).toBeGreaterThan(0);
   });
 
   test('nonsense query shows the empty state, Clear filters recovers', async ({ page }) => {
     await openDirectory(page);
     await page.locator('#tool-search').fill('zzqxjvkw');
     await expect(page.locator('#empty-results')).toBeVisible();
-    await settle(page);
-    // Clicking right after the empty state appears is occasionally swallowed (hydration/
-    // pending-lookup race), so retry the click until it takes effect.
-    await expect(async () => {
-      await page.locator('#empty-results [data-clear-filters]').click();
-      await expect(page.locator('#empty-results')).toBeHidden({ timeout: 1500 });
-    }).toPass({ timeout: 15_000 });
+    await page.locator('#empty-results [data-clear-filters]').click();
+    await expect(page.locator('#empty-results')).toBeHidden();
     await expect(page.locator('#tool-search')).toHaveValue('');
   });
 
@@ -94,6 +86,8 @@ test.describe('directory search and filters', () => {
     await page.locator('[data-view-button="grid"]').click();
     await expect(list).toHaveAttribute('data-view', 'grid');
     await expect(page.locator('[data-view-button="grid"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.locator('[data-view-button="compact"]').click();
+    await expect(list).toHaveAttribute('data-view', 'compact');
     await page.locator('[data-view-button="list"]').click();
     await expect(list).toHaveAttribute('data-view', 'list');
   });

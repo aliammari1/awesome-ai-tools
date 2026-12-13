@@ -37,10 +37,10 @@ for (const [name, path] of pages) {
 }
 
 test.describe('keyboard operability', () => {
-  test('skip/search shortcut, filter toggle and Escape work by keyboard', async ({ page }) => {
+  test('Tab focuses the skip link and slash focuses search', async ({ page }) => {
     await openDirectory(page);
     await page.keyboard.press('Tab');
-    expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
+    await expect(page.locator('a[href="#main-content"]')).toBeFocused();
     await page.locator('body').click({ position: { x: 5, y: 5 } });
     await page.keyboard.press('/');
     await expect(page.locator('#tool-search')).toBeFocused();
