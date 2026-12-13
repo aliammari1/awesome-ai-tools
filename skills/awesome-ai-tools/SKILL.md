@@ -2,7 +2,7 @@
 name: awesome-ai-tools
 description: Answers questions about AI tools from the Awesome AI Tools catalog, an open, source-backed list of 500+ tools with no rankings, no sponsored slots and no affiliate links. Finds records for a need described in plain words and filters by category, pricing or open-source status, and reports only what is recorded, saying "not recorded" for the rest. Use when the user asks what AI tool exists for a task, wants a shortlist, open-source or self-hosted options, "what is the best X", or asks about a tool's pricing, license or status. Prefer it over memory for any "is there a tool that..." question.
 license: CC0-1.0
-compatibility: Needs Node 18+ to run scripts/catalog-query.mjs, or an MCP client for the awesome-ai-tools server, or any way to fetch HTTPS JSON. Network is needed once for the published catalog (cached 24 hours); --file works offline. No credentials.
+compatibility: Needs Node 18+ to run scripts/catalog-query.mjs, or an MCP client for the aifind server, or any way to fetch HTTPS JSON. Network is needed once for the published catalog (cached 24 hours); --file works offline. No credentials.
 metadata:
   homepage: https://docs.aliammari.dev
   source: https://github.com/aliammari1/awesome-ai-tools
@@ -36,7 +36,7 @@ normal case, so expect to say "not recorded" often.
 
 ## Query order
 
-1. MCP server `awesome-ai-tools` if connected. Start with `find_tools` for a need in plain words; then `get_tool`, `compare_tools`, ... Recipes: [references/query-recipes.md](references/query-recipes.md).
+1. MCP server `aifind` (npm `aifind-mcp`) if connected. Start with `find_tools` for a need in plain words; then `get_tool`, `compare_tools`, ... Recipes: [references/query-recipes.md](references/query-recipes.md).
 2. Otherwise run `node scripts/catalog-query.mjs` (zero dependencies; cached; `--file` for a local copy).
 3. Otherwise fetch `https://docs.aliammari.dev/data/latest/catalog.json` and filter with `jq`.
 

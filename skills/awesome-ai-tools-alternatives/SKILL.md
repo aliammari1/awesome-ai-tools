@@ -2,7 +2,7 @@
 name: awesome-ai-tools-alternatives
 description: Lists alternatives to a named AI tool from the Awesome AI Tools catalog, meaning other records in the same subcategory, optionally filtered to open-source, pricing tier or tag, with unknowns reported as "not recorded" and no similarity ranking. Use when the user says "alternatives to X", "something like X", "open-source version of X", "free alternative to X", "self-hosted replacement for X", or is leaving a deprecated or discontinued tool. Same-group records are not verified equivalents.
 license: CC0-1.0
-compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (it provides scripts/catalog-query.mjs and the references), or an MCP client with the awesome-ai-tools server. Network once for the published catalog; --file works offline.
+compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (it provides scripts/catalog-query.mjs and the references), or an MCP client with the aifind server. Network once for the published catalog; --file works offline.
 metadata:
   homepage: https://docs.aliammari.dev
   source: https://github.com/aliammari1/awesome-ai-tools

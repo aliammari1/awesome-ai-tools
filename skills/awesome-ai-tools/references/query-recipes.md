@@ -12,8 +12,8 @@ Copy, paste, adapt. Use the first route that is available: MCP, then the script,
 
 ## MCP tool calls
 
-Server name `awesome-ai-tools`. All tools are read-only. Setup is in the repository's `mcp/README.md`
-(local checkout today; the npm package is not published yet, so do not tell users to `npx` it).
+Server name `aifind` (npm package `aifind-mcp`). All tools are read-only. Setup: `claude mcp add aifind -- npx -y aifind-mcp`,
+or see the repository's `mcp/README.md`.
 
 | Need                     | Call                                                                                      |
 | ------------------------ | ----------------------------------------------------------------------------------------- |
@@ -66,7 +66,7 @@ node cli/bin/aifind.mjs compare whisper rev
 node cli/bin/aifind.mjs search video --json      # envelope with a "note" field
 ```
 
-`npx aifind` works only after that package is published; check before telling a user to run it.
+Without a checkout, use the published CLI: `npx aifind find "<need>"` (same commands).
 
 ## curl and jq on the static files
 
