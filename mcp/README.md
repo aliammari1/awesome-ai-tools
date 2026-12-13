@@ -95,7 +95,7 @@ scoring beyond text matching, no copies of the data.
 ## Remote hosting
 
 Not built. The server is stdio-only. A Streamable HTTP wrapper around `createServer()` from
-`src/server.ts` is the intended path; see `PUBLISHING.md`.
+`src/server.ts` is the intended path; it would also need a `remotes` entry in `server.json`.
 
 ## Develop
 
@@ -104,3 +104,7 @@ bun run test       # node:test, includes a stdio end-to-end test
 bun run typecheck  # tsc --noEmit
 bun run build      # bundles src/ and the shared src/lib parser into dist/index.js
 ```
+
+## Releasing
+
+Bump the version in `package.json` and in both version fields of `server.json`, merge, then push an `mcp-v<version>` tag. `.github/workflows/release-mcp.yml` checks that the three versions match the tag, then typechecks, tests, builds and publishes to npm with trusted publishing (OIDC) and provenance. Then run `mcp-publisher publish` in `mcp/` to update the [MCP Registry](https://registry.modelcontextprotocol.io) entry `io.github.aliammari1/aifind`.
