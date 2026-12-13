@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "name": "WinkLingo",
+  "url": "https://winklingo.com/en/shadowing",
+  "description": "English shadowing studio, bilingual YouTube subtitles, and 1.8M+ timestamped movie clips for listening practice.",
+  "category": "research-and-education",
+  "subcategory": {
+    "id": "educational-ai-tools",
+    "name": "Educational AI Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-14"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2026-12-14",
+    "submittedBy": "nonacosa",
+    "affiliation": "vendor"
+  }
+}
