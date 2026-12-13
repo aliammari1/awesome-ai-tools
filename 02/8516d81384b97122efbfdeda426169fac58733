@@ -1,0 +1,23 @@
+.github/workflows/release-cli.yml
+  s_9cee189029a9c3::t_667cf756d95296 6
+.github/workflows/release-mcp.yml
+  s_9cee189029a9c3::t_0f7909a6e8ae17 6
+wrangler.toml
+  s_9cee189029a9c3::t_244f0075236f41 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "028516d81384b97122efbfdeda426169fac58733",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
