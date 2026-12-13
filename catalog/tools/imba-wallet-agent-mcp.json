@@ -1,0 +1,18 @@
+{
+  "name": "IMBA Wallet Agent MCP",
+  "url": "https://github.com/IMBAwallet/agent-mcp",
+  "description": "MIT-licensed MCP servers (keyless docs and Ed25519 prepaid spend), OpenAPI 3.0.3, and Agent Skill for virtual Visa/Mastercard cards, travel eSIMs in 150+ countries, and 20,000+ gift cards with zero crypto-withdrawal endpoints.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-08"
+  }
+}
