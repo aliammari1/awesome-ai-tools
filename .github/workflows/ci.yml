@@ -69,6 +69,13 @@ jobs:
       - name: Build site
         run: bun run build
 
+      - name: Test browser workflows and accessibility
+        env:
+          E2E_PREBUILT: '1'
+        run: |
+          bunx playwright install --with-deps chromium
+          bun run test:e2e
+
   dependency-review:
     name: Dependency security
     if: ${{ github.event_name == 'pull_request' }}

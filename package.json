@@ -38,6 +38,7 @@
     "lint": "eslint .",
     "lint:awesome": "awesome-lint",
     "check": "bun run check:pr && bun run typecheck && bun run format:check && bun run lint && bun run lint:awesome && bun run build",
+    "test:e2e": "playwright test",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "astro check",
     "format": "prettier --write .",
@@ -61,17 +62,19 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "24.19.2",
     "awesome-lint": "2.3.0",
     "eslint": "10.13.0",
     "eslint-plugin-astro": "3.2.1",
     "globals": "17.13.0",
+    "hyparquet": "1.32.0",
+    "pagefind": "1.6.0",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1",
-    "hyparquet": "1.32.0",
-    "pagefind": "1.6.0"
+    "typescript-eslint": "8.72.1"
   }
 }
