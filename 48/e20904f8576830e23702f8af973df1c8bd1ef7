@@ -1,0 +1,21 @@
+README.md
+  s_9cee189029a9c3::t_2b05622fb89f19 504
+catalog/tools/aitrustlist.json
+  s_9cee189029a9c3::t_fea8d70a6a99ae 2,5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "48e20904f8576830e23702f8af973df1c8bd1ef7",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "unknown"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
