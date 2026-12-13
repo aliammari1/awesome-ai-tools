@@ -1,0 +1,18 @@
+{
+  "name": "Plainsay",
+  "url": "https://plainsay.app/",
+  "description": "MIT-licensed native macOS menu bar dictation app for Apple silicon using on-device WhisperKit and NVIDIA Parakeet TDT v3 with optional BYOK or cloud polishing.",
+  "category": "audio-and-music",
+  "subcategory": {
+    "id": "voice-and-speech",
+    "name": "Voice & Speech"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-08"
+  }
+}
