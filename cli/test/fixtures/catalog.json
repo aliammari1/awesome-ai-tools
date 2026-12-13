@@ -1,0 +1,49 @@
+{
+  "dataVersion": "test",
+  "categories": [
+    { "id": "writing", "name": "Writing", "description": "Writing tools" },
+    { "id": "code", "name": "Coding, \"Dev\"", "description": "Code tools" }
+  ],
+  "tools": [
+    {
+      "id": "alpha",
+      "name": "Alpha Writer",
+      "url": "https://alpha.example",
+      "description": "Drafts text.",
+      "category": "writing",
+      "subcategory": { "id": "drafting", "name": "Drafting" },
+      "openSource": true,
+      "pricing": "free",
+      "tags": ["api"],
+      "lastChecked": "2026-01-02",
+      "status": "listed",
+      "source": { "kind": "community", "addedAt": "2026-03-01" }
+    },
+    {
+      "id": "beta",
+      "name": "Beta Editor",
+      "url": "https://beta.example",
+      "description": "Edits text.",
+      "category": "writing",
+      "subcategory": null,
+      "openSource": null,
+      "pricing": null,
+      "tags": [],
+      "status": "listed",
+      "source": { "kind": "readme-migration", "migratedAt": "2026-01-01" }
+    },
+    {
+      "id": "gamma",
+      "name": "Gamma Coder",
+      "url": "https://gamma.example",
+      "description": "Writes code, with \"quotes\".",
+      "category": "code",
+      "subcategory": null,
+      "openSource": false,
+      "pricing": "paid",
+      "tags": ["cli"],
+      "status": "listed",
+      "source": { "kind": "community", "addedAt": "2026-02-01" }
+    }
+  ]
+}

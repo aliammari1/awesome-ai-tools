@@ -52,6 +52,17 @@ jobs:
       - name: Run automated test suite
         run: bun run test
 
+      - name: Test and build the MCP server
+        working-directory: mcp
+        run: bun install --frozen-lockfile && bun run typecheck && bun run test && bun run build
+
+      - name: Test and build the CLI
+        working-directory: cli
+        run: bun run build && node --test test/*.test.mjs && node dist/aitools.js --version
+
+      - name: Test the agent skills
+        run: node --test skills/test/*.test.mjs
+
       - name: Check code style, types, and awesome-lint
         run: bun run typecheck && bun run format:check && bun run lint && bun run lint:awesome
 

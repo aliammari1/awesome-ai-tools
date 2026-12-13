@@ -327,3 +327,60 @@ test('remote connector URLs are only put in commands when safe as a single token
   assert.ok(actions(url).every((a) => a.syntax !== 'shell'));
   assert.ok(actions(url).some((a) => a.text === url));
 });
+
+test('MCP action labels distinguish execution from installation', async () => {
+  const { buildInstallActions } = await import('../src/lib/install.ts');
+  const action = (install) =>
+    buildInstallActions({ id: 'demo', protocols: [{ kind: 'mcp-server', install }] })[0];
+  for (const cmd of ['npm exec pkg', 'docker run -d img', 'ollama run model']) {
+    assert.equal(action(cmd).id, 'run-mcp-server', cmd);
+    assert.doesNotMatch(action(cmd).note, /in your terminal/);
+  }
+  for (const cmd of ['npm i pkg', 'docker pull img', 'ollama pull model']) {
+    assert.equal(action(cmd).id, 'install-mcp-server', cmd);
+  }
+});
+
+test('docker MCP servers get client configs only when run with -i', async () => {
+  const { buildInstallActions } = await import('../src/lib/install.ts');
+  const ids = (install) =>
+    buildInstallActions({ id: 'demo', protocols: [{ kind: 'mcp-server', install }] }).map(
+      (a) => a.id,
+    );
+  assert.ok(ids('docker run -i --rm ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(ids('docker run --rm -it ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(!ids('docker run --rm ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(!ids('docker pull ghcr.io/acme/mcp').includes('mcp-claude-code'));
+});
+
+test('docker stdio detection reads only the options before the image', async () => {
+  const { dockerServesStdio } = await import('../src/lib/install.ts');
+  const cases = {
+    'docker run -i --rm img': true,
+    'docker run -it img': true,
+    'docker run --interactive=true img': true,
+    'docker run --interactive=false img': false,
+    'docker run --rm img -i': false,
+    'docker run -e A=1 -i img': true,
+    'docker run -e -i img': false,
+    'docker run --name x --rm img --interactive': false,
+    'docker run -- -i': false,
+    'docker run --sig-proxy -i img': true,
+    'docker run --disable-content-trust --interactive img': true,
+    'docker run -iv /data:/data img': true,
+    'docker run -ve /x img': false,
+    'docker run -di img': false,
+    'docker run -i --detach=1 img': false,
+    'docker run -i --detach=TRUE img': false,
+    'docker run -i=false img': false,
+    'docker run -i=1 -d=0 img': true,
+    'docker run -i --detach=invalid img': false,
+    'docker run -i': false,
+    'docker run -i --detach img': false,
+    'docker run -i --detach=false img': true,
+  };
+  for (const [cmd, want] of Object.entries(cases)) {
+    const tokens = cmd.split(' ');
+    assert.equal(dockerServesStdio(tokens), want, cmd);
+  }
+});
