@@ -1,6 +1,6 @@
 {
   "category": "video-and-media",
-  "description": "Turn stories into vertical 9:16 short dramas with locked characters across episodes, or product photos into video ads.",
+  "description": "Generates vertical video episodes with reusable characters and creates video ads from product photos.",
   "name": "AlphaDrama",
   "openSource": false,
   "order": 9999,
