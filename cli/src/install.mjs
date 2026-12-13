@@ -46,51 +46,64 @@ const RUNNERS = {
 const TOKEN = /^[A-Za-z0-9@/_.:=+,~%-]+$/;
 const MAX_COMMAND_LENGTH = 200;
 
-/**
- * Parse recorded install text into a validated command, or null. Docker `run` is the only
- * place a command is long-running and also needs `-i` for stdio: we never edit the command, we
- * only copy what the record says.
- */
-// Docker run options that take no value; any other option written without `=` takes the next token.
+// Docker run options that take no value. Any other option written without `=` takes the next token.
 const DOCKER_RUN_FLAGS = new Set([
   '--rm',
   '--init',
   '--privileged',
   '--read-only',
   '--tty',
-  '--detach',
   '--publish-all',
   '--no-healthcheck',
   '--oom-kill-disable',
+  '--sig-proxy',
+  '--disable-content-trust',
   '--quiet',
   '--help',
 ]);
 const DOCKER_SHORT_FLAGS = 'itdPq';
 
 /**
- * Whether `docker run …` keeps stdin open (`-i`, `--interactive`, `--interactive=true`). Only the
- * options before the image count: anything after it is the container's own command line.
+ * Whether `docker run …` can serve MCP over stdio: stdin kept open (`-i`, `--interactive[=true]`)
+ * and the container in the foreground (no `-d`/`--detach`). Only the options before the image
+ * count; anything after it is the container's own command line.
  */
-export function dockerKeepsStdinOpen(tokens) {
+export function dockerServesStdio(tokens) {
   if (tokens[0] !== 'docker' || tokens[1] !== 'run') return false;
   let interactive = false;
+  let detached = false;
   for (let i = 2; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t === '--' || !t.startsWith('-')) break;
-    if (t === '--interactive' || t === '--interactive=true') interactive = true;
-    else if (t === '--interactive=false') interactive = false;
-    else if (t.startsWith('--')) {
-      if (!t.includes('=') && !DOCKER_RUN_FLAGS.has(t)) i++;
-    } else {
-      const letters = t.slice(1);
-      if ([...letters].every((c) => DOCKER_SHORT_FLAGS.includes(c))) {
-        if (letters.includes('i')) interactive = true;
-      } else if (letters.length === 1) i++;
+    if (t === '--' || !t.startsWith('-') || t === '-') break;
+    if (t.startsWith('--')) {
+      const [flag, value] = t.split('=', 2);
+      const on = value === undefined || value === 'true';
+      if (flag === '--interactive') interactive = on;
+      else if (flag === '--detach') detached = on;
+      else if (value === undefined && !DOCKER_RUN_FLAGS.has(flag)) i++;
+      continue;
+    }
+    // A short cluster such as -it or -iv /data: flags one at a time; a value-taking letter takes the
+    // rest of the cluster, or the next token when it ends the cluster.
+    const letters = t.slice(1);
+    for (let j = 0; j < letters.length; j++) {
+      const c = letters[j];
+      if (c === 'i') interactive = true;
+      else if (c === 'd') detached = true;
+      else if (!DOCKER_SHORT_FLAGS.includes(c)) {
+        if (j === letters.length - 1) i++;
+        break;
+      }
     }
   }
-  return interactive;
+  return interactive && !detached;
 }
 
+/**
+ * Parse recorded install text into a validated command, or null. Docker `run` is the only
+ * place a command is long-running and also needs `-i` for stdio: we never edit the command, we
+ * only copy what the record says.
+ */
 export function parseCommand(raw) {
   if (!raw) return null;
   const text = raw.trim();
@@ -202,7 +215,7 @@ function mcpActions(id, protocol) {
   }
   if (!parsed.runner.stdio && parsed.executable !== 'docker') return [];
   // An MCP client talks over stdin: a container started without -i closes it at once.
-  if (parsed.executable === 'docker' && !dockerKeepsStdinOpen(parsed.tokens)) return [];
+  if (parsed.executable === 'docker' && !dockerServesStdio(parsed.tokens)) return [];
   const [command, ...args] = parsed.tokens;
   const entry = { command, args };
   return [
