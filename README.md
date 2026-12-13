@@ -5,6 +5,8 @@
 
 Find AI tools by task, then compare recorded pricing and open-source information in the [searchable directory](https://docs.aliammari.dev/en/). Download the CC0 catalog as [JSON](https://docs.aliammari.dev/api/tools.json) or [CSV](https://docs.aliammari.dev/api/tools.csv).
 
+Search it from a terminal with `npx aifind find "free tool to transcribe meetings"`, or give an AI agent the [MCP server](mcp/README.md): `claude mcp add aifind -- npx -y aifind-mcp`.
+
 [Correct an entry](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_update.yml), [verify a listing](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=help_verify.yml), [suggest a tool](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_addition.yml), or read our [curation methodology](https://docs.aliammari.dev/en/about/methodology/).
 
 > **Security Notice:** Every entry links to an independent third-party service or repository. Listing is not an endorsement or security guarantee—always review a tool's privacy policy, terms, and permissions before sharing sensitive data, API keys, or credentials, or running downloaded code. To report a compromised domain, phishing page, or malicious link, see our [security policy](SECURITY.md) (`contact@aliammari.dev`) or [report a broken link](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=broken_link.yml).
@@ -212,6 +214,7 @@ Writing, content creation, translation, localization, and communication assistan
 - [Surfer SEO](https://surferseo.com/) - AI-powered content optimization with NLP analysis.
 - [README Skills](https://github.com/Shiaoming123/readme-skills) - Evidence-first Agent Skill for auditing and writing repository-matched, multilingual READMEs.
 - [AI eBook Pro](https://aiebookpro.com/) - AI eBook generator that writes a full book with chapters and a cover from one sentence, with PDF, EPUB and DOCX export.
+- [DropSlop](https://dropslop.ai/) - Highlights phrases that match common AI writing patterns for editorial review, with API and MCP access.
 - [Hypercritica](https://hypercritica.com/) - Whole-manuscript developmental editing with an editorial letter, comments, and tracked changes.
 
 ### Content Creation
@@ -395,6 +398,8 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Wan 3.5](https://wan35.app/) - Browser-based AI video generator for text-to-video and image-to-video creation.
 - [Wedding AI](https://weddingai.studio/) - AI wedding invitation video maker that turns templates, names, and photos into an HD MP4.
 - [AI Crying Effect](https://aicryingeffect.app/) - Turns one adult portrait into a short AI crying-effect video, ordered by email without an account.
+- [AlphaDrama](https://www.getalphadrama.com/) - Generates vertical video episodes with reusable characters and creates video ads from product photos.
+- [ClipReap](https://freeaiclipper.com/) - Browser-based AI video clipper for turning YouTube videos, Twitch VODs, and podcasts into captioned 9:16 vertical clips, with full-frame layout options to keep slides or gameplay visible.
 - [Clout](https://www.tryclout.ai/) - Browser-based AI creative studio for building consistent characters, generating images and videos, and faceless clips.
 - [Cutora AI](https://usecutora.com/) - AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.
 - [cv.cm/v](https://cv.cm/en/v/) - Free in-browser AI photo to video: on-device depth estimation turns one image into a 3D camera-move MP4, nothing uploaded. The same site also has local AI image and music generators.
@@ -404,6 +409,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Karaoke Captions](https://karaokecaptions.com/) - Generates editable word-by-word video captions in the browser using local speech recognition with MP4 and SRT export.
 - [Magic Hour](https://magichour.ai/) - AI video creation and editing with text-to-video, image-to-video, face swap, lip sync, and animation tools.
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Open-source local-first CLI and MCP toolkit for composing, inspecting, and rendering video timelines from JSON plans.
+- [PawMambo](https://pawmambo.com/) - Turns a dog photo and dance-reference video into a short AI dance clip. New accounts get a one-time trial of 20 credits; further use requires paid credits.
 - [Pixwit](https://pixwit.ai/) - All-in-one AI creative platform for generating images, videos, and music from text or image prompts.
 - [Seedance Now](https://seedancenow.com/) - Independent browser-based studio for text-to-video and image-to-video with models such as Seedance 2.5, Kling 4.0, and Wan 3.0.
 - [shortshort](https://www.shortshort.io/) - Turns one long video (talk, podcast, course) into vertical 9:16 shorts with word-by-word captions.
@@ -499,12 +505,14 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Connected Papers](https://www.connectedpapers.com/) - Visual academic paper exploration.
 - [CiteMe](https://citeme.app/) - AI-powered academic citation generator that searches 11+ scholarly databases and formats references in 40+ citation styles.
 - [AIToolIndex](https://aitoolindex.io/) - Searchable directory for comparing AI tools by use case, pricing, and workflow fit.
+- [AITrustList](https://aitrustlist.com/) - Ranks AI tools by estimated monthly visits and traffic growth, with editorial reviews.
 - [Arcmira: YouTube Transcript Search](https://arcmira.com) - Search YouTube transcripts for timestamped quotes, speaker appearances, sponsors and recommendations through an app, API and MCP connection.
 - [DisconfirmAI](https://disconfirmai.com/en) - Investment research site that helps you look for evidence against your thesis, with daily reading from public sources, research on filings and data, and a radar that checks for changes against conditions you set.
 - [EarlyLore](https://earlylore.com/) - Helps founders evaluate product ideas by comparing competitors and assessing demand.
 - [FalcoScan](https://falcoscan.com/) - AI market intelligence directory tracking 8,000+ AI products across 30 markets with rankings and an AI Graveyard.
 - [LibreAI](https://libreaihub.vercel.app) - A directory of open-source AI projects organized into categories, with README-derived installation guides.
 - [Nujan](https://nujan.app/) - Dual-pane scientific paper reader with Socratic AI coaching, formula breakdowns, and multi-paper literature synthesis.
+- [RankedAITool](https://rankedaitool.com/) - Compares AI tools by starting price and reports hands-on tests of free tiers.
 - [Slashspace](https://www.slashspace.ai/) - Local-first desktop AI canvas for research with branching chats, source context and side-by-side model comparison.
 - [Scientific Figure](https://scientificfigure.com/) - Draws scientific illustrations, graphical abstracts, data plots, and conference posters from a text prompt, sketch, or paper PDF, with SVG and PPTX export at journal column widths.
 
@@ -547,6 +555,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Anyscale](https://www.anyscale.com/) - Scalable LLM deployment with Ray framework.
 - [Future AGI](https://github.com/future-agi/future-agi) - Open-source self-hostable end-to-end agent engineering and optimization platform unifying tracing, evaluation, simulation, datasets, gateway, and guardrails in one feedback loop.
 - [ModelVRAM](https://modelvram.com/) - Browser-based calculator that estimates the GPU memory an LLM needs for inference or fine-tuning (weights, KV cache and overhead) from the model's Hugging Face config, and lists the GPUs and Macs that fit.
+- [CoderPlan](https://coderplan.ai/) - Pay-as-you-go LLM API platform for coding agents with cache-optimized pricing and refundable, non-expiring credits.
 - [Kunavo](https://kunavo.com) - AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.
 - [ModelRush](https://modelrush.ai/) - Unified OpenAI-compatible API gateway and browser playground for text, image, video, and voice models.
 - [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
