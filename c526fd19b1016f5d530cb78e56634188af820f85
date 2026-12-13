@@ -1,0 +1,25 @@
+eslint.config.js
+  s_9cee189029a9c3::t_baf13bb52a9f15 9
+mcp/bun.lock
+  s_9cee189029a9c3::t_74e79ae6d1e1f7 9,202
+mcp/package.json
+  s_9cee189029a9c3::t_59803e1a5d14cc 40
+mcp/src/server.ts
+  s_9cee189029a9c3::t_696477ff5e56c3 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c526fd19b1016f5d530cb78e56634188af820f85",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+src/components/ui/display/banner/index.ts
+  s_9cee189029a9c3::t_4224cc606c1296 3
+src/components/ui/display/code/index.ts
+  s_9cee189029a9c3::t_eb100a9d104213 3
+src/components/ui/display/empty-state/index.ts
+  s_9cee189029a9c3::t_8ae73506ee0db7 3
+src/components/ui/display/list/index.ts
+  s_9cee189029a9c3::t_fa67d13d15b199 3
+src/components/ui/display/table/index.ts
+  s_9cee189029a9c3::t_491e1dfecaf324 3
+src/components/ui/forms/checkbox-group/index.ts
+  s_9cee189029a9c3::t_5141b97c0ed4e0 3
+src/components/ui/forms/toggle/index.ts
+  s_9cee189029a9c3::t_6f17b752716028 3
+src/components/ui/navigation/breadcrumb/index.ts
+  s_9cee189029a9c3::t_d0167757db2cb1 7
+src/components/ui/navigation/table-of-contents/index.ts
+  s_9cee189029a9c3::t_1a253fbef3a814 4
+src/components/ui/overlays/dialog/index.ts
+  s_9cee189029a9c3::t_881280653bf5f5 3-4
+src/components/ui/overlays/toast/index.ts
+  s_9cee189029a9c3::t_b2c9a058dac202 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f061982295891770d0f8d7713f815b0b7723a999",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

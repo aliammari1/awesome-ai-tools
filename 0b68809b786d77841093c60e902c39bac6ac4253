@@ -1,0 +1,21 @@
+src/lib/find-intent.ts
+  s_93894165417eed::t_4bd8bcbd0d3c0a 431
+tests/lib-v2.test.mjs
+  s_93894165417eed::t_63b6d142f53812 107-117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b68809b786d77841093c60e902c39bac6ac4253",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

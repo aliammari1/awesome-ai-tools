@@ -1,0 +1,137 @@
+.github/duplicate-allowlist.json
+  s_93894165417eed::t_a06e38469da442 5-7
+docs/translations.md
+  s_93894165417eed::t_e5248bf8be7a83 52
+package.json
+  s_93894165417eed::t_9e6f2bddf56d10 32,35
+public/_headers
+  s_93894165417eed::t_b6865d1b44031e 22
+scripts/build-data.mjs
+  s_93894165417eed::t_59fc81db279a9d 1,11-12
+scripts/data-export.mjs
+  s_93894165417eed::t_7e77e1a0c4ea57 335,376,391,399,413
+scripts/find-duplicates.mjs
+  s_93894165417eed::t_a773d20ced2076 273-275
+scripts/intake-lib.mjs
+  s_93894165417eed::t_7619bcb0f86882 17-19
+scripts/validate-catalog.mjs
+  s_93894165417eed::t_64bc787e6e8b09 1-2,7-8
+scripts/validate-editorial.mjs
+  s_93894165417eed::t_f1dc17de4b272c 1-72
+scripts/validate-stacks.mjs
+  s_93894165417eed::t_e68fcd53a91bce 42
+src/components/WebMcp.astro
+  s_93894165417eed::t_a34c6887fcd4d3 3
+src/components/ui/_dialog.ts
+  s_93894165417eed::t_2fc60435b7a459 12-18,45
+src/components/ui/display/table/Table.astro
+  s_93894165417eed::t_a6fb3a092ead05 14
+src/components/ui/forms/checkbox-group/CheckboxGroup.astro
+  s_93894165417eed::t_5653f162eb5fee 34
+src/components/ui/forms/checkbox-group/group-state.ts
+  s_93894165417eed::t_c9c28f206952c4 2
+src/components/ui/forms/search-field/SearchField.astro
+  s_93894165417eed::t_59c24796790929 82,84
+src/components/ui/forms/select/Select.astro
+  s_93894165417eed::t_7b352210f818cc 21
+src/components/ui/forms/toggle/ToggleGroup.astro
+  s_93894165417eed::t_f833f1bb9f30ce 39,82
+src/components/ui/navigation/breadcrumb/BreadcrumbEllipsis.astro
+  s_93894165417eed::t_b815b95e01c9b8 9,12
+src/components/ui/navigation/table-of-contents/ScrollSpy.astro
+  s_93894165417eed::t_1894086a9958c4 72-77,83-88
+src/components/ui/navigation/table-of-contents/active-index.ts
+  s_93894165417eed::t_91b55101d621a7 2
+src/components/ui/utility/theme-toggle/ThemeToggle.astro
+  s_93894165417eed::t_19fe7ec9e1cff5 86-90
+src/i18n/ar.ts
+  s_93894165417eed::t_2da62c6bbdcd75 79,81
+src/i18n/de.ts
+  s_93894165417eed::t_0702fbd6ca5b6a 80,82
+src/i18n/en.ts
+  s_93894165417eed::t_290f7fa2a63b6c 82,84
+src/i18n/es.ts
+  s_93894165417eed::t_23700f64746f45 79,81
+src/i18n/fr.ts
+  s_93894165417eed::t_8bccaecc6088b0 79,81
+src/i18n/ja.ts
+  s_93894165417eed::t_151165c2814c55 79,81
+src/i18n/zh.ts
+  s_93894165417eed::t_9e848c711a43c2 78,80
+src/lib/collections.ts
+  s_93894165417eed::t_b3d386574b7f06 21,34-35,41,43,49,52-53
+src/lib/feeds.ts
+  s_93894165417eed::t_61d0b3c6f3fa2e 290,392-395,416
+src/lib/icons-data.ts
+  s_93894165417eed::t_c6dd4bc5cb454b 1
+src/lib/site.ts
+  s_93894165417eed::t_29f803cafed2e7 7,9,23-24
+src/lib/stacks-schema.ts
+  s_93894165417eed::t_613bece4e96c7c 6
+src/lib/structured-data.ts
+  s_93894165417eed::t_080b7ad5600191 140
+src/lib/submission.ts
+  s_93894165417eed::t_c70925ec851bb6 14-17
+src/lib/taxonomy-search.ts
+  s_93894165417eed::t_e3abbeaeb9b135 22-25,35,41
+src/lib/taxonomy.ts
+  s_93894165417eed::t_6db41752d711ff 52,54
+src/lib/translations-schema.ts
+  s_93894165417eed::t_ca6f2f17c527b0 32-36
+src/lib/workspace.ts
+  s_93894165417eed::t_1c72bc67e37b5b 149
+src/pages/[locale]/_landing/Facts.astro
+  s_93894165417eed::t_e1aa3f1666a71b 13
+src/pages/[locale]/collections/_rules.ts
+  s_93894165417eed::t_e99542e4278c8a 4,6-7,9
+src/pages/[locale]/collections/index.astro
+  s_93894165417eed::t_c9c8e8214e9023 43-46,51,83
+src/pages/[locale]/data-lab.astro
+  s_93894165417eed::t_9c3b6490975ab2 49,78,104-106
+src/pages/[locale]/privacy.astro
+  s_93894165417eed::t_18ee02e475b488 68
+src/pages/[locale]/providers/index.astro
+  s_93894165417eed::t_c42fab7b413bfe 40
+src/pages/[locale]/stacks/[slug].astro
+  s_93894165417eed::t_fc08fb1185093d 17-18,30,38,64-65,70-72
+src/pages/[locale]/stacks/index.astro
+  s_93894165417eed::t_cdbba3752b1a6b 50,77
+src/pages/api/tools.csv.ts
+  s_93894165417eed::t_a317917d3805df 1,80-81
+src/pages/og/home.png.ts
+  s_93894165417eed::t_e38b0c138fa91c 16
+src/pages/og/tool-of-the-week.png.ts
+  s_93894165417eed::t_a10c4bd278aa23 31-34
+src/pages/og/tools/[tool].png.ts
+  s_93894165417eed::t_c4d7b6204bbd8b 15,26
+src/pages/og/weekly.png.ts
+  s_93894165417eed::t_b8f09d5ca3ed4a 24
+src/scripts/data-lab.ts
+  s_93894165417eed::t_8307023cecf9c1 76,93-94,132
+src/scripts/directory.ts
+  s_93894165417eed::t_47956463829c71 635
+src/styles/data-lab.css
+  s_93894165417eed::t_8efcdbc66110f6 93-99
+tests/catalog.test.mjs
+  s_93894165417eed::t_cfb70a8e8addb5 39-40
+tests/feeds-atom.test.mjs
+  s_93894165417eed::t_5654fdf60d3a33 53
+tests/lib-v2.test.mjs
+  s_93894165417eed::t_eb255e78ff28fe 282-319
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "207d20aafd5a484ae6123e484c78d880eb39c588",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

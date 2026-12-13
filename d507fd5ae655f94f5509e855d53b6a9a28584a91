@@ -1,0 +1,43 @@
+.github/workflows/release-cli.yml
+  s_9cee189029a9c3::t_09975819afe5e6 6
+.github/workflows/release-mcp.yml
+  s_9cee189029a9c3::t_1626dbee718e57 6
+cli/README.md
+  s_9cee189029a9c3::t_cd53cbe910a176 43-46
+cli/src/install.mjs
+  s_9cee189029a9c3::t_6c9a3ce0626b05 54-93,204-205
+mcp/PUBLISHING.md
+  s_9cee189029a9c3::t_3860c6dd1148ea 23-28
+mcp/test/mcp.test.mjs
+  s_9cee189029a9c3::t_d9dc15c4cd7fba 444-446
+skills/awesome-ai-tools-alternatives/SKILL.md
+  s_9cee189029a9c3::t_226029887452fd 40
+skills/awesome-ai-tools-stack/scripts/stack-slots.mjs
+  s_9cee189029a9c3::t_c45e0782737c21 54-70
+skills/awesome-ai-tools-verify/assets/verification-report.md
+  s_9cee189029a9c3::t_52b39e93e20929 8-23
+skills/awesome-ai-tools/scripts/catalog-query.mjs
+  s_9cee189029a9c3::t_70a67c684b585d 404-408,410-412
+skills/test/skills.test.mjs
+  s_9cee189029a9c3::t_39b7675ba89a55 2,74-77,79,81-90,96,438-452
+src/lib/install.ts
+  s_9cee189029a9c3::t_1b1839987f493d 97-136,251
+tests/lib-v2.test.mjs
+  s_9cee189029a9c3::t_0b051db552858d 342-362
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d507fd5ae655f94f5509e855d53b6a9a28584a91",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

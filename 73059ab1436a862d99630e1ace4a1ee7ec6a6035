@@ -1,0 +1,123 @@
+.github/workflows/ci.yml
+  s_9cee189029a9c3::t_91f5e2df49e5ce 55-59
+.github/workflows/release-cli.yml
+  s_9cee189029a9c3::t_a811dc8410b757 1-102
+.github/workflows/release-mcp.yml
+  s_9cee189029a9c3::t_338482ea724cf8 1-106
+cli/.gitignore
+  s_9cee189029a9c3::t_2afc13a9fd4a83 1
+cli/README.md
+  s_9cee189029a9c3::t_af1b128ed6421b 1-42
+cli/bin/aitools.mjs
+  s_9cee189029a9c3::t_002fd545c29a45 1-17
+cli/package.json
+  s_9cee189029a9c3::t_197fc369e98240 1-35
+cli/src/catalog.mjs
+  s_9cee189029a9c3::t_1f7e77333a7212 1-136
+cli/src/cli.mjs
+  s_9cee189029a9c3::t_095899be610c64 1-81
+cli/src/commands.mjs
+  s_9cee189029a9c3::t_4f22742ec709ef 1-398
+cli/src/format.mjs
+  s_9cee189029a9c3::t_5aaadb8022abc6 1-37
+cli/src/install.mjs
+  s_9cee189029a9c3::t_2aad44b285c095 1-275
+cli/src/pick.mjs
+  s_9cee189029a9c3::t_44ef8b32c0cb4b 1-181
+cli/test/cli.test.mjs
+  s_9cee189029a9c3::t_c59d8ac88369fe 1-398
+cli/test/fixtures/catalog.json
+  s_9cee189029a9c3::t_7988309d5eca0f 1-49
+mcp/.gitignore
+  s_9cee189029a9c3::t_ffbaf27a5e862b 1-2
+mcp/PUBLISHING.md
+  s_9cee189029a9c3::t_c87b9e1f5dd0e9 1-47
+mcp/README.md
+  s_9cee189029a9c3::t_2f7d29afb36789 1-104
+mcp/bun.lock
+  s_9cee189029a9c3::t_1bd2e24396ca09 1-214
+mcp/package.json
+  s_9cee189029a9c3::t_1b0b2679241504 1-46
+mcp/server.json
+  s_9cee189029a9c3::t_19b0a90171e182 1-38
+mcp/src/catalog.ts
+  s_9cee189029a9c3::t_bef56411de1092 1-258
+mcp/src/handlers.ts
+  s_9cee189029a9c3::t_9f25bc2f76b68f 1-359
+mcp/src/index.ts
+  s_9cee189029a9c3::t_d35fcb569ec1cf 1-18
+mcp/src/install.ts
+  s_9cee189029a9c3::t_812271d9c9b629 1-320
+mcp/src/server.ts
+  s_9cee189029a9c3::t_99d9cac9120a7c 1-310
+mcp/test/mcp.test.mjs
+  s_9cee189029a9c3::t_325a8446dfebd8 1-414
+mcp/tsconfig.json
+  s_9cee189029a9c3::t_6ffd61f81da1f8 1-12
+scripts/check-release-version.mjs
+  s_9cee189029a9c3::t_bdd393d4526f02 1-33
+skills/README.md
+  s_9cee189029a9c3::t_7239b39c15d408 1-85
+skills/awesome-ai-tools-alternatives/SKILL.md
+  s_9cee189029a9c3::t_3f34ff39371f0c 1-70
+skills/awesome-ai-tools-compare/SKILL.md
+  s_9cee189029a9c3::t_8f3c9a6c1cf7d3 1-77
+skills/awesome-ai-tools-compare/scripts/compare.mjs
+  s_9cee189029a9c3::t_0d68372343e96b 1-109
+skills/awesome-ai-tools-stack/SKILL.md
+  s_9cee189029a9c3::t_00e0223436c03e 1-70
+skills/awesome-ai-tools-stack/scripts/stack-slots.mjs
+  s_9cee189029a9c3::t_3eefbf6b9d421a 1-143
+skills/awesome-ai-tools-verify/SKILL.md
+  s_9cee189029a9c3::t_6b2e8c9493e567 1-75
+skills/awesome-ai-tools-verify/assets/verification-report.md
+  s_9cee189029a9c3::t_c90de6b7089d15 1-18
+skills/awesome-ai-tools-verify/scripts/verify-checklist.mjs
+  s_9cee189029a9c3::t_2146b2112cb887 1-160
+skills/awesome-ai-tools/SKILL.md
+  s_9cee189029a9c3::t_6340be0cd70537 1-108
+skills/awesome-ai-tools/references/answer-patterns.md
+  s_9cee189029a9c3::t_e62752ba03454b 1-104
+skills/awesome-ai-tools/references/field-guide.md
+  s_9cee189029a9c3::t_08682a13749383 1-94
+skills/awesome-ai-tools/references/query-recipes.md
+  s_9cee189029a9c3::t_fd9653800d69b1 1-105
+skills/awesome-ai-tools/scripts/catalog-query.mjs
+  s_9cee189029a9c3::t_70b1a96742952c 1-468
+skills/evals/README.md
+  s_9cee189029a9c3::t_9cf07b429ff82c 1-16
+skills/evals/awesome-ai-tools-alternatives.json
+  s_9cee189029a9c3::t_8ae84bb6a72639 1-73
+skills/evals/awesome-ai-tools-compare.json
+  s_9cee189029a9c3::t_2285093fe753b7 1-72
+skills/evals/awesome-ai-tools-stack.json
+  s_9cee189029a9c3::t_d5843a49518826 1-56
+skills/evals/awesome-ai-tools-verify.json
+  s_9cee189029a9c3::t_fdaafdbf7358f2 1-53
+skills/evals/awesome-ai-tools.json
+  s_9cee189029a9c3::t_2c48b569934538 1-96
+skills/evals/run-evals.mjs
+  s_9cee189029a9c3::t_fdadee058d0120 1-360
+skills/test/skills.test.mjs
+  s_9cee189029a9c3::t_127d6e8d8c200a 1-297
+skills/validate.mjs
+  s_9cee189029a9c3::t_f0110266a4335a 1-192
+src/lib/find-tools.ts
+  s_9cee189029a9c3::t_4f571cc8f37332 1-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "73059ab1436a862d99630e1ace4a1ee7ec6a6035",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
