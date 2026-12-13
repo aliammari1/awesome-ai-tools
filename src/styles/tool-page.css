@@ -321,7 +321,3 @@
 [data-tool-detail-id] .page-toc [data-slot='toc-link']:hover {
   background: var(--surface-2);
 }
-[data-tool-detail-id] .page-toc [data-slot='toc-link'][aria-current='location'] {
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-}

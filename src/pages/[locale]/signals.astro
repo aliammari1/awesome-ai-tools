@@ -268,8 +268,10 @@ const cellValue = (row: (typeof rows)[number], key: SignalKey): string => {
         const label = active?.dataset.label ?? 'tool name';
         const observed = active?.dataset.observed;
         status!.textContent =
-          key === 'name' && dir === 'asc'
-            ? 'Sorted alphabetically by tool name.'
+          key === 'name'
+            ? dir === 'asc'
+              ? 'Sorted alphabetically by tool name.'
+              : 'Sorted reverse-alphabetically by tool name, Z to A.'
             : `Sorted by ${label}, ${dir === 'asc' ? 'lowest' : 'highest'} first${observed ? `, observed ${observed}` : ''}. This is your sort, not a ranking.`;
       }
 

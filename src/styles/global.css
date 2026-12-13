@@ -2632,11 +2632,6 @@ body.has-compare-tray [data-slot='toaster'] {
   border-color: var(--line-strong);
   background: var(--surface);
 }
-.page-toc [data-slot='toc-link'][aria-current='location'] {
-  border-color: var(--brand);
-  background: var(--brand-soft);
-  color: var(--brand-ink);
-}
 .type-sections {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));

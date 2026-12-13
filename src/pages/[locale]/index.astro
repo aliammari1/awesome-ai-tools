@@ -313,6 +313,7 @@ const suggestUrl = '/' + locale + '/contribute/';
   // server-rendered "newest additions" list stays in place.
 
   import { createAliasExpander, readTaxonomyPayload } from '../../lib/taxonomy-search';
+  import { pricingLabels } from '../../lib/pricing';
 
   interface DemoTool {
     href: string;
@@ -327,50 +328,47 @@ const suggestUrl = '/' + locale + '/contribute/';
     terms: string[];
   }
 
-  const PRICING: Record<string, string> = {
-    free: 'Free',
-    freemium: 'Freemium',
-    paid: 'Paid',
-    'contact-sales': 'Contact sales',
-  };
+  const PRICING: Record<string, string> = pricingLabels;
   const MAX_ROWS = 4;
 
   const normalize = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
 
   const readTools = (): DemoTool[] => {
     const labels = readTaxonomyPayload(document)?.labels ?? {};
-    return [...document.querySelectorAll<HTMLElement>('[data-tool-card]')].flatMap((card) => {
-      const link = card.querySelector<HTMLAnchorElement>('[data-tool-title]');
-      if (!link) return [];
-      const name = link.textContent?.trim() ?? '';
-      const desc = card.querySelector('[data-tool-desc]')?.textContent?.trim() ?? '';
-      const domain = card.querySelector('.tool-meta span')?.textContent?.trim() ?? '';
-      const terms = [
-        ...(card.dataset.capabilities ?? '')
-          .split(/\s+/)
-          .filter(Boolean)
-          .map((id) => `capabilities:${id}`),
-        ...(card.dataset.useCases ?? '')
-          .split(/\s+/)
-          .filter(Boolean)
-          .map((id) => `useCases:${id}`),
-      ];
-      const termText = terms.map((key) => labels[key] ?? '').join(' ');
-      const haystack = normalize(`${name} ${desc} ${domain} ${termText}`);
-      return [
-        {
-          href: link.getAttribute('href') ?? '#',
-          name,
-          desc,
-          domain,
-          pricing: card.dataset.pricing ?? '',
-          openSource: card.dataset.openSource ?? 'unknown',
-          haystack,
-          words: haystack.split(/[^\p{L}\p{N}]+/u).filter(Boolean),
-          terms,
-        },
-      ];
-    });
+    return [...document.querySelectorAll<HTMLElement>('#tool-results [data-tool-card]')].flatMap(
+      (card) => {
+        const link = card.querySelector<HTMLAnchorElement>('[data-tool-title]');
+        if (!link) return [];
+        const name = link.textContent?.trim() ?? '';
+        const desc = card.querySelector('[data-tool-desc]')?.textContent?.trim() ?? '';
+        const domain = card.querySelector('.tool-meta span')?.textContent?.trim() ?? '';
+        const terms = [
+          ...(card.dataset.capabilities ?? '')
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((id) => `capabilities:${id}`),
+          ...(card.dataset.useCases ?? '')
+            .split(/\s+/)
+            .filter(Boolean)
+            .map((id) => `useCases:${id}`),
+        ];
+        const termText = terms.map((key) => labels[key] ?? '').join(' ');
+        const haystack = normalize(`${name} ${desc} ${domain} ${termText}`);
+        return [
+          {
+            href: link.getAttribute('href') ?? '#',
+            name,
+            desc,
+            domain,
+            pricing: card.dataset.pricing ?? '',
+            openSource: card.dataset.openSource ?? 'unknown',
+            haystack,
+            words: haystack.split(/[^\p{L}\p{N}]+/u).filter(Boolean),
+            terms,
+          },
+        ];
+      },
+    );
   };
 
   function score(tool: DemoTool, terms: string[]): number {

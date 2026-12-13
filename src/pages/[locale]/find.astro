@@ -261,8 +261,11 @@ const examples = [
 
         const parse = parseIntent(query, taxonomy);
         const active = [...parse.constraints.filter((c) => !removed.has(c.id)), ...extra];
+        // Hidden once every word of it is searched (the button adds the words one by one).
         const shownIgnored = parse.ignored.filter(
-          (item) => !extra.some((c) => c.value === item.searchable),
+          (item) =>
+            !item.searchable ||
+            !item.searchable.split(' ').every((word) => extra.some((c) => c.value === word)),
         );
 
         understood.hidden = active.length === 0;

@@ -1046,13 +1046,12 @@ const correctionUrl =
         !!verifiedInput?.checked ||
         !!pickInput?.checked;
       const hasQuery = Boolean(search?.value.trim());
-      const noFacets =
-        !categories.length &&
-        !pricing.length &&
-        !subcategories.length &&
-        !tags.length &&
-        !hasSparse &&
-        !activeLetter;
+      const recency =
+        root.querySelector<HTMLInputElement>('input[name="recency"]:checked')?.value ?? '';
+      // Everything a preset does not set itself must be clear for it to read as pressed.
+      const othersClear =
+        !subcategories.length && !tags.length && !hasSparse && !activeLetter && !recency;
+      const noFacets = !categories.length && !pricing.length && othersClear;
 
       presetButtons.forEach((button) => {
         const kind = button.dataset.presetFilter;
@@ -1066,16 +1065,14 @@ const correctionUrl =
             pricing[0] === 'free' &&
             !categories.length &&
             !isOss &&
-            !hasSparse;
+            othersClear;
         else if (kind === 'category' && category)
           active =
             categories.length === 1 &&
             categories[0] === category &&
             !pricing.length &&
-            !subcategories.length &&
-            !tags.length &&
-            !hasSparse &&
-            !isOss;
+            !isOss &&
+            othersClear;
         button.setAttribute('aria-pressed', String(active));
       });
     };

@@ -296,7 +296,8 @@ const categoryNames = Object.fromEntries(
       link.href = url;
       link.download = filename;
       link.click();
-      URL.revokeObjectURL(url);
+      // Revoking at once can cancel the download before the browser starts it.
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
 
     function initSavedPage() {
