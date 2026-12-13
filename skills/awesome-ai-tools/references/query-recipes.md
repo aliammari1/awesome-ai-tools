@@ -96,8 +96,9 @@ curl -s $B/api/tools.json | jq '.tools[] | select(.status != "listed") | {id, st
 In `jq`, `null != "free"` is true and `null == false` is false: write `== true`, `== false` and `== null` explicitly
 and never rely on truthiness (`select(.openSource)` silently drops both `false` and `null`).
 
-CSV (`/api/tools.csv`, `/data/latest/catalog.csv`) joins tags with `|`; parquet and ndjson are in `/data/latest/`.
-Pin a release for reproducible answers: `/data/releases/<dataVersion>/catalog.json`.
+CSV list delimiters differ by file: `/api/tools.csv` joins tags (and other list fields) with `;`, while
+`/data/latest/catalog.csv` joins them with `|`. Parquet and ndjson are in `/data/latest/`.
+Only the latest catalog is published. For reproducible answers, save a copy, pass it with `--file`, and quote its `dataVersion`.
 
 ## Choosing a source and stating it
 

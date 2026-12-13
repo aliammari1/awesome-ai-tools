@@ -18,9 +18,11 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
 
 1. Confirm the npm scope `@aliammari` is owned by the publisher, or rename the package in
    `package.json` and `server.json` (`packages[0].identifier`).
-2. From `mcp/`: `bun install`, `bun run test`, `bun run build`.
+2. From `mcp/`: `bun install`, `bun run typecheck`, `bun run test`, `bun run build`.
 3. Inspect the tarball: `npm pack --dry-run` (expect `dist/`, `README.md`, `package.json` only).
-4. `npm publish --access public` (`prepublishOnly` rebuilds).
+4. Publish to npm through `release-mcp.yml` (see Release automation). Publish by hand
+   (`npm publish --access public`; `prepublishOnly` typechecks and rebuilds) only for the first
+   version, if npm will not add a trusted publisher before the package exists.
 5. Install `mcp-publisher` (see the quickstart) and run `mcp-publisher validate` in `mcp/`.
 6. `mcp-publisher login github`, then `mcp-publisher publish`.
 7. Verify: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aliammari1/awesome-ai-tools"`.
@@ -33,13 +35,16 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
 - Each release updates `package.json`, `server.json` (both version fields) together.
 - To retire a version use `mcp-publisher status` to mark it deprecated rather than deleting it.
 
-## Release automation (to add by a maintainer, not done here)
+## Release automation
 
-A GitHub Actions workflow on tag `mcp-v*` should: run tests, build, `npm publish` with provenance,
-then publish to the registry with the `mcp-publisher` GitHub Action using GitHub OIDC, after
-checking that the tag, `package.json` and `server.json` versions agree. See
-<https://modelcontextprotocol.io/registry/github-actions>. Workflows live in `.github/`, which this
-change did not touch.
+`.github/workflows/release-mcp.yml` already does the npm part. On a `mcp-v*` tag (or a manual run
+with `dry_run=false`) it checks that the tag, `package.json` and `server.json` agree
+(`scripts/check-release-version.mjs`), typechecks, tests, builds, packs, and publishes to npm with
+trusted publishing (OIDC) and provenance. Do not also run `npm publish` by hand for the same version.
+
+Still manual: the MCP Registry step (`mcp-publisher publish`, steps 5-7 above). It could be added to
+the workflow with the `mcp-publisher` GitHub Action and GitHub OIDC; see
+<https://modelcontextprotocol.io/registry/github-actions>.
 
 ## Remote hosting
 

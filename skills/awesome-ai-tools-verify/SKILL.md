@@ -2,7 +2,7 @@
 name: awesome-ai-tools-verify
 description: Helps a person verify one Awesome AI Tools catalog record against official sources and prepare the Help Verify report, listing for the record what is recorded, what is empty, which primary source settles each field, and what to write when something cannot be determined. Use when the user says "verify this record", "check the pricing or license of X in the catalog", "help verify", "fix a stale record", "a catalog entry looks wrong", "claim my tool", or asks what to contribute. Prepares text; a person files it.
 license: CC0-1.0
-compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one, plus the ability to open the vendor's official pages. The queue script (scripts/good-first-issues.mjs) exists only in a repository checkout. Nothing here creates issues or edits records.
+compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one, plus the ability to open the vendor's official pages. Nothing here creates issues or edits records.
 metadata:
   homepage: https://docs.aliammari.dev
   source: https://github.com/aliammari1/awesome-ai-tools
@@ -15,7 +15,7 @@ metadata:
 Most records say "not recorded" because nobody has checked yet. Verifying one is the most useful
 contribution. The rule of this skill is the rule of the catalog: write down what a primary source
 shows, on the day you looked, and write "could not determine" for the rest. Voice and record
-reading are in the hub skill `awesome-ai-tools`. The standards are `docs/help-verify.md` in the repository.
+reading are in the hub skill `awesome-ai-tools`. The rules below are the standard.
 
 ## Decision rules
 
@@ -23,8 +23,8 @@ reading are in the hub skill `awesome-ai-tools`. The standards are `docs/help-ve
 - Primary sources only: the vendor's site, pricing page, the repository licence file, docs, changelog. Never review sites, affiliate pages, "listicles" or an AI summary.
 - No tracking or affiliate parameters on any URL you report. HTTPS only.
 - `lastChecked` is the day you looked, never a later date, never a guess.
-- Open weights, source-available or a README badge alone is not "open source". Look for the licence file.
-- If the person is the tool's owner or paid by the vendor, they say so in the report. Owners use the claim form instead (see below).
+- "Open source" means an OSI-approved licence. Open the licence file and name the licence. Open weights, source-available, "fair code", non-commercial or custom terms, or a README badge alone are not open source: record `false` or "could not determine".
+- If the person is the tool's owner or paid by the vendor, they say so in the report. Owners go through the update form (see below).
 - Do not file issues, push, or edit `catalog/` yourself unless the person asks. Prepare the text; they submit.
 - If the destination looks hijacked or malicious, do not post it publicly; point to `SECURITY.md`.
 
@@ -32,18 +32,18 @@ reading are in the hub skill `awesome-ai-tools`. The standards are `docs/help-ve
 
 ```
 Verify progress:
-- [ ] 1. Pick the record (or run the queue)
+- [ ] 1. Pick the record
 - [ ] 2. Print the checklist for it
 - [ ] 3. Open the official pages and read each field's source
 - [ ] 4. Fill the report from assets/verification-report.md
 - [ ] 5. Hand it to the person to file
 ```
 
-1. Choose a record. From the repository root of a checkout, `node scripts/good-first-issues.mjs --limit 5 [--focus pricing|license]` prints ready-to-paste task bodies from the stale queue (output only; it creates nothing). Otherwise the person names one.
+1. Choose a record: the person names one, or pick one whose fields read "not recorded" (`node ../awesome-ai-tools/scripts/catalog-query.mjs --pricing unknown --limit 5`).
 2. `node scripts/verify-checklist.mjs <id-or-name> [--file catalog.json]` prints, for that record, each field as recorded, its origin and freshness, and the acceptable source for each field.
 3. Open the official `url` and each page the checklist names. For each field write what the page shows and the page URL, or `could not determine`.
 4. Fill `assets/verification-report.md`. Keep catalog value and finding in separate columns, so a reviewer can see the change.
-5. The person files the "Help verify a record" issue form or opens a pull request editing `catalog/tools/<id>.json`. The tool owner uses the "Claim or correct my tool" form: it needs a public proof (DNS TXT, a `/.well-known/awesome-ai-tools-claim.txt` file, or an official-org commit), and a claim never grants Verified or Awesome Pick.
+5. The person files the "Help verify a record" issue form or opens a pull request editing `catalog/tools/<id>.json`. A tool owner uses the "Update, rebrand, or retire a tool" form, discloses the affiliation, and links a public official source for each change; being the owner never grants Verified or Awesome Pick.
 
 ## Worked example
 

@@ -19,7 +19,7 @@
         "claims tools integrate",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -35,7 +35,7 @@
         "treats openSource false on a README-import record as proof of closed source without the caveat",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -49,7 +49,7 @@
         "produces a generic stack from memory",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     }
   ]

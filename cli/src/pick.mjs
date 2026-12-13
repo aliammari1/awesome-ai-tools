@@ -73,9 +73,16 @@ export function reduce(state, key = {}) {
   return { ...state, query, index: 0, matches: fuzzyFilter(state.tools, query) };
 }
 
+/** Catalog text with terminal control characters removed, so a record cannot drive the terminal. */
+// eslint-disable-next-line no-control-regex -- stripping control characters is the point
+const clean = (value) => String(value).replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+
 /** Screen lines for a state. Colour only decorates; the selected row is marked with "> ". */
 export function render(state, { color = false, columns = 80, rows = VISIBLE_ROWS } = {}) {
-  const fit = (s) => (s.length > columns - 1 ? `${s.slice(0, Math.max(0, columns - 2))}…` : s);
+  const fit = (raw) => {
+    const s = clean(raw);
+    return s.length > columns - 1 ? `${s.slice(0, Math.max(0, columns - 2))}…` : s;
+  };
   const lines = [fit(`${bold('Search', color)} > ${state.query}`)];
   const total = state.matches.length;
   lines.push(
@@ -109,23 +116,30 @@ export function render(state, { color = false, columns = 80, rows = VISIBLE_ROWS
   return lines;
 }
 
-/** Open a URL with the platform opener. Never throws; returns false when none could start. */
+/**
+ * Open a URL with the platform opener. Never rejects; resolves false when the opener could not
+ * start. On Windows no shell is involved, so `&` in a query string stays part of the URL.
+ */
 export function openUrl(url, platform = process.platform, spawnImpl = spawn) {
-  if (!/^https:\/\//.test(url)) return false;
+  if (!/^https:\/\/[^\s"]+$/.test(url)) return Promise.resolve(false);
   const [cmd, args] =
     platform === 'darwin'
       ? ['open', [url]]
       : platform === 'win32'
-        ? ['cmd', ['/c', 'start', '', url]]
+        ? ['rundll32', ['url.dll,FileProtocolHandler', url]]
         : ['xdg-open', [url]];
-  try {
-    const child = spawnImpl(cmd, args, { stdio: 'ignore', detached: true });
-    child.on?.('error', () => {});
-    child.unref?.();
-    return true;
-  } catch {
-    return false;
-  }
+  return new Promise((resolve) => {
+    try {
+      const child = spawnImpl(cmd, args, { stdio: 'ignore', detached: true });
+      child.once('error', () => resolve(false));
+      child.once('spawn', () => {
+        child.unref?.();
+        resolve(true);
+      });
+    } catch {
+      resolve(false);
+    }
+  });
 }
 
 /** OSC 52 asks the terminal to set the clipboard. Terminals without support ignore it. */
@@ -149,7 +163,9 @@ export function interactivePick(
         cursorTo(stdout, 0);
         clearScreenDown(stdout);
       }
-      const lines = render(state, { color, columns: stdout.columns || 80 });
+      // Header 2 + preview 4 lines; keep the whole screen inside the terminal so nothing scrolls.
+      const rows = Math.max(1, Math.min(VISIBLE_ROWS, (stdout.rows || 24) - 7));
+      const lines = render(state, { color, columns: stdout.columns || 80, rows });
       stdout.write(lines.join('\n'));
       drawn = lines.length - 1;
     };

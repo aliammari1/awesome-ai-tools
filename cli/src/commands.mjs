@@ -178,7 +178,8 @@ export function showCmd(ctx, catalog, { positionals }) {
     ['Category', t.categoryName], ['Subcategory', t.subcategory?.name], ['Open source', t.openSource],
     ['Pricing', t.pricing], ['Tags', t.tags], ['Status', t.status], ['Added', t.addedDate],
     ['Last checked', t.lastChecked], ['Metadata source', t.metadataSourceUrl],
-    ['Entity type', t.entityType], ['Openness', opennessText(t.openness)],
+    ['Entity type', t.entityType], ['Provider', t.providerId], ['Openness', opennessText(t.openness)],
+    ['Protocols', (t.protocols ?? []).map((p) => p.kind)],
     ['Lifecycle', t.lifecycle?.status], ['Verified', verifiedText(t.verification)],
     ['Awesome Pick', t.awesomePick ? `${t.awesomePick.reviewedAt}: ${t.awesomePick.reason}` : null],
     ['Capabilities', t.capabilities], ['Provenance', t.provenance?.origin],
@@ -202,7 +203,17 @@ function installActionsFor(t) {
 
 const opennessText = (o) =>
   o
-    ? [o.kind, o.license, o.selfHostable ? 'self-hostable' : null].filter(Boolean).join(', ')
+    ? [
+        o.kind,
+        o.license,
+        o.selfHostable === true
+          ? 'self-hostable'
+          : o.selfHostable === false
+            ? 'not self-hostable'
+            : null,
+      ]
+        .filter(Boolean)
+        .join(', ')
     : null;
 const verifiedText = (v) =>
   v ? `yes, ${v.retrievedAt} by ${v.checkedBy}` : 'no verification recorded';
@@ -375,7 +386,9 @@ export async function pick(ctx, catalog, args, io = {}) {
   if (!chosen) return null;
   const { tool, action } = chosen;
   if (action === 'open')
-    return openUrl(tool.url) ? `Opening ${tool.url}` : `Could not open a browser. ${tool.url}`;
+    return (await openUrl(tool.url))
+      ? `Opening ${tool.url}`
+      : `Could not open a browser. ${tool.url}`;
   if (action === 'copy') {
     stdout.write(copySequence(tool.url));
     return `${tool.url}\n(Sent to your clipboard if the terminal supports it.)`;

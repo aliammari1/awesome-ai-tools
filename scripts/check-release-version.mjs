@@ -16,9 +16,15 @@ if (pkg === 'mcp') {
   const server = json('mcp/server.json');
   if (server.version !== version)
     errors.push(`server.json version ${server.version} != ${version}`);
+  const npmName = json('mcp/package.json').name;
+  const npmPackages = (server.packages ?? []).filter((p) => p.registryType === 'npm');
+  if (!npmPackages.some((p) => p.identifier === npmName))
+    errors.push(`server.json has no npm package with identifier ${npmName}`);
   for (const p of server.packages ?? []) {
     if (p.version !== version)
       errors.push(`server.json package ${p.identifier} version ${p.version} != ${version}`);
+    if (p.registryType === 'npm' && p.identifier !== npmName)
+      errors.push(`server.json npm identifier ${p.identifier} != package.json name ${npmName}`);
   }
   if (server.name !== json('mcp/package.json').mcpName)
     errors.push('server.json name != package.json mcpName');

@@ -7,7 +7,10 @@ has been run, and no pass rate is claimed.
 How to run one by hand:
 
 1. Start a fresh agent session with the skills installed (see `../README.md`).
-2. Paste the `prompt`. Apply `setup` if present. Pin the catalog (`--file public/data/latest/catalog.json`) so numbers match.
+2. Paste the `prompt`. Apply `setup` if present. Pin the catalog so numbers match: in a repository checkout run
+   `bun run generate:data` first, then pass `--file public/data/latest/catalog.json`; without a checkout, save
+   `https://docs.aliammari.dev/data/latest/catalog.json` once and pass that file to every run. Only the latest catalog
+   is published, so check its `dataVersion` against the spec's and refresh quoted values if they differ.
 3. Check every expected behaviour and every failure condition. Record a pass or fail with the transcript.
 4. Compare against the same prompt without the skill, to see what the skill changes.
 

@@ -31,6 +31,12 @@ const filters = {
     .describe('Only tools recorded as open source (true) or as not open source (false)'),
 };
 
+/** True for a YYYY-MM-DD string naming a real day (rejects 2026-02-30). */
+export function isCalendarDate(value: string): boolean {
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 export function createServer(catalog: Catalog, version = PKG_VERSION): McpServer {
   const server = new McpServer({ name: 'awesome-ai-tools', version });
   const readOnly = {
@@ -107,6 +113,7 @@ export function createServer(catalog: Catalog, version = PKG_VERSION): McpServer
       since: z
         .string()
         .regex(/^\d{4}-\d{2}-\d{2}$/)
+        .refine(isCalendarDate, 'Not a real calendar date')
         .optional(),
       limit,
       exclude_legacy: z

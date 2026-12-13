@@ -38,7 +38,7 @@ Compare progress:
 1. `node scripts/compare.mjs <id-or-name> <id-or-name> [...]` (add `--file catalog.json` offline, `--format json` for data). Exit code 3 means some names have no record; it still prints the rest.
 2. MCP route: `compare_tools { "ids": [...] }`, then build the same table by hand.
 3. `Differs` values: `differs` (recorded values disagree), `same` (all recorded and equal), `unknown` (recorded values agree but some tool has none), `not recorded` (none has it), `n/a` (free text).
-4. If the user stated priorities, map each to a row. Offer a pick only when they gave criteria, justify it from recorded rows, and list the rows you could not use.
+4. If the user stated priorities, map each to a row and say which tools' recorded values meet it and which rows are empty. Do not pick a tool, even when they ask "which is best"; the choice stays theirs.
 
 ## Worked example
 

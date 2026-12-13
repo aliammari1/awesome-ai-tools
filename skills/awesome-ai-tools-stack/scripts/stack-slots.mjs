@@ -18,7 +18,7 @@ try {
   );
   process.exit(2);
 }
-const { loadCatalog, select, subId, subName, show, NOTE, NR } = hub;
+const { loadCatalog, select, tokens, checkOptions, subId, subName, show, NOTE, NR } = hub;
 
 const argv = process.argv.slice(2);
 const needs = [];
@@ -49,6 +49,20 @@ if (rest.help || !needs.length) {
   );
   process.exit(rest.help ? 0 : 1);
 }
+try {
+  const { 'per-need': _perNeed, ...shared } = rest;
+  checkOptions(shared);
+} catch (err) {
+  console.error(`error: ${err.message}`);
+  process.exit(1);
+}
+const empty = needs.filter((n) => !tokens(n).length);
+if (empty.length) {
+  console.error(
+    `error: --need ${empty.map((n) => `"${n}"`).join(', ')} has no searchable words (only stop words or punctuation). Describe the need in other words.`,
+  );
+  process.exit(1);
+}
 const perNeed = rest['per-need'] === undefined ? 5 : Number(rest['per-need']);
 if (!Number.isFinite(perNeed) || !Number.isInteger(perNeed) || perNeed <= 0) {
   console.error(`error: invalid --per-need "${rest['per-need']}". Expected a positive integer.`);
@@ -68,6 +82,8 @@ const result = needs.map((need) => {
     capability: rest.capability,
     'entity-type': rest['entity-type'],
   });
+  // Words alone, without the filters: tells "the catalog has nothing" apart from "the filters removed it".
+  const wordMatches = select(tools, { q: need, any: rest.any }).rows.length;
   const slots = {};
   for (const t of sel.rows) {
     const key = subId(t) ?? '(subcategory not recorded)';
@@ -81,6 +97,7 @@ const result = needs.map((need) => {
   );
   return {
     need,
+    wordMatches,
     matched: sel.rows.length,
     dropped: sel.dropped,
     slots: slotList,
@@ -112,9 +129,13 @@ if (rest.format === 'json') {
 } else {
   for (const r of result) {
     console.log(`## ${r.need}`);
-    if (!r.matched) {
+    if (!r.wordMatches) {
       console.log(
         'no catalog record found. The catalog does not list one for these words; that is not proof none exists. Try --any or other words.',
+      );
+    } else if (!r.matched) {
+      console.log(
+        `no candidates meet the filters. ${r.wordMatches} record(s) match the words, but none passes the filters given.`,
       );
     } else {
       console.log(

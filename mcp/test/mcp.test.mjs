@@ -8,6 +8,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { loadLocalCatalog, loadRemoteCatalog } from '../src/catalog.ts';
 import * as h from '../src/handlers.ts';
+import { isCalendarDate } from '../src/server.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const catalog = loadLocalCatalog(root);
@@ -411,4 +412,34 @@ test('stdio server lists 8 read-only tools, resources, prompts, and dynamic pack
   } finally {
     await client.close();
   }
+});
+
+test('since dates must be real calendar days', () => {
+  assert.equal(isCalendarDate('2026-02-28'), true);
+  assert.equal(isCalendarDate('2024-02-29'), true);
+  assert.equal(isCalendarDate('2026-02-30'), false);
+  assert.equal(isCalendarDate('2026-13-01'), false);
+});
+
+test('a remote MCP URL with shell operators is never offered as a command', () => {
+  const tool = (install) => ({
+    origin: 'x',
+    categories: [{ id: 'c', name: 'C', description: '', order: 0 }],
+    tools: [
+      {
+        ...fixture.tools[0],
+        id: 'r',
+        protocols: [{ kind: 'mcp-server', install }],
+      },
+    ],
+  });
+  const safe = h.getTool(tool('https://mcp.example.com/mcp'), { id: 'r' }).installActions;
+  assert.ok(safe.some((a) => a.syntax === 'shell' && a.text.includes('claude mcp add')));
+  const unsafe = h.getTool(tool('https://mcp.example.com/mcp;rm'), { id: 'r' }).installActions;
+  assert.equal(
+    unsafe.some((a) => a.syntax === 'shell'),
+    false,
+  );
+  const desktop = unsafe.find((a) => a.id === 'mcp-claude-desktop');
+  if (desktop) assert.equal(desktop.kind, 'config');
 });

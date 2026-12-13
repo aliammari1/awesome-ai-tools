@@ -1,6 +1,6 @@
 import type { Catalog, CategoryRecord, Raw, ToolRecord } from './catalog.ts';
 import { findTools as find } from '../../src/lib/find-tools.ts';
-import { buildInstallActions, type InstallProtocol } from './install.ts';
+import { buildInstallActions, type InstallProtocol } from '../../src/lib/install.ts';
 
 export const NOT_RECORDED = 'not recorded';
 export const NOTICE =

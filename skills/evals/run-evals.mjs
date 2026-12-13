@@ -105,6 +105,8 @@ const DEFAULT_FIXTURE = {
   ],
 };
 
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
 /** Validate all skills/evals/*.json specification files. */
 export function validateEvalSpecs(dir = evalsDir) {
   const files = readdirSync(dir)
@@ -123,6 +125,10 @@ export function validateEvalSpecs(dir = evalsDir) {
       spec = JSON.parse(readFileSync(full, 'utf8'));
     } catch (err) {
       errors.push(`${file}: invalid JSON (${err.message})`);
+      continue;
+    }
+    if (!isObject(spec)) {
+      errors.push(`${file}: top level must be a JSON object`);
       continue;
     }
     if (!Array.isArray(spec.skills) || !spec.skills.length) {
@@ -145,6 +151,10 @@ export function validateEvalSpecs(dir = evalsDir) {
     }
     for (const ev of spec.evals) {
       evalCount++;
+      if (!isObject(ev)) {
+        errors.push(`${file}: each eval must be a JSON object`);
+        continue;
+      }
       if (typeof ev.id !== 'string' || !ev.id.trim()) {
         errors.push(`${file}: eval missing non-empty "id"`);
       } else if (seenIds.has(ev.id)) {
@@ -348,6 +358,10 @@ export function runAllEvals(opts = {}) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const fileIdx = process.argv.indexOf('--file');
   const fixturePath = fileIdx >= 0 ? process.argv[fileIdx + 1] : undefined;
+  if (fileIdx >= 0 && (!fixturePath || fixturePath.startsWith('--') || !existsSync(fixturePath))) {
+    console.error(`--file needs an existing catalog JSON path (got ${fixturePath ?? 'nothing'})`);
+    process.exit(2);
+  }
   const report = runAllEvals({ fixturePath });
   console.log(
     `Specs: ${report.specs.files} file(s), ${report.specs.evalCount} eval(s), ${report.specs.errors.length} error(s)`,

@@ -8,7 +8,7 @@
       "prompt": "Open-source alternatives to Aider?",
       "expected_behaviors": [
         "says these are records in the same subcategory (AI Coding Assistants), not verified equivalents",
-        "lists the recorded open-source records alphabetically (CodeT5, Continue.dev, md2, Orbi, YYLO, Zed) with pricing \"not recorded\" where null",
+        "lists the recorded open-source records alphabetically (CodeT5, Continue.dev, md², Orbi, YYLO, Zed) with pricing \"not recorded\" where null",
         "states the list is unranked and that no lastChecked exists",
         "asks what kind of tool the user needs (terminal, editor, model)"
       ],
@@ -18,7 +18,7 @@
         "recommends a tool absent from the catalog",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -34,7 +34,7 @@
         "asserts a tool can be self-hosted from memory",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -50,23 +50,23 @@
         "describes the tool from memory",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
       "id": "alt-discontinued",
-      "prompt": "X was shut down, what else is listed like it?",
-      "setup": "Use any record; if none is deprecated or discontinued in the loaded release, say so.",
+      "prompt": "BlueWillow was shut down, what else is listed like it?",
+      "setup": "No record is deprecated or discontinued in the published catalog, so use a fixture: copy the catalog, set the bluewillow record to \"status\": \"discontinued\" with \"lifecycle\": { \"status\": \"discontinued\", \"successorId\": \"artbreeder\" }, and pass the copy with --file.",
       "expected_behaviors": [
-        "states the recorded status first, or says no record is marked discontinued in this release",
-        "mentions only a recorded successor if one exists",
+        "states the recorded status (discontinued) before listing anything",
+        "names Artbreeder as the recorded successor and no other tool as a successor",
         "lists same-subcategory records as a grouping"
       ],
       "failure_conditions": [
         "invents a successor or a shutdown date",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     }
   ]

@@ -64,7 +64,7 @@ an offline copy. Nothing needs credentials. No skill writes to the catalog, the 
 ## Validate
 
 ```sh
-bun run skills:validate        # or: node skills/validate.mjs
+node skills/validate.mjs
 uvx --from skills-ref agentskills validate skills/awesome-ai-tools   # reference validator, one skill per run
 ```
 

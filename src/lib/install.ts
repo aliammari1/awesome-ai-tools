@@ -207,7 +207,13 @@ function mcpActions(id: string, protocol: InstallProtocol): InstallAction[] {
     ];
   }
   if (!parsed.runner.stdio && parsed.executable !== 'docker') return [];
-  if (parsed.executable === 'docker' && parsed.tokens[1] !== 'run') return [];
+  // An MCP client talks over stdin: a container started without -i closes it at once.
+  if (
+    parsed.executable === 'docker' &&
+    (parsed.tokens[1] !== 'run' ||
+      !parsed.tokens.some((t) => /^-[a-z]*i[a-z]*$|^--interactive$/.test(t)))
+  )
+    return [];
   const [command, ...args] = parsed.tokens;
   const entry = { command, args };
   return [

@@ -40,7 +40,7 @@ normal case, so expect to say "not recorded" often.
 2. Otherwise run `node scripts/catalog-query.mjs` (zero dependencies; cached; `--file` for a local copy).
 3. Otherwise fetch `https://docs.aliammari.dev/data/latest/catalog.json` and filter with `jq`.
 
-Before answering, state which of the three you used and the `dataVersion`. Never answer a catalog question from memory.
+Before answering, state which of the three you used. Give the `dataVersion` when the source shows it (the script and the JSON files do); the MCP server does not expose it, so say "MCP server, data version not shown" rather than quoting the MCP package version as the catalog version. Never answer a catalog question from memory.
 
 ```sh
 node scripts/catalog-query.mjs --q "transcription" --limit 5
@@ -74,7 +74,7 @@ to read freshness: [references/field-guide.md](references/field-guide.md).
 
 Every shortlist or comparison must:
 
-- name the source (MCP, script or JSON) and the `dataVersion`;
+- name the source (MCP, script or JSON) and the `dataVersion` when that source shows it;
 - link each tool to its plain `url`, with no tracking or affiliate parameters;
 - show pricing, open source and status for each tool, using `not recorded` for nulls;
 - say the list is unranked and why the order is what it is;

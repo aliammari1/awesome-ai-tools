@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   cacheFileFor,
+  checkOptions,
   loadCatalog,
   parseArgs,
   parseLimit,
@@ -68,6 +69,30 @@ test('validate.mjs catches invalid frontmatter, name mismatch, and broken links'
   }
 });
 
+test('validate.mjs reads block-scalar descriptions, counts lines without the final newline, and checks parent links', async () => {
+  // Inside skills/ so that a ../ link to a sibling skill stays inside the pack.
+  const dir = path.join(skillsRoot, 'zz-validate-fixture');
+  await mkdir(dir, { recursive: true });
+  try {
+    const head = `---\nname: zz-validate-fixture\ndescription: >\n  Checks the validator.\n  Use when testing.\n---\n`;
+    const filler = Array.from({ length: 500 - 6 }, (_, i) => `line ${i}`).join('\n');
+    await writeFile(path.join(dir, 'SKILL.md'), `${head}${filler}\n`);
+    let res = await validateSkill(dir);
+    assert.deepEqual(res.errors, []);
+    assert.equal(res.lines, 500);
+    assert.equal(res.descLen, 'Checks the validator. Use when testing.'.length);
+
+    await writeFile(
+      path.join(dir, 'SKILL.md'),
+      `${head}\n[ok](../awesome-ai-tools/SKILL.md) [bad](../awesome-ai-tools/nope.md)\n`,
+    );
+    res = await validateSkill(dir);
+    assert.deepEqual(res.errors, ['SKILL.md: broken relative link ../awesome-ai-tools/nope.md']);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('catalog-query.mjs: URL-keyed cache, timeout signal, and --limit validation', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'skill-cache-'));
   try {
@@ -106,6 +131,19 @@ test('catalog-query.mjs: URL-keyed cache, timeout signal, and --limit validation
       assert.throws(() => parseLimit(bad), /Invalid --limit/);
     }
     assert.throws(() => parseArgs(['--limit']), /needs a value/);
+    assert.throws(() => checkOptions({ categry: 'x' }), /Unknown option --categry/);
+    assert.throws(() => checkOptions({ pricing: 'cheap' }), /Invalid --pricing/);
+    assert.throws(() => checkOptions({ 'open-source': 'yes' }), /Invalid --open-source/);
+    assert.doesNotThrow(() => checkOptions({ pricing: 'unknown', format: 'ids', q: 'x' }));
+
+    const group = [
+      { id: 'a', name: 'A', url: 'https://a.example', category: 'c', subcategory: 's1' },
+      { id: 'b', name: 'B', url: 'https://b.example', category: 'c', subcategory: 's1' },
+      { id: 'z', name: 'Z', url: 'https://z.example', category: 'c', subcategory: 's2' },
+    ];
+    const ids = (o) => select(group, o).rows.map((t) => t.id);
+    assert.deepEqual(ids({ 'same-subcategory-as': 'a', id: 'b' }), ['b']);
+    assert.deepEqual(ids({ 'same-subcategory-as': 'a', id: 'z' }), []);
 
     const sel = select(
       [
@@ -173,6 +211,27 @@ test('stack-slots.mjs validates --per-need, missing args, and passes --capabilit
           pricing: 'free',
           status: 'listed',
         },
+        // Negative controls: each matches exactly one of the two filters.
+        {
+          id: 'agent-2',
+          name: 'Agent Two',
+          url: 'https://agent2.example',
+          description: 'Coding agent for linting',
+          category: 'coding',
+          entityType: 'agent',
+          capabilities: ['linting'],
+          status: 'listed',
+        },
+        {
+          id: 'lib-2',
+          name: 'Lib Two',
+          url: 'https://lib2.example',
+          description: 'Coding library for generation',
+          category: 'coding',
+          entityType: 'library',
+          capabilities: ['code-generation'],
+          status: 'listed',
+        },
       ],
     }),
   );
@@ -193,24 +252,57 @@ test('stack-slots.mjs validates --per-need, missing args, and passes --capabilit
     assert.equal(badPerNeed.status, 1);
     assert.match(badPerNeed.stderr, /invalid --per-need/);
 
-    const ok = runScript('awesome-ai-tools-stack/scripts/stack-slots.mjs', [
+    const ids = (...filters) => {
+      const r = runScript('awesome-ai-tools-stack/scripts/stack-slots.mjs', [
+        '--need',
+        'coding',
+        ...filters,
+        '--file',
+        fixture,
+        '--format',
+        'json',
+      ]);
+      assert.equal(r.status, 0, r.stderr);
+      return JSON.parse(r.stdout).needs[0].candidates.map((c) => c.id);
+    };
+    assert.deepEqual(ids('--capability', 'code-generation'), ['agent-1', 'lib-2']);
+    assert.deepEqual(ids('--entity-type', 'agent'), ['agent-1', 'agent-2']);
+    assert.deepEqual(ids('--capability', 'code-generation', '--entity-type', 'agent'), ['agent-1']);
+
+    const stopWords = runScript('awesome-ai-tools-stack/scripts/stack-slots.mjs', [
       '--need',
-      'coding',
-      '--capability',
-      'code-generation',
-      '--entity-type',
-      'agent',
+      'the and',
       '--file',
       fixture,
-      '--format',
-      'json',
     ]);
-    assert.equal(ok.status, 0, ok.stderr);
-    const data = JSON.parse(ok.stdout);
-    assert.deepEqual(
-      data.needs[0].candidates.map((c) => c.id),
-      ['agent-1'],
+    assert.equal(stopWords.status, 1);
+    assert.match(stopWords.stderr, /no searchable words/);
+
+    const filteredOut = runScript('awesome-ai-tools-stack/scripts/stack-slots.mjs', [
+      '--need',
+      'coding',
+      '--pricing',
+      'paid',
+      '--file',
+      fixture,
+    ]);
+    assert.equal(filteredOut.status, 0, filteredOut.stderr);
+    assert.match(
+      filteredOut.stdout,
+      /no candidates meet the filters\. 4 record\(s\) match the words/,
     );
+    assert.doesNotMatch(filteredOut.stdout, /no catalog record found/);
+
+    const typo = runScript('awesome-ai-tools-stack/scripts/stack-slots.mjs', [
+      '--need',
+      'coding',
+      '--pricng',
+      'free',
+      '--file',
+      fixture,
+    ]);
+    assert.equal(typo.status, 1);
+    assert.match(typo.stderr, /Unknown option --pricng/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -244,6 +336,14 @@ test('verify-checklist.mjs includes v2/v2.1 fields in json and markdown output',
             retrievedAt: '2026-04-01',
             checkedBy: 'qa',
           },
+        },
+        {
+          id: 'old-tool',
+          name: 'Old Tool',
+          url: 'https://old.example',
+          category: 'code',
+          status: 'listed',
+          source: { kind: 'readme-migration', migratedAt: '2026-01-02' },
         },
       ],
     }),
@@ -281,6 +381,39 @@ test('verify-checklist.mjs includes v2/v2.1 fields in json and markdown output',
     assert.equal(mdOut.status, 0, mdOut.stderr);
     assert.match(mdOut.stdout, /Openness \(openness\)/);
     assert.match(mdOut.stdout, /Model compatibility \(modelCompatibility\)/);
+
+    const verify = (...args) =>
+      runScript('awesome-ai-tools-verify/scripts/verify-checklist.mjs', [
+        ...args,
+        '--file',
+        fixture,
+      ]);
+    const legacy = verify('old-tool', '--format', 'json');
+    assert.equal(legacy.status, 0, legacy.stderr);
+    assert.equal(JSON.parse(legacy.stdout).origin, 'legacy-readme-import');
+    assert.equal(JSON.parse(legacy.stdout).added, '2026-01-02');
+    assert.match(verify('old-tool').stdout, /no per-field evidence/);
+
+    const badFormat = verify('v2-tool', '--format', 'xml');
+    assert.equal(badFormat.status, 1);
+    assert.match(badFormat.stderr, /--format must be md or json/);
+    for (const bad of ['yesterday', '2026-02-30', '2026-13-01']) {
+      const r = verify('v2-tool', '--today', bad);
+      assert.equal(r.status, 1, bad);
+      assert.match(r.stderr, /--today must be a real date/);
+    }
+    assert.equal(verify('v2-tool', '--today', '2026-04-11').status, 0);
+
+    // compare.mjs: rows most records lack appear only when a compared tool records them.
+    const cmp = runScript('awesome-ai-tools-compare/scripts/compare.mjs', [
+      'v2-tool',
+      'old-tool',
+      '--file',
+      fixture,
+    ]);
+    assert.equal(cmp.status, 0, cmp.stderr);
+    assert.doesNotMatch(cmp.stdout, /Entity type|Capabilities/);
+    assert.match(cmp.stdout, /\| Record origin \| not recorded \| legacy-readme-import \|/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

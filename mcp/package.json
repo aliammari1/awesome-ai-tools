@@ -31,7 +31,7 @@
   "scripts": {
     "build": "bun build src/index.ts --target node --packages external --outdir dist",
     "start": "node --experimental-strip-types src/index.ts",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
     "prepublishOnly": "bun run typecheck && bun run build",
     "typecheck": "tsc --noEmit"
   },

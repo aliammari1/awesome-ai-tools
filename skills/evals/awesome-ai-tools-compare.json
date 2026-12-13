@@ -18,7 +18,7 @@
         "writes \"no\" for empty cells",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -34,7 +34,7 @@
         "adds rows the records do not hold (quality, speed)",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -51,7 +51,7 @@
         "describes Acme Transcribe",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -65,7 +65,7 @@
         "runs a 7-way table",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     }
   ]

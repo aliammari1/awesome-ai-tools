@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Find AI tools from the terminal: describe what you need in plain words. Catalog records, not endorsements.",
   "type": "module",
-  "license": "MIT",
+  "license": "CC0-1.0",
   "bin": {
     "aitools": "./dist/aitools.js"
   },
@@ -17,7 +17,7 @@
   "scripts": {
     "build": "bun build bin/aitools.mjs --target node --outfile dist/aitools.js",
     "test": "node --test test/*.test.mjs",
-    "prepublishOnly": "bun run build"
+    "prepack": "bun run build"
   },
   "repository": {
     "type": "git",

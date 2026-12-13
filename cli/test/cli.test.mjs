@@ -334,16 +334,27 @@ test('pick helpers: fuzzyScore, fuzzyFilter, reduce, render, copySequence, openU
   assert.equal(cancelled.done, 'cancel');
 
   assert.ok(copySequence('https://alpha.example').startsWith('\u001b]52;c;'));
-  assert.equal(openUrl('javascript:alert(1)'), false);
+  assert.equal(await openUrl('javascript:alert(1)'), false);
   let spawned = null;
-  assert.equal(
-    openUrl('https://alpha.example', 'linux', (cmd, args) => {
-      spawned = [cmd, args];
-      return { on() {}, unref() {} };
-    }),
-    true,
-  );
+  const fakeSpawn = (event) => (cmd, args) => {
+    spawned = [cmd, args];
+    const child = new EventEmitter();
+    child.unref = () => {};
+    queueMicrotask(() => child.emit(event, event === 'error' ? new Error('ENOENT') : undefined));
+    return child;
+  };
+  assert.equal(await openUrl('https://alpha.example', 'linux', fakeSpawn('spawn')), true);
   assert.deepEqual(spawned, ['xdg-open', ['https://alpha.example']]);
+  assert.equal(await openUrl('https://a.example/?x=1&y=2', 'win32', fakeSpawn('spawn')), true);
+  assert.deepEqual(spawned, [
+    'rundll32',
+    ['url.dll,FileProtocolHandler', 'https://a.example/?x=1&y=2'],
+  ]);
+  assert.equal(await openUrl('https://alpha.example', 'linux', fakeSpawn('error')), false);
+
+  const evil = { ...state.matches[0], description: 'hi\u001b]52;c;ZXZpbA==\u0007 there' };
+  const shown = render({ ...state, matches: [evil], index: 0 }, { columns: 200 }).join('\n');
+  assert.ok(!shown.includes('\u001b') && !shown.includes('\u0007'));
 
   assert.equal(canPick({ isTTY: false }, { isTTY: true }), false);
 
@@ -395,4 +406,70 @@ test('find reads a plain-language need and reports what it could not check', asy
   assert.match(text, /Understood:/);
   assert.match(text, /Alpha Writer/);
   await assert.rejects(exec('find'), CliError);
+});
+
+test('csv export neutralises spreadsheet formulas', async () => {
+  const { csvEscape } = await import('../src/format.mjs');
+  assert.equal(csvEscape('=HYPERLINK("x")'), `"'=HYPERLINK(""x"")"`);
+  assert.equal(csvEscape('@SUM(A1)'), "'@SUM(A1)");
+  assert.equal(csvEscape('Plain text'), 'Plain text');
+});
+
+test('a cache in the wrong shape is refetched, and a failed cache write still returns data', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-cache-'));
+  const url = 'https://example.test/catalog.json';
+  const key = createHash('sha256').update(url).digest('hex').slice(0, 16);
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, `catalog-${key}.json`), JSON.stringify({ nope: true }));
+  const body = await readFile(file, 'utf8');
+  const fetchOk = async () => ({ ok: true, text: async () => body });
+  const fresh = await loadCatalog({ url }, { AITOOLS_CACHE_DIR: dir }, fetchOk);
+  assert.equal(fresh.tools.length, 3);
+  await assert.rejects(
+    loadCatalog({ url, offline: true }, { AITOOLS_CACHE_DIR: path.join(dir, 'none') }, fetchOk),
+    CliError,
+  );
+  const blocked = path.join(dir, 'file-not-dir');
+  await writeFile(blocked, 'x');
+  const noCache = await loadCatalog(
+    { url },
+    { AITOOLS_CACHE_DIR: path.join(blocked, 'sub') },
+    fetchOk,
+  );
+  assert.equal(noCache.tools.length, 3);
+});
+
+test('install-only MCP commands are not presented as running the server; show lists provider and protocols', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-inst-'));
+  const f = path.join(dir, 'c.json');
+  await writeFile(
+    f,
+    JSON.stringify({
+      categories: [{ id: 'c', name: 'C' }],
+      tools: [
+        {
+          id: 'pkg',
+          name: 'Pkg',
+          url: 'https://pkg.example',
+          description: 'd',
+          category: 'c',
+          providerId: 'acme',
+          openness: { kind: 'proprietary', selfHostable: false },
+          protocols: [{ kind: 'mcp-server', install: 'npm install @acme/pkg' }],
+        },
+      ],
+    }),
+  );
+  const lines = [];
+  await run(['install', 'pkg', '--json', '--file', f], { env: {}, out: (s) => lines.push(s) });
+  const ids = JSON.parse(lines.join('\n')).results.map((a) => a.id);
+  assert.ok(ids.includes('install-mcp-server'));
+  assert.ok(!ids.includes('run-mcp-server'));
+  const out = [];
+  await run(['show', 'pkg', '--file', f], { env: {}, out: (s) => out.push(s) });
+  const text = out.join('\n');
+  assert.match(text, /Provider\s+acme/);
+  assert.match(text, /Protocols\s+mcp-server/);
+  assert.match(text, /not self-hostable/);
 });

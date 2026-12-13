@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // verify-checklist.mjs - for one catalog record, print what is recorded, what is not, and which
-// primary source settles each field (per docs/help-verify.md). Read-only: it checks nothing on the web
+// primary source settles each field. Read-only: it checks nothing on the web
 // and writes nothing. The person (or agent) doing the check fills in the findings.
 //
 // Usage: node verify-checklist.mjs <id-or-name> [--file catalog.json] [--today YYYY-MM-DD] [--format md|json]
@@ -14,7 +14,7 @@ try {
   );
   process.exit(2);
 }
-const { loadCatalog, parseArgs, findOne, subName, show, NR } = hub;
+const { loadCatalog, parseArgs, findOne, subName, show, originOf, addedOf, NR } = hub;
 
 const argv = process.argv.slice(2);
 const name = argv[0] && !argv[0].startsWith('--') ? argv.shift() : null;
@@ -25,12 +25,26 @@ if (!name || o.help) {
   );
   process.exit(o.help ? 0 : 1);
 }
+if (o.format !== undefined && o.format !== 'md' && o.format !== 'json') {
+  console.error(`error: --format must be md or json (got "${o.format}").`);
+  process.exit(1);
+}
+const isDay = (v) => {
+  const d = new Date(`${v}T00:00:00Z`);
+  return (
+    /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v)
+  );
+};
+if (o.today !== undefined && !isDay(o.today)) {
+  console.error(`error: --today must be a real date as YYYY-MM-DD (got "${o.today}").`);
+  process.exit(1);
+}
 const { payload, tools, warnings } = await loadCatalog(o);
 for (const w of warnings) console.error(`warning: ${w}`);
 const t = findOne(tools, name);
 if (!t) {
   console.error(
-    `No catalog record for "${name}". Nothing to verify; if the tool should be listed, use the "Suggest a new tool" issue form.`,
+    `No catalog record for "${name}". Nothing to verify; if the tool should be listed, use the "Tool Addition Request" issue form.`,
   );
   process.exit(3);
 }
@@ -113,6 +127,8 @@ const fields = [
   ],
 ];
 
+const origin = originOf(t);
+const added = addedOf(t);
 const stale =
   days === null ? 'no check date recorded' : `${days} days since lastChecked ${t.lastChecked}`;
 const rows = fields.map(([f, v, how]) => ({
@@ -130,7 +146,8 @@ if (o.format === 'json') {
         recordPath: `catalog/tools/${t.id}.json`,
         dataVersion: payload.dataVersion ?? payload.updatedAt ?? null,
         freshness: stale,
-        origin: t.provenance?.origin ?? null,
+        origin,
+        added,
         fields: rows,
       },
       null,
@@ -140,9 +157,9 @@ if (o.format === 'json') {
 } else {
   console.log(`# Verify: ${t.name} (\`${t.id}\`)\n`);
   console.log(
-    `Record: catalog/tools/${t.id}.json. Origin: ${show(t.provenance?.origin)}. Freshness: ${stale}.`,
+    `Record: catalog/tools/${t.id}.json. Origin: ${show(origin)}${added ? ` (added ${added})` : ''}. Freshness: ${stale}.`,
   );
-  if (t.provenance?.origin === 'legacy-readme-import')
+  if (origin === 'legacy-readme-import')
     console.log(
       'This record came from the one-off README import: no per-field evidence is attached to its values.',
     );

@@ -32,6 +32,8 @@ export function table(rows, columns, { color = false, width = 0 } = {}) {
 }
 
 export function csvEscape(v) {
-  const s = Array.isArray(v) ? v.join('|') : v === null || v === undefined ? '' : String(v);
+  let s = Array.isArray(v) ? v.join('|') : v === null || v === undefined ? '' : String(v);
+  // A cell a spreadsheet would read as a formula is prefixed so it stays text.
+  if (/^\s*[=+\-@]/.test(s) || /^[\t\r]/.test(s)) s = `'${s}`;
   return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
 }

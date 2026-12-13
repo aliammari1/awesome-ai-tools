@@ -15,7 +15,7 @@
 // Usage: node skills/validate.mjs [dir ...]   (default: every skill directory beside this file)
 
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ALLOWED = new Set([
@@ -33,8 +33,22 @@ function parseFrontmatter(text) {
   if (!m) return null;
   const data = {};
   let current = null;
-  for (const line of m[1].split(/\r?\n/)) {
+  const lines = m[1].split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     if (!line.trim() || line.trim().startsWith('#')) continue;
+    const block = line.match(/^([A-Za-z0-9_-]+):\s*([|>])[-+]?\s*$/);
+    if (block) {
+      // YAML block scalar: indented lines that follow; ">" folds them into one line.
+      const parts = [];
+      while (i + 1 < lines.length && (/^\s+\S/.test(lines[i + 1]) || !lines[i + 1].trim()))
+        parts.push(lines[++i].trim());
+      while (parts.length && !parts[parts.length - 1]) parts.pop();
+      current = block[1];
+      data[current] =
+        block[2] === '>' ? parts.join(' ').replace(/\s+/g, ' ').trim() : parts.join('\n');
+      continue;
+    }
     const nested = line.match(/^\s+([A-Za-z0-9_-]+):\s*(.*)$/);
     if (nested && current && typeof data[current] === 'object') {
       data[current][nested[1]] = unquote(nested[2]);
@@ -71,7 +85,7 @@ async function walk(dir) {
 export async function validateSkill(dir) {
   const errors = [];
   const warnings = [];
-  const skillName = dir.split('/').filter(Boolean).pop();
+  const skillName = basename(dir);
   const file = join(dir, 'SKILL.md');
   if (!(await exists(file))) return { errors: ['SKILL.md is missing'], warnings };
   const text = await readFile(file, 'utf8');
@@ -131,7 +145,8 @@ export async function validateSkill(dir) {
   if (data['allowed-tools'] !== undefined && typeof data['allowed-tools'] !== 'string')
     errors.push('allowed-tools must be a space-separated string');
 
-  const lines = text.split('\n').length;
+  const lineCount = (s) => s.replace(/\r?\n$/, '').split(/\r?\n/).length;
+  const lines = lineCount(text);
   if (lines > 500) errors.push(`SKILL.md is ${lines} lines (max 500)`);
   else if (lines > 200) warnings.push(`SKILL.md is ${lines} lines (ideal under 200)`);
 
@@ -139,16 +154,22 @@ export async function validateSkill(dir) {
   const files = (await walk(dir)).filter((f) => f.endsWith('.md'));
   for (const f of files) {
     const src = await readFile(f, 'utf8');
-    const rel = f.slice(dir.length + 1);
+    const rel = relative(dir, f).split(sep).join('/');
     const isRef = rel.startsWith('references/');
     for (const m of src.matchAll(/\]\((?!https?:|#|mailto:)([^)\s]+)\)/g)) {
       const target = resolve(dirname(f), m[1].split('#')[0]);
-      if (m[1].startsWith('..')) continue; // sibling-skill links are checked by the repo, not here
+      // A link that leaves the skill pack (e.g. ../../README.md) points into a repository
+      // checkout, which an installed skill does not have; everything inside the pack must resolve.
+      if (relative(dirname(dir), target).startsWith('..')) continue;
       if (!(await exists(target))) errors.push(`${rel}: broken relative link ${m[1]}`);
-      else if (isRef && /\.md$/.test(target) && target.includes('/references/'))
+      else if (
+        isRef &&
+        /\.md$/.test(target) &&
+        relative(dir, target).split(sep).includes('references')
+      )
         errors.push(`${rel}: reference links to another reference (keep one level deep): ${m[1]}`);
     }
-    if (isRef && src.split('\n').length > 100 && !/^##\s+Contents/m.test(src))
+    if (isRef && lineCount(src) > 100 && !/^##\s+Contents/m.test(src))
       errors.push(`${rel}: over 100 lines without a "## Contents" list`);
     if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(src))
       errors.push(`${rel}: contains an emoji`);
@@ -157,8 +178,7 @@ export async function validateSkill(dir) {
   for (const m of body.matchAll(/scripts\/([A-Za-z0-9_.-]+\.mjs)/g)) {
     if (
       !(await exists(join(dir, 'scripts', m[1]))) &&
-      !(await exists(join(dirname(dir), 'awesome-ai-tools', 'scripts', m[1]))) &&
-      m[1] !== 'good-first-issues.mjs'
+      !(await exists(join(dirname(dir), 'awesome-ai-tools', 'scripts', m[1])))
     )
       errors.push(`SKILL.md mentions scripts/${m[1]} which does not exist`);
   }
@@ -177,7 +197,7 @@ async function main() {
   let failed = 0;
   for (const dir of dirs) {
     const r = await validateSkill(dir);
-    const label = dir.split('/').pop();
+    const label = basename(dir);
     if (r.errors.length) failed++;
     console.log(
       `${r.errors.length ? 'FAIL' : 'ok  '} ${label}${r.lines ? ` (SKILL.md ${r.lines} lines, description ${r.descLen} chars)` : ''}`,

@@ -18,7 +18,7 @@ try {
   );
   process.exit(2);
 }
-const { loadCatalog, parseArgs, findOne, subName, show, NOTE, NR } = hub;
+const { loadCatalog, parseArgs, findOne, subName, show, originOf, addedOf, NOTE, NR } = hub;
 
 const argv = process.argv.slice(2);
 const names = [];
@@ -51,13 +51,13 @@ const rows = [
   ['Pricing', (t) => t.pricing],
   ['Open source', (t) => t.openSource],
   ['Tags', (t) => (t.tags?.length ? t.tags.join(', ') : null)],
-  ['Entity type', (t) => t.entityType],
-  ['Capabilities', (t) => (t.capabilities?.length ? t.capabilities.join(', ') : null)],
+  ['Entity type', (t) => t.entityType, 'optional'],
+  ['Capabilities', (t) => (t.capabilities?.length ? t.capabilities.join(', ') : null), 'optional'],
   ['Status', (t) => t.status],
   ['Last checked', (t) => t.lastChecked],
   ['Metadata source', (t) => t.metadataSourceUrl],
-  ['Added', (t) => t.provenance?.addedAt ?? null],
-  ['Record origin', (t) => t.provenance?.origin],
+  ['Added', addedOf],
+  ['Record origin', originOf],
   ['Description', (t) => t.description, 'text'],
   ['Official link', (t) => t.url, 'text'],
 ];
@@ -71,10 +71,13 @@ function differs(vals, kind) {
   return rec.length === vals.length ? 'same' : 'unknown';
 }
 
-const table = rows.map(([label, get, kind]) => {
-  const vals = picked.map(get);
-  return { label, values: vals, differs: differs(vals, kind) };
-});
+// Fields most records lack get a row only when a compared tool records them, as on the site.
+const table = rows
+  .map(([label, get, kind]) => {
+    const vals = picked.map(get);
+    return { label, kind, values: vals, differs: differs(vals, kind) };
+  })
+  .filter((r) => r.kind !== 'optional' || r.values.some((v) => v !== null && v !== undefined));
 
 if (o.format === 'json') {
   console.log(

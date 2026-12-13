@@ -15,6 +15,8 @@ export function normalizeCatalog(raw, origin) {
   if (!Array.isArray(toolsRaw)) throw new CliError(`Unrecognised catalog format (${origin}).`);
   const names = new Map((raw.categories ?? []).map((c) => [c.id, c.name]));
   const tools = toolsRaw.map((t) => ({
+    // Keep every recorded field; the names below normalise the ones commands read.
+    ...t,
     id: t.id,
     name: t.name,
     url: t.url,
@@ -100,6 +102,7 @@ export async function loadCatalog(opts = {}, env = process.env, fetchImpl = glob
   try {
     const raw = await readFile(file, 'utf8');
     cached = JSON.parse(raw);
+    normalizeCatalog(cached, `cache ${file}`); // a cache in the wrong shape is no cache
     age = Date.now() - (await stat(file)).mtimeMs;
   } catch {
     /* no usable cache yet (missing or corrupt) */
@@ -124,8 +127,12 @@ export async function loadCatalog(opts = {}, env = process.env, fetchImpl = glob
       throw new Error(`Invalid JSON: ${e.message}`, { cause: e });
     }
     const catalog = normalizeCatalog(parsed, url);
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, text);
+    try {
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, text);
+    } catch {
+      /* caching is best-effort; a read-only home still gets fresh results */
+    }
     return catalog;
   } catch (e) {
     if (cached) return fromCache(' (stale, network failed)');

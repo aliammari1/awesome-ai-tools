@@ -95,7 +95,7 @@ A bad answer does one of these:
 ## Pre-send checklist
 
 - [ ] Every stated fact traces to a field I read this session.
-- [ ] Source and `dataVersion` named.
+- [ ] Source named, with `dataVersion` when the source shows it.
 - [ ] Every null is written `not recorded`.
 - [ ] No best, top, leading, recommended, fastest, cheapest, or similar.
 - [ ] Links are plain `url` values.

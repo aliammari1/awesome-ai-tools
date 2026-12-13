@@ -233,7 +233,21 @@ export function buildInstallActions(tool) {
       });
     }
     if (protocol.kind === 'mcp-server') {
-      if (parsed && parsed.executable !== 'claude') {
+      const runnable =
+        parsed &&
+        (parsed.runner.stdio || (parsed.executable === 'docker' && parsed.tokens[1] === 'run'));
+      if (parsed && !runnable && parsed.executable !== 'claude') {
+        push({
+          id: 'install-mcp-server',
+          group: 'install',
+          label: `${label}: install with ${parsed.runner.channel}`,
+          kind: 'command',
+          syntax: 'shell',
+          text: parsed.tokens.join(' '),
+          note: 'Installs the server. Start it as its documentation says.',
+        });
+      }
+      if (runnable && parsed.executable !== 'claude') {
         push({
           id: 'run-mcp-server',
           group: 'run',

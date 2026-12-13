@@ -10,9 +10,17 @@ Record: `catalog/tools/<id>.json`
 | Official URL (`url`)                |              |                                    |                                            |
 | Pricing (`pricing`)                 |              |                                    |                                            |
 | Open source (`openSource`)          |              |                                    |                                            |
+| Openness (`openness`)               |              |                                    |                                            |
+| Deployment (`deployment`)           |              |                                    |                                            |
+| Pricing detail (`pricingDetail`)    |              |                                    |                                            |
+| Lifecycle (`lifecycle`)             |              |                                    |                                            |
+| Privacy (`privacy`)                 |              |                                    |                                            |
+| Model compatibility                 |              |                                    |                                            |
+| Verification (`verification`)       |              |                                    |                                            |
 | Protocols (`protocols`)             |              |                                    |                                            |
+| Category / subcategory              |              |                                    |                                            |
 | Still offered (`status`)            |              |                                    |                                            |
 | Evidence link (`metadataSourceUrl`) |              |                                    |                                            |
 
-Rename, new URL or discontinued: use the "Update, rebrand, or retire" form instead.
+Rename, new URL or discontinued: use the "Update, rebrand, or retire a tool" form instead.
 Anything you could not check: say so above rather than leaving it blank.

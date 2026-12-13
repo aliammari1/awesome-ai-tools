@@ -21,7 +21,7 @@ the hub skill `awesome-ai-tools`; this file adds the stack workflow.
 
 - Do not pick a stack. If the user gives criteria, show which candidates meet them on recorded fields and name the fields that are empty.
 - Compatibility between tools is not recorded unless a `relationships` edge or `protocols` entry says so. Say "compatibility not recorded".
-- A need with no match gets "no catalog record found". Do not name a tool from memory to fill the slot.
+- A need whose words match nothing gets "no catalog record found". A need whose words match records that the filters then remove gets "no candidates meet the filters" with the word-match count; that is not a catalog gap. Do not name a tool from memory to fill either.
 - Constraints (open source, free tier) are filters. Unknowns are left out, and you say how many.
 - Needs are words, and matching is by words: if a need returns nothing, try one synonym before reporting a gap (for example "speech recognition" for "speech to text").
 - Truncation by alphabet is not a ranking: say how many more exist.
@@ -36,7 +36,7 @@ Stack progress:
 - [ ] 4. Report per need: slots, candidates, gaps, filtered-out counts
 ```
 
-1. `node scripts/stack-slots.mjs --need "speech to text" --need "video editing" [--open-source true] [--per-need 5] [--any] [--format json]` (`--file catalog.json` offline). MCP route: `build_ai_stack { "needs": [...], "per_need": 5 }`.
+1. `node scripts/stack-slots.mjs --need "speech to text" --need "video editing" [--open-source true] [--per-need 5] [--any] [--format json]` (`--file catalog.json` offline). MCP route: `build_ai_stack { "needs": [...], "per_need": 5 }` returns candidates only (per need: match, total, candidates, ignored filters), with no slot counts; for the slot report, run the script.
 2. "Slots" are the subcategories where a need's matches live, with counts. They show the shape of the shelf, not which tool suits.
 3. For a deeper look at one need, run the hub's `scripts/catalog-query.mjs --q "<need>" --limit 0`.
 

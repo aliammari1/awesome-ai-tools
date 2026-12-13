@@ -26,8 +26,9 @@ Eight tools, all read-only. Start with `find_tools`.
 `find_tools` uses the same deterministic parser as the site's [Find my tool](https://docs.aliammari.dev/en/find/)
 page (`src/lib/find-intent.ts`): no model, no network. Words about something the catalog does not
 record, such as a platform or a tag no tool carries yet, come back in `ignored` with the reason
-instead of silently matching nothing. When no record meets every constraint, it relaxes price and
-open-source first and says so (`match: "partial"`).
+instead of silently matching nothing. When no record meets every constraint, it keeps what the
+tool is for (category, type, words) and relaxes the attributes (pricing, open source, tags, privacy),
+then says so (`match: "partial"`).
 
 Result lists carry a short summary per tool (id, name, link, description, category, pricing,
 open source). `get_tool` returns the full record. Every tool returns text JSON plus
@@ -48,7 +49,7 @@ inferred.
 `openness.sourceUrl`: run or install commands, MCP client config (Claude Code, Claude Desktop,
 Cursor, VS Code), documentation links and the source repository. Commands must parse as a plain
 command from a short list of known runners (`npx`, `uvx`, `docker run`, ...); anything else is
-dropped. An empty list means nothing is recorded. The logic is a port of `src/lib/install.ts`.
+dropped. An empty list means nothing is recorded. The logic is the site's own `src/lib/install.ts`, bundled in.
 
 ### Legacy-import records
 

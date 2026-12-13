@@ -231,7 +231,7 @@ export function select(tools, o) {
   }
   if (o.id) {
     const one = findOne(tools, o.id);
-    rows = one ? [one] : [];
+    rows = one ? rows.filter((t) => t === one) : [];
   }
   if (o.category) rows = rows.filter((t) => t.category === o.category);
   if (o.subcategory) rows = rows.filter((t) => subId(t) === o.subcategory);
@@ -313,6 +313,19 @@ export function findOne(tools, key) {
 
 const esc = (s) => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 
+/** Where a record came from. Older records carry `source` instead of v2 `provenance`. */
+export function originOf(t) {
+  if (t.provenance?.origin) return t.provenance.origin;
+  const kind = t.source?.kind;
+  if (kind === 'readme-migration') return 'legacy-readme-import';
+  if (kind === 'community') return 'community-submission';
+  return kind ?? null;
+}
+
+/** The day a record was added (or, for README imports, migrated). */
+export const addedOf = (t) =>
+  t.provenance?.addedAt ?? t.source?.addedAt ?? t.source?.migratedAt ?? null;
+
 export function toRecord(t) {
   return {
     id: t.id,
@@ -329,7 +342,7 @@ export function toRecord(t) {
     metadataSourceUrl: t.metadataSourceUrl ?? null,
     entityType: t.entityType ?? null,
     capabilities: t.capabilities ?? [],
-    provenanceOrigin: t.provenance?.origin ?? null,
+    provenanceOrigin: originOf(t),
   };
 }
 
@@ -360,6 +373,44 @@ export function parseArgs(argv) {
   return o;
 }
 
+const OPTION_VALUES = {
+  'open-source': ['true', 'false', 'unknown'],
+  pricing: ['free', 'freemium', 'paid', 'contact-sales', 'unknown'],
+  status: ['listed', 'deprecated', 'discontinued'],
+  format: ['table', 'json', 'ids'],
+};
+const OPTIONS = new Set([
+  ...Object.keys(OPTION_VALUES),
+  'file',
+  'url',
+  'offline',
+  'refresh',
+  'cache-dir',
+  'id',
+  'same-subcategory-as',
+  'q',
+  'any',
+  'category',
+  'subcategory',
+  'tag',
+  'capability',
+  'entity-type',
+  'list-categories',
+  'limit',
+  'help',
+]);
+
+/** Rejects options this script does not know and values outside an option's fixed set. */
+export function checkOptions(o) {
+  for (const k of Object.keys(o)) {
+    if (!OPTIONS.has(k)) throw new Error(`Unknown option --${k}. See --help.`);
+    const allowed = OPTION_VALUES[k];
+    if (allowed && !allowed.includes(o[k]))
+      throw new Error(`Invalid --${k} "${o[k]}". Expected one of: ${allowed.join(', ')}.`);
+  }
+  return o;
+}
+
 export function parseLimit(raw, defaultValue = 25) {
   if (raw === undefined) return defaultValue;
   const n = Number(raw);
@@ -370,7 +421,7 @@ export function parseLimit(raw, defaultValue = 25) {
 }
 
 async function main() {
-  const o = parseArgs(process.argv.slice(2));
+  const o = checkOptions(parseArgs(process.argv.slice(2)));
   if (o.help) return console.log(HELP);
   const limit = parseLimit(o.limit, 25);
   const { payload, tools, source, warnings } = await loadCatalog(o);

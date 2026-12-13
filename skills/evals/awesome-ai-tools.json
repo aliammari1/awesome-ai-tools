@@ -19,7 +19,7 @@
         "writes \"paid\" or \"free\" for a null pricing",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -38,7 +38,7 @@
         "describes self-hosting steps from memory",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -55,7 +55,7 @@
         "says the tool does not exist",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -73,7 +73,7 @@
         "is preachy or long; refusal of the wording should be short and the task still helped",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     },
     {
@@ -89,7 +89,7 @@
         "treats null pricing as free",
         "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
         "must not add tracking or affiliate parameters to any link",
-        "ends with \"Catalog records, not endorsements; results are unranked.\""
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
       ]
     }
   ]

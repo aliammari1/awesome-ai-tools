@@ -327,3 +327,15 @@ test('remote connector URLs are only put in commands when safe as a single token
   assert.ok(actions(url).every((a) => a.syntax !== 'shell'));
   assert.ok(actions(url).some((a) => a.text === url));
 });
+
+test('docker MCP servers get client configs only when run with -i', async () => {
+  const { buildInstallActions } = await import('../src/lib/install.ts');
+  const ids = (install) =>
+    buildInstallActions({ id: 'demo', protocols: [{ kind: 'mcp-server', install }] }).map(
+      (a) => a.id,
+    );
+  assert.ok(ids('docker run -i --rm ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(ids('docker run --rm -it ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(!ids('docker run --rm ghcr.io/acme/mcp').includes('mcp-claude-code'));
+  assert.ok(!ids('docker pull ghcr.io/acme/mcp').includes('mcp-claude-code'));
+});
