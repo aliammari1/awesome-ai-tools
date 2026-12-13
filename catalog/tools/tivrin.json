@@ -1,0 +1,15 @@
+{
+  "name": "Tivrin",
+  "url": "https://tivrin.com/",
+  "description": "Job search and hiring platform with 1-click application autofill, ATS resume scoring, stated-pay benchmarks, and a public MCP server.",
+  "category": "productivity",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-04"
+  }
+}
