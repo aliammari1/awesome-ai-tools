@@ -60,6 +60,9 @@ jobs:
         working-directory: mcp
         run: bun run test
 
+      - name: Check the packed package keeps its command
+        run: node scripts/check-packed-bin.mjs mcp
+
       - name: Pack tarball
         working-directory: mcp
         run: |

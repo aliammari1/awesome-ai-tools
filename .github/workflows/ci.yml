@@ -56,9 +56,15 @@ jobs:
         working-directory: mcp
         run: bun install --frozen-lockfile && bun run typecheck && bun run test && bun run build
 
+      - name: Check the packed MCP server keeps its command
+        run: node scripts/check-packed-bin.mjs mcp
+
       - name: Test and build the CLI
         working-directory: cli
         run: bun run build && node --test test/*.test.mjs && node dist/aifind.js --version
+
+      - name: Check the packed CLI keeps its command
+        run: node scripts/check-packed-bin.mjs cli
 
       - name: Test the agent skills
         run: node --test skills/test/*.test.mjs
