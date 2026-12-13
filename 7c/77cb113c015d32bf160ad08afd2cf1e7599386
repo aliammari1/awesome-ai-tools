@@ -1,0 +1,31 @@
+scripts/catalog-diff.mjs
+  s_9cee189029a9c3::t_aaeb214d03d8d8 7,35,80-83
+scripts/issue-to-record.mjs
+  s_9cee189029a9c3::t_bd27da631980cb 33-34
+scripts/maintainer-inbox.mjs
+  s_9cee189029a9c3::t_b8112371d6101c 40-41,44-47,51-62,68-78,80,84,102-106
+scripts/prepare-batch.mjs
+  s_9cee189029a9c3::t_7fd0621592882c 42-44,48,51
+scripts/triage-backlog.mjs
+  s_9cee189029a9c3::t_01cf6c1c58c3ec 89,400-401,407
+tests/intake-scripts.test.mjs
+  s_9cee189029a9c3::t_2a7833fb52478d 6,17,262-270,289-296,342-350
+tests/maintainer-inbox.test.mjs
+  s_9cee189029a9c3::t_2658c67ba63e08 149-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7c77cb113c015d32bf160ad08afd2cf1e7599386",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
