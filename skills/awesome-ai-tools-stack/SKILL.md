@@ -2,7 +2,7 @@
 name: awesome-ai-tools-stack
 description: Breaks a project goal into needs and gathers unranked candidate tools per need from the Awesome AI Tools catalog, showing which subcategory "slots" hold matches and saying "no catalog record found" where there are none. Use when the user asks "what stack for Z", "what tools do I need to build X", "tools for each part of my pipeline", or wants open-source or self-hosted options per component. Gathers options; does not choose a stack or claim the tools work together.
 license: CC0-1.0
-compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (shared loader and references), or an MCP client with the awesome-ai-tools server (build_ai_stack). Network once for the published catalog; --file works offline.
+compatibility: Needs Node 18+ and the awesome-ai-tools hub skill installed beside this one (shared loader and references), or an MCP client with the aifind server (build_ai_stack). Network once for the published catalog; --file works offline.
 metadata:
   homepage: https://docs.aliammari.dev
   source: https://github.com/aliammari1/awesome-ai-tools
