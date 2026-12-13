@@ -146,3 +146,26 @@ test('batch rejects missing authors, altered checklists, conflicting disclosures
     assert.throws(() => prepareBatch([1], [{ ...issue, body: altered }], { existing: [] }));
   }
 });
+
+test('the inbox shows why a row cannot be staged and marks selections that would collide', () => {
+  const row = (number) => ({
+    kind: 'issue',
+    number,
+    title: 'Same tool',
+    author: 'example',
+    hosts: [],
+    flags: [],
+    kinds: [],
+    class: 'unflagged',
+  });
+  const twin = { ...issue, number: 2 };
+  const html = renderInbox([row(1), row(2)], [issue, twin]);
+  const slugs = [...html.matchAll(/data-eligible="true" data-slug="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(slugs.length, 2, 'each twin is eligible on its own');
+  assert.equal(slugs[0], slugs[1], 'both would stage as the same record');
+  assert.ok(html.includes('would both create'), 'the selection check reports the collision');
+
+  const blocked = renderInbox([{ ...row(1), kinds: ['duplicate'] }], [issue]);
+  assert.match(blocked, /data-eligible="false"/);
+  assert.match(blocked, /Cannot stage: Flagged: duplicate\./);
+});

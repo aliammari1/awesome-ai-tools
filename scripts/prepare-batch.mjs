@@ -39,15 +39,16 @@ export function prepareBatch(ids, issues, options) {
   return entries;
 }
 
-export async function batchOptions() {
-  const { tools, problems } = await loadToolDir('.');
+// Paths resolve from `root` (the repository), so callers work from any directory.
+export async function batchOptions(root = '.') {
+  const { tools, problems } = await loadToolDir(root);
   if (problems.length) throw new Error('Resolve catalog errors before staging.');
   return {
     existing: [...tools].map(([id, t]) => ({ ...t, id })),
-    categories: readdirSync('catalog/categories')
+    categories: readdirSync(join(root, 'catalog/categories'))
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -5)),
-    config: await loadAllowlist('.github/duplicate-allowlist.json'),
+    config: await loadAllowlist(join(root, '.github/duplicate-allowlist.json')),
   };
 }
 async function main() {

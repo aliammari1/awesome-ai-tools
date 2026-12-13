@@ -37,32 +37,51 @@ export function contributorReplied(item) {
 }
 
 export function renderInbox(items, issues, options = { existing: [] }) {
-  function eligible(id) {
+  // Why a row cannot be staged, or '' when it can. Only validation failures are caught.
+  function ineligibility(id) {
     try {
       prepareBatch([id], issues, options);
-      return true;
-    } catch {
-      return false;
+      return '';
+    } catch (error) {
+      if (!(error instanceof Error) || error.name !== 'Error') throw error;
+      return error.message;
     }
   }
   const fields = new Map(issues.map((i) => [i.number, parseIssueBody(i.body)]));
+  // The slug each issue would stage as, so a selection that collides can be refused together.
+  const slugs = new Map();
+  for (const issue of issues) {
+    try {
+      slugs.set(
+        Number(issue.number),
+        prepareBatch([Number(issue.number)], issues, options)[0].result.slug,
+      );
+    } catch (error) {
+      if (!(error instanceof Error) || error.name !== 'Error') throw error;
+    }
+  }
   const rows = items
     .map((item) => {
       const f = item.kind === 'issue' ? fields.get(item.number) : null;
       const id = Number(item.number);
       const reasons = item.flags.map(escape).join('<br>');
-      const canSelect =
-        f &&
-        !item.kinds.some((k) =>
-          ['not-a-submission', 'malformed', 'needs-evidence', 'duplicate'].includes(k),
-        ) &&
-        eligible(id);
+      const blockedBy = item.kinds.filter((k) =>
+        ['not-a-submission', 'malformed', 'needs-evidence', 'duplicate'].includes(k),
+      );
+      const why = !f
+        ? item.kind === 'pr'
+          ? 'Pull requests are reviewed on GitHub, not staged here.'
+          : 'Not an issue form submission.'
+        : blockedBy.length
+          ? 'Flagged: ' + blockedBy.join(', ') + '.'
+          : ineligibility(id);
+      const canSelect = !why;
       return `<article data-replied="${!!item.replied}" data-group="${escape(item.class)}">
-  <input type="checkbox" data-eligible="${!!canSelect}" value="${id}" aria-label="Select item ${id}">
+  <input type="checkbox" data-eligible="${canSelect}" data-slug="${escape(slugs.get(id) ?? '')}" data-why="${escape(why)}" value="${id}" aria-label="Select item ${id}">
   <div><a target="_blank" rel="noreferrer" href="https://github.com/aliammari1/awesome-ai-tools/${item.kind === 'pr' ? 'pull' : 'issues'}/${id}">#${id} · ${escape(item.title)}</a>
   <p>${escape(item.author)} · ${item.ageDays} days · ${escape(item.hosts.join(', '))}</p>
   ${f?.url ? `<details><summary>Submission details</summary><p>${escape(f.description)}</p><p>${escape(f.distinct)}</p><p>Affiliation: ${escape(f.affiliation || 'Requires explicit disclosure')} ${escape(f.affiliationDetails)}</p><p>Evidence: ${escape(f.metadataSourceUrl)}</p></details>` : ''}</div>
-  <div><b>${item.replied ? 'Contributor replied · ' : ''}${escape(item.class)}</b><p>${reasons}</p></div></article>`;
+  <div><b>${item.replied ? 'Contributor replied · ' : ''}${escape(item.class)}</b><p>${reasons}</p>${why ? `<p>Cannot stage: ${escape(why)}</p>` : ''}</div></article>`;
     })
     .join('');
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maintainer inbox</title>
@@ -80,8 +99,11 @@ export function renderInbox(items, issues, options = { existing: [] }) {
  }
  const selected=Array.from(document.querySelectorAll('input:checked'));
  const ids=selected.map(i=>i.value);
- const ready=selected.every(i=>i.dataset.eligible==='true');
- out.textContent=visible+' visible · '+ids.length+' selected across filters. '+(ids.length?(ready?'Stage locally with bun run batch '+ids.join(' '):'Staging needs issue forms with explicit disclosure.'):'');
+ const blocked=selected.filter(i=>i.dataset.eligible!=='true');
+ const seen=new Map();let clash='';
+ for(const i of selected){const s=i.dataset.slug;if(!s)continue;if(seen.has(s))clash='#'+seen.get(s)+' and #'+i.value+' would both create '+s+'.';seen.set(s,i.value);}
+ const ready=!blocked.length&&!clash;
+ out.textContent=visible+' visible · '+ids.length+' selected across filters. '+(ids.length?(ready?'Stage locally with bun run batch '+ids.join(' '):'Cannot stage: '+(clash||blocked.map(i=>'#'+i.value+' '+i.dataset.why).join(' '))):'');
  const action=document.querySelector('#decision').value;
  const save=document.querySelector('#save');
  save.disabled=!ids.length||(!ready&&action==='stage');

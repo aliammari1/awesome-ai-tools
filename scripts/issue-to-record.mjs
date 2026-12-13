@@ -30,7 +30,8 @@ export const FORM_LABELS = {
   'Quality checklist': 'checklist',
 };
 
-const checklistLabels = [
+// The Quality checklist options, word for word as in the issue form (the sync test checks this).
+export const checklistLabels = [
   'The tool is publicly reachable and not behind a private waitlist.',
   'The project appears actively maintained.',
   'I searched `catalog/tools/` and this URL and name are not already listed.',

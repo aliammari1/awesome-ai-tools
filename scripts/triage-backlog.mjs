@@ -86,7 +86,7 @@ export async function main(argv = process.argv.slice(2)) {
         '--limit',
         '300',
         '--json',
-        'number,title,author,createdAt,updatedAt,labels,body,comments',
+        'number,title,author,state,createdAt,updatedAt,labels,body,comments',
       ),
     ),
   );
@@ -397,12 +397,14 @@ export async function main(argv = process.argv.slice(2)) {
 
   const out = path.resolve(root, typeof args.out === 'string' ? args.out : '.maintainer/inbox.md');
   if (!out.endsWith('.md')) throw new Error('--out must end in .md');
+  // Load the catalog first: if it is invalid, fail before any output is written.
+  const options = await batchOptions(root);
   process.umask(0o077);
   mkdirSync(path.dirname(out), { recursive: true });
   writeFileSync(out.slice(0, -3) + '.issues.json', JSON.stringify(issues, null, 2) + '\n', {
     mode: 0o600,
   });
-  writeFileSync(out.slice(0, -3) + '.html', renderInbox(items, issues, await batchOptions()));
+  writeFileSync(out.slice(0, -3) + '.html', renderInbox(items, issues, options));
   writeFileSync(out, md.join('\n'));
   writeFileSync(out.replace(/\.md$/, '.csv'), csv.join('\n') + '\n');
   console.log(`Wrote ${path.relative(root, out)} and .csv`);

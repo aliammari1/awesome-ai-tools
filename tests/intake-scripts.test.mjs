@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { diffCatalogs, renderDiffMarkdown } from '../scripts/catalog-diff.mjs';
+import { diffCatalogs, diffFields, renderDiffMarkdown } from '../scripts/catalog-diff.mjs';
 import {
   findDuplicates,
   normalizeName,
@@ -14,6 +14,7 @@ import { code, loadToolDir } from '../scripts/intake-lib.mjs';
 import {
   FORM_LABELS,
   buildRecord,
+  checklistLabels,
   parseIssueBody,
   renderReport,
 } from '../scripts/issue-to-record.mjs';
@@ -258,7 +259,15 @@ test('issue-to-record rejects tracking URLs, unchecked boxes, duplicates, and hi
   const bad = (over, existing = []) =>
     buildRecord(parseIssueBody(issueBody(over)), { existing, categories: ['productivity'] });
   assert.equal(bad({ 'Official URL': 'https://fresh.dev/?utm_source=x' }).ok, false);
-  assert.equal(bad({ 'Quality checklist': '- [x] one\n- [ ] two' }).ok, false);
+  // Every exact label present, one left unticked: rejected for the unticked box alone.
+  const unticked = bad({
+    'Quality checklist': checklistLabels
+      .map((label, i) => `- [${i === 1 ? ' ' : 'x'}] ${label}`)
+      .join('\n'),
+  });
+  assert.equal(unticked.ok, false);
+  assert.equal(unticked.errors.length, 1, unticked.errors.join('; '));
+  assert.match(unticked.errors[0], /checklist|tick|box/i);
   assert.equal(
     bad({ 'Affiliation disclosure': 'I work on, own, or am paid by this tool or its vendor' }).ok,
     false,
@@ -277,12 +286,14 @@ test('issue report never echoes raw untrusted markdown', () => {
 
 test('issue form labels stay in sync with FORM_LABELS and the catalog', () => {
   const form = readFileSync('.github/ISSUE_TEMPLATE/tool_addition.yml', 'utf8');
-  const labels = [...form.matchAll(/^\s+label: (.+)$/gm)]
-    .map((match) => match[1].trim().replace(/^'|'$/g, ''))
-    .filter(
-      (label) =>
-        !label.startsWith('The tool') && !label.startsWith('I ') && !label.startsWith('The links'),
-    );
+  // Field labels only: checkbox options are written `- label:` and are checked separately.
+  const labels = [...form.matchAll(/^\s+label: (.+)$/gm)].map((match) =>
+    match[1].trim().replace(/^'|'$/g, ''),
+  );
+  const options = [...form.matchAll(/^\s+- label: (.+)$/gm)].map((match) =>
+    match[1].trim().replace(/^'|'$/g, ''),
+  );
+  assert.deepEqual(options, checklistLabels, 'Quality checklist options match checklistLabels');
   for (const label of Object.keys(FORM_LABELS))
     assert.ok(labels.includes(label), `form lacks "${label}"`);
   for (const label of labels) assert.ok(label in FORM_LABELS, `FORM_LABELS lacks "${label}"`);
@@ -327,4 +338,13 @@ test('provenance is highlighted and reordering fields is ignored', () => {
     renderDiffMarkdown(diffCatalogs(base, head)),
     /Provenance or evidence fields changed/,
   );
+});
+
+test('catalog diff ignores key order and unknown --readme-drift values', () => {
+  const a = { provenance: { origin: 'community-submission', addedAt: '2026-01-01' } };
+  const b = { provenance: { addedAt: '2026-01-01', origin: 'community-submission' } };
+  assert.deepEqual(diffFields(a, b), []);
+  const md = renderDiffMarkdown(diffCatalogs(new Map(), new Map()), { readmeDrift: 'constructor' });
+  assert.match(md, /README sync was not checked\./);
+  assert.doesNotMatch(md, /function/);
 });

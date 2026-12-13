@@ -4,6 +4,7 @@
 // CLI: node scripts/catalog-diff.mjs --base-root <dir> --head-root <dir> [--readme-drift yes|no|unknown] [--md out.md] [--json out.json]
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { capMarkdown, code, compareToolMaps, loadToolDir, parseArgs } from './intake-lib.mjs';
 
@@ -31,7 +32,7 @@ export function diffFields(before, after) {
     return index === -1 ? 99 : index;
   };
   return keys
-    .filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]))
+    .filter((key) => !isDeepStrictEqual(before[key], after[key]))
     .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
     .map((key) => ({ field: key, before: before[key], after: after[key] }));
 }
@@ -76,7 +77,10 @@ export function renderDiffMarkdown(diff, { readmeDrift = 'unknown' } = {}) {
     no: 'README.md is in sync with `catalog/`.',
     unknown: 'README sync was not checked.',
   };
-  lines.push('', `**Generated files:** ${drift[readmeDrift] ?? drift.unknown}`);
+  lines.push(
+    '',
+    `**Generated files:** ${Object.hasOwn(drift, readmeDrift) ? drift[readmeDrift] : drift.unknown}`,
+  );
   let budget = MAX_DETAILED;
   if (diff.added.length) {
     lines.push('', '**Added**', '');
