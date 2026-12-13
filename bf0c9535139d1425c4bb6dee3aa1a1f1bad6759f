@@ -1,0 +1,19 @@
+bun.lock
+  s_93894165417eed::t_12bd15269c0d86 509
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bf0c9535139d1425c4bb6dee3aa1a1f1bad6759f",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

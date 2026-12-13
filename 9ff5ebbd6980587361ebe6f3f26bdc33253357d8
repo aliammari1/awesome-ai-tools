@@ -1,0 +1,19 @@
+.github/ISSUE_TEMPLATE/bug.yml
+  s_93894165417eed::t_431e04b65c58c0 4-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9ff5ebbd6980587361ebe6f3f26bdc33253357d8",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

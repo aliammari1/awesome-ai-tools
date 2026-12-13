@@ -1,0 +1,103 @@
+.github/workflows/ci.yml
+  s_9cee189029a9c3::t_f5b89d0d6a3448 55-64
+.github/workflows/release-cli.yml
+  s_9cee189029a9c3::t_d958942a137fb1 85-92
+.github/workflows/release-mcp.yml
+  s_9cee189029a9c3::t_9cc60655f4032c 57,61,89-96
+cli/README.md
+  s_9cee189029a9c3::t_434a6a1b13f41c 28
+cli/bin/aitools.mjs
+  s_9cee189029a9c3::t_0446880a8d75be 5-10
+cli/package.json
+  s_9cee189029a9c3::t_1d1ca752027bf2 6,20
+cli/src/catalog.mjs
+  s_9cee189029a9c3::t_db95e8fefe1819 18-19,105,130-135
+cli/src/commands.mjs
+  s_9cee189029a9c3::t_18269d7150b310 181-182,206-216,389-391
+cli/src/format.mjs
+  s_9cee189029a9c3::t_81359663ce61c8 35-37
+cli/src/install.mjs
+  s_9cee189029a9c3::t_1dff8c9fbea0c8 236-250
+cli/src/pick.mjs
+  s_9cee189029a9c3::t_cfc8d0c5458de3 76-79,82-85,119-122,124,129,131-142,166-168
+cli/test/cli.test.mjs
+  s_9cee189029a9c3::t_8c82bdbc770348 337,339-346,348-357,410-475
+mcp/PUBLISHING.md
+  s_9cee189029a9c3::t_6869d8679f9e6f 21,23-25,38,40-47
+mcp/README.md
+  s_9cee189029a9c3::t_c64de2c6755055 29-31,52
+mcp/package.json
+  s_9cee189029a9c3::t_47311f2e604e4a 34
+mcp/src/handlers.ts
+  s_9cee189029a9c3::t_003543fdd37353 3
+mcp/src/server.ts
+  s_9cee189029a9c3::t_bfa1448b81fbc5 34-39,116
+mcp/test/mcp.test.mjs
+  s_9cee189029a9c3::t_0d73c57ab3dc9f 11,416-445
+scripts/check-release-version.mjs
+  s_9cee189029a9c3::t_a556d6887248a0 19-22,26-27
+skills/README.md
+  s_9cee189029a9c3::t_cec8decff2c5b2 67
+skills/awesome-ai-tools-alternatives/SKILL.md
+  s_9cee189029a9c3::t_b742b3503911aa 40
+skills/awesome-ai-tools-compare/SKILL.md
+  s_9cee189029a9c3::t_4a3135ba2bba57 41
+skills/awesome-ai-tools-compare/scripts/compare.mjs
+  s_9cee189029a9c3::t_c45f261c62cd50 21,54-55,59-60,74-80
+skills/awesome-ai-tools-stack/SKILL.md
+  s_9cee189029a9c3::t_d989a84a0f073c 24,39
+skills/awesome-ai-tools-stack/scripts/stack-slots.mjs
+  s_9cee189029a9c3::t_2167326dade908 21,52-65,85-86,100,132,136-139
+skills/awesome-ai-tools-verify/SKILL.md
+  s_9cee189029a9c3::t_f38b21ef33904b 5,18,26-27,35,42,46
+skills/awesome-ai-tools-verify/assets/verification-report.md
+  s_9cee189029a9c3::t_60e15724b3311a 13-19,21,25
+skills/awesome-ai-tools-verify/scripts/verify-checklist.mjs
+  s_9cee189029a9c3::t_7fc11044a8b57b 3,17,28-41,47,130-131,149-150,160,162
+skills/awesome-ai-tools/SKILL.md
+  s_9cee189029a9c3::t_0fa7db7e7479fe 43,77
+skills/awesome-ai-tools/references/answer-patterns.md
+  s_9cee189029a9c3::t_80d50f51dd9e9b 98
+skills/awesome-ai-tools/references/query-recipes.md
+  s_9cee189029a9c3::t_e5ec0e14f40f28 99-101
+skills/awesome-ai-tools/scripts/catalog-query.mjs
+  s_9cee189029a9c3::t_21034b1da7e9ce 234,316-328,345,376-413,424
+skills/evals/README.md
+  s_9cee189029a9c3::t_8f2dd2a7619339 10-13
+skills/evals/awesome-ai-tools-alternatives.json
+  s_9cee189029a9c3::t_3c69079ba4df9f 11,21,37,53,58-59,61-62,69
+skills/evals/awesome-ai-tools-compare.json
+  s_9cee189029a9c3::t_dba45ebe217433 21,37,54,68
+skills/evals/awesome-ai-tools-stack.json
+  s_9cee189029a9c3::t_ffe372fda0f451 22,38,52
+skills/evals/awesome-ai-tools-verify.json
+  s_9cee189029a9c3::t_583c5d47b7a2e5 21,34,41-42,49
+skills/evals/awesome-ai-tools.json
+  s_9cee189029a9c3::t_9356bca7392d20 22,41,58,76,92
+skills/evals/run-evals.mjs
+  s_9cee189029a9c3::t_0160f89741b314 108-109,130-133,154-157,361-364
+skills/test/skills.test.mjs
+  s_9cee189029a9c3::t_fbf489027297b1 10,72-95,134-146,214-234,255-281,284-285,289-292,294-305,340-347,384-416
+skills/validate.mjs
+  s_9cee189029a9c3::t_2e4c83816586a9 18,36-38,40-51,88,148-149,157,161-163,165-169,172,181,200
+src/lib/install.ts
+  s_9cee189029a9c3::t_436ce2911554eb 210-216
+tests/lib-v2.test.mjs
+  s_9cee189029a9c3::t_3ff7b004a31f50 330-341
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42664f3bf81cc3aecedea2bace8f2914473e64a3",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
