@@ -36,7 +36,7 @@ normal case, so expect to say "not recorded" often.
 
 ## Query order
 
-1. MCP server `awesome-ai-tools` if connected. Start with `find_tools` for a need in plain words; then `get_tool`, `compare_tools`, ... Recipes: [references/query-recipes.md](references/query-recipes.md).
+1. MCP server `aifind` (npm `aifind-mcp`) if connected. Start with `find_tools` for a need in plain words; then `get_tool`, `compare_tools`, ... Recipes: [references/query-recipes.md](references/query-recipes.md).
 2. Otherwise run `node scripts/catalog-query.mjs` (zero dependencies; cached; `--file` for a local copy).
 3. Otherwise fetch `https://docs.aliammari.dev/data/latest/catalog.json` and filter with `jq`.
 
