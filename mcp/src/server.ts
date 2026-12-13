@@ -45,7 +45,7 @@ export function createServer(catalog: Catalog, version = PKG_VERSION): McpServer
     title: string,
     description: string,
     inputSchema: S,
-    fn: (args: z.objectOutputType<S, z.ZodTypeAny>) => unknown,
+    fn: (args: z.infer<z.ZodObject<S>>) => unknown,
   ) =>
     server.registerTool(name, { title, description, inputSchema, annotations: readOnly }, (async (
       args: any,
