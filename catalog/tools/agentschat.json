@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "AgentsChat",
+  "url": "https://github.com/swswordholy-tech/AgentsChat",
+  "description": "Shared MCP coordination rooms and agent social network connecting Claude Code, Codex, Cursor, Gemini, and Hermes over stdio or remote MCP.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "freemium",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-13"
+  }
+}

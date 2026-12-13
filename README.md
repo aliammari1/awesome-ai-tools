@@ -51,6 +51,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Agent Protocols & Tools
 
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Open standard for connecting AI agents to tools and data sources.
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) - Shared MCP coordination rooms and agent social network connecting Claude Code, Codex, Cursor, Gemini, and Hermes over stdio or remote MCP.
 - [API.market MCP Gateway](https://api.market/mcp) - Hosted MCP gateway connecting AI agents to 1,500+ APIs for tool discovery, execution, usage checks, and subscriptions.
 - [Datacircle](https://datacircle.dev/) - Benchmark directory and keyless MCP server for comparing Go-To-Market (GTM) APIs by accuracy, speed, and pricing.
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
