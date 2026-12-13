@@ -415,6 +415,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [shortshort](https://www.shortshort.io/) - Turns one long video (talk, podcast, course) into vertical 9:16 shorts with word-by-word captions.
 - [Unsora](https://tryunsora.com/) - Open-source app, API and MCP server that generates images, video, voiceovers, music and clips and schedules them to social accounts.
 - [VideoText](https://videotext.io) - Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.
+- [VideoTranslator.org](https://videotranslator.org/) - Browser workspace for pay-as-you-go video translation, bilingual SRT/VTT/ASS subtitle editing, burned-in MP4 export, and optional AI voice dubbing. New accounts get a one-time 100-credit trial and 2-minute previews (no recurring free video tier); browser subtitle format converters are free.
 - [Vidney](https://vidney.ai/) - Browser workspace for generating AI videos and images from text or reference images across multiple models.
 - [VoxSail](https://voxsail.com/en/) - Browser workspace for translating video and audio, editing subtitles, AI dubbing, and exporting localized media.
 
