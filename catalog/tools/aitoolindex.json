@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "AIToolIndex",
   "url": "https://aitoolindex.io/",
   "description": "Searchable directory for comparing AI tools by use case, pricing, and workflow fit.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-04-20"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-04-20",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/247"
   }
 }

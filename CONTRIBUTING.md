@@ -35,6 +35,10 @@ The catalog source of truth is structured JSON records in `catalog/tools/*.json`
 
      This interactive helper validates inputs, checks for duplicate URLs and names, creates the JSON file, and updates `README.md`.
 
+     If an issue or PR already exists for this listing, supply its full URL when prompted or use
+     `--submission-url`. Use a public link from this repository. Leave it blank if unknown.
+     Adding a link records how a listing was proposed. Verification requires separate evidence.
+
    - **Or manually create `catalog/tools/<slug>.json`:**
      ```json
      {

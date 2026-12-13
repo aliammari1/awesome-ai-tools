@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['.astro/**', 'dist/**', 'node_modules/**', 'public/**'],
+    ignores: ['.astro/**', '**/dist/**', '**/node_modules/**', 'public/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

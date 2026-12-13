@@ -1,0 +1,86 @@
+/* Signals table. Tone-step surfaces, tokens only. Sorting is a reader action; no motion needed. */
+.signals-coverage {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+.signals-coverage span {
+  display: block;
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.signals-note,
+.signals-status {
+  max-width: 68ch;
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.signals-status {
+  margin: 0 0 12px;
+  background: none;
+  padding: 0;
+  color: var(--ink-2);
+}
+.signals-table {
+  min-width: 760px;
+}
+.signals-table th[scope='col'] {
+  vertical-align: bottom;
+}
+.signals-table tbody th {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-strong);
+  text-align: start;
+  font-weight: 500;
+}
+.signals-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+.signals-table td {
+  vertical-align: top;
+}
+.signals-table td small {
+  display: block;
+  margin: 2px 0 0;
+}
+.signals-sort {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.signals-sort:hover {
+  color: var(--brand);
+}
+.signals-sort:focus-visible,
+.dash-scroll:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.signals-table th[aria-sort='ascending'] .signals-sort::after {
+  content: ' \2191';
+}
+.signals-table th[aria-sort='descending'] .signals-sort::after {
+  content: ' \2193';
+}
+.signals-src {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.signals-none {
+  color: var(--ink-2);
+}
+.signals-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-inline-start: 1.25em;
+}

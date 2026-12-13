@@ -1,0 +1,293 @@
+/* Saved page: a small workspace. List switcher and actions on tone-stepped panels. */
+
+.saved-page [hidden] {
+  display: none !important;
+}
+
+/* ───────── Share banner and fallback ───────── */
+.saved-page .share-banner {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+.saved-page .share-banner h2 {
+  font-size: 1.375rem;
+}
+.saved-page .share-banner p {
+  color: var(--ink);
+}
+.saved-page .share-banner .actions-row {
+  margin-top: 4px;
+}
+.saved-page .share-fallback-input {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+
+/* ───────── Workspace bar ───────── */
+.saved-page .saved-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+}
+.saved-bar-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.saved-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.saved-picker-label {
+  color: var(--ink-2);
+  font-size: 1rem;
+}
+.saved-picker select,
+.saved-picker [data-slot='select'] {
+  min-height: 40px;
+  max-width: 100%;
+}
+.saved-count-line {
+  margin: 0 auto 0 0;
+  color: var(--ink-2);
+}
+.saved-count-line strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.saved-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.saved-group {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.saved-group h2 {
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.saved-group .actions-row {
+  gap: 8px;
+}
+.saved-group [data-slot='button'],
+.saved-group .btn,
+.saved-bar-main [data-slot='button'] {
+  min-height: 40px;
+}
+.saved-import-label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.saved-import-label:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ───────── List ───────── */
+.saved-page #saved-tools {
+  display: grid;
+  gap: 8px;
+}
+.saved-page #saved-tools > [data-saved-wrapper] {
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: background-color 0.2s ease;
+}
+.saved-page #saved-tools > [data-saved-wrapper]:hover {
+  background: var(--surface-2);
+}
+.saved-page #saved-tools .tool {
+  margin-inline: 0;
+  padding: 16px 16px 8px;
+  border-bottom: 0;
+  background: transparent;
+}
+.saved-page #saved-tools .tool:hover {
+  background: transparent;
+}
+.saved-page .saved-extra {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 0 16px 16px;
+}
+.saved-page .saved-extra label {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.saved-page .saved-extra textarea {
+  min-height: 44px;
+  height: 44px;
+  resize: vertical;
+}
+.saved-page .saved-extra input,
+.saved-page .saved-extra textarea {
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+.saved-page .saved-extra input:focus-visible,
+.saved-page .saved-extra textarea:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.saved-page .saved-extra button {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .saved-page .saved-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ───────── Empty state ───────── */
+.saved-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.saved-empty h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+}
+.saved-empty p {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--ink);
+}
+.saved-empty .actions-row {
+  margin-top: 24px;
+}
+.saved-sketch {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.saved-sketch-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+}
+.saved-sketch-row:first-child {
+  color: var(--brand-solid);
+  background: var(--bg);
+}
+.saved-sketch-row span {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+.saved-sketch-row:first-child span {
+  max-width: 70%;
+}
+@media (min-width: 900px) {
+  .saved-empty {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes saved-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .saved-empty,
+  .saved-bar-main,
+  .saved-group,
+  .share-banner {
+    animation: saved-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .saved-group:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .saved-sketch-row:first-child {
+    animation: saved-nudge 1.6s ease-in-out 0.4s 2;
+  }
+  @keyframes saved-nudge {
+    50% {
+      transform: translateX(6px);
+    }
+  }
+  #saved-tools .tool,
+  .saved-group [data-slot='button'] {
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .saved-group [data-slot='button']:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (max-width: 760px) {
+  .saved-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.saved-page .saved-import-label {
+  padding-inline: 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+.saved-page .saved-import-label:hover {
+  background: var(--bg);
+}
+
+.page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2rem);
+}

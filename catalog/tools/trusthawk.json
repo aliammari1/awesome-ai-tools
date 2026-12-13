@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "TrustHawk",
   "url": "https://trusthawk.ai/",
   "description": "Free trust ratings for AI companies, scored on safety, transparency, security and privacy from what each company publishes, with a source link behind every score.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-05"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-05",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/472"
   }
 }

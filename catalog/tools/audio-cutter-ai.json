@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Audio Cutter AI",
   "url": "https://audiocutter.ai/",
   "description": "Browser-based AI audio editor that cuts, trims, and splits recordings using natural-language prompts and topic search.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/456"
   }
 }

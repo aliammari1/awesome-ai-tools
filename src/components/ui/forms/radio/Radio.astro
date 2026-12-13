@@ -1,0 +1,17 @@
+---
+// src/components/ui/forms/radio/Radio.astro — headless primitive (see ../../README.md).
+// Native <input type=radio> followed by the dot. Group radios by sharing a `name`. Zero-JS.
+//
+// SIBLING ORDER IS PART OF THE CONTRACT — the input comes FIRST so a theme can write
+// `[data-slot="radio"]:checked ~ [data-slot="radio-dot"]`. See Checkbox for the full note.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"input">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span data-slot="radio-root">
+  <input type="radio" class={className} data-slot="radio" {...rest} />
+  <span data-slot="radio-dot" aria-hidden="true"></span>
+</span>

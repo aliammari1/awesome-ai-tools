@@ -4,6 +4,11 @@ export const zh: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': '一份开放的 AI 工具目录，描述清晰直白。',
 
+  'history.pull': '查看拉取请求',
+  'history.issue': '查看议题',
+  'history.commit': '查看收录时的提交',
+  'history.readme': '查看存档 README 中的条目',
+
   'nav.directory': '目录',
   'nav.domains': '领域',
   'nav.collections': '专题合集',
@@ -23,6 +28,24 @@ export const zh: Record<MessageKey, string> = {
   'nav.home': 'Awesome AI Tools 首页',
   'nav.star': '加星标',
   'nav.starSuffix': '（GitHub）',
+  'nav.startHere': '从这里开始',
+  'nav.findTool': '查找工具',
+  'nav.stackBuilder': '技术栈构建器',
+  'nav.providers': '提供商',
+  'nav.hubs': '专题中心',
+  'nav.stacks': '技术栈',
+  'nav.alternatives': '替代方案',
+  'nav.health': '目录健康度',
+  'nav.feeds': '订阅源',
+  'nav.signals': '信号',
+  'nav.dataLab': '数据实验室',
+  'nav.toolOfWeek': '本周工具',
+  'cta.browse': '浏览目录',
+  'cta.starGithub': '在 GitHub 上加星标',
+  'closing.title': '知道应该收录的工具？',
+  'closing.body':
+    '请提供名称、官方 HTTPS 链接和一句客观描述。大多数收录只需一个 GitHub Issue。如果这份列表帮你节省了时间，一个星标能让更多人发现它。',
+  'closing.how': '如何参与贡献',
   'common.skip': '跳到正文',
   'common.backToTop': '回到顶部',
   'common.lastUpdated': '目录最近更新于 {date}',
@@ -57,9 +80,9 @@ export const zh: Record<MessageKey, string> = {
   'page.saved.lead':
     '你的个人工作台。清单、备注、标签和常用标记仅保存在此浏览器中，绝不会发送到任何服务器。',
   'page.compare.title': '对比工具',
-  'page.compare.description': '使用目录记录的元数据并排对比最多三款 AI 工具。',
+  'page.compare.description': '使用目录记录的元数据并排对比最多四款 AI 工具。',
   'page.compare.lead':
-    '使用目录中记录的元数据将最多三款工具并排展示。页面地址包含你的选择，方便直接分享。',
+    '使用目录中记录的元数据将最多四款工具并排展示。页面地址包含你的选择，方便直接分享。',
   'page.contribute.title': '推荐工具',
   'page.contribute.description': '为目录推荐 AI 工具或提交新的目录记录。',
   'page.contribute.lead':

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
+import '../styles/prose-pages.css';
 import { dictionaries } from '../lib/i18n';
 import { htmlLang, locales, textDirection } from '../lib/locales';
 
@@ -24,19 +24,106 @@ const i18n404 = Object.fromEntries(
   description={dictionaries.en['page.notFound.description']}
   noindex={true}
 >
-  <PageHeader
-    title={dictionaries.en['page.notFound.title']}
-    lead={dictionaries.en['page.notFound.lead']}
-  >
-    <div class="actions-row">
-      <a class="btn" href="/en/?search=1#directory" data-404-search>
-        {dictionaries.en['page.notFound.search']}
-      </a>
-      <a class="btn btn-secondary" href="/en/" data-404-home>
-        {dictionaries.en['page.notFound.home']}
-      </a>
+  <section class="nf" aria-labelledby="nf-title">
+    <div class="shell nf-grid">
+      <div class="nf-copy">
+        <h1 id="nf-title" data-404-title>
+          {dictionaries.en['page.notFound.title']}
+        </h1>
+        <p class="nf-lead" data-404-lead>
+          {dictionaries.en['page.notFound.lead']}
+        </p>
+        <form class="nf-search" role="search" action="/en/#directory" method="get" data-404-form>
+          <label class="nf-label" for="nf-q">
+            Search the directory
+          </label>
+          <div class="nf-search-row">
+            <input
+              id="nf-q"
+              class="nf-input"
+              type="search"
+              name="q"
+              autocomplete="off"
+              placeholder='Try "transcription" or a tool name'
+            />
+            <button class="btn" type="submit" data-404-search>
+              {dictionaries.en['page.notFound.search']}
+            </button>
+          </div>
+        </form>
+        <p class="nf-home">
+          <a class="text-link" href="/en/" data-404-home>
+            {dictionaries.en['page.notFound.home']}
+          </a>
+        </p>
+      </div>
+
+      <svg
+        class="nf-art"
+        viewBox="0 0 440 320"
+        role="img"
+        aria-label="A list of results with one row missing"
+      >
+        <rect class="nf-row nf-row-a" x="20" y="24" width="400" height="76" rx="12"></rect>
+        <rect class="nf-mark" x="40" y="44" width="36" height="36" rx="8"></rect>
+        <rect class="nf-bar" x="92" y="48" width="140" height="10" rx="5"></rect>
+        <rect class="nf-bar nf-bar-soft" x="92" y="68" width="220" height="8" rx="4"></rect>
+        <g class="nf-gap">
+          <rect class="nf-row nf-row-b" x="20" y="124" width="400" height="76" rx="12"></rect>
+          <circle class="nf-pin" cx="58" cy="162" r="18"></circle>
+          <text class="nf-q" x="58" y="170" text-anchor="middle">
+            ?
+          </text>
+          <rect class="nf-bar nf-bar-soft" x="92" y="150" width="180" height="10" rx="5"></rect>
+          <rect class="nf-bar nf-bar-soft" x="92" y="170" width="110" height="8" rx="4"></rect>
+        </g>
+        <rect class="nf-row nf-row-a" x="20" y="224" width="400" height="76" rx="12"></rect>
+        <rect class="nf-mark" x="40" y="244" width="36" height="36" rx="8"></rect>
+        <rect class="nf-bar" x="92" y="248" width="170" height="10" rx="5"></rect>
+        <rect class="nf-bar nf-bar-soft" x="92" y="268" width="200" height="8" rx="4"></rect>
+      </svg>
     </div>
-  </PageHeader>
+  </section>
+
+  <section class="nf-go" aria-labelledby="nf-go-title">
+    <div class="shell">
+      <h2 id="nf-go-title" class="pp-h2">
+        Or start from one of these
+      </h2>
+      <ul class="nf-links">
+        <li>
+          <a href="/en/start/" data-404-link>
+            <strong>Start here</strong>
+            <span>Pick a goal and get a short list.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/en/collections/" data-404-link>
+            <strong>Collections</strong>
+            <span>Hand-built groups of related tools.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/en/stacks/" data-404-link>
+            <strong>Stacks</strong>
+            <span>Tools that work well together.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/en/alternatives/" data-404-link>
+            <strong>Alternatives</strong>
+            <span>Find options next to a tool you know.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/en/contribute/" data-404-link>
+            <strong>Contribute</strong>
+            <span>Suggest a tool that is missing.</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <script
     id="not-found-i18n"
@@ -56,16 +143,23 @@ const i18n404 = Object.fromEntries(
           document.documentElement.lang = copy.lang;
           document.documentElement.dir = copy.dir;
           document.title = copy.title + ' · Awesome AI Tools';
-          const h1 = document.querySelector('.page-header h1');
-          const lead = document.querySelector('.page-header .page-lead');
+          const h1 = document.querySelector('[data-404-title]');
+          const lead = document.querySelector('[data-404-lead]');
           const searchBtn = document.querySelector('[data-404-search]');
           const homeBtn = document.querySelector('[data-404-home]');
           if (h1) h1.textContent = copy.title;
           if (lead) lead.textContent = copy.lead;
           if (searchBtn) {
             searchBtn.textContent = copy.search;
-            searchBtn.setAttribute('href', '/' + loc + '/?search=1#directory');
           }
+          const form = document.querySelector('[data-404-form]');
+          if (form) form.setAttribute('action', '/' + loc + '/#directory');
+          document.querySelectorAll('[data-404-link]').forEach((link) => {
+            link.setAttribute(
+              'href',
+              (link.getAttribute('href') || '').replace('/en/', '/' + loc + '/'),
+            );
+          });
           if (homeBtn) {
             homeBtn.textContent = copy.home;
             homeBtn.setAttribute('href', '/' + loc + '/');

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Vaneform",
   "url": "https://vaneform.com/",
   "description": "Free website traffic checker with monthly visits, trends, sources, growth leaderboards, and a hosted MCP for AI assistants.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/443"
   }
 }
