@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Stlify AI",
+  "url": "https://stlify.ai/",
+  "description": "Turns a single photo, drawing, or text prompt into a watertight 3D-printable STL, OBJ, GLB, or multi-color 3MF model sized in millimeters, with free browser STL tools and a remote MCP server.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "design-tools",
+    "name": "Design Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  }
+}
