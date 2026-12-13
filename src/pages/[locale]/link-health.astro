@@ -5,6 +5,9 @@ import LegacyLocaleNotice from '../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
+import { Code } from '../../components/ui/display/code';
+import '../../styles/insights.css';
+import '../../styles/health.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -53,6 +56,23 @@ for (const relative of ['reports/lychee.json', 'catalog/link-health.json']) {
   }
 }
 
+const stats: Array<{ label: string; value: number }> = report
+  ? (
+      [
+        ['Checked', report.total],
+        ['Successful', report.successful],
+        ['Failures', report.failures],
+        ['Timeouts', report.timeouts],
+        ['Redirects', report.redirects],
+        ['Excluded', report.excludes],
+        ['Failed URLs', report.failMapSize],
+      ] as Array<[string, number | undefined]>
+    )
+      .filter((entry): entry is [string, number] => entry[1] !== undefined)
+      .map(([label, value]) => ({ label, value }))
+  : [];
+const bad = (report?.failures ?? 0) + (report?.timeouts ?? 0);
+
 let policy = 'Checker configuration was not found next to this build.';
 try {
   policy = await readFile(new URL('../../../.lychee.toml', import.meta.url), 'utf8');
@@ -74,60 +94,69 @@ try {
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
   />
 
-  <section class="section" aria-labelledby="report-title">
-    <div class="shell prose-grid">
-      <div class="prose">
-        <h2 id="report-title">Latest report</h2>
-        <p>{reportNote}</p>
-        {report && (
-          <dl class="spec">
-            {report.total !== undefined && (
-              <div>
-                <dt>Checked</dt>
-                <dd>{report.total}</dd>
-              </div>
-            )}
-            {report.successful !== undefined && (
-              <div>
-                <dt>Successful</dt>
-                <dd>{report.successful}</dd>
-              </div>
-            )}
-            {report.failures !== undefined && (
-              <div>
-                <dt>Failures</dt>
-                <dd>{report.failures}</dd>
-              </div>
-            )}
-            {report.timeouts !== undefined && (
-              <div>
-                <dt>Timeouts</dt>
-                <dd>{report.timeouts}</dd>
-              </div>
-            )}
-            {report.redirects !== undefined && (
-              <div>
-                <dt>Redirects</dt>
-                <dd>{report.redirects}</dd>
-              </div>
-            )}
-            {report.excludes !== undefined && (
-              <div>
-                <dt>Excluded</dt>
-                <dd>{report.excludes}</dd>
-              </div>
-            )}
-            {report.failMapSize !== undefined && (
-              <div>
-                <dt>Failed URLs</dt>
-                <dd>{report.failMapSize}</dd>
-              </div>
-            )}
-          </dl>
+  <section class="finding" aria-labelledby="report-title">
+    <div class="shell finding-grid">
+      <div>
+        {report && report.total !== undefined && report.successful !== undefined ? (
+          <h2 id="report-title">
+            <em>{report.successful}</em> of {report.total} checked links responded
+          </h2>
+        ) : report ? (
+          <h2 id="report-title">A link report is on file</h2>
+        ) : (
+          <h2 id="report-title">No link report is checked in yet</h2>
         )}
+        <p>{reportNote}</p>
+        {report && bad > 0 && (
+          <p>{bad} failed or timed out. Each can be reported from the tool's own page.</p>
+        )}
+      </div>
+      {report && report.total !== undefined && report.successful !== undefined && (
+        <div class="finding-meter">
+          <progress
+            max={report.total}
+            value={report.successful}
+            aria-label={'Successful links: ' + report.successful + ' of ' + report.total}
+          ></progress>
+          <div class="finding-meter-scale">
+            <span>{report.successful} successful</span>
+            <span>{report.total} checked</span>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {stats.length > 0 && (
+    <section class="dash-section" aria-labelledby="numbers-title">
+      <div class="shell">
+        <div class="dash-head">
+          <h2 id="numbers-title">The checker's numbers</h2>
+        </div>
+        <dl class="stat-row">
+          {stats.map((stat) => (
+            <div>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+
+  <section class="dash-section" aria-labelledby="config-title">
+    <div class="shell dash-cols">
+      <div class="panel">
+        <h2 id="config-title">How links are checked</h2>
         <p>
-          Broken links can be reported from any tool page. The checker configuration lives in
-          <code>.lychee.toml</code>.
+          The checker reads every URL in the catalog and records what answered. It never ranks a
+          tool, and an unreachable link is a maintenance note, not a verdict on the vendor.
+        </p>
+        <p>
+          See also the <a href={prefix + '/health/'}>catalog health</a> dashboard for completeness
+          and check-date counts. Broken links can be reported from any tool page. The checker
+          configuration lives in <code>.lychee.toml</code>, shown here.
         </p>
       </div>
       <div>
@@ -137,7 +166,7 @@ try {
             <span>.lychee.toml</span>
             <span>repository</span>
           </div>
-          <pre><code>{policy}</code></pre>
+          <pre><Code>{policy}</Code></pre>
         </div>
       </div>
     </div>

@@ -1,0 +1,131 @@
+---
+import '../../../styles/providers.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { Button } from '../../../components/ui/forms/button';
+import { getCatalog } from '../../../lib/catalog';
+import { providerHistory, providerProfiles } from '../../../lib/providers';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export async function getStaticPaths() {
+  const { tools } = await getCatalog();
+  const profiles = providerProfiles(tools);
+  return locales.flatMap((locale) =>
+    profiles.map(({ provider }) => ({ params: { locale, provider: provider.id } })),
+  );
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools, categories } = await getCatalog();
+const profile = providerProfiles(tools).find(
+  (entry) => entry.provider.id === Astro.params.provider,
+);
+if (!profile) throw new Error('Unknown provider');
+const { provider, products } = profile;
+const history = providerHistory(provider);
+const groups = categories
+  .map((category) => ({
+    category,
+    items: products.filter((product) => product.category === category.id),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title={provider.name + ' | Providers'}
+  description={
+    'Catalog products from ' +
+    provider.name +
+    ', with recorded company history where a source exists.'
+  }
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title={provider.name}
+    lead={provider.description}
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Providers', href: prefix + '/providers/' },
+    ]}
+  >
+    <div class="actions-row">
+      <Button variant="secondary" href={prefix + '/tools/' + provider.id + '/'}>
+        Catalog record
+      </Button>
+      <Button variant="secondary" href={provider.url} target="_blank" rel="noopener noreferrer">
+        Official site
+      </Button>
+    </div>
+  </PageHeader>
+
+  <section class="section pv-page" aria-labelledby="pv-products">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="pv-products">Products</h2>
+        <p>
+          {n(products.length)}
+          {products.length === 1 ? ' product' : ' products'} in the catalog name {provider.name} as
+          the provider. Each links to its own record; descriptions live there.
+        </p>
+      </div>
+      {products.length === 0 ? (
+        <p>No catalog product points to this provider yet.</p>
+      ) : (
+        groups.map(({ category, items }) => (
+          <div class="pv-group">
+            <h3>{category.name}</h3>
+            <ul class="pv-list">
+              {items.map((product) => (
+                <li>
+                  <a href={prefix + '/tools/' + product.id + '/'}>{product.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      )}
+    </div>
+  </section>
+
+  <section class="section section-surface pv-page" aria-labelledby="pv-history">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="pv-history">Company history</h2>
+        <p>Only facts recorded with the provider are shown. Missing facts stay missing.</p>
+      </div>
+      {history.items.length === 0 ? (
+        <p>No rebrand, acquisition or status history is recorded for this provider.</p>
+      ) : (
+        <dl class="pv-facts">
+          {history.items.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+          <div>
+            <dt>Source</dt>
+            <dd>
+              {history.sourceUrl ? (
+                <a href={history.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {history.sourceUrl}
+                </a>
+              ) : (
+                'No source recorded, so treat this as unverified.'
+              )}
+            </dd>
+          </div>
+        </dl>
+      )}
+    </div>
+  </section>
+</BaseLayout>

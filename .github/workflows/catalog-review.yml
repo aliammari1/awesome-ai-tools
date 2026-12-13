@@ -1,0 +1,65 @@
+name: Catalog review
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+    paths:
+      - 'catalog/tools/*.json'
+      - '.github/workflows/catalog-review.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Submission report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the base revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.3'
+
+      - name: Install base dependencies
+        run: bun ci
+
+      - name: Check out proposed catalog data only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Compare the PR merged into this base so older branches do not show unrelated removals.
+          ref: ${{ github.sha }}
+          path: proposed
+          sparse-checkout: |
+            /catalog/tools/*.json
+            /catalog/categories/*.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Summarize changes and evidence for maintainers
+        run: |
+          # The script runs from the base branch, so it does not exist until this workflow is merged.
+          if [ ! -f scripts/review-submission.mjs ]; then
+            echo "Submission report not on the base branch yet; skipped." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/body.txt"
+          node scripts/review-submission.mjs --base-root . --head-root proposed \
+            --pr-body-file "$RUNNER_TEMP/body.txt" --md "$GITHUB_STEP_SUMMARY"

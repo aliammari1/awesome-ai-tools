@@ -1,0 +1,61 @@
+name: Update, rebrand, or retire a tool
+description: Correct an existing entry, report a rename or new URL, or mark a tool discontinued.
+title: '[UPDATE] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for changes to an **existing** catalog entry. Cite an official source for every change.
+        For dead links alone, use the broken link form. For a hijacked or malicious destination, follow [SECURITY.md](https://github.com/aliammari1/awesome-ai-tools/blob/main/SECURITY.md) instead of posting publicly.
+  - type: input
+    id: tool
+    attributes:
+      label: Existing entry (slug or URL)
+      placeholder: e.g. cursor or catalog/tools/cursor.json
+    validations:
+      required: true
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: Type of change
+      options:
+        - Correct information (description, category, pricing, license)
+        - Rebrand or rename
+        - Moved to a new official URL
+        - Discontinued, shut down, or acquired
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: State the old and new values. Leave anything you do not know out.
+    validations:
+      required: true
+  - type: input
+    id: evidence_url
+    attributes:
+      label: Evidence URL
+      description: Official announcement, pricing page, license file, or changelog. HTTPS, no tracking parameters.
+      placeholder: https://example.com/blog/announcement
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Affiliation disclosure
+      options:
+        - No affiliation with this tool or its vendor
+        - I work on, own, or am paid by this tool or its vendor
+        - Other relationship (explain in the change description)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: The change is supported by an official source linked above.
+          required: true
+        - label: The links contain no tracking or affiliate parameters.
+          required: true

@@ -1,7 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import ToolMark from './ToolMark.astro';
+import { translatedDescription } from '../lib/translations';
 import { toolDate, type Tool } from '../lib/catalog';
+import { isLocale, textDirection } from '../lib/locales';
 import { pricingLabels } from '../lib/pricing';
+import { opennessChip, stateChips } from '../lib/tool-state';
+import { Badge } from './ui/display/badge';
+import { Button } from './ui/forms/button';
 
 interface Props {
   tool: Tool;
@@ -10,15 +16,16 @@ interface Props {
 }
 
 const { tool, locale = 'en', categoryName = tool.category } = Astro.props;
-const initials = tool.name
-  .split(/\s+/)
-  .filter(Boolean)
-  .slice(0, 2)
-  .map((part) => part[0])
-  .join('');
+const description = translatedDescription(tool, locale);
 
 const detailHref = '/' + locale + '/tools/' + tool.id + '/';
 const added = toolDate(tool);
+const tags = tool.tags ?? [];
+const lastChecked = tool.lastChecked ?? null;
+// State chips exist only when the record carries the field. Absent means nothing is rendered.
+const chips = stateChips(tool);
+const opennessExtra = opennessChip(tool);
+const protocolKinds = (tool.protocols ?? []).map((p) => p.kind);
 ---
 
 <article
@@ -28,16 +35,26 @@ const added = toolDate(tool);
   data-category={tool.category}
   data-subcategory={tool.subcategory?.id ?? ''}
   data-pricing={tool.pricing ?? 'unknown'}
+  data-tags={tags.join(' ')}
   data-open-source={
     tool.openSource === true ? 'true' : tool.openSource === false ? 'false' : 'unknown'
   }
   data-status={tool.status}
   data-added={added}
+  data-last-checked={lastChecked ?? ''}
   data-order={tool.order}
+  data-entity-type={tool.entityType}
+  data-openness={tool.openness && tool.openness.kind !== 'unknown' ? tool.openness.kind : undefined}
+  data-lifecycle={tool.lifecycle?.status}
+  data-protocols={protocolKinds.length ? protocolKinds.join(' ') : undefined}
+  data-platforms={tool.platforms?.length ? tool.platforms.join(' ') : undefined}
+  data-has-privacy={tool.privacy?.claims?.length ? 'true' : undefined}
+  data-capabilities={tool.capabilities?.length ? tool.capabilities.join(' ') : undefined}
+  data-use-cases={tool.useCases?.length ? tool.useCases.join(' ') : undefined}
+  data-verified={tool.verification ? 'true' : undefined}
+  data-awesome-pick={tool.awesomePick ? 'true' : undefined}
 >
-  <div class="tool-mark" aria-hidden="true">
-    {initials}
-  </div>
+  <ToolMark tool={tool} />
 
   <div
     class="tool-body"
@@ -49,50 +66,73 @@ const added = toolDate(tool);
         {tool.name}
       </a>
     </h3>
-    <p class="tool-desc" data-tool-desc>
-      {tool.description}
+    <p
+      class="tool-desc"
+      data-tool-desc
+      lang={description.translated ? locale : undefined}
+      dir={description.translated && isLocale(locale) ? textDirection[locale] : undefined}
+    >
+      {description.text}
     </p>
     <div class="tool-meta">
-      <span>{tool.subcategory?.name ?? categoryName}</span>
-      {tool.pricing && <span class="badge">{pricingLabels[tool.pricing]}</span>}
-      {tool.openSource === true && <span class="badge badge-accent">Open source</span>}
+      <span data-badge-kind="category">{tool.subcategory?.name ?? categoryName}</span>
+      {tool.pricing && (
+        <Badge variant="secondary" data-badge-kind="pricing">
+          {pricingLabels[tool.pricing]}
+        </Badge>
+      )}
+      {tool.openSource === true && (
+        <Badge variant="success" data-badge-kind="open-source">
+          Open source
+        </Badge>
+      )}
+      {opennessExtra && (
+        <Badge variant="secondary" data-state="openness">
+          {opennessExtra}
+        </Badge>
+      )}
+      {chips.map((chip) => (
+        <Badge variant={chip.variant} data-state={chip.kind}>
+          {chip.label}
+        </Badge>
+      ))}
     </div>
   </div>
 
   <div class="tool-actions">
-    <button
+    <Button
+      variant="secondary"
+      size="sm"
       class="action action-save"
       type="button"
       data-save-tool={tool.id}
       aria-pressed="false"
       aria-label={'Save ' + tool.name}
+      title="Save for later"
     >
       <Icon name="bookmark" class="icon-bookmark" />
       <span class="action-text" data-pressed-label="Saved">
         Save
       </span>
-    </button>
-    <button
+    </Button>
+    <Button
+      variant="secondary"
+      size="sm"
       class="action action-compare"
       type="button"
       data-compare-tool={tool.id}
       aria-pressed="false"
       aria-label={'Compare ' + tool.name}
+      title="Add to compare"
     >
       <Icon name="compare" />
       <span class="action-text" data-pressed-label="Added">
         Compare
       </span>
-    </button>
-    <button
-      class="action action-icon-only"
-      type="button"
-      data-copy-tool-link={detailHref}
-      aria-label={'Copy link to ' + tool.name}
-    >
-      <Icon name="link" />
-    </button>
-    <a
+    </Button>
+    <Button
+      variant="primary"
+      size="sm"
       class="action action-visit"
       href={tool.url}
       target="_blank"
@@ -101,6 +141,6 @@ const added = toolDate(tool);
     >
       <span>Visit</span>
       <Icon name="arrow-up-right" />
-    </a>
+    </Button>
   </div>
 </article>

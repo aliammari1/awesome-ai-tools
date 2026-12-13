@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "name": "HoneyVid",
+  "url": "https://honeyvid.ai/",
+  "description": "Puts a person, pet or character from one photo into a trending video, or generates videos and images with Kling, Veo and Seedance.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-11"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-11",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/531"
+  }
+}

@@ -1,0 +1,19 @@
+---
+// src/components/ui/navigation/table-of-contents/TocItem.astro — TableOfContents compound part (see ../../README.md).
+// One entry. `href` is a fragment pointing at the heading's id.
+//
+// `level` is the heading's own depth, rendered as `data-level` for indentation. It is a variant, so
+// a theme can indent with `[data-slot="toc-item"][data-level="3"]` rather than nesting a second <ol>
+// — which would be the other way to say it, and would mean a TOC of two shapes to style.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & { href: string; level?: 2 | 3 | 4 };
+
+const { href, level = 2, class: className, ...rest } = Astro.props;
+---
+
+<li data-slot="toc-item" data-level={level}>
+  <a href={href} class={className} data-slot="toc-link" {...rest}>
+    <slot />
+  </a>
+</li>

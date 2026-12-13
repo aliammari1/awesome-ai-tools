@@ -1,0 +1,59 @@
+---
+// src/components/ui/forms/checkbox-group/CheckboxGroup.astro — headless primitive (see ../../README.md).
+// A <fieldset> of related checkboxes with an optional "select all" parent — mark that one item
+// `toggleAll` and the bundled script keeps the two in sync in both directions.
+//
+// The script exists for exactly one reason: `indeterminate` is a DOM PROPERTY with no matching HTML
+// attribute. There is no way to write the mixed state in markup, and `aria-checked="mixed"` alone
+// would claim a state the checkbox does not actually have. So the parent renders unchecked and the
+// script promotes it to mixed once it can see the items. Everything else here — grouping, labelling,
+// submission — is native and works with the script removed.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"fieldset"> & { orientation?: "vertical" | "horizontal" };
+
+const { orientation = "vertical", class: className, ...rest } = Astro.props;
+---
+
+<fieldset class={className} data-slot="checkbox-group" data-orientation={orientation} {...rest}>
+  <slot />
+</fieldset>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+  import { groupState } from "./group-state";
+
+  function wire(root: HTMLElement) {
+    const all = root.querySelector<HTMLInputElement>('[data-toggle-all="true"]');
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('[data-slot="checkbox"]')].filter(
+      (box) => box !== all,
+    );
+    if (!all || boxes.length === 0) return;
+
+    const sync = () => {
+      const state = groupState(boxes.filter((box) => !box.disabled).map((box) => box.checked));
+      all.checked = state === "all";
+      all.indeterminate = state === "some";
+    };
+
+    all.addEventListener("change", () => {
+      // A click on a mixed box lands here with `checked === true`, which is the behavior people
+      // expect: the first click selects everything, the next clears it.
+      //
+      // Read the target ONCE. Each `change` we dispatch below bubbles back into the item listener,
+      // which re-runs sync() and rewrites `all.checked` — so re-reading it inside the loop means the
+      // parent's state changes halfway through and the remaining boxes are set to the wrong value.
+      const next = all.checked;
+      for (const box of boxes) {
+        if (box.disabled || box.checked === next) continue;
+        box.checked = next;
+        box.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      sync();
+    });
+    for (const box of boxes) box.addEventListener("change", sync);
+    sync();
+  }
+
+  onReadyOnce('[data-slot="checkbox-group"]', wire);
+</script>

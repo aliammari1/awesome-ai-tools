@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aliammari1/aifind",
+  "title": "Awesome AI Tools",
+  "description": "Read-only search and comparison over the Awesome AI Tools catalog. Records, not endorsements.",
+  "repository": {
+    "url": "https://github.com/aliammari1/awesome-ai-tools",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://docs.aliammari.dev/en/about/methodology/",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "aifind-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "AAT_CATALOG_URL",
+          "description": "Optional base URL of a static catalog site (serving /api/tools.json and /api/categories.json). Defaults to https://docs.aliammari.dev.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        },
+        {
+          "name": "AAT_CATALOG_DIR",
+          "description": "Optional path to a local checkout of the awesome-ai-tools repository; reads catalog/*.json directly.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
