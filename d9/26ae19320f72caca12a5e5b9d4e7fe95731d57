@@ -1,0 +1,47 @@
+CONTRIBUTING.md
+  s_93894165417eed::t_b7434f5d382d5f 38-41
+docs/schema-v2.md
+  s_93894165417eed::t_90719fa9363080 45-55
+scripts/new-tool.mjs
+  s_93894165417eed::t_f87834bec15b23 50,85,108-109,194-201,203,218-219
+src/i18n/ar.ts
+  s_93894165417eed::t_a8fef7ccb4df8b 7-11
+src/i18n/de.ts
+  s_93894165417eed::t_ebd086ad1803a9 7-11
+src/i18n/en.ts
+  s_93894165417eed::t_2438e07455cbd4 10-14
+src/i18n/es.ts
+  s_93894165417eed::t_283ed500b12785 7-11
+src/i18n/fr.ts
+  s_93894165417eed::t_561d140a0d07db 7-11
+src/i18n/ja.ts
+  s_93894165417eed::t_24c5ae2ce567c0 7-11
+src/i18n/zh.ts
+  s_93894165417eed::t_bcb0949763d16a 7-11
+src/lib/catalog-schema.ts
+  s_93894165417eed::t_fbafa0347fe037 103-112,120,136
+src/pages/[locale]/tools/[tool].astro
+  s_93894165417eed::t_ad7e633707dd38 82,614-630
+src/pages/api/schema.json.ts
+  s_93894165417eed::t_b306a87e3ef9b8 3-4,31-35,153,179
+tests/catalog.test.mjs
+  s_93894165417eed::t_60418eb6b15ac8 8,24-52,277-307
+tests/scripts.test.mjs
+  s_93894165417eed::t_f1d126eba53519 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d926ae19320f72caca12a5e5b9d4e7fe95731d57",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
