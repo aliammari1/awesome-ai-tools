@@ -3,7 +3,7 @@ name: Release mcp package
 # Manual or tag-triggered release of mcp/ to npm with trusted publishing (OIDC) and provenance.
 # No NPM_TOKEN is used. One-time setup (maintainer, on npmjs.com): package Settings > Trusted
 # Publisher > GitHub Actions > repo aliammari1/awesome-ai-tools, workflow release-mcp.yml,
-# environment npm-release. See docs/release-process.md. Nothing publishes until that is done and
+# environment npm-release. See mcp/PUBLISHING.md. Nothing publishes until that is done and
 # the workflow is dispatched with dry_run=false (or a mcp-v* tag is pushed).
 on:
   push:

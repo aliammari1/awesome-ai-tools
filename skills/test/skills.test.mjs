@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -71,22 +71,29 @@ test('validate.mjs catches invalid frontmatter, name mismatch, and broken links'
 
 test('validate.mjs reads block-scalar descriptions, counts lines without the final newline, and checks parent links', async () => {
   // Inside skills/ so that a ../ link to a sibling skill stays inside the pack.
-  const dir = path.join(skillsRoot, 'zz-validate-fixture');
-  await mkdir(dir, { recursive: true });
+  // A fresh name, created without `recursive`, so the test never reuses or deletes a folder it did not make.
+  const name = `zz-validate-${process.pid}-${Date.now()}`;
+  const dir = path.join(skillsRoot, name);
+  await mkdir(dir);
   try {
-    const head = `---\nname: zz-validate-fixture\ndescription: >\n  Checks the validator.\n  Use when testing.\n---\n`;
+    const head = `---\nname: ${name}\ndescription: >\n  Checks the validator.\n  Use when testing.\n---\n`;
     const filler = Array.from({ length: 500 - 6 }, (_, i) => `line ${i}`).join('\n');
-    await writeFile(path.join(dir, 'SKILL.md'), `${head}${filler}\n`);
-    let res = await validateSkill(dir);
-    assert.deepEqual(res.errors, []);
-    assert.equal(res.lines, 500);
-    assert.equal(res.descLen, 'Checks the validator. Use when testing.'.length);
+    // 500 lines both without and with a final newline.
+    for (const ending of ['', '\n']) {
+      await writeFile(path.join(dir, 'SKILL.md'), `${head}${filler}${ending}`);
+      const res = await validateSkill(dir);
+      assert.deepEqual(res.errors, []);
+      assert.equal(res.lines, 500);
+      assert.equal(res.descLen, 'Checks the validator. Use when testing.'.length);
+    }
+    await writeFile(path.join(dir, 'SKILL.md'), `${head}${filler}\nline 501`);
+    assert.ok((await validateSkill(dir)).errors.length > 0, '501 lines is over the limit');
 
     await writeFile(
       path.join(dir, 'SKILL.md'),
       `${head}\n[ok](../awesome-ai-tools/SKILL.md) [bad](../awesome-ai-tools/nope.md)\n`,
     );
-    res = await validateSkill(dir);
+    const res = await validateSkill(dir);
     assert.deepEqual(res.errors, ['SKILL.md: broken relative link ../awesome-ai-tools/nope.md']);
   } finally {
     await rm(dir, { recursive: true, force: true });
@@ -427,4 +434,19 @@ test('eval runner validates all skills/evals/*.json specs and passes determinist
 
   const report = runAllEvals();
   assert.equal(report.ok, true, JSON.stringify(report.checks.filter((c) => !c.ok)));
+});
+
+test('stack-slots.mjs rejects options it does not support', () => {
+  const script = path.join(skillsRoot, 'awesome-ai-tools-stack/scripts/stack-slots.mjs');
+  for (const extra of [
+    ['--format', 'ids'],
+    ['--status', 'listed'],
+    ['--category', 'x'],
+  ]) {
+    const r = spawnSync(process.execPath, [script, '--need', 'chat', ...extra], {
+      encoding: 'utf8',
+    });
+    assert.equal(r.status, 1, extra.join(' '));
+    assert.match(r.stderr, /error:/);
+  }
 });

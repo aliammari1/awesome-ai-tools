@@ -339,3 +339,24 @@ test('docker MCP servers get client configs only when run with -i', async () => 
   assert.ok(!ids('docker run --rm ghcr.io/acme/mcp').includes('mcp-claude-code'));
   assert.ok(!ids('docker pull ghcr.io/acme/mcp').includes('mcp-claude-code'));
 });
+
+test('docker stdin detection reads only the options before the image', async () => {
+  const { dockerKeepsStdinOpen } = await import('../src/lib/install.ts');
+  const cli = await import('../cli/src/install.mjs');
+  const cases = {
+    'docker run -i --rm img': true,
+    'docker run --interactive=true img': true,
+    'docker run --interactive=false img': false,
+    'docker run --rm img -i': false,
+    'docker run -e A=1 -i img': true,
+    'docker run -e -i img': false,
+    'docker run --name x --rm img --interactive': false,
+    'docker run -- -i': false,
+  };
+  for (const [cmd, want] of Object.entries(cases)) {
+    const tokens = cmd.split(' ');
+    assert.equal(dockerKeepsStdinOpen(tokens), want, cmd);
+    // The CLI keeps its own copy of the install rules: it must agree.
+    assert.equal(cli.dockerKeepsStdinOpen(tokens), want, `cli: ${cmd}`);
+  }
+});

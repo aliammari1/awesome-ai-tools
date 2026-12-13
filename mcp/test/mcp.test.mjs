@@ -441,5 +441,7 @@ test('a remote MCP URL with shell operators is never offered as a command', () =
     false,
   );
   const desktop = unsafe.find((a) => a.id === 'mcp-claude-desktop');
-  if (desktop) assert.equal(desktop.kind, 'config');
+  assert.ok(desktop, 'the unsafe URL is still offered as a desktop config');
+  assert.equal(desktop.kind, 'config');
+  assert.ok(desktop.text.includes('https://mcp.example.com/mcp;rm'));
 });

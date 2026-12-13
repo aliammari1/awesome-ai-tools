@@ -51,7 +51,23 @@ if (rest.help || !needs.length) {
 }
 try {
   const { 'per-need': _perNeed, ...shared } = rest;
-  checkOptions(shared);
+  checkOptions(shared, {
+    only: [
+      'open-source',
+      'pricing',
+      'tag',
+      'capability',
+      'entity-type',
+      'any',
+      'file',
+      'url',
+      'offline',
+      'refresh',
+      'cache-dir',
+      'format',
+    ],
+    values: { format: ['table', 'json'] },
+  });
 } catch (err) {
   console.error(`error: ${err.message}`);
   process.exit(1);

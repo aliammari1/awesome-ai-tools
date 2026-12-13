@@ -37,7 +37,7 @@ Alternatives progress:
 ```
 
 1. `node <hub>/scripts/catalog-query.mjs --id <tool>` (or MCP `get_tool`).
-2. `node <hub>/scripts/catalog-query.mjs --same-subcategory-as <id> [--open-source true] [--pricing free] [--tag self-hosted] --limit 0`. MCP: `get_tool { "id": "<id>" }` for its subcategory, then `search_tools { "subcategory": "<subcategory id>", "open_source": true, "pricing": "free", "limit": 50 }` and leave the named tool out of the result. `find_alternatives { "id": "<id>" }` takes no filters, and MCP has no tag filter; for `--tag`, use the script.
+2. `node <hub>/scripts/catalog-query.mjs --same-subcategory-as <id> [--open-source true] [--pricing free] [--tag self-hosted] --limit 0`. MCP: `get_tool { "id": "<id>" }` for its subcategory, then `search_tools { "subcategory": "<subcategory id>", "limit": 50 }` and leave the named tool out of the result. Add `"open_source": true` or `"pricing": "free"` only when the user asked for them. `find_alternatives { "id": "<id>" }` takes no filters, and MCP has no tag filter; for `--tag`, use the script.
 3. Present up to about 8 rows (name, pricing, open source, link) and say how many more exist.
 
 ## Worked example

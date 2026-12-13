@@ -401,10 +401,15 @@ const OPTIONS = new Set([
 ]);
 
 /** Rejects options this script does not know and values outside an option's fixed set. */
-export function checkOptions(o) {
+/**
+ * Rejects options a script does not support and invalid enum values. `only` narrows the accepted
+ * names, and `values` overrides allowed values, for scripts that support a subset.
+ */
+export function checkOptions(o, { only, values = {} } = {}) {
   for (const k of Object.keys(o)) {
-    if (!OPTIONS.has(k)) throw new Error(`Unknown option --${k}. See --help.`);
-    const allowed = OPTION_VALUES[k];
+    if (!OPTIONS.has(k) || (only && !only.includes(k)))
+      throw new Error(`Unknown option --${k}. See --help.`);
+    const allowed = values[k] ?? OPTION_VALUES[k];
     if (allowed && !allowed.includes(o[k]))
       throw new Error(`Invalid --${k} "${o[k]}". Expected one of: ${allowed.join(', ')}.`);
   }

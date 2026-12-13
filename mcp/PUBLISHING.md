@@ -20,9 +20,12 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
    `package.json` and `server.json` (`packages[0].identifier`).
 2. From `mcp/`: `bun install`, `bun run typecheck`, `bun run test`, `bun run build`.
 3. Inspect the tarball: `npm pack --dry-run` (expect `dist/`, `README.md`, `package.json` only).
-4. Publish to npm through `release-mcp.yml` (see Release automation). Publish by hand
-   (`npm publish --access public`; `prepublishOnly` typechecks and rebuilds) only for the first
-   version, if npm will not add a trusted publisher before the package exists.
+4. First release only: npm adds a trusted publisher only to a package that exists, so publish
+   `0.1.0` by hand from `mcp/` (`npm login`, then `npm publish --access public`; `prepublishOnly`
+   typechecks and rebuilds). Then on npmjs.com open the package, Settings > Trusted Publisher >
+   GitHub Actions, and enter repository `aliammari1/awesome-ai-tools`, workflow `release-mcp.yml`,
+   environment `npm-release`. In GitHub, create the `npm-release` environment (Settings >
+   Environments). Every later version goes through `release-mcp.yml` (see Release automation).
 5. Install `mcp-publisher` (see the quickstart) and run `mcp-publisher validate` in `mcp/`.
 6. `mcp-publisher login github`, then `mcp-publisher publish`.
 7. Verify: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aliammari1/awesome-ai-tools"`.
