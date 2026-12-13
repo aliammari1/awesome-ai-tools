@@ -56,3 +56,9 @@ Run `bun run inbox` with GitHub CLI authenticated. Open `.maintainer/inbox.html`
 The **Contributor replied** filter looks for a submitter comment after a maintainer comment or review. Check the thread before responding. Inline replies, edits, new commits and long threads may require manual inspection. Duplicate and wording flags are prompts for review. Direct PRs and issue submissions are both welcome.
 
 Run `bun run batch 123 456` with selected issue numbers to prepare a local draft. Check the live issues, affiliation, evidence and duplicates before copying any records. Refresh the inbox first if the snapshot is stale. The draft stays under `.maintainer/` until you decide to use it.
+
+## Read the catalog review
+
+For a PR that changes tool records, open **Actions → Catalog review** and select the run for that PR. Its summary shows field changes, possible duplicates, missing evidence and the affiliation disclosed in the PR description. Check the linked sources yourself. A successful run means the report was generated. It does not approve a listing.
+
+The job runs the base branch’s review code against proposed catalog data with read-only permissions. It leaves PR descriptions and discussion threads alone. For an issue submission, use the local inbox first. The same report runs once you propose the records in a PR.
