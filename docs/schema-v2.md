@@ -42,6 +42,17 @@ what is listed. `lifecycle.status` describes the product's real-world state and 
 | `legacy-readme-import`                                                                            | `importedAt` | Bulk README migration (403 records, shared date 2026-09-21). Not an addition date.                                                     |
 | `maintainer`, `community-submission`, `vendor-submission`, `automated-import`, `verified-refresh` | `addedAt`    | Real addition date. Optional `submittedBy`, `affiliation` (`independent`, `vendor`, `maintainer`, `unknown`), `submissionUrl`, `note`. |
 
+Both origins can carry a link to this repository's public history. Use `submissionUrl` for the
+issue or pull request that proposed or introduced the listing. A single PR can introduce several tools.
+For a resubmission, link to the PR whose changes were incorporated. An issue may have been resolved
+by a separate commit, and an incorporated PR may have been closed without a GitHub merge.
+
+When the submission is unavailable, use `recordUrl` for a full commit permalink or a pinned
+README line (`blob/<40-character SHA>/README.md?plain=1#L<number>`). The archived README shows
+a prior listing. Preserve its import date and leave the original addition date unknown.
+If neither source can be established, omit both links. These links do not establish a human review,
+affiliation, endorsement or verification of product claims.
+
 A vendor submission never implies verification. While both exist, `provenance` must agree with
 `source` (checked by the validator). Readers call `addedDate(tool)` (real date or `null`),
 `entryDate(tool)` (date in the dataset, for ordering and lastmod) and `provenanceLabel(tool)`.

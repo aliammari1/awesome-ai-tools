@@ -100,6 +100,16 @@ export const legacySourceSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('community'), addedAt: date }).strict(),
 ]);
 
+// Only permanent references in this repository may be displayed as listing history.
+export const submissionPattern =
+  /^https:\/\/github\.com\/aliammari1\/awesome-ai-tools\/(?:pull|issues)\/[1-9]\d*$/;
+export const recordPattern =
+  /^https:\/\/github\.com\/aliammari1\/awesome-ai-tools\/(?:commit\/[a-f0-9]{40}|blob\/[a-f0-9]{40}\/README\.md\?plain=1#L[1-9]\d*)$/;
+const historyLinks = {
+  submissionUrl: z.string().regex(submissionPattern).optional(),
+  recordUrl: z.string().regex(recordPattern).optional(),
+};
+
 /** Who or what brought a record into the catalog. Never implies verification. */
 export const provenanceSchema = z.union([
   z
@@ -107,6 +117,7 @@ export const provenanceSchema = z.union([
       origin: z.literal('legacy-readme-import'),
       /** Shared bulk-import date. NOT a real addition date. */
       importedAt: date,
+      ...historyLinks,
       note: text.optional(),
     })
     .strict(),
@@ -122,7 +133,7 @@ export const provenanceSchema = z.union([
       addedAt: date,
       submittedBy: text.optional(),
       affiliation: z.enum(['independent', 'vendor', 'maintainer', 'unknown']).optional(),
-      submissionUrl: publicUrlSchema.optional(),
+      ...historyLinks,
       note: text.optional(),
     })
     .strict(),

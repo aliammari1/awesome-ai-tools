@@ -4,6 +4,11 @@ export const zh: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': '一份开放的 AI 工具目录，描述清晰直白。',
 
+  'history.pull': '查看拉取请求',
+  'history.issue': '查看议题',
+  'history.commit': '查看收录时的提交',
+  'history.readme': '查看存档 README 中的条目',
+
   'nav.directory': '目录',
   'nav.domains': '领域',
   'nav.collections': '专题合集',

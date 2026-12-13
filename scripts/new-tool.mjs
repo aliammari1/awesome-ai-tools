@@ -47,6 +47,7 @@ Flags:
   --subcategory-name <string> Subcategory display name (optional)
   --pricing <string>          free | freemium | paid | contact-sales (optional)
   --open-source <bool>        true | false (optional)
+  --submission-url <url>      Existing GitHub issue or PR in this repository (optional)
   --slug <string>             Custom kebab-case slug (optional, auto-derived from name)
   --force                     Overwrite existing tool record if present
   --help, -h                  Show this help message
@@ -81,6 +82,7 @@ try {
   const { tools, categories } = await readCatalog();
   const categoryIds = categories.map((c) => c.id);
 
+  let submissionUrl = options['submission-url'];
   let name = options.name;
   let url = options.url;
   let description = options.description || options.desc;
@@ -103,6 +105,8 @@ try {
     console.log('=== Awesome AI Tools: New Tool Wizard ===\n');
     name = await promptUser('Tool Name');
     url = await promptUser('Official Website or Repository URL');
+    submissionUrl ??=
+      (await promptUser('Existing issue or PR URL in this repository (optional)')) || undefined;
     description = await promptUser('One-sentence factual description (ends with a period)');
 
     console.log('\nAvailable Categories:');
@@ -187,7 +191,16 @@ try {
   }
 
   const today = new Date().toISOString().slice(0, 10);
+  // Replacing a record must not reset its history to today's date.
+  const previous = tools.find((tool) => tool.id === slug);
+  const source = previous?.source ?? { kind: 'community', addedAt: today };
+  const provenance =
+    previous?.provenance ??
+    (source.kind === 'readme-migration'
+      ? { origin: 'legacy-readme-import', importedAt: source.migratedAt }
+      : { origin: 'community-submission', addedAt: source.addedAt });
   const record = {
+    schemaVersion: 2,
     name,
     url,
     description,
@@ -202,10 +215,8 @@ try {
     openSource,
     pricing,
     status: 'listed',
-    source: {
-      kind: 'community',
-      addedAt: today,
-    },
+    source,
+    provenance: { ...provenance, submissionUrl: submissionUrl ?? provenance.submissionUrl },
   };
 
   // Validate with Zod

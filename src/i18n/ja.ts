@@ -4,6 +4,11 @@ export const ja: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'わかりやすく説明した、オープンな AI ツールのカタログ。',
 
+  'history.pull': 'プルリクエストを見る',
+  'history.issue': 'Issue を見る',
+  'history.commit': '追加時のコミットを見る',
+  'history.readme': '過去の README の掲載箇所を見る',
+
   'nav.directory': 'ディレクトリ',
   'nav.domains': '分野',
   'nav.collections': 'コレクション',

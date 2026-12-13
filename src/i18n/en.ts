@@ -7,6 +7,11 @@ export const en = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'A plainly described, open catalog of AI tools.',
 
+  'history.pull': 'View pull request',
+  'history.issue': 'View issue',
+  'history.commit': 'View addition commit',
+  'history.readme': 'View archived README entry',
+
   'nav.directory': 'Directory',
   'nav.domains': 'Domains',
   'nav.collections': 'Collections',

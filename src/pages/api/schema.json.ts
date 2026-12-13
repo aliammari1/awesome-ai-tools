@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
+  recordPattern,
+  submissionPattern,
   entityTypeValues,
   evidenceFieldValues,
   interfaceValues,
@@ -24,6 +26,11 @@ const httpsUrl = {
   type: 'string',
   format: 'uri',
   pattern: '^https://',
+};
+
+const historyLinks = {
+  submissionUrl: { ...httpsUrl, pattern: submissionPattern.source },
+  recordUrl: { ...httpsUrl, pattern: recordPattern.source },
 };
 
 export const GET: APIRoute = async ({ site }) => {
@@ -143,6 +150,7 @@ export const GET: APIRoute = async ({ site }) => {
             required: ['origin', 'importedAt'],
             properties: {
               origin: { const: 'legacy-readme-import' },
+              ...historyLinks,
               importedAt: { type: 'string', pattern: datePattern },
               note: { type: 'string', minLength: 1 },
             },
@@ -168,7 +176,7 @@ export const GET: APIRoute = async ({ site }) => {
                 type: 'string',
                 enum: ['independent', 'vendor', 'maintainer', 'unknown'],
               },
-              submissionUrl: httpsUrl,
+              ...historyLinks,
               note: { type: 'string', minLength: 1 },
             },
           },
