@@ -5,7 +5,7 @@ Find AI tools from the terminal: say what you need in plain words. Searches the 
 > Catalog records, not endorsements. Results are unranked (alphabetical). Unknown stays unknown: missing facts print as `not recorded`.
 
 ```sh
-npx aifind find "free tool to transcribe meetings"   # after the package is published
+npx aifind find "free tool to transcribe meetings"
 node bin/aifind.mjs find "open source coding assistant"           # from a checkout (Node 22.18+)
 ```
 

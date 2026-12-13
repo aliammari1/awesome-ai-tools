@@ -80,8 +80,9 @@ MCP client config:
 }
 ```
 
-Once published to npm (not yet): `npx -y aifind-mcp`, or in Claude Code
-`claude mcp add aifind -- npx -y aifind-mcp`. Outside a checkout it
+Install from npm: `npx -y aifind-mcp`, or in Claude Code
+`claude mcp add aifind -- npx -y aifind-mcp`. It is listed in the
+[MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.aliammari1/aifind`. Outside a checkout it
 reads the published dataset `https://docs.aliammari.dev/data/latest/catalog.json` (falling back to
 `/api/tools.json`).
 
