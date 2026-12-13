@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Orbi",
   "url": "https://orbi.build/",
   "description": "Open-source GitHub coding agent that turns issues labeled ai-ready into independently reviewed, CI-checked, merged pull requests. Free tier: first 3 merged pull requests free, no credit card required.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-22"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-22",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/399"
   }
 }

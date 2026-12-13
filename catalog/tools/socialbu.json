@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "SocialBu",
   "url": "https://socialbu.com/",
   "description": "AI-powered social media management for scheduling, publishing, and automating across X, Instagram, LinkedIn, Facebook, TikTok, and more.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/26"
   }
 }

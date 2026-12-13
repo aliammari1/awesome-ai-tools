@@ -1,7 +1,8 @@
 {
+  "schemaVersion": 2,
   "name": "Taskade",
-  "url": "https://github.com/taskade/taskade",
-  "description": "Open-source workspace for collaboration and workflows.",
+  "url": "https://www.taskade.com/",
+  "description": "AI workspace for managing projects, running agents and automating workflows.",
   "category": "productivity",
   "subcategory": {
     "id": "task-and-project-management",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/7"
   }
 }

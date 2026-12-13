@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "slug": "open-source-agent-frameworks",
+  "title": "Open-source agent and retrieval frameworks",
+  "summary": "Open-source libraries and a protocol for building LLM agents, retrieval pipelines and tool integrations in code.",
+  "author": { "name": "Awesome AI Tools maintainers" },
+  "toolIds": [
+    "langgraph",
+    "llamaindex",
+    "haystack",
+    "smolagents",
+    "pydantic-ai",
+    "model-context-protocol"
+  ],
+  "createdAt": "2026-11-22"
+}

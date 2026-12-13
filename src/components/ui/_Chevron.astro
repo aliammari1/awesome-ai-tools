@@ -1,0 +1,29 @@
+---
+// src/components/ui/_Chevron.astro — shared internal partial, not a primitive (see README.md).
+// The one disclosure/select chevron glyph, deduped from its six call sites (Accordion, Select,
+// ComboBox, AdvancedSelect, Dropdown, MegaMenu). Decorative (aria-hidden); inherits currentColor.
+// It carries `data-slot="chevron"`, and the open-state ROTATION stays a theme rule keyed on the
+// host's own state — `[data-slot="dropdown-trigger"][aria-expanded="true"] [data-slot="chevron"]`,
+// `[data-slot="accordion-item"][open] [data-slot="chevron"]`, and so on.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"svg">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<svg
+  class={className}
+  data-slot="chevron"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  {...rest}
+>
+  <path d="m6 9 6 6 6-6"></path>
+</svg>

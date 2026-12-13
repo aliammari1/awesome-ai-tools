@@ -1,3 +1,4 @@
+.maintainer/
 node_modules/
 dist/
 .astro/
@@ -9,4 +10,14 @@ README.md
 lychee/
 CODE_OF_CONDUCT.md
 src/styles/global.css
+# astrocraft-ui primitives are copied upstream source (owned, but formatted by the library).
+src/components/ui/
+src/styles/structure.css
+src/styles/theme-default.css
 
+
+# Generated catalog downloads
+public/data/
+
+test-results/
+playwright-report/

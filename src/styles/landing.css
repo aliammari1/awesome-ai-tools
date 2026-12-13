@@ -1,0 +1,187 @@
+/* Shared landing-page pieces: header with fact strip, initials marks, chips, plum band.
+   Used by categories, collections, stacks, alternatives and methodology. */
+
+.page-header:has(.lp-facts) {
+  padding-block: clamp(32px, 5vw, 72px) clamp(28px, 4vw, 56px);
+}
+.page-header:has(.lp-facts) h1 {
+  max-width: 18ch;
+  font-size: clamp(2.25rem, 5.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.page-header:has(.lp-facts) .page-lead {
+  max-width: 52ch;
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.2vw + 0.6rem, 1.3125rem);
+}
+
+.lp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px clamp(28px, 5vw, 72px);
+  margin: clamp(24px, 3.5vw, 40px) 0 0;
+}
+.lp-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lp-facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.lp-facts dt {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+/* Tool marks: overlapping initials */
+.lp-marks {
+  display: inline-flex;
+  align-items: center;
+  padding-inline-start: 10px;
+}
+.lp-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin-inline-start: -8px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  outline: 3px solid var(--lp-ring, var(--surface));
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lp-mark:nth-child(3n + 2) {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.lp-mark-more {
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, article):hover .lp-mark {
+    transform: translateY(-3px);
+  }
+  :is(a, article):hover .lp-mark:nth-child(2) {
+    transition-delay: 30ms;
+  }
+  :is(a, article):hover .lp-mark:nth-child(3) {
+    transition-delay: 60ms;
+  }
+  :is(a, article):hover .lp-mark:nth-child(4) {
+    transition-delay: 90ms;
+  }
+}
+
+/* Chips: jump links */
+.lp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.lp-chips a:hover {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.lp-chips a:active {
+  transform: scale(0.97);
+}
+.lp-chips .count {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-section-title {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+  line-height: 1.1;
+}
+
+/* The one plum emphasis band per page */
+.lp-band {
+  background: var(--field);
+  color: var(--field-ink);
+}
+.lp-band .shell {
+  display: grid;
+  gap: 16px 48px;
+  padding-block: clamp(40px, 6vw, 72px);
+}
+@media (min-width: 900px) {
+  .lp-band .shell {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+}
+.lp-band h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.1;
+}
+.lp-band p {
+  max-width: 56ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.lp-band a {
+  color: var(--field-ink);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.lp-band a:hover {
+  color: var(--field-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-rise {
+    animation: lp-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  @keyframes lp-rise {
+    from {
+      opacity: 0.001;
+      transform: translateY(12px);
+    }
+  }
+}
+
+.lp-band code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--field-ink);
+}

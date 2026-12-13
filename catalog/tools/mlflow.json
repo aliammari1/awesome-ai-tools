@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "MLflow",
   "url": "https://mlflow.org/",
   "description": "Open-source ML lifecycle management with LLMOps features.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "recordUrl": "https://github.com/aliammari1/awesome-ai-tools/blob/bfa958337eb198c61f952697155146c27e8d9f67/README.md?plain=1#L620"
   }
 }

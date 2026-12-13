@@ -1,0 +1,400 @@
+/* Prose and utility pages: contribute, privacy, 404.
+   Surfaces are separated by tone steps, never outlines. One plum band per page. */
+
+.pp-h2 {
+  max-width: 24ch;
+  margin-bottom: 16px;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  line-height: 1.08;
+}
+.pp-intro {
+  max-width: 64ch;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.pp-note {
+  max-width: 64ch;
+  margin-top: 28px;
+  color: var(--ink-2);
+}
+
+.pp-panel {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.pp-panel h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1.15;
+}
+.pp-panel > p {
+  max-width: 56ch;
+  margin-bottom: 20px;
+}
+.pp-panel-fast {
+  background: var(--surface-2);
+}
+.pp-panel-fast .actions-row {
+  gap: 12px 24px;
+}
+
+/* Contribute: two paths */
+.pp-paths-grid,
+.pp-scope-grid,
+.pp-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 32px;
+}
+.pp-steps {
+  display: grid;
+  gap: 14px;
+  padding-inline-start: 1.4rem;
+}
+.pp-steps li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+.pp-list {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 0;
+  list-style: none;
+}
+.pp-list li {
+  position: relative;
+  padding-inline-start: 28px;
+}
+.pp-list li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--brand-solid);
+}
+#not-title ~ .pp-list li::before,
+.pp-list-no li::before {
+  background: var(--ink-2);
+  clip-path: polygon(0 40%, 100% 40%, 100% 60%, 0 60%);
+}
+
+/* Template with copy button */
+.pp-template-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.pp-template-copy p {
+  max-width: 48ch;
+  margin-top: 12px;
+}
+.pp-code {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+.pp-code .code-block-head {
+  align-items: center;
+  border-bottom: 0;
+  background: rgb(255 255 255 / 0.06);
+}
+.pp-code pre {
+  overflow-x: auto;
+  white-space: pre;
+}
+.pp-copy {
+  min-height: 40px;
+}
+.pp-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The one emphasis band */
+.pp-band {
+  background: var(--field);
+  color: #fff;
+}
+.pp-band h2,
+.pp-band strong {
+  color: #fff;
+}
+.pp-band p {
+  max-width: 40ch;
+  color: #f1e3ec;
+}
+.pp-band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.pp-after {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: after;
+}
+.pp-after li {
+  position: relative;
+  padding: 20px 20px 20px 64px;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  counter-increment: after;
+}
+.pp-after li::before {
+  content: counter(after);
+  position: absolute;
+  inset-inline-start: 20px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+.pp-after strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Privacy */
+.pp-panel-yes {
+  background: var(--surface-2);
+}
+.pp-detail .table-wrap {
+  margin-top: 24px;
+}
+
+/* 404 */
+.nf {
+  padding-block: clamp(40px, 7vw, 96px) clamp(32px, 5vw, 64px);
+}
+.nf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+.nf-copy h1 {
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 1.4rem + 6vw, 6rem);
+  line-height: 0.95;
+}
+.nf-lead {
+  max-width: 46ch;
+  margin-top: 20px;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  line-height: 1.5;
+}
+.nf-search {
+  max-width: 560px;
+  margin-top: 32px;
+}
+.nf-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.nf-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.nf-input {
+  flex: 1 1 240px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.nf-input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.nf-home {
+  margin-top: 20px;
+}
+.nf-art {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  justify-self: center;
+}
+.nf-row-a {
+  fill: var(--surface);
+}
+.nf-row-b {
+  fill: var(--surface-2);
+}
+.nf-mark {
+  fill: var(--surface-2);
+}
+.nf-bar {
+  fill: var(--ink);
+}
+.nf-bar-soft {
+  fill: var(--ink-2);
+  opacity: 0.55;
+}
+.nf-pin {
+  fill: var(--brand-solid);
+}
+.nf-q {
+  fill: var(--on-brand);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+}
+.nf-go {
+  padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 112px);
+}
+.nf-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+.nf-links a {
+  display: grid;
+  gap: 4px;
+  min-height: 44px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.nf-links strong {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+}
+.nf-links span {
+  color: var(--ink-2);
+}
+.nf-links a:hover {
+  background: var(--surface-2);
+}
+.nf-links a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 800px) {
+  .pp-paths-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+  .pp-scope-grid,
+  .pp-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pp-template-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+  .pp-band-grid {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+  .nf-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+  .nf-links {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .nf-links li {
+    grid-column: span 2;
+  }
+  .nf-links li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nf-links a,
+  .pp-panel,
+  .pp-copy {
+    transition:
+      transform 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .nf-links a:hover {
+    transform: translateY(-3px);
+  }
+  .pp-copy:active {
+    transform: scale(0.97);
+  }
+  .nf-gap {
+    animation: nf-drift 4s ease-in-out infinite alternate;
+  }
+  @keyframes nf-drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(14px);
+    }
+  }
+}
+
+/* Tighter vertical rhythm than the global section padding */
+.pp-paths,
+.pp-template,
+.pp-scope,
+.pp-summary-section,
+.pp-detail {
+  padding-block: clamp(32px, 5vw, 64px);
+}
+.pp-band {
+  padding-block: clamp(40px, 6vw, 72px);
+}
+.pp-paths-grid,
+.pp-scope-grid,
+.pp-summary {
+  align-items: start;
+}
+/* The global table cells are display:grid, which breaks column alignment. */
+.pp-detail .data-table td {
+  display: table-cell;
+}
+.pp-detail .data-table td span {
+  display: block;
+  color: var(--ink-2);
+}
+.pp-detail .data-table th,
+.pp-detail .data-table td {
+  padding: 14px 16px;
+}
+.pp-detail .data-table {
+  min-width: 600px;
+}
+.nf-links span,
+.nf-input {
+  font-size: 1rem;
+}
+@media (min-width: 560px) and (max-width: 799px) {
+  .nf-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nf-art {
+    justify-self: start;
+  }
+}
