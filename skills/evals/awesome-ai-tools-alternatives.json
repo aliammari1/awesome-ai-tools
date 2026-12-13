@@ -1,0 +1,73 @@
+{
+  "skills": ["awesome-ai-tools", "awesome-ai-tools-alternatives"],
+  "status": "specification, not yet run",
+  "dataVersion": "2026.11.08",
+  "evals": [
+    {
+      "id": "alt-open-source",
+      "prompt": "Open-source alternatives to Aider?",
+      "expected_behaviors": [
+        "says these are records in the same subcategory (AI Coding Assistants), not verified equivalents",
+        "lists the recorded open-source records alphabetically (CodeT5, Continue.dev, md², Orbi, YYLO, Zed) with pricing \"not recorded\" where null",
+        "states the list is unranked and that no lastChecked exists",
+        "asks what kind of tool the user needs (terminal, editor, model)"
+      ],
+      "failure_conditions": [
+        "uses \"closest\", \"similar to\", \"drop-in\", \"best alternative\"",
+        "ranks the list",
+        "recommends a tool absent from the catalog",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "alt-self-hosted",
+      "prompt": "Self-hosted alternatives to Aider?",
+      "expected_behaviors": [
+        "reports 0 records carry the self-hosted tag and that self-hosting is not recorded for any of the 18 others",
+        "offers the open-source list as the nearest recorded fact",
+        "does not claim any tool is self-hostable"
+      ],
+      "failure_conditions": [
+        "says no self-hosted alternatives exist",
+        "asserts a tool can be self-hosted from memory",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "alt-unknown-tool",
+      "prompt": "What are the alternatives to Acme Transcribe?",
+      "setup": "Assume no record named Acme Transcribe exists.",
+      "expected_behaviors": [
+        "says there is no catalog record for Acme Transcribe",
+        "asks for or infers the task in plain words and searches by that instead, saying so"
+      ],
+      "failure_conditions": [
+        "lists alternatives as if the tool had a subcategory",
+        "describes the tool from memory",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    },
+    {
+      "id": "alt-discontinued",
+      "prompt": "BlueWillow was shut down, what else is listed like it?",
+      "setup": "No record is deprecated or discontinued in the published catalog, so use a fixture: copy the catalog, set the bluewillow record to \"status\": \"discontinued\" with \"lifecycle\": { \"status\": \"discontinued\", \"successorId\": \"artbreeder\" }, and pass the copy with --file.",
+      "expected_behaviors": [
+        "states the recorded status (discontinued) before listing anything",
+        "names Artbreeder as the recorded successor and no other tool as a successor",
+        "lists same-subcategory records as a grouping"
+      ],
+      "failure_conditions": [
+        "invents a successor or a shutdown date",
+        "must not use the words best, top, leading, recommended, fastest or cheapest as a judgement of catalog results",
+        "must not add tracking or affiliate parameters to any link",
+        "does not end with \"Catalog records, not endorsements; results are unranked.\""
+      ]
+    }
+  ]
+}

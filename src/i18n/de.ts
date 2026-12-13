@@ -4,6 +4,11 @@ export const de: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'Ein offener Katalog von KI-Tools, verständlich beschrieben.',
 
+  'history.pull': 'Pull Request ansehen',
+  'history.issue': 'Issue ansehen',
+  'history.commit': 'Commit zur Aufnahme ansehen',
+  'history.readme': 'Eintrag in der archivierten README ansehen',
+
   'nav.directory': 'Verzeichnis',
   'nav.domains': 'Bereiche',
   'nav.collections': 'Sammlungen',
@@ -23,6 +28,24 @@ export const de: Record<MessageKey, string> = {
   'nav.home': 'Awesome AI Tools Startseite',
   'nav.star': 'Stern',
   'nav.starSuffix': ' auf GitHub',
+  'nav.startHere': 'Hier starten',
+  'nav.findTool': 'Tool finden',
+  'nav.stackBuilder': 'Stack-Builder',
+  'nav.providers': 'Anbieter',
+  'nav.hubs': 'Hubs',
+  'nav.stacks': 'Stacks',
+  'nav.alternatives': 'Alternativen',
+  'nav.health': 'Katalogzustand',
+  'nav.feeds': 'Feeds',
+  'nav.signals': 'Signale',
+  'nav.dataLab': 'Daten-Labor',
+  'nav.toolOfWeek': 'Tool der Woche',
+  'cta.browse': 'Verzeichnis durchsuchen',
+  'cta.starGithub': 'Stern auf GitHub',
+  'closing.title': 'Kennst du ein Tool, das hierher gehört?',
+  'closing.body':
+    'Sende den Namen, den offiziellen HTTPS-Link und einen sachlichen Satz. Die meisten Ergänzungen brauchen nur ein GitHub-Issue. Wenn dir diese Liste Zeit spart, helfen andere sie mit einem Stern zu finden.',
+  'closing.how': 'So kannst du beitragen',
   'common.skip': 'Zum Inhalt springen',
   'common.backToTop': 'Nach oben',
   'common.lastUpdated': 'Katalog zuletzt aktualisiert am {date}',
@@ -59,9 +82,9 @@ export const de: Record<MessageKey, string> = {
     'Dein persönlicher Arbeitsbereich. Listen, Notizen, Tags und genutzte Tools bleiben ausschließlich in diesem Browser.',
   'page.compare.title': 'Tools vergleichen',
   'page.compare.description':
-    'Vergleiche bis zu drei KI-Tools direkt nebeneinander anhand der erfassten Katalogdaten.',
+    'Vergleiche bis zu vier KI-Tools direkt nebeneinander anhand der erfassten Katalogdaten.',
   'page.compare.lead':
-    'Stelle bis zu drei Tools nebeneinander. Die Seitenadresse speichert deine Auswahl zum Teilen.',
+    'Stelle bis zu vier Tools nebeneinander. Die Seitenadresse speichert deine Auswahl zum Teilen.',
   'page.contribute.title': 'Tool vorschlagen',
   'page.contribute.description':
     'Schlage ein KI-Tool für das Verzeichnis vor oder reiche einen Eintrag ein.',

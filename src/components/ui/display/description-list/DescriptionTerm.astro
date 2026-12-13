@@ -1,0 +1,12 @@
+---
+// src/components/ui/display/description-list/DescriptionTerm.astro — DescriptionList compound part
+// (see ../../README.md). Wraps <dt>: the name half of a pair. Must be inside a <dl>, or inside a <div>
+// that is — a <dt> anywhere else is invalid and associates with nothing.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"dt">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<dt class={className} data-slot="description-term" {...rest}><slot /></dt>

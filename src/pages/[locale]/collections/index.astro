@@ -1,4 +1,5 @@
 ---
+import { isOpenSource } from '../../../lib/tool-state';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../../components/PageHeader.astro';
@@ -6,6 +7,11 @@ import { getCatalog } from '../../../lib/catalog';
 import { curatedCollections, guidedGoals, toolsForCollection } from '../../../lib/collections';
 import { formatNumber, useTranslations } from '../../../lib/i18n';
 import { locales, isLocale } from '../../../lib/locales';
+import Facts from '../_landing/Facts.astro';
+import Marks from '../_landing/Marks.astro';
+import { collectionRules } from './_rules';
+import '../../../styles/landing.css';
+import '../../../styles/collections.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -17,7 +23,8 @@ const locale = requested;
 const prefix = '/' + locale;
 const t = useTranslations(locale);
 const n = (value: number) => formatNumber(locale, value);
-const { tools } = await getCatalog();
+const { tools, categories } = await getCatalog();
+const openSourceCount = tools.filter(isOpenSource).length;
 ---
 
 <BaseLayout
@@ -31,24 +38,41 @@ const { tools } = await getCatalog();
     title={t('page.collections.title')}
     lead={t('page.collections.description')}
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
-  />
+  >
+    <Facts
+      items={[
+        { value: n(curatedCollections.length), label: t('nav.collections') },
+        { value: n(tools.length), label: t('hero.statTools') },
+        { value: n(openSourceCount), label: t('hero.statOpenSource') },
+        { value: n(categories.length), label: t('hero.statDomains') },
+      ]}
+    />
+  </PageHeader>
 
-  <section class="section" aria-labelledby="collections-list-title">
+  <section lang="en" dir="ltr" class="col-sets" aria-labelledby="collections-list-title">
     <div class="shell">
-      <h2 id="collections-list-title" class="sr-only">
-        {t('page.collections.title')}
+      <h2 id="collections-list-title" class="lp-section-title">
+        Sets of tools, each with a stated rule
       </h2>
-      <ul class="domain-index">
-        {curatedCollections.map((collection) => {
+      <ul class="col-grid">
+        {curatedCollections.map((collection, i) => {
           const matched = toolsForCollection(tools, collection);
           return (
-            <li>
-              <a href={prefix + '/collections/' + collection.slug + '/'}>
-                <span class="domain-top">
-                  <span class="domain-name">{collection.title}</span>
-                  <span class="count">{n(matched.length)}</span>
+            <li class="lp-rise" style={'--i:' + i}>
+              <a class="col-set" href={prefix + '/collections/' + collection.slug + '/'}>
+                <Marks tools={matched} max={6} total={matched.length} />
+                <h3>{collection.title}</h3>
+                <p>{collection.lead}</p>
+                <p class="col-rule">
+                  <strong>Selected by:</strong>{' '}
+                  {collectionRules[collection.slug] ?? collection.lead}
+                </p>
+                <span class="col-foot">
+                  <span class="col-count">{n(matched.length)} tools</span>
+                  <span class="col-open" aria-hidden="true">
+                    Open the set
+                  </span>
                 </span>
-                <span class="domain-desc">{collection.lead}</span>
               </a>
             </li>
           );
@@ -57,21 +81,26 @@ const { tools } = await getCatalog();
     </div>
   </section>
 
-  <section class="section section-surface" aria-labelledby="finder-title">
+  <section lang="en" dir="ltr" class="col-finder" aria-labelledby="finder-title">
     <div class="shell">
-      <div class="section-head">
-        <h2 id="finder-title">Guided finder</h2>
-        <p>Pick a goal. The directory opens with that filter already applied.</p>
-      </div>
-      <div class="guided-grid">
+      <h2 id="finder-title" class="lp-section-title">
+        Guided finder
+      </h2>
+      <p
+        class="col-how-label"
+        style="max-width:56ch;font-size:1rem;color:var(--ink);margin-bottom:24px"
+      >
+        Pick a goal. The directory opens with that filter already applied.
+      </p>
+      <div class="col-goals">
         {guidedGoals.map((goal) => {
           const params = new URLSearchParams();
           if (goal.query) params.set('q', goal.query);
           if (goal.category) params.set('category', goal.category);
           if (goal.openSource) params.set('openSource', 'true');
-          const href = prefix + '/#directory' + (params.size ? '?' + params.toString() : '');
+          const href = prefix + '/' + (params.size ? '?' + params.toString() : '') + '#directory';
           return (
-            <a class="guided-card" href={href}>
+            <a class="col-goal" href={href}>
               <strong>{goal.label}</strong>
               <span>{goal.description}</span>
             </a>

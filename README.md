@@ -1,11 +1,13 @@
 # Awesome AI Tools [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated catalog of **400+ AI tools** across **19 categories**.
+> A curated catalog of **500+ AI tools** across **19 categories**.
 > Browse the searchable directory at **https://docs.aliammari.dev**.
 
-Find AI tools by task, then compare recorded pricing and open-source information in the [searchable directory](https://docs.aliammari.dev/en/). Unknown metadata stays unknown.
+Find AI tools by task, then compare recorded pricing and open-source information in the [searchable directory](https://docs.aliammari.dev/en/). Download the CC0 catalog as [JSON](https://docs.aliammari.dev/api/tools.json) or [CSV](https://docs.aliammari.dev/api/tools.csv).
 
-Choose a category below, [suggest a tool](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_addition.yml), or read our [curation methodology](https://docs.aliammari.dev/en/about/methodology/).
+Search it from a terminal with `npx aifind find "free tool to transcribe meetings"`, or give an AI agent the [MCP server](mcp/README.md): `claude mcp add aifind -- npx -y aifind-mcp`.
+
+[Correct an entry](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_update.yml), [verify a listing](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=help_verify.yml), [suggest a tool](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=tool_addition.yml), or read our [curation methodology](https://docs.aliammari.dev/en/about/methodology/).
 
 > **Security Notice:** Every entry links to an independent third-party service or repository. Listing is not an endorsement or security guarantee—always review a tool's privacy policy, terms, and permissions before sharing sensitive data, API keys, or credentials, or running downloaded code. To report a compromised domain, phishing page, or malicious link, see our [security policy](SECURITY.md) (`contact@aliammari.dev`) or [report a broken link](https://github.com/aliammari1/awesome-ai-tools/issues/new?template=broken_link.yml).
 
@@ -54,6 +56,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
+- [Lantern Works GPU Prices](https://thelanternworks.com/) - Free MCP server and public API for comparing cloud GPU rental prices across tracked providers, cheapest first, with vendor source pages, check times, recent price changes and GPU job cost estimates; no API key.
 
 ### Autonomous Agents
 
@@ -98,6 +101,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Amie](https://amie.so/) - Beautiful calendar app with AI scheduling.
 - [ExtraBrain](https://extrabrain.app/) - AI copilot for live interviews and meetings.
 - [Meetini](https://meetini.net/) - Mac meeting and interview assistant with local live transcription, meeting notes, and cloud AI answer suggestions.
+- [OneMira C1](https://onemira.com/products/c1) - Standalone AI voice recorder for meetings and calls with local AI summaries, speaker identification, and an MCP server.
 - [Plainer](https://plainer.app/) - Workspace for notes and files with a planner view, timeboxing and an AI assistant whose changes you can undo.
 
 ### Task & Project Management
@@ -107,7 +111,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Asana](https://asana.com) - Project management with AI-powered insights.
 - [ClickUp](https://clickup.com/) - Productivity platform with AI automation.
 - [Monday.com](https://monday.com/) - Work OS with AI workflow automation.
-- [Taskade](https://github.com/taskade/taskade) - Open-source workspace for collaboration and workflows.
+- [Taskade](https://www.taskade.com/) - AI workspace for managing projects, running agents and automating workflows.
 - [Kuse](https://kuse.ai/) - AI task manager that extracts tasks from documents and knowledge.
 - [Mem](https://mem.ai/) - AI-native note-taking and knowledge management.
 - [Personal AI](https://personal.ai/) - AI chatbot for personal knowledge management.
@@ -120,7 +124,6 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 - [Shortwave](https://www.shortwave.com/) - AI email assistant with smart search.
 - [Boomerang](https://www.boomeranggmail.com/) - Email scheduling with AI writing assistant.
 - [SaneBox](https://www.sanebox.com) - AI email filtering and prioritization.
-- [Mailstrom](https://mailstrom.co) - Bulk email cleanup with AI.
 - [Spike](https://www.spikenow.com/) - Conversational email with AI features.
 - [Pipp](https://pipp.so/) - Shared inbox for small support teams, with built-in Pipp AI and an MCP server so your own agent can work in it.
 
@@ -182,6 +185,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) - Free GPU-accelerated native interface design tool built in Rust that opens Figma files and exposes MCP tools for agents.
 - [EditableImage](https://editableimage.com/) - Converts flat images into editable PowerPoint slides, draw.io diagrams, layered PSD files, or formatted Markdown.
 - [Klaruvo](https://www.powersoftware.app/en-US/product/detail/klaruvo) - Desktop AI image editor for object and watermark removal that runs fully offline, with cutout, upscaling and batch processing.
+- [Launch Automation Redesign](https://launchautomation.ai/redesign) - Provides one free homepage redesign preview every 30 days with two free revisions and an SEO report on sampled public pages; finished working websites are available as a paid service.
 - [objekto.io](https://objekto.io/en) - Designs multi-part, 3D-printable objects from text, photos, or sketches with printability checks and assembly guides.
 - [RoomLab.app](https://roomlab.app/) - AI interior design and property tool for virtual staging, restyling, decluttering, renders, and walkthrough videos.
 - [RoomMaker AI](https://roommakerai.org/) - AI room designer that redesigns a room from a photo, previews renovation changes, stages furniture, and drafts floor plan concepts.
@@ -303,7 +307,6 @@ Image recognition, visual analysis, and specialized computer-vision applications
 
 - [Roboflow](https://roboflow.com/) - Computer vision platform.
 - [Google Cloud Vision](https://cloud.google.com/vision/) - Image analysis API.
-- [Clarifai](https://www.clarifai.com/) - Computer vision platform with model training and inference.
 - [Amazon Rekognition](https://aws.amazon.com/rekognition/) - AWS image analysis with face, text, and scene detection.
 - [Averroes.ai](https://averroes.ai/) - Production-ready visual inspection for manufacturing and quality control.
 - [Nanonets](https://nanonets.com/) - Document AI with OCR, invoice processing, and automation.
@@ -318,7 +321,6 @@ Image recognition, visual analysis, and specialized computer-vision applications
 - [Detectron2](https://github.com/facebookresearch/detectron2) - Facebook's detection framework.
 - [MediaPipe](https://mediapipe.dev/) - Google's ML framework for live perception.
 - [Face++](https://www.faceplusplus.com/) - Face recognition platform.
-- [DeepLobe](https://deeplobe.ai/) - Flexible computer vision across images, video, and text.
 
 ## Audio & Music
 
@@ -400,6 +402,8 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Cutora AI](https://usecutora.com/) - AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.
 - [cv.cm/v](https://cv.cm/en/v/) - Free in-browser AI photo to video: on-device depth estimation turns one image into a 3D camera-move MP4, nothing uploaded. The same site also has local AI image and music generators.
 - [Effect Video](https://effect.video/) - AI photo-to-video tool with viral effect templates for short vertical clips.
+- [HoneyVid](https://honeyvid.ai/) - Puts a person, pet or character from one photo into a trending video, or generates videos and images with Kling, Veo and Seedance.
+- [HyperFrames Studio](https://hyperframes.studio/) - HeyGen's AI video editor that edits uploaded clips from text instructions in the browser or desktop app, adding captions, transcript-based cuts, titles and motion graphics.
 - [Karaoke Captions](https://karaokecaptions.com/) - Generates editable word-by-word video captions in the browser using local speech recognition with MP4 and SRT export.
 - [Magic Hour](https://magichour.ai/) - AI video creation and editing with text-to-video, image-to-video, face swap, lip sync, and animation tools.
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Open-source local-first CLI and MCP toolkit for composing, inspecting, and rendering video timelines from JSON plans.
@@ -427,7 +431,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [Augment Code](https://augmentcode.com/) - AI coding platform.
 - [Qodo](https://www.qodo.ai/) - AI coding platform for code quality, testing, and review (formerly Codium).
 - [Zed](https://zed.dev/) - AI code editor with collaborative features and Rust foundation.
-- [Tabnine](https://www.tabnine.com/) - AI code completion for 80+ IDEs with enterprise security.
+- [Tabnine](https://docs.tabnine.com/main) - AI code completion for 80+ IDEs with enterprise security.
 - [Amazon CodeWhisperer](https://aws.amazon.com/codewhisperer/) - AI coding companion with security scanning by AWS.
 - [Jules](https://labs.google/jules) - Google's AI coding agent for automated development and bug fixes.
 - [Claude Code](https://anthropic.com/claude-code) - Anthropic's AI coding tool with plan mode, desktop app, and agentic workflows.
@@ -457,6 +461,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [BrewPage](https://brewpage.app/) - Hosting for AI agents that publishes generated HTML pages, Markdown, static sites, files and JSON to temporary HTTPS links through an API, an MCP server or a GitHub Action, with no signup or API key.
 - [Codex Lookout](https://github.com/makorise/codex-local-hub) - Local-first macOS companion for monitoring and steering Codex Desktop tasks from a phone browser.
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) - CLI tool for launching OpenAI Codex CLI and ChatGPT Desktop with isolated CODEX\_HOME profiles and local state.
+- [fix-this-page](https://github.com/Leonard-IT/fix-this-page) - Embeddable feedback overlay that lets people comment on and edit elements of a website and exports the requested changes as a prompt for AI coding agents.
 - [Oh My Hermes](https://github.com/rlaope/oh-my-hermes) - Open-source workflow harness and plugin for Hermes Agent with specialist skills, project memory, and model routing.
 
 ### Code Analysis & Review
@@ -474,7 +479,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 
 - [Perplexity AI](https://www.perplexity.ai/) - AI search engine with browser and web search features.
 - [Perplexity Comet](https://www.perplexity.ai/comet) - AI-powered browser with search features.
-- [ChatGPT Search](https://openai.com/chatgpt/search) - OpenAI's real-time web search with citations and shopping.
+- [ChatGPT Search](https://help.openai.com/en/articles/9237897-searching-the-web-with-chatgpt) - OpenAI's real-time web search with citations and shopping.
 - [Google AI Overview](https://ai.google/) - AI-enhanced search feature.
 - [Genspark](https://genspark.ai/) - AI search engine with multi-agent architecture and Sparkpages.
 - [You.com](https://you.com/) - AI search with personalization, privacy focus, and custom AI modes.
@@ -483,6 +488,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Brave Search](https://search.brave.com/) - Independent search with AI Summarizer and privacy focus.
 - [Arc Search](https://arc.net/search) - AI-powered mobile search browser with Browse for Me feature.
 - [Exa](https://exa.ai/) - Neural search API for finding similar content and semantic search.
+- [Keenable](https://keenable.ai/) - Web search and page-fetch API for AI agents that returns clean markdown, with Python and TypeScript SDKs, a CLI and a hosted MCP server.
 
 ### Research & Knowledge Tools
 
@@ -498,6 +504,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [AIToolIndex](https://aitoolindex.io/) - Searchable directory for comparing AI tools by use case, pricing, and workflow fit.
 - [Arcmira: YouTube Transcript Search](https://arcmira.com) - Search YouTube transcripts for timestamped quotes, speaker appearances, sponsors and recommendations through an app, API and MCP connection.
 - [DisconfirmAI](https://disconfirmai.com/en) - Investment research site that helps you look for evidence against your thesis, with daily reading from public sources, research on filings and data, and a radar that checks for changes against conditions you set.
+- [EarlyLore](https://earlylore.com/) - Helps founders evaluate product ideas by comparing competitors and assessing demand.
 - [FalcoScan](https://falcoscan.com/) - AI market intelligence directory tracking 8,000+ AI products across 30 markets with rankings and an AI Graveyard.
 - [LibreAI](https://libreaihub.vercel.app) - A directory of open-source AI projects organized into categories, with README-derived installation guides.
 - [Nujan](https://nujan.app/) - Dual-pane scientific paper reader with Socratic AI coaching, formula breakdowns, and multi-paper literature synthesis.
@@ -532,6 +539,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Haystack](https://haystack.deepset.ai/) - NLP framework for building search systems and RAG pipelines.
 - [Hugging Face](https://huggingface.co/) - ML model hub with models, datasets, and Inference Endpoints.
 - [OpenRouter](https://openrouter.ai/) - Unified API for 100+ LLMs with cost optimization and fallbacks.
+- [Straitly](https://straitly.ai/) - OpenAI-compatible AI gateway that reaches models from multiple providers, including Claude, GPT, Gemini, Grok and DeepSeek, through one API key.
 - [APIClaw](https://apiclaw.biz) - Flat-rate OpenAI-compatible AI API (Claude, GPT, Kimi, Qwen, DeepSeek, GLM), $19–$129/mo, 50 free trial.
 - [Poe](https://poe.com/) - Platform for accessing multiple AI chatbots with custom bots.
 - [Together AI](https://together.ai/) - Inference and fine-tuning platform for open-source LLMs.
@@ -542,12 +550,15 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Anyscale](https://www.anyscale.com/) - Scalable LLM deployment with Ray framework.
 - [Future AGI](https://github.com/future-agi/future-agi) - Open-source self-hostable end-to-end agent engineering and optimization platform unifying tracing, evaluation, simulation, datasets, gateway, and guardrails in one feedback loop.
 - [ModelVRAM](https://modelvram.com/) - Browser-based calculator that estimates the GPU memory an LLM needs for inference or fine-tuning (weights, KV cache and overhead) from the model's Hugging Face config, and lists the GPUs and Macs that fit.
+- [Kunavo](https://kunavo.com) - AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.
 - [ModelRush](https://modelrush.ai/) - Unified OpenAI-compatible API gateway and browser playground for text, image, video, and voice models.
-- [UberLLM](https://uberllm.dev/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
+- [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
 
 ## Research & Education
 
 Educational assistants, learning tools, academic research, and research platforms.
+
+- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Open-source animated whiteboard lesson playback and a maintainer-published model benchmark; new lessons require user-provided API keys.
 
 ### Educational AI Tools
 
@@ -603,7 +614,6 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [Yotpo](https://www.yotpo.com/) - Customer reviews and loyalty.
 - [Klevu](https://www.klevu.com/) - AI-powered site search.
 - [Searchspring](https://searchspring.com/) - E-commerce search and merchandising.
-- [RankingRider](https://www.rankingrider.com/) - AI-powered bulk SEO optimization for Shopify products via CSV.
 - [Photta](https://www.photta.app/) - AI product photography studio and embedded e-commerce virtual try-on widget that turns single garment, jewelry, or eyewear photos into on-model lookbooks, 3D ghost mannequins, and live customer try-on experiences.
 
 ### Career & Job Search
@@ -613,6 +623,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [Resume Worded](https://resumeworded.com/) - AI resume and LinkedIn feedback with score and targeted advice.
 - [Kickresume](https://www.kickresume.com/) - AI resume builder with templates and job matching.
 - [ATS Checker](https://atschecker.app/) - AI resume checker that inspects ATS parsing, compares resumes against job descriptions, and suggests targeted edits.
+- [CareerBoom](https://careerboom.ai/) - Matches job seekers with openings, tailors resumes and cover letters, and tracks applications.
 - [JobEmerge](https://www.jobemerge.work/) - An AI career copilot with a job-fit test, a 19-language resume translator and a simple Markdown resume editor.
 - [NeverApply](https://neverapply.co/) - AI job-search agent that matches roles, tailors resumes, and submits approved applications with an MCP server.
 
@@ -632,6 +643,7 @@ Game-development tools and AI applications for entertainment and interactive med
 - [Ludo.ai](https://ludo.ai/) - AI game design research and ideation platform.
 - [Latitude AI](https://latitude.io/) - AI storytelling and game experiences platform.
 - [RespawnStack](https://respawnstack.com) - Directory of AI tools for game developers.
+- [ThreeNative Studio](https://threenative.com/studio/) - Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
 
 ### Entertainment & Media
 
@@ -714,7 +726,7 @@ Infrastructure, MLOps, automation, and specialized tools that span multiple cate
 - [Modal](https://modal.com/) - Serverless cloud for AI with GPU instances and autoscaling.
 - [Comet ML](https://www.comet.com/) - ML experiment tracking with model monitoring.
 - [ClearML](https://clear.ml/) - Open-source MLOps platform with experiment tracking.
-- [BentoML](https://www.bentoml.com/) - Framework for serving ML models with OpenLLM.
+- [BentoML](https://github.com/bentoml/BentoML) - Framework for serving ML models with OpenLLM.
 
 ### AI Agents & Automation
 
@@ -732,7 +744,6 @@ Infrastructure, MLOps, automation, and specialized tools that span multiple cate
 - [Devin AI](https://cognition.ai/) - Autonomous AI software developer agent for full SDLC.
 - [Harvey AI](https://harvey.ai/) - AI agent for automating legal workflows and contract review.
 - [Dust](https://dust.tt/) - AI assistant builder for enterprise with custom agents and data sources.
-- [Frink](https://frink.dev/) - Desktop-first, open-source (MIT) application for running parallel agents, and multi-step custom workflows triggered by schedules, webhooks or events from tools like Linear and Sentry, across your already-used providers.
 
 ### Specialized AI Applications
 
@@ -752,7 +763,6 @@ Learning resources and practical starting points for working with modern AI tool
 - [edX AI Programs](https://www.edx.org/learn/artificial-intelligence) - University-level AI programs.
 - [Towards Data Science](https://towardsdatascience.com/) - Medium publication for data science.
 - [ML Paper Implementations](https://github.com/lucidrains) - Research paper implementations.
-- [AI Playbook Gems](https://aiplaybookgems.com/) - Directory of step-by-step AI agent playbooks with copyable prompts, setup steps, cost tiers, and public JSON feeds.
 
 ## Contributing
 

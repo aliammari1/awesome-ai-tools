@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "IELTS Writing Practice",
   "url": "https://ieltswritingpractice.app/",
   "description": "Free IELTS question bank and timed practice, with paid AI scores and writing feedback.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/297"
   }
 }

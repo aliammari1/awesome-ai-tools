@@ -1,0 +1,33 @@
+---
+// src/components/ui/display/description-list/DescriptionList.astro — headless primitive (see ../../README.md).
+// A real <dl>: metadata panels, spec sheets, "order details" blocks — anything that is a list of
+// name/value pairs rather than a table of rows.
+//
+// It earns a file for the one thing everybody gets wrong about <dl>, which is its content model.
+// HTML allows exactly three kinds of child here — <dt>, <dd>, and a <div> wrapping a group of them
+// — and nothing else. A <dl> holding <li>s, <p>s, or a <span> per row is not a description list at
+// all: the term/value association vanishes, and a screen reader reads a flat run of text.
+//
+// The association itself is POSITIONAL, which is the other half people miss and the reason the
+// wrapping <div> is worth knowing about:
+//
+//   <DescriptionList>
+//     <div>                                   {/* one group — legal, and what a grid layout needs */}
+//       <DescriptionTerm>Status</DescriptionTerm>
+//       <DescriptionDetails>Shipped</DescriptionDetails>
+//     </div>
+//   </DescriptionList>
+//
+// Several <dd>s after one <dt> are that term's several values, and several <dt>s before one <dd>
+// are several names for the same value. Both are legal and both are useful; neither survives being
+// re-ordered by CSS, so keep the source order true and let the theme place things.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"dl"> & { orientation?: "vertical" | "horizontal" };
+
+const { orientation = "vertical", class: className, ...rest } = Astro.props;
+---
+
+<dl class={className} data-slot="description-list" data-orientation={orientation} {...rest}>
+  <slot />
+</dl>

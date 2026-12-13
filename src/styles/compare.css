@@ -1,0 +1,423 @@
+/* Compare page. A table that behaves like a product: sticky label column, differences shown by
+   tone and weight (never by lines), a tone fade where it scrolls. */
+
+.compare-page [hidden] {
+  display: none !important;
+}
+
+/* ───────── Empty state that teaches ───────── */
+.compare-empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.compare-empty h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+}
+.compare-empty p {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--ink);
+}
+.compare-steps {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.compare-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  max-width: 52ch;
+}
+.compare-steps li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-solid);
+  transform: translateY(-1px);
+}
+.compare-empty .actions-row {
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .compare-empty {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* A drawn outline of the table that will appear: labels only, no invented values. */
+.compare-sketch {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.sketch-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 4px;
+  align-items: center;
+}
+.sketch-row > * {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.sketch-row > span::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+.sketch-row.is-diff > span {
+  background: var(--bg);
+}
+.sketch-row.is-diff > b {
+  color: var(--ink);
+}
+.sketch-row.is-diff > b::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: var(--brand-solid);
+}
+.sketch-head > * {
+  min-height: 56px;
+}
+
+/* ───────── Picker ───────── */
+.compare-page .compare-picker {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px 0;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.compare-picker-label {
+  font-weight: 500;
+}
+.compare-picker-row {
+  display: flex;
+  gap: 8px;
+}
+.compare-page .compare-picker input {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  outline: 1px solid var(--line-strong);
+  outline-offset: -1px;
+}
+.compare-page .compare-picker input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.compare-picker-row [data-slot='button'] {
+  min-height: 44px;
+}
+.compare-page .compare-note {
+  display: block;
+  max-width: 70ch;
+  min-height: 1.5em;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.compare-page .compare-picker .compare-note:empty {
+  display: none;
+}
+#compare-content + .compare-picker {
+  margin-top: 16px;
+}
+
+/* ───────── Toolbar ───────── */
+.compare-page .compare-toolbar {
+  margin: 24px 0 16px;
+  padding: 0;
+  border: 0;
+}
+.compare-summary {
+  margin: 0 auto 0 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.compare-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding-inline: 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.compare-switch:hover {
+  background: var(--surface-2);
+}
+.compare-switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-solid);
+}
+.compare-switch:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ───────── Tool header cards ───────── */
+.compare-page .compare-cards {
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 8px;
+}
+.compare-page .compare-cards .tool {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  padding: 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: background-color 0.2s ease;
+}
+.compare-page .compare-cards .tool:hover {
+  background: var(--surface-2);
+}
+.compare-page .compare-cards .tool-name {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  overflow-wrap: anywhere;
+}
+.compare-page .compare-cards .tool-meta {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.compare-page .compare-cards .tool-actions {
+  gap: 8px;
+}
+.compare-page .compare-cards .tool-actions .action {
+  min-height: 40px;
+}
+.compare-page .compare-cards .tool-actions .action[data-variant='secondary'] {
+  background: var(--bg);
+}
+
+/* ───────── Table ───────── */
+.compare-page .table-wrap {
+  position: relative;
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  /* Scroll-state fade in tone: appears only on the side that still has content. */
+  background-image:
+    linear-gradient(to right, var(--surface), var(--surface)),
+    linear-gradient(to left, var(--surface), var(--surface)),
+    linear-gradient(to right, var(--surface-2), transparent),
+    linear-gradient(to left, var(--surface-2), transparent);
+  background-position:
+    left center,
+    right center,
+    left center,
+    right center;
+  background-size:
+    32px 100%,
+    32px 100%,
+    32px 100%,
+    32px 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+.compare-page .table-wrap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.compare-page .compare-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.compare-page .compare-table th,
+.compare-page .compare-table td {
+  padding: 14px 20px;
+  border: 0;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.compare-page .compare-table thead th {
+  background: var(--bg);
+  box-shadow: inset 0 -2px 0 var(--surface-2);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.compare-page .compare-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: 22%;
+  min-width: 150px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.compare-page .compare-table thead th:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+}
+.compare-page .compare-table tbody tr + tr > * {
+  box-shadow: inset 0 2px 0 var(--bg);
+}
+/* Rows that match recede; rows that differ step up a tone and take full ink. */
+.compare-page .compare-table tbody td {
+  color: var(--ink-2);
+}
+.compare-page .compare-table tr.compare-diff > th,
+.compare-page .compare-table tr.compare-diff > td {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.compare-page .compare-table tr.compare-diff > td {
+  font-weight: 500;
+}
+.compare-page .compare-table tr.compare-diff > th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.compare-page .compare-table th[scope='row'] .compare-flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  color: var(--brand-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.compare-page .compare-table th[scope='row'] .compare-flag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-solid);
+}
+.compare-page .compare-table th[scope='row'] {
+  display: table-cell;
+}
+.compare-page .compare-table td.compare-unknown,
+.compare-page .compare-table tr.compare-diff > td.compare-unknown {
+  color: var(--ink-2);
+  font-style: italic;
+  font-weight: 400;
+}
+/* Source and date under a vendor-documented or editorial value. Never part of "Differs". */
+.compare-page .compare-table td .compare-source {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.compare-page .compare-table td .compare-source a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.compare-page .table-wrap[data-only-diff='true'] .compare-table tbody tr:not(.compare-diff) {
+  display: none;
+}
+.compare-page .compare-cards + .table-wrap {
+  margin-top: 8px;
+}
+.compare-page .table-wrap + .compare-note {
+  margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes compare-rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .compare-empty,
+  .compare-cards .tool,
+  .table-wrap {
+    animation: compare-rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .compare-cards .tool:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  .compare-cards .tool:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  .compare-cards .tool:nth-child(4) {
+    animation-delay: 0.15s;
+  }
+  .compare-table tbody td,
+  .compare-table tbody th {
+    transition: background-color 0.2s ease;
+  }
+  .compare-table tbody tr:hover > * {
+    background: var(--bg);
+  }
+}
+
+@media (max-width: 899px) {
+  .compare-page .compare-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .compare-page .compare-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compare-page .compare-table tbody th {
+    min-width: 112px;
+  }
+  .compare-picker-row {
+    flex-wrap: wrap;
+  }
+  .compare-picker-row input {
+    flex-basis: 100%;
+  }
+  .compare-summary {
+    flex-basis: 100%;
+  }
+}
+
+/* App screen: the title is a label for the workspace, not a poster. */
+.page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2rem);
+}

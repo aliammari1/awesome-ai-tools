@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "objekto.io",
   "url": "https://objekto.io/en",
   "description": "Designs multi-part, 3D-printable objects from text, photos, or sketches with printability checks and assembly guides.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-08"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-08",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/501"
   }
 }

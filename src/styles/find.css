@@ -1,0 +1,299 @@
+/* Find my tool: one sentence box, the parse shown back as removable chips, then the matches.
+   Tone-stepped surfaces only. Motion lives inside prefers-reduced-motion: no-preference. */
+.find-page [hidden] {
+  display: none !important;
+}
+.find-form {
+  display: grid;
+  gap: 12px;
+  max-width: 56rem;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.find-form label {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.find-field {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.find-field:focus-within {
+  background: var(--surface-2);
+}
+.find-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+}
+.find-field input::placeholder {
+  color: var(--ink-2);
+}
+.find-field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 0;
+}
+.find-go {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.find-go:hover {
+  background: var(--brand-solid-hover);
+}
+.find-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-2);
+}
+.find-example,
+.find-link {
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.find-example {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.find-example:hover {
+  background: var(--surface-2);
+}
+
+.find-understood,
+.find-ignored {
+  max-width: 56rem;
+  margin-bottom: 16px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border-radius: var(--radius);
+}
+.find-understood {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+.find-ignored {
+  background: var(--surface);
+}
+.find-understood h3,
+.find-ignored h3,
+.find-near-title {
+  font-size: 1.25rem;
+}
+.find-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.find-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 8px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.find-chip:hover {
+  background: var(--brand-solid-hover);
+}
+.find-chip-x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--brand-ink);
+  color: var(--brand-soft);
+  line-height: 1;
+}
+.find-ignored ul {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-inline-start: 1.2em;
+  color: var(--ink-2);
+}
+.find-note {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+.find-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 24px 0;
+}
+.find-count {
+  margin: 0;
+  max-width: 60ch;
+  font-weight: 600;
+}
+.find-directory {
+  color: var(--brand);
+  font-weight: 600;
+}
+.find-results {
+  margin-bottom: 24px;
+}
+.find-near-title {
+  margin-top: 32px;
+}
+.find-why {
+  display: grid;
+  gap: 2px;
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.find-unmet {
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .find-field {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .find-go,
+  .find-chip,
+  .find-example,
+  .find-field {
+    transition: background-color 0.18s;
+  }
+}
+
+/* Per-tool change history (tool page) */
+.tool-history {
+  display: grid;
+  gap: 16px;
+}
+.history-note {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--ink-2);
+}
+.history-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-list li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.history-list time {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.history-list li > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-list span {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+@media (max-width: 600px) {
+  .history-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Tool of the Week */
+.totw {
+  display: grid;
+  gap: 16px;
+}
+.totw-week {
+  margin: 0;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.totw-seed {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.totw-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.totw-facts > div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.totw-facts dt {
+  color: var(--ink-2);
+}
+.totw-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.totw-criteria {
+  display: grid;
+  gap: 12px;
+  max-width: 64ch;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+@media (max-width: 600px) {
+  .totw-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

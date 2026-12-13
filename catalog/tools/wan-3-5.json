@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Wan 3.5",
   "url": "https://wan35.app/",
   "description": "Browser-based AI video generator for text-to-video and image-to-video creation.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-21"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/386"
   }
 }
