@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "name": "kwant",
+  "url": "https://github.com/alexsergivan/kwant",
+  "description": "Open-source (AGPL-3.0), self-hosted team of AI bots in one Rust binary, with @mention handoffs, scheduled and webhook routines, and approval before risky steps.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-frameworks",
+    "name": "Agent Frameworks"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
