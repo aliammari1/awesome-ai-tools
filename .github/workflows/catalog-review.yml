@@ -55,6 +55,11 @@ jobs:
 
       - name: Summarize changes and evidence for maintainers
         run: |
+          # The script runs from the base branch, so it does not exist until this workflow is merged.
+          if [ ! -f scripts/review-submission.mjs ]; then
+            echo "Submission report not on the base branch yet; skipped." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/body.txt"
           node scripts/review-submission.mjs --base-root . --head-root proposed \
             --pr-body-file "$RUNNER_TEMP/body.txt" --md "$GITHUB_STEP_SUMMARY"
