@@ -39,7 +39,7 @@ export function prepareBatch(ids, issues, options) {
   return entries;
 }
 
-// Paths resolve from `root` (the repository), so callers work from any directory.
+// Paths resolve from `root`; pass the repository root when not running from it.
 export async function batchOptions(root = '.') {
   const { tools, problems } = await loadToolDir(root);
   if (problems.length) throw new Error('Resolve catalog errors before staging.');
@@ -52,9 +52,11 @@ export async function batchOptions(root = '.') {
   };
 }
 async function main() {
-  const issues = JSON.parse(readFileSync('.maintainer/inbox.issues.json', 'utf8'));
-  const entries = prepareBatch(process.argv.slice(2).map(Number), issues, await batchOptions());
-  const dir = mkdtempSync('.maintainer/batch-');
+  // The repository root, so `bun scripts/prepare-batch.mjs` works from any directory.
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const issues = JSON.parse(readFileSync(join(root, '.maintainer/inbox.issues.json'), 'utf8'));
+  const entries = prepareBatch(process.argv.slice(2).map(Number), issues, await batchOptions(root));
+  const dir = mkdtempSync(join(root, '.maintainer/batch-'));
   mkdirSync(join(dir, 'tools'));
   const body = [];
   for (const { number, author, result } of entries) {

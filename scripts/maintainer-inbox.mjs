@@ -36,6 +36,21 @@ export function contributorReplied(item) {
   return replied;
 }
 
+// Why a set of selected rows cannot be staged together, or '' when it can. The page runs this
+// same function (inlined via toString), so keep it self-contained.
+export function selectionProblem(rows) {
+  const blocked = rows.filter((row) => !row.eligible);
+  if (blocked.length) return blocked.map((row) => '#' + row.id + ' ' + row.why).join(' ');
+  const seen = new Map();
+  for (const row of rows) {
+    if (!row.slug) continue;
+    if (seen.has(row.slug))
+      return '#' + seen.get(row.slug) + ' and #' + row.id + ' would both create ' + row.slug + '.';
+    seen.set(row.slug, row.id);
+  }
+  return '';
+}
+
 export function renderInbox(items, issues, options = { existing: [] }) {
   // Why a row cannot be staged, or '' when it can. Only validation failures are caught.
   function ineligibility(id) {
@@ -90,6 +105,7 @@ export function renderInbox(items, issues, options = { existing: [] }) {
  <header><input aria-label="Search" placeholder="Name, author, domain or #" type="search"><select aria-label="Queue"><option value="">All queues</option><option value="replied">Contributor replied</option>${[...new Set(items.map((i) => i.class))].map((c) => `<option>${escape(c)}</option>`).join('')}</select> <button>Clear selection</button> <select id="decision" aria-label="Local decision"><option value="review">Review</option><option value="evidence">Request evidence</option><option value="duplicate">Consolidate</option><option value="decline">Decline</option><option value="stage">Stage proposals</option></select> <button id="save">Save local plan</button><output></output></header>
  ${rows}
  <script>
+ ${selectionProblem.toString()}
  const search=document.querySelector('input'),group=document.querySelector('select'),out=document.querySelector('output');
  function refresh(){
  let visible=0;
@@ -99,11 +115,9 @@ export function renderInbox(items, issues, options = { existing: [] }) {
  }
  const selected=Array.from(document.querySelectorAll('input:checked'));
  const ids=selected.map(i=>i.value);
- const blocked=selected.filter(i=>i.dataset.eligible!=='true');
- const seen=new Map();let clash='';
- for(const i of selected){const s=i.dataset.slug;if(!s)continue;if(seen.has(s))clash='#'+seen.get(s)+' and #'+i.value+' would both create '+s+'.';seen.set(s,i.value);}
- const ready=!blocked.length&&!clash;
- out.textContent=visible+' visible · '+ids.length+' selected across filters. '+(ids.length?(ready?'Stage locally with bun run batch '+ids.join(' '):'Cannot stage: '+(clash||blocked.map(i=>'#'+i.value+' '+i.dataset.why).join(' '))):'');
+ const problem=selectionProblem(selected.map(i=>({id:i.value,slug:i.dataset.slug,eligible:i.dataset.eligible==='true',why:i.dataset.why})));
+ out.textContent=visible+' visible · '+ids.length+' selected across filters. '+(ids.length?(problem?'Cannot stage: '+problem:'Stage locally with bun run batch '+ids.join(' ')):'');
+ const ready=!problem;
  const action=document.querySelector('#decision').value;
  const save=document.querySelector('#save');
  save.disabled=!ids.length||(!ready&&action==='stage');
