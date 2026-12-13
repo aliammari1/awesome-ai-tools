@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "RankedAITool",
   "url": "https://rankedaitool.com/",
   "description": "Compares AI tools by starting price and reports hands-on tests of free tiers.",
