@@ -111,4 +111,4 @@ jobs:
       - name: Publish
         run: |
           npm --version
-          npm publish tarball/*.tgz --provenance --access public
+          npm publish ./tarball/*.tgz --provenance --access public
