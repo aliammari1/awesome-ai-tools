@@ -1,18 +1,19 @@
 {
-  "category": "video-and-media",
-  "description": "Generates vertical video episodes with reusable characters and creates video ads from product photos.",
+  "schemaVersion": 2,
   "name": "AlphaDrama",
-  "openSource": false,
-  "order": 9999,
-  "pricing": "freemium",
-  "source": {
-    "addedAt": "2026-12-09",
-    "kind": "community"
-  },
-  "status": "listed",
+  "url": "https://www.getalphadrama.com/",
+  "description": "Generates vertical video episodes with reusable characters and creates video ads from product photos.",
+  "category": "video-and-media",
   "subcategory": {
     "id": "video-creation-and-editing",
     "name": "Video Creation & Editing"
   },
-  "url": "https://www.getalphadrama.com/"
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-09"
+  }
 }
