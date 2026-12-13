@@ -1,7 +1,7 @@
 {
   "name": "DropSlop",
   "url": "https://dropslop.ai/",
-  "description": "AI-writing checker that marks the sentences and phrases in a text that read as AI-written, so a person can fix them; also offered as an API and an MCP server.",
+  "description": "Highlights phrases that match common AI writing patterns for editorial review, with API and MCP access.",
   "category": "communication-and-writing",
   "subcategory": {
     "id": "writing-assistants",
