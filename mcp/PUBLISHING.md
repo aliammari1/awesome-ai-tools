@@ -7,7 +7,7 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
 ## Rules the registry enforces
 
 - The registry stores metadata only. The npm package must exist first.
-- `name` in `server.json` must equal `mcpName` in `package.json` (`io.github.aliammari1/awesome-ai-tools`).
+- `name` in `server.json` must equal `mcpName` in `package.json` (`io.github.aliammari1/aifind`).
   With GitHub login the name must start with `io.github.<your-github-username>/`. If the GitHub
   username differs from `aliammari1`, change both files.
 - `server.json` `version` and `packages[0].version` must equal the npm package version.
@@ -16,8 +16,8 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
 
 ## Steps
 
-1. Confirm the npm scope `@aliammari` is owned by the publisher, or rename the package in
-   `package.json` and `server.json` (`packages[0].identifier`).
+1. Confirm the unscoped name `aifind-mcp` is still free (`npm view aifind-mcp` returns 404), or
+   rename the package in `package.json` and `server.json` (`packages[0].identifier`).
 2. From `mcp/`: `bun install`, `bun run typecheck`, `bun run test`, `bun run build`.
 3. Inspect the tarball: `npm pack --dry-run` (expect `dist/`, `README.md`, `package.json` only).
 4. First release only: npm adds a trusted publisher only to a package that exists, so publish
@@ -28,7 +28,7 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
    Environments). Every later version goes through `release-mcp.yml` (see Release automation).
 5. Install `mcp-publisher` (see the quickstart) and run `mcp-publisher validate` in `mcp/`.
 6. `mcp-publisher login github`, then `mcp-publisher publish`.
-7. Verify: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aliammari1/awesome-ai-tools"`.
+7. Verify: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.aliammari1/aifind"`.
 
 ## Versioning and lifecycle policy
 

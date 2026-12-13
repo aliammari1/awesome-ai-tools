@@ -58,15 +58,15 @@ Flags: `--q`, `--any`, `--id`, `--same-subcategory-as`, `--category`, `--subcate
 From a checkout of the repository (also zero dependencies):
 
 ```sh
-node cli/bin/aitools.mjs search "video" --open-source --limit 10
-node cli/bin/aitools.mjs show whisper
-node cli/bin/aitools.mjs install whisper          # recorded actions only
-node cli/bin/aitools.mjs alternatives aider
-node cli/bin/aitools.mjs compare whisper rev
-node cli/bin/aitools.mjs search video --json      # envelope with a "note" field
+node cli/bin/aifind.mjs search "video" --open-source --limit 10
+node cli/bin/aifind.mjs show whisper
+node cli/bin/aifind.mjs install whisper          # recorded actions only
+node cli/bin/aifind.mjs alternatives aider
+node cli/bin/aifind.mjs compare whisper rev
+node cli/bin/aifind.mjs search video --json      # envelope with a "note" field
 ```
 
-`npx awesome-ai-tools-cli` works only after that package is published; check before telling a user to run it.
+`npx aifind` works only after that package is published; check before telling a user to run it.
 
 ## curl and jq on the static files
 

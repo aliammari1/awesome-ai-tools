@@ -1,4 +1,4 @@
-// `aitools pick`: optional interactive fuzzy picker. Zero dependencies (node:readline raw mode).
+// `aifind pick`: optional interactive fuzzy picker. Zero dependencies (node:readline raw mode).
 // Needs a TTY on stdin and stdout; otherwise it falls back to plain `search` output.
 import { spawn } from 'node:child_process';
 import { emitKeypressEvents, clearScreenDown, moveCursor, cursorTo } from 'node:readline';

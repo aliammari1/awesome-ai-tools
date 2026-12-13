@@ -28,7 +28,7 @@ const exec = async (...args) => {
 };
 
 test('human output strips terminal controls while JSON keeps recorded text', async (t) => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-output-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-output-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const input = path.join(dir, 'catalog.json');
   const name = 'Demo\x1b[31m';
@@ -129,8 +129,8 @@ test('unknown tool and command give errors', async () => {
 });
 
 test('offline cache and network fallback', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-'));
-  const env = { AITOOLS_CACHE_DIR: dir };
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-'));
+  const env = { AIFIND_CACHE_DIR: dir };
   await assert.rejects(loadCatalog({ offline: true }, env), /No cached/);
   const body = await (await import('node:fs/promises')).readFile(file, 'utf8');
   const fetchOk = async () => ({ ok: true, text: async () => body });
@@ -156,8 +156,8 @@ test('--version reads dynamically from cli/package.json', async () => {
 });
 
 test('URL-keyed cache prevents collisions between different URLs', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-url-'));
-  const env = { AITOOLS_CACHE_DIR: dir };
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-url-'));
+  const env = { AIFIND_CACHE_DIR: dir };
   const makePayload = (id, name) =>
     JSON.stringify({
       dataVersion: id,
@@ -187,8 +187,8 @@ test('URL-keyed cache prevents collisions between different URLs', async () => {
 });
 
 test('corrupt cache falls back to network; corrupt --file throws CliError', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-corrupt-'));
-  const env = { AITOOLS_CACHE_DIR: dir };
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-corrupt-'));
+  const env = { AIFIND_CACHE_DIR: dir };
   const url = 'https://corrupt.example/catalog.json';
   const key = createHash('sha256').update(url).digest('hex').slice(0, 16);
   await writeFile(path.join(dir, `catalog-${key}.json`), '{not valid json');
@@ -219,7 +219,7 @@ test('--limit validates positive integers in search and recent', async () => {
 });
 
 test('v2 records: --exclude-legacy, install, export csv, and compare', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-v2-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-v2-'));
   const v2File = path.join(dir, 'v2.json');
   const v2Payload = {
     dataVersion: 'v2-test',
@@ -435,7 +435,7 @@ test('csv export neutralises spreadsheet formulas', async () => {
 });
 
 test('a cache in the wrong shape is refetched, and a failed cache write still returns data', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-cache-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-cache-'));
   const url = 'https://example.test/catalog.json';
   const key = createHash('sha256').update(url).digest('hex').slice(0, 16);
   const { mkdir } = await import('node:fs/promises');
@@ -443,24 +443,24 @@ test('a cache in the wrong shape is refetched, and a failed cache write still re
   await writeFile(path.join(dir, `catalog-${key}.json`), JSON.stringify({ nope: true }));
   const body = await readFile(file, 'utf8');
   const fetchOk = async () => ({ ok: true, text: async () => body });
-  const fresh = await loadCatalog({ url }, { AITOOLS_CACHE_DIR: dir }, fetchOk);
+  const fresh = await loadCatalog({ url }, { AIFIND_CACHE_DIR: dir }, fetchOk);
   assert.equal(fresh.tools.length, 3);
   await assert.rejects(
-    loadCatalog({ url, offline: true }, { AITOOLS_CACHE_DIR: path.join(dir, 'none') }, fetchOk),
+    loadCatalog({ url, offline: true }, { AIFIND_CACHE_DIR: path.join(dir, 'none') }, fetchOk),
     CliError,
   );
   const blocked = path.join(dir, 'file-not-dir');
   await writeFile(blocked, 'x');
   const noCache = await loadCatalog(
     { url },
-    { AITOOLS_CACHE_DIR: path.join(blocked, 'sub') },
+    { AIFIND_CACHE_DIR: path.join(blocked, 'sub') },
     fetchOk,
   );
   assert.equal(noCache.tools.length, 3);
 });
 
 test('install-only MCP commands are not presented as running the server; show lists provider and protocols', async () => {
-  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-inst-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'aifind-inst-'));
   const f = path.join(dir, 'c.json');
   await writeFile(
     f,

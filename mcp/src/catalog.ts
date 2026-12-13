@@ -139,7 +139,7 @@ export function loadLocalCatalog(root: string): Catalog {
 }
 
 function cacheFilePath(origin: string, env: NodeJS.ProcessEnv): string {
-  const base = env.AAT_CACHE_DIR || join(env.XDG_CACHE_HOME || tmpdir(), 'awesome-ai-tools-mcp');
+  const base = env.AAT_CACHE_DIR || join(env.XDG_CACHE_HOME || tmpdir(), 'aifind-mcp');
   const key = createHash('sha256').update(origin).digest('hex').slice(0, 16);
   return join(base, `catalog-${key}.json`);
 }

@@ -1,12 +1,12 @@
 {
-  "name": "@aliammari/awesome-ai-tools-mcp",
-  "mcpName": "io.github.aliammari1/awesome-ai-tools",
+  "name": "aifind-mcp",
+  "mcpName": "io.github.aliammari1/aifind",
   "version": "0.1.0",
   "description": "Read-only MCP server over the Awesome AI Tools catalog: search, compare and look up recorded facts about AI tools. Records are not endorsements.",
   "license": "CC0-1.0",
   "type": "module",
   "bin": {
-    "awesome-ai-tools-mcp": "dist/index.js"
+    "aifind-mcp": "dist/index.js"
   },
   "files": [
     "dist",

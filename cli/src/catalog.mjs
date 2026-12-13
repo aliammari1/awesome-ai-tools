@@ -69,10 +69,7 @@ export function normalizeCatalog(raw, origin) {
 function cachePath(env, url) {
   const base = env.XDG_CACHE_HOME || path.join(homedir(), '.cache');
   const key = createHash('sha256').update(url).digest('hex').slice(0, 16);
-  return path.join(
-    env.AITOOLS_CACHE_DIR || path.join(base, 'awesome-ai-tools-cli'),
-    `catalog-${key}.json`,
-  );
+  return path.join(env.AIFIND_CACHE_DIR || path.join(base, 'aifind'), `catalog-${key}.json`);
 }
 
 /**
@@ -95,7 +92,7 @@ export async function loadCatalog(opts = {}, env = process.env, fetchImpl = glob
     }
     return normalizeCatalog(parsed, `file ${opts.file}`);
   }
-  const url = opts.url || env.AITOOLS_CATALOG_URL || DEFAULT_URL;
+  const url = opts.url || env.AIFIND_CATALOG_URL || DEFAULT_URL;
   const file = cachePath(env, url);
   let cached = null;
   let age;

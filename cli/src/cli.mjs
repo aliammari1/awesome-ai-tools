@@ -25,9 +25,9 @@ const OPTIONS = {
   version: { type: 'boolean', short: 'v' },
 };
 
-export const HELP = `aitools - search the Awesome AI Tools catalog
+export const HELP = `aifind - search the Awesome AI Tools catalog
 
-Usage: aitools <command> [options]
+Usage: aifind <command> [options]
 
 Commands:
   find <need>         Describe what you need in plain words, e.g. find "free tool to
@@ -48,7 +48,7 @@ Options:
   --file <path>       Read a local catalog.json instead of the network
   --offline           Use the cached catalog only
   --refresh           Ignore cache age and refetch
-  --url <url>         Alternate catalog URL (or AITOOLS_CATALOG_URL)
+  --url <url>         Alternate catalog URL (or AIFIND_CATALOG_URL)
   --no-color          Disable colour (NO_COLOR is also respected)
   -h, --help  -v, --version
 
@@ -63,14 +63,14 @@ export async function run(
   try {
     parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true });
   } catch (e) {
-    throw new CliError(`${e.message}\nRun aitools --help.`);
+    throw new CliError(`${e.message}\nRun aifind --help.`);
   }
   const { values, positionals } = parsed;
   if (values.version) return out(version);
   const [command, ...rest] = positionals;
   if (values.help || !command || command === 'help') return out(HELP);
   const handler = COMMANDS[command];
-  if (!handler) throw new CliError(`Unknown command "${command}". Run aitools --help.`);
+  if (!handler) throw new CliError(`Unknown command "${command}". Run aifind --help.`);
   const catalog = await loadCatalog(values, env);
   const ctx = {
     json: Boolean(values.json),
