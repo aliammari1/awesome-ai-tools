@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "slug": "ml-experiment-tracking",
+  "title": "ML experiment and data tracking",
+  "summary": "Open-source tools for tracking experiments, versioning data and running notebooks in a machine learning project.",
+  "author": { "name": "Awesome AI Tools maintainers" },
+  "toolIds": ["mlflow", "dvc", "clearml", "jupyter-notebook"],
+  "createdAt": "2026-11-22"
+}

@@ -1,5 +1,12 @@
 ---
 import { buildBreadcrumbJsonLd } from '../lib/structured-data';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from './ui/navigation/breadcrumb';
 
 interface Crumb {
   label: string;
@@ -36,14 +43,24 @@ const breadcrumbJsonLd =
   )}
   <div class="shell">
     {crumbs.length > 0 && (
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          {crumbs.map((crumb) => (
-            <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : crumb.label}</li>
-          ))}
-          <li aria-current="page">{title}</li>
-        </ol>
-      </nav>
+      <Breadcrumb>
+        {crumbs.map((crumb, index) => (
+          <>
+            {index > 0 && <BreadcrumbSeparator />}
+            <BreadcrumbItem>
+              {crumb.href ? (
+                <BreadcrumbLink href={crumb.href}>{crumb.label}</BreadcrumbLink>
+              ) : (
+                crumb.label
+              )}
+            </BreadcrumbItem>
+          </>
+        ))}
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>{title}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </Breadcrumb>
     )}
     <slot name="before-title" />
     <slot name="title">

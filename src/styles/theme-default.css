@@ -1,0 +1,4715 @@
+/**
+ * src/styles/theme-default.css — the OPTIONAL reference theme.
+ *
+ * This file is a worked example, not part of the library. It styles every primitive using nothing
+ * but the public attribute surface — `[data-slot]`, `[data-variant]`, `[data-size]`, `[data-state]`,
+ * and the native attributes (`:checked`, `[open]`, `[aria-expanded]`, `[aria-current]`) — so reading
+ * it tells you exactly how to write your own, in whatever CSS system you use. Nothing here is
+ * imported by a component; delete the import and the library still works.
+ *
+ * Deleting it is also the acceptance gate: unimport this file, open the catalog, and drive every
+ * primitive. Anything that stops WORKING rather than merely stops LOOKING RIGHT is a rule that was
+ * wrongly left here instead of in structure.css.
+ *
+ * Three layers, the same architecture the Tailwind original used:
+ *   1. palette  — raw scales, the only place a literal color appears
+ *   2. semantic — role names mapped onto the palette, redefined under `.dark`
+ *   3. rules    — every component, written against role names only
+ *
+ * The semantic names are unprefixed (`--primary`, `--background`) to stay diff-able against the
+ * theme repo this library was forked from. If you keep this file alongside a design system that uses
+ * those same names, rename layer 2 here first — layer 3 is the only consumer of them.
+ */
+
+/* ── 1. Palette ─────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.967 0.001 286.375);
+  --color-base-200: oklch(0.92 0.004 286.32);
+  --color-base-300: oklch(0.871 0.006 286.286);
+  --color-base-400: oklch(0.705 0.015 286.067);
+  --color-base-600: oklch(0.442 0.017 285.786);
+  --color-base-700: oklch(0.37 0.013 285.805);
+  --color-base-800: oklch(0.274 0.006 286.033);
+  --color-base-900: oklch(0.21 0.006 285.885);
+  --color-base-950: oklch(0.141 0.005 285.823);
+
+  --color-primary-400: oklch(0.702 0.183 293.541);
+  --color-primary-700: oklch(0.491 0.27 292.581);
+
+  --color-sky-300: oklch(0.828 0.111 230.318);
+  --color-sky-950: oklch(0.293 0.066 243.157);
+  --color-green-300: oklch(0.871 0.15 154.449);
+  --color-green-950: oklch(0.266 0.065 152.934);
+  --color-amber-300: oklch(0.879 0.169 91.605);
+  --color-amber-950: oklch(0.279 0.077 45.635);
+  --color-red-400: oklch(0.704 0.191 22.216);
+  --color-red-700: oklch(0.505 0.213 27.518);
+}
+
+/* ── 2. Semantic roles (bridged to Awesome AI Tools tokens) ────────────────────────────────
+   This project's palette lives in src/styles/global.css (--bg/--surface/--ink/--accent/--line).
+   The roles below alias them so astrocraft primitives look native here. Dark mode flows through
+   the site's own light-dark() tokens, so .dark below mirrors the same roles. */
+:root {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--bg);
+  --card-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  /* The purple filled controls paint with. It pairs with --primary-foreground and, unlike
+     --primary (the ink/accent purple), does NOT flip lighter in dark — see the .dark block. */
+  --primary-surface: var(--brand-solid);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-2);
+  --info: var(--brand-soft);
+  --info-foreground: var(--brand-ink);
+  --success: var(--color-green-300);
+  --success-foreground: var(--color-green-950);
+  /* Success as TEXT, which `--success` cannot be. Unlike `--error` (a 700-weight solid that reads on
+     a light ground), `--success` and `--warning` are 300-weight TINTS meant to sit BEHIND text — so
+     `color: var(--success)` gives ~1.3:1 here. This flips with the theme the way --primary and
+     --error already do; see the note in the dark block, where --error was fixed for the same reason. */
+  --success-strong: var(--color-green-950);
+  --warning: var(--color-amber-300);
+  --warning-foreground: var(--color-amber-950);
+  --error: var(--color-red-700);
+  --error-foreground: var(--color-base-50);
+  /* The subtle hover surface. Four sections below (Calendar's nav, TransferList's move buttons,
+     the menu rows, TagsInput's remove) were already reading these two names and nothing defined
+     them, so every one of those hovers resolved to nothing and silently did not paint. */
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --outline: var(--focus);
+
+  --radius: 12px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+
+  /* The one custom property the LIBRARY itself reads (see _overlay.css). Everything else in this
+     file is the theme talking to itself. */
+  --ab-scrim: var(--color-base-950);
+}
+
+.dark {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--bg);
+  --card-foreground: var(--ink);
+  /* --primary keeps the 400 step: it is the ink purple (text-primary links, check glyphs, accent
+     borders), and 700 as ink on the dark ground is 2.6:1. Filled controls paint with
+     --primary-surface, which stays 700 in both modes so white ink reads on them in dark too —
+     flipping --primary itself was what made purple buttons carry near-black text in dark.
+     --primary-foreground pairs with --primary-surface, so it takes white here. */
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  --primary-surface: var(--brand-solid);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface);
+  --muted-foreground: var(--ink-2);
+  /* Every other role in this block flips to a lighter 400-step with an inverted foreground; error
+     used to darken instead, which left message text and the error summary at ~2.8:1 on the dark
+     ground. --primary does not flip — see its note above. */
+  --error: var(--color-red-400);
+  --error-foreground: var(--color-base-950);
+  /* On the dark ground the 300-weight tint IS the readable one, so this inverts. */
+  --success-strong: var(--color-green-300);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--ink);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --outline: var(--focus);
+}
+
+/* ── 3. Page ground ───────────────────────────────────────────────────────────────────────────
+   A theme needs a reset; the LIBRARY does not ship one, because a reset is a whole-page decision and
+   most consumers already have theirs. `border-box` in particular is assumed by every width and
+   padding pair below — bring your own, or these numbers come out wider than they read. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+  scrollbar-gutter: stable;
+}
+.dark html,
+html.dark {
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  min-height: 100lvh;
+}
+button {
+  cursor: pointer;
+}
+
+/* The library's focus floor (structure.css) is a plain outline. Swap in the ring this theme wants;
+   same element, so this replaces it rather than stacking with it. */
+[data-slot]:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--outline) 50%, transparent);
+  outline-offset: 2px;
+}
+
+/* ── Button, and everything that should look like one ───────────────────────────────────────────
+   Five primitives share Button's `data-variant` / `data-size` surface. In the Tailwind original they
+   shared a `tv()` config that had to be imported; here they share a selector list. That is the whole
+   trade this library makes — and the list is the reason `data-slot` names are frozen. */
+[data-slot="button"],
+[data-slot="dialog-trigger"],
+[data-slot="dialog-close"],
+[data-slot="dropdown-trigger"],
+[data-slot="pagination-link"],
+[data-slot="theme-toggle"],
+[data-slot="input-number-decrement"],
+[data-slot="input-number-increment"],
+[data-slot="submit-button"],
+[data-slot="toggle"],
+[data-slot="toggle-group-item"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="button"]:disabled,
+[data-slot="dialog-trigger"]:disabled,
+[data-slot="dialog-close"]:disabled,
+[data-slot="dropdown-trigger"]:disabled,
+[data-slot="input-number-decrement"]:disabled,
+[data-slot="input-number-increment"]:disabled,
+[data-slot="submit-button"]:disabled,
+[data-slot="toggle"]:disabled,
+[data-slot="toggle-group-item"]:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+[data-variant="primary"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+[data-variant="primary"]:hover {
+  background: color-mix(in oklch, var(--primary-surface) 90%, transparent);
+}
+[data-slot="button"][data-variant="secondary"],
+[data-slot="dialog-trigger"][data-variant="secondary"],
+[data-slot="dialog-close"][data-variant="secondary"],
+[data-slot="dropdown-trigger"][data-variant="secondary"],
+[data-slot="theme-toggle"][data-variant="secondary"],
+[data-slot="submit-button"][data-variant="secondary"],
+[data-slot="toggle"][data-variant="secondary"],
+[data-slot="toggle-group-item"][data-variant="secondary"] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+[data-slot="button"][data-variant="outline"],
+[data-slot="dialog-trigger"][data-variant="outline"],
+[data-slot="dialog-close"][data-variant="outline"],
+[data-slot="dropdown-trigger"][data-variant="outline"],
+[data-slot="theme-toggle"][data-variant="outline"],
+[data-slot="input-number-decrement"],
+[data-slot="input-number-increment"],
+[data-slot="submit-button"][data-variant="outline"],
+[data-slot="toggle"][data-variant="outline"],
+[data-slot="toggle-group-item"][data-variant="outline"] {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+[data-slot="button"][data-variant="ghost"],
+[data-slot="dialog-trigger"][data-variant="ghost"],
+[data-slot="dialog-close"][data-variant="ghost"],
+[data-slot="dropdown-trigger"][data-variant="ghost"],
+[data-slot="theme-toggle"][data-variant="ghost"],
+[data-slot="pagination-link"],
+[data-slot="submit-button"][data-variant="ghost"],
+[data-slot="toggle"][data-variant="ghost"],
+[data-slot="toggle-group-item"][data-variant="ghost"] {
+  background: transparent;
+  color: var(--foreground);
+}
+[data-slot="button"][data-variant="outline"]:hover,
+[data-slot="button"][data-variant="ghost"]:hover,
+[data-slot="dialog-trigger"][data-variant="outline"]:hover,
+[data-slot="dialog-trigger"][data-variant="ghost"]:hover,
+[data-slot="dialog-close"][data-variant="ghost"]:hover,
+[data-slot="dropdown-trigger"][data-variant="outline"]:hover,
+[data-slot="theme-toggle"]:hover,
+[data-slot="pagination-link"]:hover,
+[data-slot="input-number-decrement"]:hover:not(:disabled),
+[data-slot="input-number-increment"]:hover:not(:disabled),
+[data-slot="toggle"]:hover:not(:disabled),
+[data-slot="toggle-group-item"]:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+/* Sizes. The icon-only mode squares the box by reusing the same height as the width. */
+[data-size="sm"]:is(
+  [data-slot="button"],
+  [data-slot="dialog-trigger"],
+  [data-slot="dialog-close"],
+  [data-slot="dropdown-trigger"],
+  [data-slot="theme-toggle"],
+  [data-slot="input-number-decrement"],
+  [data-slot="input-number-increment"],
+  [data-slot="submit-button"],
+  [data-slot="toggle"],
+  [data-slot="toggle-group-item"]
+) {
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+[data-size="md"]:is(
+  [data-slot="button"],
+  [data-slot="dialog-trigger"],
+  [data-slot="dialog-close"],
+  [data-slot="dropdown-trigger"],
+  [data-slot="theme-toggle"],
+  [data-slot="input-number-decrement"],
+  [data-slot="input-number-increment"],
+  [data-slot="submit-button"],
+  [data-slot="toggle"],
+  [data-slot="toggle-group-item"]
+) {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+[data-size="lg"]:is(
+  [data-slot="button"],
+  [data-slot="dialog-trigger"],
+  [data-slot="dialog-close"],
+  [data-slot="dropdown-trigger"],
+  [data-slot="theme-toggle"],
+  [data-slot="input-number-decrement"],
+  [data-slot="input-number-increment"],
+  [data-slot="submit-button"],
+  [data-slot="toggle"],
+  [data-slot="toggle-group-item"]
+) {
+  height: 3rem;
+  padding-inline: 1.5rem;
+  font-size: 1.125rem;
+}
+[data-slot="button"][data-icon="true"],
+[data-slot="theme-toggle"],
+[data-slot="pagination-link"],
+[data-slot="input-number-decrement"],
+[data-slot="input-number-increment"] {
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+[data-slot="pagination-link"] {
+  height: 2.25rem;
+  width: 2.25rem;
+}
+[data-slot="button"] svg,
+[data-slot="dialog-trigger"] svg,
+[data-slot="dialog-close"] svg,
+[data-slot="dropdown-trigger"] svg,
+[data-slot="theme-toggle"] svg,
+[data-slot="pagination-link"] svg,
+[data-slot="input-number-decrement"] svg,
+[data-slot="input-number-increment"] svg,
+[data-slot="search-field-clear"] svg,
+[data-slot="submit-button"] svg,
+[data-slot="toggle"] svg,
+[data-slot="toggle-group-item"] svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* ── Chevron ────────────────────────────────────────────────────────────────────────────────────
+   One glyph, six hosts. Each host rotates it off its OWN state attribute — which is why the library
+   ships no rotation rule: the state lives in a different attribute on every one of them. */
+[data-slot="chevron"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: rotate 200ms ease;
+}
+[data-slot="dropdown-trigger"][aria-expanded="true"] [data-slot="chevron"],
+[data-slot="mega-menu-trigger"][aria-expanded="true"] [data-slot="chevron"],
+[data-slot="combobox-toggle"][aria-expanded="true"] [data-slot="chevron"],
+[data-slot="advanced-select-trigger"][aria-expanded="true"] [data-slot="chevron"],
+[data-slot="accordion-item"][open] [data-slot="chevron"],
+[data-slot="collapsible"][open] > [data-slot="collapsible-trigger"] [data-slot="chevron"],
+[data-slot="sidebar"][open] > [data-slot="sidebar-trigger"] [data-slot="chevron"] {
+  rotate: 180deg;
+}
+/* Tree's expander points RIGHT when closed and down when open, the way a file explorer does, so it
+   starts rotated and returns to zero — the other direction from every host above. */
+[data-slot="tree-expander"] [data-slot="chevron"] {
+  rotate: -90deg;
+}
+[data-slot="tree-item"][aria-expanded="true"] > [data-slot="tree-expander"] [data-slot="chevron"] {
+  rotate: 0deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="chevron"] {
+    transition: none;
+  }
+}
+
+/* ── Form fields ────────────────────────────────────────────────────────────────────────────────
+   Input, Textarea, Select, ComboBox's input, AdvancedSelect's trigger and InputNumber's field all
+   carry the same `data-size` / `data-state` surface. That shared surface is what replaced the
+   deleted `_field.ts` class config — one selector list instead of an import. */
+[data-slot="input"],
+[data-slot="textarea"],
+[data-slot="textarea-autosize"],
+[data-slot="select"],
+[data-slot="combobox-input"],
+[data-slot="input-number-field"],
+[data-slot="advanced-select-trigger"],
+[data-slot="form-control"],
+[data-slot="search-field-input"],
+[data-slot="editable-input"] {
+  width: 100%;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+[data-slot="input"]::placeholder,
+[data-slot="textarea"]::placeholder,
+[data-slot="textarea-autosize"]::placeholder,
+[data-slot="combobox-input"]::placeholder,
+[data-slot="form-control"]::placeholder,
+[data-slot="search-field-input"]::placeholder,
+[data-slot="editable-input"]::placeholder {
+  color: var(--muted-foreground);
+}
+[data-slot="input"]:disabled,
+[data-slot="textarea"]:disabled,
+[data-slot="textarea-autosize"]:disabled,
+[data-slot="select"]:disabled,
+[data-slot="combobox-input"]:disabled,
+[data-slot="form-control"]:disabled,
+[data-slot="search-field-input"]:disabled,
+[data-slot="editable-input"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-state="error"]:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select"],
+  [data-slot="combobox-input"],
+  [data-slot="input-number-field"],
+  [data-slot="advanced-select-trigger"],
+  [data-slot="form-control"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  border-color: var(--error);
+}
+[data-state="success"]:is(
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="select"],
+  [data-slot="combobox-input"],
+  [data-slot="input-number-field"],
+  [data-slot="advanced-select-trigger"],
+  [data-slot="form-control"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  border-color: var(--success);
+}
+
+[data-size="sm"]:is(
+  [data-slot="input"],
+  [data-slot="select"],
+  [data-slot="combobox-input"],
+  [data-slot="input-number-field"],
+  [data-slot="advanced-select-trigger"],
+  [data-slot="form-control"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  height: 2.25rem;
+  padding-inline: 0.5rem;
+  font-size: 0.875rem;
+}
+[data-size="md"]:is(
+  [data-slot="input"],
+  [data-slot="select"],
+  [data-slot="combobox-input"],
+  [data-slot="input-number-field"],
+  [data-slot="advanced-select-trigger"],
+  [data-slot="form-control"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+}
+[data-size="lg"]:is(
+  [data-slot="input"],
+  [data-slot="select"],
+  [data-slot="combobox-input"],
+  [data-slot="input-number-field"],
+  [data-slot="advanced-select-trigger"],
+  [data-slot="form-control"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  height: 3rem;
+  padding-inline: 1rem;
+  font-size: 1.125rem;
+}
+[data-slot="textarea"] {
+  min-height: 5rem;
+  padding: 0.5rem 0.75rem;
+}
+[data-slot="textarea"][data-size="sm"] {
+  font-size: 0.875rem;
+}
+[data-slot="textarea"][data-size="lg"] {
+  font-size: 1.125rem;
+}
+/* FormControl is one slot over three elements, so the fixed heights above have to be undone for the
+   one that sizes itself. The `[data-size]` is there to WIN: the size rules above are
+   `[data-size="md"]:is(…)` at (0,2,0), and a plain `textarea[data-slot="form-control"]` is (0,1,1) —
+   it loses however far down the file it sits. TextareaAutosize is not in those lists and needs no
+   such bump. */
+[data-slot="textarea-autosize"],
+textarea[data-slot="form-control"][data-size] {
+  height: auto;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Label. The disabled dimming is a plain sibling selector — exactly what `peer-disabled:` compiled
+   to. It only works while the input stays BEFORE the label in the DOM. */
+[data-slot="label"] {
+  display: inline-block;
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1;
+}
+[data-slot="label"][data-size="sm"] {
+  font-size: 0.875rem;
+}
+[data-slot="label"][data-size="lg"] {
+  font-size: 1.125rem;
+}
+:is([data-slot="input"], [data-slot="textarea"], [data-slot="select"]):disabled
+  ~ [data-slot="label"] {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Select: hide the native arrow and show the library's chevron in its place. A theme that leaves
+   `appearance` alone should do the opposite and hide the chevron — the UA draws its own. */
+[data-slot="select-root"] {
+  position: relative;
+  width: 100%;
+}
+[data-slot="select"] {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.25rem;
+}
+[data-slot="select-root"] > [data-slot="chevron"] {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
+
+/* ── Checkbox / Radio / Switch ──────────────────────────────────────────────────────────────────
+   All three read state off the native input with a sibling combinator. The input is FIRST in the
+   DOM in every one of them, which is what makes `:checked ~ …` reach the visual part; the primitives
+   document that order as part of their contract for exactly this reason. */
+[data-slot="checkbox-root"],
+[data-slot="radio-root"] {
+  position: relative;
+  display: inline-flex;
+}
+[data-slot="checkbox"],
+[data-slot="radio"] {
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="checkbox"] {
+  border-radius: var(--radius-sm);
+}
+[data-slot="radio"] {
+  border-radius: 9999px;
+}
+[data-slot="checkbox"]:checked,
+[data-slot="radio"]:checked {
+  background: var(--primary-surface);
+  border-color: var(--primary-surface);
+}
+[data-slot="checkbox"]:disabled,
+[data-slot="radio"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[data-slot="checkbox-check"],
+[data-slot="radio-dot"] {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  pointer-events: none;
+  opacity: 0;
+}
+[data-slot="checkbox-check"] {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--primary-foreground);
+}
+[data-slot="radio-dot"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--primary-foreground);
+}
+[data-slot="checkbox"]:checked ~ [data-slot="checkbox-check"],
+[data-slot="radio"]:checked ~ [data-slot="radio-dot"] {
+  opacity: 1;
+}
+
+[data-slot="switch"] {
+  position: relative;
+  display: inline-flex;
+  width: 2.75rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+/* The input is the real control; it is hidden visually but stays focusable and in the a11y tree,
+   which is why this is `clip-path` and not `display: none`. */
+[data-slot="switch-input"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-slot="switch-track"] {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  transition: background-color 150ms ease;
+}
+[data-slot="switch-thumb"] {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: var(--background);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+  pointer-events: none;
+  transition: translate 150ms ease;
+}
+[data-slot="switch-input"]:checked ~ [data-slot="switch-track"] {
+  background: var(--primary-surface);
+  border-color: var(--primary-surface);
+}
+[data-slot="switch-input"]:checked ~ [data-slot="switch-thumb"] {
+  translate: 1.25rem 0;
+}
+[data-slot="switch-input"]:focus-visible ~ [data-slot="switch-track"] {
+  outline: 2px solid color-mix(in oklch, var(--outline) 50%, transparent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="switch-thumb"],
+  [data-slot="switch-track"],
+  [data-slot="checkbox"],
+  [data-slot="radio"] {
+    transition: none;
+  }
+}
+
+/* ── Slider ─────────────────────────────────────────────────────────────────────────────────────
+   The all-or-nothing case. `appearance: none` erases the UA's whole control in WebKit, so every part
+   has to be redrawn: the track and the thumb, once per engine, and the thumb needs its OWN
+   `appearance: none` on top. This is why structure.css ships no slider rules — half of this is worse
+   than none of it, because the control becomes invisible rather than merely plain. */
+[data-slot="slider"] {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+[data-slot="slider"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+[data-slot="slider"][data-size="sm"] {
+  height: 1rem;
+  --track-h: 0.25rem;
+  --thumb: 0.75rem;
+}
+[data-slot="slider"][data-size="md"] {
+  height: 1.25rem;
+  --track-h: 0.5rem;
+  --thumb: 1rem;
+}
+[data-slot="slider"]::-webkit-slider-runnable-track {
+  height: var(--track-h);
+  border-radius: 9999px;
+  background: var(--muted);
+}
+[data-slot="slider"]::-moz-range-track {
+  height: var(--track-h);
+  border-radius: 9999px;
+  background: var(--muted);
+}
+/* Firefox only: the filled portion. WebKit has no equivalent pseudo-element, so its track stays
+   uniform — see the ponytail note in Slider.astro for the JS-free workaround if you need the fill. */
+[data-slot="slider"]::-moz-range-progress {
+  height: var(--track-h);
+  border-radius: 9999px;
+  background: var(--primary-surface);
+}
+[data-slot="slider"]::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  /* recenters the thumb on the thinner track */
+  margin-top: calc((var(--track-h) - var(--thumb)) / 2);
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--primary-surface);
+}
+[data-slot="slider"]::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--primary-surface);
+}
+[data-slot="slider"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid color-mix(in oklch, var(--outline) 50%, transparent);
+  outline-offset: 2px;
+}
+[data-slot="slider"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid color-mix(in oklch, var(--outline) 50%, transparent);
+  outline-offset: 2px;
+}
+
+/* ── InputNumber / PasswordInput ────────────────────────────────────────────────────────────── */
+[data-slot="input-number"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-slot="input-number-field"] {
+  width: 5rem;
+  text-align: center;
+}
+[data-slot="password-input"] {
+  position: relative;
+}
+[data-slot="password-field"] {
+  padding-right: 2.5rem;
+}
+[data-slot="password-toggle"] {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+}
+[data-slot="password-toggle"]:hover {
+  color: var(--foreground);
+}
+[data-slot="password-toggle"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* PasswordStrength. The script sets only `data-tone` on the filled segments and deletes it from the
+   rest — the colors below are the whole of the "filled" look. */
+[data-slot="password-strength"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-slot="password-strength"][data-size="sm"] {
+  --seg-h: 0.25rem;
+}
+[data-slot="password-strength"][data-size="md"] {
+  --seg-h: 0.375rem;
+}
+[data-slot="password-strength-track"] {
+  display: flex;
+  gap: 0.25rem;
+}
+[data-slot="password-strength-segment"] {
+  flex: 1;
+  height: var(--seg-h, 0.375rem);
+  border-radius: 9999px;
+  background: var(--muted);
+  transition: background-color 150ms ease;
+}
+[data-slot="password-strength-segment"][data-tone="weak"] {
+  background: var(--error);
+}
+[data-slot="password-strength-segment"][data-tone="fair"],
+[data-slot="password-strength-segment"][data-tone="good"] {
+  background: var(--warning);
+}
+[data-slot="password-strength-segment"][data-tone="strong"] {
+  background: var(--success);
+}
+[data-slot="password-strength-label"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="password-strength-segment"] {
+    transition: none;
+  }
+}
+
+/* ToggleCount: both side labels dim off ONE attribute on the root, so the two can never disagree. */
+[data-slot="toggle-count"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+[data-slot="toggle-count"][data-checked="false"] [data-slot="toggle-count-on"],
+[data-slot="toggle-count"][data-checked="true"] [data-slot="toggle-count-off"] {
+  color: var(--muted-foreground);
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────────────────────────
+   `data-size` sets one custom property that every part inherits, so one knob repads header, content
+   and footer at once — the same trick the Tailwind original used, minus the arbitrary-value class. */
+[data-slot="card"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--card-foreground);
+  --card-p: 1.5rem;
+}
+[data-slot="card"][data-size="sm"] {
+  --card-p: 1rem;
+}
+[data-slot="card"][data-size="lg"] {
+  --card-p: 2rem;
+}
+[data-slot="card"][data-variant="default"] {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+[data-slot="card"][data-variant="elevated"] {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="card"][data-variant="outline"] {
+  box-shadow: none;
+}
+[data-slot="card"][data-variant="interactive"] {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  transition: box-shadow 200ms ease;
+}
+[data-slot="card"][data-variant="interactive"]:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="card-image"] {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+[data-slot="card-header"] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--card-p);
+  padding-bottom: 0;
+}
+[data-slot="card-content"] {
+  padding: var(--card-p);
+}
+[data-slot="card-footer"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--card-p);
+  padding-top: 0;
+}
+[data-slot="card-title"] {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+[data-slot="card-description"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* ── Alert / Badge ──────────────────────────────────────────────────────────────────────────── */
+[data-slot="alert"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid;
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+}
+[data-slot="badge"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+:is([data-slot="alert"], [data-slot="badge"])[data-variant="info"] {
+  background: var(--info);
+  color: var(--info-foreground);
+  border-color: color-mix(in oklch, var(--info-foreground) 20%, transparent);
+}
+:is([data-slot="alert"], [data-slot="badge"])[data-variant="success"] {
+  background: var(--success);
+  color: var(--success-foreground);
+  border-color: color-mix(in oklch, var(--success-foreground) 20%, transparent);
+}
+:is([data-slot="alert"], [data-slot="badge"])[data-variant="warning"] {
+  background: var(--warning);
+  color: var(--warning-foreground);
+  border-color: color-mix(in oklch, var(--warning-foreground) 20%, transparent);
+}
+:is([data-slot="alert"], [data-slot="badge"])[data-variant="error"] {
+  background: var(--error);
+  color: var(--error-foreground);
+  border-color: color-mix(in oklch, var(--error-foreground) 20%, transparent);
+}
+[data-slot="badge"][data-variant="primary"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+[data-slot="badge"][data-variant="secondary"] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+[data-slot="badge"][data-variant="muted"] {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+[data-slot="badge"][data-variant="outline"] {
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+/* ── Avatar / Separator / Skeleton / Spinner / Progress ─────────────────────────────────────── */
+[data-slot="avatar"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  user-select: none;
+}
+[data-slot="avatar"][data-size="sm"] {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.75rem;
+}
+[data-slot="avatar"][data-size="md"] {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.875rem;
+}
+[data-slot="avatar"][data-size="lg"] {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1rem;
+}
+[data-slot="avatar-image"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-slot="separator"] {
+  flex-shrink: 0;
+  border: 0;
+  background: var(--border);
+}
+[data-slot="separator"][aria-orientation="horizontal"] {
+  width: 100%;
+  height: 1px;
+}
+[data-slot="separator"][aria-orientation="vertical"] {
+  width: 1px;
+  height: 100%;
+}
+
+[data-slot="skeleton"] {
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  animation: ab-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes ab-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+[data-slot="spinner"] {
+  display: inline-block;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: ab-spin 1s linear infinite;
+}
+[data-slot="spinner"][data-size="sm"] {
+  width: 1rem;
+  height: 1rem;
+}
+[data-slot="spinner"][data-size="md"] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-slot="spinner"][data-size="lg"] {
+  width: 2rem;
+  height: 2rem;
+  border-width: 3px;
+}
+@keyframes ab-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* Non-negotiable: every animation this theme adds pairs with a reduced-motion escape. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="skeleton"],
+  [data-slot="spinner"] {
+    animation: none;
+  }
+}
+
+[data-slot="progress"] {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+[data-slot="progress"][data-size="sm"] {
+  height: 0.375rem;
+}
+[data-slot="progress"][data-size="md"] {
+  height: 0.625rem;
+}
+[data-slot="progress"][data-size="lg"] {
+  height: 1rem;
+}
+[data-slot="progress-indicator"] {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--primary-surface);
+  transition: width 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="progress-indicator"] {
+    transition: none;
+  }
+}
+
+/* ── Accordion ──────────────────────────────────────────────────────────────────────────────── */
+[data-slot="accordion"] {
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+[data-slot="accordion-item"] {
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="accordion-trigger"] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--foreground);
+}
+[data-slot="accordion-trigger"]:hover {
+  text-decoration: underline;
+}
+[data-slot="accordion-trigger"] [data-slot="chevron"] {
+  color: var(--muted-foreground);
+}
+[data-slot="accordion-content"] {
+  padding-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────────────────────────────────
+   The script hides inactive panels with the `hidden` PROPERTY. Never give `[data-slot="tabs-content"]`
+   a `display` here — structure.css's `!important` covers you, but relying on that is a trap in
+   waiting. Style padding and color; leave display alone. */
+[data-slot="tabs-list"] {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="tabs-trigger"] {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+[data-slot="tabs-trigger"]:hover {
+  color: var(--foreground);
+}
+[data-slot="tabs-trigger"][aria-selected="true"] {
+  color: var(--foreground);
+  border-bottom-color: var(--primary);
+}
+[data-slot="tabs-content"] {
+  padding-top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* ── Tooltip ────────────────────────────────────────────────────────────────────────────────────
+   The root is the hover scope — `[data-slot="tooltip-root"]:hover` is exactly what `group-hover:`
+   compiled to, and `:focus-within` is what makes it reachable from the keyboard. */
+[data-slot="tooltip-root"] {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+}
+[data-slot="tooltip"] {
+  position: absolute;
+  z-index: 50;
+  width: max-content;
+  max-width: 20rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+[data-slot="tooltip-root"]:hover [data-slot="tooltip"],
+[data-slot="tooltip-root"]:focus-within [data-slot="tooltip"] {
+  opacity: 1;
+}
+[data-slot="tooltip"][data-side="top"] {
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.375rem;
+  translate: -50% 0;
+}
+[data-slot="tooltip"][data-side="bottom"] {
+  top: 100%;
+  left: 50%;
+  margin-top: 0.375rem;
+  translate: -50% 0;
+}
+[data-slot="tooltip"][data-side="left"] {
+  top: 50%;
+  right: 100%;
+  margin-right: 0.375rem;
+  translate: 0 -50%;
+}
+[data-slot="tooltip"][data-side="right"] {
+  top: 50%;
+  left: 100%;
+  margin-left: 0.375rem;
+  translate: 0 -50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="tooltip"] {
+    transition: none;
+  }
+}
+
+/* ── Breadcrumb / Pagination / Nav ──────────────────────────────────────────────────────────────
+   Active state is `aria-current="page"` in all three — no data attribute duplicates what ARIA
+   already says, so these rules key on the same attribute a screen reader reads. */
+[data-slot="breadcrumb"] > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="breadcrumb-item"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-slot="breadcrumb-link"] {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color 150ms ease;
+}
+[data-slot="breadcrumb-link"]:hover {
+  color: var(--foreground);
+}
+[data-slot="breadcrumb-page"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+[data-slot="breadcrumb-separator"] {
+  display: inline-flex;
+  color: var(--muted-foreground);
+}
+[data-slot="breadcrumb-separator"] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+[data-slot="pagination"] > ul,
+[data-slot="pagination"] {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="pagination-item"] {
+  list-style: none;
+}
+[data-slot="pagination-link"][aria-current="page"] {
+  border-color: var(--border);
+  background: transparent;
+}
+[data-slot="pagination-ellipsis"] {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--muted-foreground);
+}
+
+[data-slot="nav-list"] {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="nav-list"][data-orientation="vertical"] {
+  flex-direction: column;
+}
+[data-slot="nav-item"] {
+  list-style: none;
+}
+[data-slot="nav-link"],
+[data-slot="mega-menu-trigger"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="nav-link"][aria-current="page"] {
+  color: var(--foreground);
+}
+/* Hover is scoped to NON-active links so the active state never needs an override to undo it —
+   each state is stated exactly once. */
+[data-slot="nav-link"]:not([aria-current="page"]):hover,
+[data-slot="mega-menu-trigger"]:hover {
+  color: var(--foreground);
+}
+:is([data-slot="nav-link"], [data-slot="mega-menu-trigger"])[data-variant="underline"] {
+  padding: 0.5rem 0.25rem;
+  border-bottom: 2px solid transparent;
+}
+[data-slot="nav-link"][data-variant="underline"]:not([aria-current="page"]):hover,
+[data-slot="mega-menu-trigger"][data-variant="underline"]:hover {
+  border-bottom-color: var(--border);
+}
+[data-slot="nav-link"][data-variant="underline"][aria-current="page"] {
+  border-bottom-color: var(--primary);
+}
+:is([data-slot="nav-link"], [data-slot="mega-menu-trigger"])[data-variant="pills"],
+:is([data-slot="nav-link"], [data-slot="mega-menu-trigger"])[data-variant="segment"] {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-sm);
+}
+[data-slot="nav-link"][data-variant="pills"]:not([aria-current="page"]):hover,
+[data-slot="nav-link"][data-variant="segment"]:not([aria-current="page"]):hover,
+[data-slot="mega-menu-trigger"][data-variant="pills"]:hover,
+[data-slot="mega-menu-trigger"][data-variant="segment"]:hover {
+  background: var(--muted);
+}
+[data-slot="nav-link"][data-variant="pills"][aria-current="page"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+[data-slot="nav-link"][data-variant="segment"][aria-current="page"] {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* ── List ───────────────────────────────────────────────────────────────────────────────────────
+   The dot between inline items is a `li + li::before` — decorative, so it lives here rather than in
+   structure.css, but it IS the separator the horizontal shape is named for. */
+[data-slot="list"] {
+  margin: 0;
+  padding: 0;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+[data-slot="list"]::marker,
+[data-slot="list"] ::marker {
+  color: var(--muted-foreground);
+}
+[data-slot="list"][data-marker="none"] {
+  list-style: none;
+}
+[data-slot="list"][data-marker="disc"] {
+  list-style: disc inside;
+}
+[data-slot="list"][data-marker="decimal"] {
+  list-style: decimal inside;
+}
+[data-slot="list"][data-orientation="vertical"]
+  > [data-slot="list-item"]
+  + [data-slot="list-item"] {
+  margin-top: 0.5rem;
+}
+[data-slot="list"][data-orientation="horizontal"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+[data-slot="list"][data-orientation="horizontal"] > li {
+  display: flex;
+  align-items: center;
+}
+[data-slot="list"][data-orientation="horizontal"] > li + li::before {
+  content: "";
+  width: 0.25rem;
+  height: 0.25rem;
+  flex-shrink: 0;
+  margin-inline-end: 0.75rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--muted-foreground) 60%, transparent);
+}
+/* Flex only when the item actually has an icon — a flex <li> swallows its own disc/decimal marker. */
+[data-slot="list-item"][data-icon="true"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-slot="list-item-icon"] {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* ── Dropdown / MegaMenu ────────────────────────────────────────────────────────────────────────
+   `position: fixed` on the panels lives in structure.css — `_popover.ts` writes viewport pixels, so
+   that one is behavior. Everything below is the skin over it. */
+[data-slot="dropdown"] {
+  display: inline-block;
+  text-align: left;
+}
+[data-slot="dropdown-menu"] {
+  z-index: 50;
+  min-width: 11rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+[data-slot="dropdown-item"] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+[data-slot="dropdown-item"]:hover,
+[data-slot="dropdown-item"]:focus-visible {
+  background: var(--muted);
+}
+[data-slot="dropdown-item"]:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+[data-slot="mega-menu"] {
+  display: inline-block;
+}
+[data-slot="mega-menu-panel"] {
+  z-index: 50;
+  max-width: calc(100vw - 0.5rem);
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  /* `grid` itself is set in structure.css, scoped to `:popover-open` — see the warning there. */
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+[data-slot="mega-menu-panel"][data-columns="1"] {
+  width: 16rem;
+}
+[data-slot="mega-menu-panel"][data-columns="2"] {
+  width: 36rem;
+}
+[data-slot="mega-menu-panel"][data-columns="3"] {
+  width: 48rem;
+}
+@media (min-width: 640px) {
+  [data-slot="mega-menu-panel"][data-columns="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  [data-slot="mega-menu-panel"][data-columns="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+[data-slot="mega-menu-item"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+[data-slot="mega-menu-item"]:hover {
+  background: var(--muted);
+}
+[data-slot="mega-menu-item-icon"] {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--muted-foreground);
+}
+[data-slot="mega-menu-item-body"] {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+[data-slot="mega-menu-item-title"] {
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+[data-slot="mega-menu-item-description"] {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* ── Dialog / Sheet ─────────────────────────────────────────────────────────────────────────────
+   The transitions, the scrim and the scroll-lock are in the library's `_overlay.css`; the edge
+   pinning is in structure.css. What is left for a theme is the panel's own box. */
+[data-slot="dialog"],
+[data-slot="sheet"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="dialog"] {
+  width: calc(100% - 2rem);
+  max-width: 32rem;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+}
+[data-slot="sheet"] {
+  overflow-y: auto;
+  border-radius: 0;
+}
+[data-slot="sheet"][data-side="right"],
+[data-slot="sheet"][data-side="left"] {
+  width: 20rem;
+  max-width: 100%;
+}
+[data-slot="sheet"][data-side="top"],
+[data-slot="sheet"][data-side="bottom"] {
+  max-height: 90vh;
+}
+[data-slot="dialog-header"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-slot="dialog-title"] {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+[data-slot="dialog-description"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="dialog-footer"] {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────────────────────────── */
+[data-slot="table-container"] {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+[data-slot="table"] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+[data-slot="table-head"],
+[data-slot="table-cell"] {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+}
+[data-slot="table-head"] {
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+[data-slot="table-row"] {
+  border-bottom: 1px solid var(--border);
+}
+[data-slot="table-body"] [data-slot="table-row"]:hover {
+  background: var(--muted);
+}
+[data-slot="table-caption"] {
+  padding-top: 0.75rem;
+  color: var(--muted-foreground);
+  caption-side: bottom;
+  font-size: 0.875rem;
+}
+
+/* ── ComboBox / AdvancedSelect / Searchbox ──────────────────────────────────────────────────────
+   The three filterable-listbox primitives. Every one of them shows and hides things with the
+   `hidden` property, so nothing below may set `display` on a list, an option, or an empty state. */
+[data-slot="combobox"],
+[data-slot="advanced-select"] {
+  position: relative;
+  width: 100%;
+}
+[data-slot="combobox-input"] {
+  padding-right: 2.25rem;
+}
+[data-slot="combobox-toggle"] {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+[data-slot="combobox-toggle"]:hover {
+  color: var(--foreground);
+}
+[data-slot="combobox-list"],
+[data-slot="advanced-select-panel"] {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 50;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  max-height: 16rem;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  list-style: none;
+}
+[data-slot="combobox-option"],
+[data-slot="advanced-select-option"],
+[data-slot="searchbox-item"] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+[data-slot="combobox-option"]:hover,
+[data-slot="advanced-select-option"]:hover,
+[data-slot="searchbox-item"]:hover,
+[data-slot="combobox-option"][aria-selected="true"],
+[data-slot="searchbox-item"][aria-selected="true"],
+[data-slot="advanced-select-option"]:focus-visible {
+  background: var(--muted);
+}
+[data-slot="advanced-select-option"][aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+[data-slot="combobox-check"],
+[data-slot="advanced-select-check"] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--primary);
+  opacity: 0;
+}
+/* The committed option is `data-selected`; the merely-active one is `aria-selected`. Only the first
+   earns a check — a check on the keyboard cursor would say "chosen" about something that isn't. */
+[data-slot="combobox-option"][data-selected="true"] [data-slot="combobox-check"],
+[data-slot="advanced-select-option"][aria-selected="true"] [data-slot="advanced-select-check"] {
+  opacity: 1;
+}
+[data-slot="combobox-empty"],
+[data-slot="advanced-select-empty"] {
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+[data-slot="advanced-select-trigger"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+[data-slot="advanced-select-label"],
+[data-slot="advanced-select-option-label"],
+[data-slot="combobox-option-label"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The label reports emptiness itself, so the placeholder look needs no second source of truth. */
+[data-slot="advanced-select-label"][data-empty="true"] {
+  color: var(--muted-foreground);
+}
+[data-slot="advanced-select-search"] {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 2.25rem;
+  margin-bottom: 0.25rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--input);
+  border-radius: 2px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+}
+
+[data-slot="searchbox"] {
+  display: inline-block;
+}
+[data-slot="searchbox"] [data-slot="dialog-trigger"] {
+  width: 100%;
+  min-width: 16rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+[data-slot="searchbox-trigger-label"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-slot="searchbox-shortcut"] {
+  padding-inline: 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+}
+/* The palette reuses the Dialog shell, so it opts out of Dialog's padding with its own variant. */
+[data-slot="dialog"][data-variant="palette"] {
+  max-width: 36rem;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+[data-slot="searchbox-field"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+[data-slot="searchbox-field"] svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+[data-slot="searchbox-input"] {
+  width: 100%;
+  height: 3rem;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+}
+[data-slot="searchbox-input"]::placeholder {
+  color: var(--muted-foreground);
+}
+[data-slot="searchbox-list"] {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.5rem;
+}
+[data-slot="searchbox-item"] {
+  justify-content: flex-start;
+  padding: 0.5rem 0.75rem;
+}
+[data-slot="searchbox-empty"] {
+  padding: 1.5rem 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ── Form wiring: FormField / RadioGroup / CheckboxGroup / InputGroup / Toggle ──────────────────
+   The controls themselves were folded into the field and button selector lists above, so this
+   section is layout, rhythm and state — the parts a consumer would otherwise have to invent.
+
+   Two things here are worth copying into your own theme rather than just reading:
+     • the THEME owns the field layout (`display: grid` + a gap), so composing a FormField needs no
+       utility classes in the markup at all. That is what a themed primitive should feel like.
+     • the invalid flag lives on the CONTROL as `aria-invalid`, and the wrapper reaches it with
+       `:has()`. One source of truth, no second copy of the state on the field. */
+[data-slot="form-field"] {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+[data-slot="form-field"]:has([aria-invalid="true"]) [data-slot="label"] {
+  color: var(--error);
+}
+[data-slot="form-label-required"] {
+  margin-inline-start: 0.125rem;
+  color: var(--error);
+  font-weight: 400;
+}
+[data-slot="form-description"],
+[data-slot="form-message"] {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+[data-slot="form-description"] {
+  color: var(--muted-foreground);
+}
+[data-slot="form-message"] {
+  color: var(--error);
+}
+
+/* Two paths set the same state: FormControl's `invalid` prop renders `data-state="error"` at build
+   time, while FormErrorSummary writes `aria-invalid` on whatever failed at submit time. Keying the
+   border on the ARIA attribute — the one both paths agree on — makes them look identical, and picks
+   up plain Input / Textarea / Select inside a form with a summary for free. */
+[aria-invalid="true"]:is(
+  [data-slot="form-control"],
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="textarea-autosize"],
+  [data-slot="select"],
+  [data-slot="search-field-input"],
+  [data-slot="editable-input"]
+) {
+  border-color: var(--error);
+}
+
+[data-slot="form-fieldset"] {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* A <legend> interrupts the border it sits on, so it needs side padding to clear it — and a
+   negative start margin to put its first letter back on the fieldset's own text edge. */
+[data-slot="form-fieldset-legend"] {
+  margin-inline-start: -0.25rem;
+  padding-inline: 0.375rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ── Radio / Checkbox groups ────────────────────────────────────────────────────────────────── */
+[data-slot="radio-group"],
+[data-slot="checkbox-group"] {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0; /* a <fieldset> refuses to shrink below its content without this */
+}
+[data-slot="radio-group"][data-orientation="horizontal"],
+[data-slot="checkbox-group"][data-orientation="horizontal"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start; /* or a stretched fieldset centres its options against the column beside it */
+  gap: 0.25rem 1rem;
+}
+/* These groups are borderless, so their legend needs none of the fieldset legend's border-clearing
+   padding — it is a plain heading sitting above the options. */
+[data-slot="radio-group-label"],
+[data-slot="checkbox-group-label"] {
+  padding: 0 0 0.25rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+/* The whole <label> is the hit target, so it should look like one. The negative inline margin pulls
+   the padded row back out to the group's text edge, so the options stay optically aligned with the
+   legend above them while the hover fill still extends past the text. */
+[data-slot="radio-group-item"],
+[data-slot="checkbox-group-item"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline: -0.5rem;
+  padding: 0.3125rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+[data-slot="radio-group-item"]:hover:has(input:enabled),
+[data-slot="checkbox-group-item"]:hover:has(input:enabled) {
+  background: var(--muted);
+}
+/* Dim the whole row rather than the text alone: the control and its label are one affordance, and
+   `:has()` reaches the input wherever the primitive nests it. */
+[data-slot="radio-group-item"]:has(input:disabled),
+[data-slot="checkbox-group-item"]:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Toggle ─────────────────────────────────────────────────────────────────────────────────────
+   A pressed toggle reads as tinted rather than filled. The heavy `--secondary` slab a filled button
+   uses says "primary action"; this control says "this setting is on", which is a quieter claim. */
+[data-slot="toggle"][aria-pressed="true"] {
+  border-color: color-mix(in oklch, var(--primary) 35%, transparent);
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+[data-slot="toggle"][aria-pressed="true"]:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--primary) 16%, transparent);
+}
+
+/* ToggleGroup is a segmented control: the GROUP draws the chrome and the items ride inside it, so
+   there are no doubled borders between neighbours and the selected item reads as a raised chip.
+   Scoped as a descendant (0,2,0) so it matches the variant rules above and wins on source order —
+   an item always lives inside a group, so its own `data-variant` is the container's to override. */
+[data-slot="toggle-group"] {
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+[data-slot="toggle-group"][data-orientation="vertical"] {
+  flex-direction: column;
+}
+[data-slot="toggle-group"] [data-slot="toggle-group-item"] {
+  border-color: transparent;
+  border-radius: calc(var(--radius) - 0.1875rem);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+[data-slot="toggle-group"] [data-slot="toggle-group-item"]:hover:not(:disabled) {
+  color: var(--foreground);
+}
+[data-slot="toggle-group"] [data-slot="toggle-group-item"][aria-pressed="true"] {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+[data-slot="submit-button"][aria-busy="true"] {
+  cursor: progress;
+}
+
+/* ── InputGroup ─────────────────────────────────────────────────────────────────────────────────
+   An addon is in flow and takes width; an element is overlaid and does not. Both read the group's
+   `data-size` so one knob still resizes the whole assembly. */
+[data-slot="input-group"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+[data-slot="input-addon"] {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--input);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+[data-slot="input-addon"][data-side="start"] {
+  border-inline-end: 0;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+[data-slot="input-addon"][data-side="end"] {
+  border-inline-start: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+[data-slot="input-group"][data-size="sm"] [data-slot="input-addon"] {
+  height: 2.25rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+}
+[data-slot="input-group"][data-size="md"] [data-slot="input-addon"] {
+  height: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+[data-slot="input-group"][data-size="lg"] [data-slot="input-addon"] {
+  height: 3rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+[data-slot="input-group"]:has([data-slot="input-addon"][data-side="start"])
+  :is([data-slot="input"], [data-slot="form-control"]) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+[data-slot="input-group"]:has([data-slot="input-addon"][data-side="end"])
+  :is([data-slot="input"], [data-slot="form-control"]) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+/* An overlay holding only an icon must not eat the click meant for the field — the library leaves
+   this to the theme because an overlay holding a real button needs the opposite. */
+[data-slot="input-element"] {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: inline-flex;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+[data-slot="input-element"][data-side="start"] {
+  inset-inline-start: 0.75rem;
+}
+[data-slot="input-element"][data-side="end"] {
+  inset-inline-end: 0.75rem;
+}
+[data-slot="input-element"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+[data-slot="input-group"]:has([data-slot="input-element"][data-side="start"])
+  :is([data-slot="input"], [data-slot="form-control"]) {
+  padding-inline-start: 2.25rem;
+}
+[data-slot="input-group"]:has([data-slot="input-element"][data-side="end"])
+  :is([data-slot="input"], [data-slot="form-control"]) {
+  padding-inline-end: 2.25rem;
+}
+
+/* ── SearchField ────────────────────────────────────────────────────────────────────────────── */
+[data-slot="search-field"] {
+  position: relative;
+  display: block;
+}
+[data-slot="search-field-input"] {
+  padding-inline-end: 2.5rem;
+}
+[data-slot="search-field-clear"] {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.5rem;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+[data-slot="search-field-clear"]:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+[data-slot="search-field-clear"] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* ── Editable ───────────────────────────────────────────────────────────────────────────────────
+   The preview has to occupy the same box as the input it swaps with — same height, same padding,
+   same border width (transparent here) — or the text jumps sideways the moment you click it. */
+[data-slot="editable"] {
+  display: grid;
+}
+[data-slot="editable-preview"] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  cursor: text;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="editable-preview"]:hover {
+  border-color: var(--border);
+  background: var(--muted);
+}
+[data-slot="editable-preview"][data-empty="true"] {
+  color: var(--muted-foreground);
+}
+
+/* ── FormErrorSummary / CharacterCount ──────────────────────────────────────────────────────── */
+[data-slot="form-error-summary"] {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in oklch, var(--error) 40%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklch, var(--error) 6%, transparent);
+  color: var(--error);
+}
+[data-slot="form-error-summary-title"] {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+[data-slot="form-error-summary-list"] {
+  margin: 0;
+  padding-inline-start: 1.125rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+[data-slot="form-error-summary-list"] a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+/* Tabular figures so the count does not jitter as digits change under the cursor. */
+[data-slot="character-count"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+[data-slot="character-count"][data-state="error"] {
+  color: var(--error);
+  font-weight: 500;
+}
+
+/* ── Phase 2 controls that should look like a Button ────────────────────────────────────────────
+   Eleven more slots share Button's `data-variant` / `data-size` surface. Grouped in one `:is()` list
+   rather than threaded through the nine lists above, because that is the shape the list above would
+   have had if it had been written all at once — and it keeps the Phase 2 block readable as a unit.
+   The colour rules are already unscoped `[data-variant="…"]`, so these pick them up for free. */
+[data-slot="alert-dialog-action"],
+[data-slot="alert-dialog-cancel"],
+[data-slot="banner-close"],
+[data-slot="floating-action-button"],
+[data-slot="lightbox-nav"],
+[data-slot="menubar-trigger"],
+[data-slot="popover-close"],
+[data-slot="popover-trigger"],
+[data-slot="toast-action"],
+[data-slot="toast-close"],
+[data-slot="tour-back"],
+[data-slot="tour-next"],
+[data-slot="tour-skip"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="alert-dialog-action"]:disabled,
+[data-slot="alert-dialog-cancel"]:disabled,
+[data-slot="tour-back"]:disabled,
+[data-slot="tour-next"]:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+[data-size="sm"]:is(
+  [data-slot="alert-dialog-action"],
+  [data-slot="alert-dialog-cancel"],
+  [data-slot="popover-close"],
+  [data-slot="popover-trigger"],
+  [data-slot="toast-action"]
+) {
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+/* These four render at one size only, so they take it unconditionally rather than through a
+   `data-size` they do not expose. */
+[data-slot="banner-close"],
+[data-slot="tour-back"],
+[data-slot="tour-next"],
+[data-slot="tour-skip"] {
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+}
+[data-size="md"]:is(
+  [data-slot="alert-dialog-action"],
+  [data-slot="alert-dialog-cancel"],
+  [data-slot="popover-close"],
+  [data-slot="popover-trigger"]
+) {
+  height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: 1rem;
+}
+[data-size="lg"]:is(
+  [data-slot="alert-dialog-action"],
+  [data-slot="alert-dialog-cancel"],
+  [data-slot="popover-close"],
+  [data-slot="popover-trigger"]
+) {
+  height: 3rem;
+  padding-inline: 1.5rem;
+  font-size: 1.125rem;
+}
+[data-slot="alert-dialog-action"] svg,
+[data-slot="alert-dialog-cancel"] svg,
+[data-slot="banner-close"] svg,
+[data-slot="lightbox-nav"] svg,
+[data-slot="popover-close"] svg,
+[data-slot="popover-trigger"] svg,
+[data-slot="submenu-trigger"] svg,
+[data-slot="toast-action"] svg,
+[data-slot="toast-close"] svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* `destructive` is new with AlertDialog. It reuses the --error role rather than adding a semantic
+   name, so it inverts correctly in dark mode along with everything else. */
+[data-variant="destructive"] {
+  background: var(--error);
+  color: var(--error-foreground);
+}
+[data-variant="destructive"]:hover {
+  background: color-mix(in oklch, var(--error) 90%, transparent);
+}
+
+/* ── Popover / HoverCard ────────────────────────────────────────────────────────────────────────
+   `position: fixed` on these panels is in structure.css — `_anchor.ts` writes viewport pixels, so
+   that one is behavior. Everything here is the skin over it. */
+[data-slot="popover"],
+[data-slot="hover-card"] {
+  display: inline-block;
+}
+[data-slot="popover-content"],
+[data-slot="hover-card-content"] {
+  z-index: 50;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2rem));
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+[data-slot="hover-card-trigger"] {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+/* The arrow reads its direction from the PANEL's `data-side`, which `_anchor.ts` rewrites with the
+   side actually used — so a popover that flips near the viewport edge takes its arrow with it and
+   this theme needs no script to follow. That is the whole reason PopoverArrow exists as a slot. */
+[data-slot="popover-arrow"] {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  rotate: 45deg;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+[data-side="bottom"] > [data-slot="popover-arrow"] {
+  top: -0.3rem;
+  left: calc(50% - 0.25rem);
+  border-width: 1px 0 0 1px;
+}
+[data-side="top"] > [data-slot="popover-arrow"] {
+  bottom: -0.3rem;
+  left: calc(50% - 0.25rem);
+  border-width: 0 1px 1px 0;
+}
+[data-side="right"] > [data-slot="popover-arrow"] {
+  top: calc(50% - 0.25rem);
+  left: -0.3rem;
+  border-width: 0 0 1px 1px;
+}
+[data-side="left"] > [data-slot="popover-arrow"] {
+  top: calc(50% - 0.25rem);
+  right: -0.3rem;
+  border-width: 1px 1px 0 0;
+}
+
+/* ── Menu surfaces: ContextMenu, SubMenu, Menubar ───────────────────────────────────────────────
+   Every menu panel in the library gets Dropdown's look, because they ARE the same thing — the only
+   differences between them are what anchors them and what opens them. */
+[data-slot="context-menu-content"],
+[data-slot="menubar-content"],
+[data-slot="submenu-content"] {
+  z-index: 50;
+  min-width: 11rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+[data-slot="context-menu-item"],
+[data-slot="menu-checkbox-item"],
+[data-slot="menu-radio-item"],
+[data-slot="submenu-trigger"] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+[data-slot="context-menu-item"]:hover,
+[data-slot="context-menu-item"]:focus-visible,
+[data-slot="menu-checkbox-item"]:hover,
+[data-slot="menu-checkbox-item"]:focus-visible,
+[data-slot="menu-radio-item"]:hover,
+[data-slot="menu-radio-item"]:focus-visible,
+[data-slot="submenu-trigger"]:hover,
+[data-slot="submenu-trigger"]:focus-visible,
+[data-slot="submenu-trigger"][aria-expanded="true"] {
+  background: var(--muted);
+}
+[data-slot="context-menu-item"]:disabled,
+[data-slot="menu-checkbox-item"]:disabled,
+[data-slot="menu-radio-item"]:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+/* A submenu opens sideways, so its chevron points sideways — and unlike every other Chevron host it
+   does not rotate on `aria-expanded`, because the direction it points is where the panel IS, not
+   whether it is showing. */
+[data-slot="submenu-trigger"] {
+  justify-content: space-between;
+}
+[data-slot="submenu-trigger"] [data-slot="chevron"] {
+  rotate: -90deg;
+}
+
+/* ── Menu parts ─────────────────────────────────────────────────────────────────────────────────
+   The indicator's WIDTH is here; whether it shows is in structure.css, keyed on `aria-checked` —
+   a menu whose items all look ticked reports a state none of them is in, so that half is behavior. */
+[data-slot="menu-item-indicator"] {
+  width: 1rem;
+  flex-shrink: 0;
+  color: var(--primary);
+  text-align: center;
+}
+[data-slot="menu-label"] {
+  padding: 0.375rem 0.5rem 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+[data-slot="menu-separator"][data-orientation="horizontal"] {
+  height: 1px;
+  margin: 0.25rem -0.25rem;
+  background: var(--border);
+}
+[data-slot="menu-separator"][data-orientation="vertical"] {
+  width: 1px;
+  align-self: stretch;
+  margin: -0.25rem 0.25rem;
+  background: var(--border);
+}
+
+/* ── Menubar ────────────────────────────────────────────────────────────────────────────────── */
+[data-slot="menubar"] {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+}
+[data-slot="menubar-menu"] {
+  display: contents;
+}
+[data-slot="menubar-trigger"] {
+  height: 2rem;
+  padding-inline: 0.75rem;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+[data-slot="menubar-trigger"]:hover,
+[data-slot="menubar-trigger"][aria-expanded="true"] {
+  background: var(--muted);
+}
+
+/* ── ContextMenu trigger ────────────────────────────────────────────────────────────────────────
+   A right-click region is invisible by nature, so a theme has to say where it is or nobody finds it.
+   The library ships no hint of its own — this is exactly the kind of rule that belongs to a theme. */
+[data-slot="context-menu-trigger"] {
+  display: grid;
+  min-height: 8rem;
+  place-items: center;
+  padding: 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  text-align: center;
+  user-select: none;
+}
+
+/* ── AlertDialog ────────────────────────────────────────────────────────────────────────────────
+   Same panel as Dialog; the difference between the two is behavior, not looks (see AlertDialog.astro),
+   which is exactly why they can share a skin. */
+[data-slot="alert-dialog"] {
+  display: flex;
+  width: calc(100% - 2rem);
+  max-width: 28rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="alert-dialog-title"] {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+[data-slot="alert-dialog-description"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="alert-dialog"] [data-slot="dialog-footer"] {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────────────────────────────────
+   The Toaster's PINNING is here, not in structure.css, and that is a deliberate reading of the test:
+   a toaster left in the document flow still announces, still reads and still dismisses — it merely
+   sits in the wrong place. Nothing stops WORKING, so nothing belongs in the library. */
+[data-slot="toaster"] {
+  position: fixed;
+  z-index: 100;
+  display: flex;
+  width: min(24rem, calc(100vw - 2rem));
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+}
+[data-slot="toaster"][data-position^="top"] {
+  top: 0;
+}
+[data-slot="toaster"][data-position^="bottom"] {
+  bottom: 0;
+  flex-direction: column-reverse;
+}
+[data-slot="toaster"][data-position$="right"] {
+  right: 0;
+}
+[data-slot="toaster"][data-position$="left"] {
+  left: 0;
+}
+[data-slot="toaster"]:is([data-position="top"], [data-position="bottom"]) {
+  left: 50%;
+  translate: -50% 0;
+}
+[data-slot="toast"] {
+  display: grid;
+  align-items: start;
+  gap: 0.25rem 0.75rem;
+  grid-template-columns: 1fr auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="toast"][data-variant="info"] {
+  border-left-color: var(--info);
+}
+[data-slot="toast"][data-variant="success"] {
+  border-left-color: var(--success);
+}
+[data-slot="toast"][data-variant="warning"] {
+  border-left-color: var(--warning);
+}
+[data-slot="toast"][data-variant="error"] {
+  border-left-color: var(--error);
+}
+[data-slot="toast-title"] {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+[data-slot="toast-description"] {
+  margin: 0;
+  grid-column: 1;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="toast-action"] {
+  grid-column: 1;
+  justify-self: start;
+  margin-top: 0.25rem;
+}
+[data-slot="toast-close"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+[data-slot="toast-close"]:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* ── Banner ─────────────────────────────────────────────────────────────────────────────────── */
+[data-slot="banner"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+/* ── Lightbox ───────────────────────────────────────────────────────────────────────────────────
+   Wider than a Dialog and transparent, because the image is the content. The fade, the scrim and the
+   scroll lock come from the library's `_overlay.css` — this is only the box. */
+[data-slot="lightbox"] {
+  display: grid;
+  width: min(56rem, calc(100vw - 2rem));
+  max-width: none;
+  gap: 0.75rem;
+  grid-template-areas:
+    "prev image next"
+    "counter counter counter";
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+[data-slot="lightbox-image"] {
+  width: 100%;
+  max-height: 70vh;
+  grid-area: image;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+[data-slot="lightbox-nav"] {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+[data-slot="lightbox-nav"][data-direction="prev"] {
+  grid-area: prev;
+}
+[data-slot="lightbox-nav"][data-direction="next"] {
+  grid-area: next;
+}
+[data-slot="lightbox-nav"]:hover {
+  background: var(--muted);
+}
+[data-slot="lightbox-counter"] {
+  margin: 0;
+  grid-area: counter;
+  font-size: 0.875rem;
+  text-align: center;
+  /* The lightbox panel is transparent, so this text sits on the scrim rather than on --card, and the
+     scrim is dark in both colour schemes. A role that inverts with the theme would be wrong here. */
+  color: var(--color-base-50);
+}
+
+/* ── Tour ───────────────────────────────────────────────────────────────────────────────────────
+   `data-tour-target` is written by the Tour onto whatever element the current step points at, and
+   removed when it moves on — a step that describes something without showing you which thing it
+   means is a step nobody can follow. */
+[data-slot="tour-step"] {
+  z-index: 100;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+[data-slot="tour-controls"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+[data-slot="tour-skip"] {
+  margin-right: auto;
+}
+[data-tour-target] {
+  outline: 2px dashed var(--primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── FloatingActionButton ───────────────────────────────────────────────────────────────────────
+   Pinning a FAB to a corner is a look, not behavior: unpinned it is still a button that still opens
+   its menu. So it lives here, keyed on the `data-position` the primitive renders. */
+[data-slot="floating-action-button"] {
+  position: fixed;
+  z-index: 60;
+  border-radius: 50%;
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.25);
+}
+[data-size="sm"][data-slot="floating-action-button"] {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+[data-size="md"][data-slot="floating-action-button"] {
+  width: 3rem;
+  height: 3rem;
+}
+[data-size="lg"][data-slot="floating-action-button"] {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+[data-slot="floating-action-button"][data-position^="bottom"] {
+  bottom: 1.5rem;
+}
+[data-slot="floating-action-button"][data-position^="top"] {
+  top: 1.5rem;
+}
+[data-slot="floating-action-button"][data-position$="right"] {
+  right: 1.5rem;
+}
+[data-slot="floating-action-button"][data-position$="left"] {
+  left: 1.5rem;
+}
+
+/* ── Phase 3 controls that should look like a Button ────────────────────────────────────────────
+   Same trick as the Phase 2 block above: the rich inputs bring their own icon buttons, and rather
+   than restating the Button rules, each is listed here and inherits them. */
+[data-slot="calendar-nav-previous"],
+[data-slot="calendar-nav-next"],
+[data-slot="transfer-list-move"],
+[data-slot="file-item-remove"],
+[data-slot="tags-input-remove"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+[data-slot="calendar-nav-previous"],
+[data-slot="calendar-nav-next"],
+[data-slot="transfer-list-move"] {
+  width: 2rem;
+  height: 2rem;
+  border-color: var(--border);
+}
+[data-slot="file-item-remove"],
+[data-slot="tags-input-remove"] {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[data-slot="calendar-nav-previous"]:hover:not(:disabled),
+[data-slot="calendar-nav-next"]:hover:not(:disabled),
+[data-slot="transfer-list-move"]:hover,
+[data-slot="file-item-remove"]:hover,
+[data-slot="tags-input-remove"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="calendar-nav-previous"]:disabled,
+[data-slot="calendar-nav-next"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+[data-slot="calendar-nav-previous"] svg,
+[data-slot="calendar-nav-next"] svg,
+[data-slot="transfer-list-move"] svg,
+[data-slot="file-item-remove"] svg,
+[data-slot="tags-input-remove"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ── Phase 3 fields that should look like an Input ──────────────────────────────────────────────
+   Every one of these carries the shared `data-size` / `data-state` surface, so they take the same
+   border, radius and focus ring as Input rather than each inventing one. */
+:is(
+  [data-slot="date-picker-input"],
+  [data-slot="date-range-picker-start"],
+  [data-slot="date-range-picker-end"],
+  [data-slot="time-picker-input"],
+  [data-slot="color-field"],
+  [data-slot="pin-input-slot"],
+  [data-slot="tags-input-field"],
+  [data-slot="phone-input-field"],
+  [data-slot="currency-input-field"],
+  [data-slot="combobox-multi-input"],
+  [data-slot="country-select"],
+  [data-slot="transfer-list-select"],
+  [data-slot="date-field"],
+  [data-slot="time-field"]
+) {
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+:is(
+  [data-slot="date-picker-input"],
+  [data-slot="time-picker-input"],
+  [data-slot="color-field"],
+  [data-slot="tags-input-field"],
+  [data-slot="phone-input-field"],
+  [data-slot="currency-input-field"],
+  [data-slot="combobox-multi-input"]
+):focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 25%, transparent);
+}
+[data-state="error"]:is(
+  [data-slot="date-picker-input"],
+  [data-slot="color-field"],
+  [data-slot="tags-input-field"],
+  [data-slot="phone-input-field"],
+  [data-slot="currency-input-field"],
+  [data-slot="combobox-multi-input"],
+  [data-slot="date-field"],
+  [data-slot="time-field"]
+) {
+  border-color: var(--destructive);
+}
+
+/* ── Calendar ───────────────────────────────────────────────────────────────────────────────────
+   The grid is a real <table>, so the layout here is only spacing: the behavior — the roving
+   tabindex, the six fixed rows — is the primitive's. `data-today`, `data-outside`, `data-in-range`
+   and the cell's `aria-selected` are the four hooks it exposes, and all four are styled below. */
+[data-slot="calendar"] {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+[data-slot="calendar-header"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+[data-slot="calendar-label"] {
+  font-weight: 600;
+}
+[data-slot="calendar-nav"] {
+  display: flex;
+  gap: 0.25rem;
+}
+[data-slot="calendar-grid"] {
+  border-collapse: collapse;
+}
+[data-slot="calendar-weekday"] {
+  padding-block: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+[data-slot="calendar-cell"] {
+  padding: 1px;
+}
+[data-slot="calendar-day"] {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+[data-slot="calendar-day"]:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="calendar-day"][data-outside="true"] {
+  /* Muted ONCE. `--muted-foreground` at `opacity: 0.6` composited to 2.85:1 against the surface —
+     below the 4.5:1 floor for a control the user can still click. The token alone is the signal. */
+  color: var(--muted-foreground);
+}
+[data-slot="calendar-day"][data-today="true"] {
+  border-color: var(--primary);
+}
+[data-slot="calendar-day"]:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+[data-slot="calendar-cell"][aria-selected="true"] [data-slot="calendar-day"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+/* The range decoration DateRangePicker writes onto the same cells from outside. */
+[data-slot="calendar-day"][data-in-range="true"] {
+  background: color-mix(in oklch, var(--primary) 15%, transparent);
+}
+[data-slot="calendar-day"][data-range-start="true"],
+[data-slot="calendar-day"][data-range-end="true"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+
+/* ── DatePicker / TimePicker ────────────────────────────────────────────────────────────────── */
+[data-slot="date-picker"],
+[data-slot="date-range-picker"],
+[data-slot="time-picker"],
+[data-slot="phone-input"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-slot="time-picker-list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+[data-slot="time-picker-option"] {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="time-picker-option"][aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="time-picker-option"][data-selected="true"] {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* ── DateField / TimeField ──────────────────────────────────────────────────────────────────────
+   The box is the field; the segments inside it are spinbuttons, so the focus ring goes on the
+   SEGMENT and the box takes a softer ring from `:focus-within`. Tabular numerals keep the field from
+   shuffling as the digits change. */
+[data-slot="date-field"],
+[data-slot="time-field"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="date-field"]:focus-within,
+[data-slot="time-field"]:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 25%, transparent);
+}
+[data-slot="date-segment"] {
+  padding: 0 0.125rem;
+  border-radius: 2px;
+  cursor: default;
+  user-select: none;
+}
+[data-slot="date-segment"]:focus {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+  outline: none;
+}
+[data-slot="date-segment"]:not([aria-valuenow]) {
+  color: var(--muted-foreground);
+}
+[data-slot="date-field-literal"],
+[data-slot="time-field-literal"] {
+  color: var(--muted-foreground);
+}
+
+/* ── ColorPicker ────────────────────────────────────────────────────────────────────────────────
+   The area is two native range inputs, which this theme lays over each other and makes invisible so
+   the square reads as one control — WHICH MEANS THE THEME OWNS THE FOCUS RING, since the element the
+   browser would ring is now transparent. That is what `:has(:focus-visible)` below is for; drop it
+   and keyboard users lose the control entirely.
+   The hue backdrop is the script's `background-color` (the pure hue) with these gradients painted
+   over it as `background-image` — see ColorPicker.astro on why it is done that way round. */
+[data-slot="color-area"] {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-image:
+    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent);
+}
+[data-slot="color-area"]:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="color-area-saturation"],
+[data-slot="color-area-lightness"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: crosshair;
+}
+[data-slot="color-area-thumb"] {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+[data-slot="color-slider"] {
+  width: 100%;
+  height: 1.25rem;
+  appearance: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  outline: none;
+  background: linear-gradient(
+    to right,
+    #f00 0%,
+    #ff0 17%,
+    #0f0 33%,
+    #0ff 50%,
+    #00f 67%,
+    #f0f 83%,
+    #f00 100%
+  );
+}
+[data-slot="color-slider"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  background: transparent;
+}
+[data-slot="color-slider"]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+  background: transparent;
+}
+[data-slot="color-swatch"] {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+[data-slot="color-field"] {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-transform: lowercase;
+}
+[data-slot="color-picker-native"] {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ── PinInput ──────────────────────────────────────────────────────────────────────────────── */
+[data-slot="pin-input"] {
+  display: inline-flex;
+  gap: 0.375rem;
+}
+[data-slot="pin-input-slot"] {
+  width: 2.5rem;
+  height: 2.75rem;
+  padding: 0;
+  text-align: center;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── FileUpload ─────────────────────────────────────────────────────────────────────────────────
+   `data-dragging` is written by the script while a drag is over the zone — a data attribute, never a
+   class, which is the whole contract this library keeps. */
+[data-slot="file-upload"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-slot="file-dropzone"] {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+[data-slot="file-dropzone"][data-dragging="true"] {
+  border-color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 8%, transparent);
+}
+[data-slot="file-list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="file-item"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+[data-slot="file-item-name"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-slot="file-item-size"] {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="file-item-progress"] {
+  width: 6rem;
+}
+[data-slot="file-list-empty"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="file-upload-error"] {
+  margin: 0;
+  color: var(--destructive);
+  font-size: 0.875rem;
+}
+
+/* ── TagsInput / ComboBoxMulti chips ───────────────────────────────────────────────────────── */
+[data-slot="tags-input"],
+[data-slot="combobox-multi"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  position: relative;
+}
+[data-slot="tags-input-list"],
+[data-slot="combobox-multi-tags"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="tags-input-tag"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.25rem 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.8125rem;
+}
+[data-slot="combobox-multi-list"] {
+  position: absolute;
+  top: 100%;
+  z-index: 20;
+  width: 100%;
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: var(--shadow-md, 0 10px 15px -3px rgb(0 0 0 / 0.1));
+}
+[data-slot="combobox-multi-list"] [data-slot="combobox-option"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+/* `data-active` is where the keyboard is; `aria-selected` is what you have chosen. Two hooks,
+   because in a multi-select listbox those are genuinely two different things. */
+[data-slot="combobox-multi-list"] [data-slot="combobox-option"][data-active="true"] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="combobox-multi-list"] [data-slot="combobox-option"][aria-selected="true"] {
+  font-weight: 600;
+}
+[data-slot="combobox-multi-list"]
+  [data-slot="combobox-option"]:not([aria-selected="true"])
+  [data-slot="combobox-check"] {
+  visibility: hidden;
+}
+[data-slot="combobox-multi-list"] [data-slot="combobox-check"] {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-left: auto;
+}
+
+/* ── Rating ─────────────────────────────────────────────────────────────────────────────────────
+   The fill is pure CSS over the sibling order RatingItem promises — no script anywhere. `:checked`
+   fills the star and everything BEFORE it (via `:has`), and hover previews the same shape. */
+[data-slot="rating"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+[data-slot="rating-label"] {
+  padding: 0;
+  margin-right: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+[data-slot="rating-item"] {
+  display: inline-flex;
+  cursor: pointer;
+}
+[data-slot="rating-input"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+[data-slot="rating-star"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--muted);
+  transition: color 120ms ease;
+}
+[data-slot="rating"][data-size="lg"] [data-slot="rating-star"] {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+[data-slot="rating-star"][data-filled="true"] {
+  color: #e0a800;
+}
+/* The checked item and every item before it — `:has(~ …)` reads "has a later sibling that is". */
+[data-slot="rating-item"]:has(~ [data-slot="rating-item"] :checked) [data-slot="rating-star"],
+[data-slot="rating-item"]:has(:checked) [data-slot="rating-star"] {
+  color: #e0a800;
+}
+[data-slot="rating"]:hover [data-slot="rating-item"]:hover [data-slot="rating-star"],
+[data-slot="rating"]:hover
+  [data-slot="rating-item"]:has(~ [data-slot="rating-item"]:hover)
+  [data-slot="rating-star"] {
+  color: #f0c040;
+}
+[data-slot="rating-item"]:has(:focus-visible) [data-slot="rating-star"] {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── RangeSlider ────────────────────────────────────────────────────────────────────────────────
+   Two native range inputs laid over one rail. The tracks are made transparent and the inputs are
+   `pointer-events: none` so a click reaches whichever THUMB is under it — the thumbs turn pointer
+   events back on. Everything else is the drawn track underneath.
+   This theme keeps the native thumbs, so SliderThumb has nothing to draw and is hidden; a theme that
+   hides the native ones instead would show it and own the focus ring, exactly as ColorArea does. */
+[data-slot="range-slider"] {
+  position: relative;
+  display: block;
+  padding-block: 1.5rem 1.75rem;
+}
+[data-slot="range-slider-input"] {
+  position: absolute;
+  /* Above the drawn track, which is painted after them in the DOM — otherwise the decoration
+     swallows every press. The primitive's script then raises whichever of the two is nearer the
+     pointer, which is what keeps BOTH thumbs draggable once they are stacked like this; see the
+     note in RangeSlider.astro, and do not swap it for `pointer-events: none` here. */
+  z-index: 1;
+  top: 1.25rem;
+  left: 0;
+  width: 100%;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  outline: none;
+}
+[data-slot="range-slider-input"]::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: transparent;
+}
+[data-slot="range-slider-input"]::-moz-range-track {
+  height: 0.5rem;
+  background: transparent;
+}
+[data-slot="range-slider-input"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--primary-surface);
+  cursor: grab;
+}
+[data-slot="range-slider-input"]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--primary-surface);
+  cursor: grab;
+}
+[data-slot="range-slider-input"]:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="range-slider-input"]:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+[data-slot="slider-track"] {
+  position: absolute;
+  /* Decoration only: it is `aria-hidden`, and a press on it belongs to the thumb underneath. */
+  pointer-events: none;
+  top: 1.625rem;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+[data-slot="slider-range"] {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--primary-surface);
+}
+[data-slot="slider-thumb"] {
+  display: none;
+}
+[data-slot="slider-marks-labels"] {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="slider-output"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── TransferList ───────────────────────────────────────────────────────────────────────────── */
+[data-slot="transfer-list-pane"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-slot="transfer-list-label"] {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+[data-slot="transfer-list-select"] {
+  min-width: 11rem;
+  padding: 0.25rem;
+}
+[data-slot="transfer-list-select"] option {
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-sm);
+}
+
+/* ── PhoneInput / CurrencyInput ─────────────────────────────────────────────────────────────── */
+[data-slot="country-select"] {
+  max-width: 11rem;
+}
+[data-slot="currency-input-field"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Phase 4 controls that should look like a Button ────────────────────────────────────────────
+   Three more slots, and the same trade as the Phase 2 and Phase 3 blocks: a selector list rather
+   than an imported config. None of them exposes `data-variant`, so each takes one look here. */
+[data-slot="back-to-top"],
+[data-slot="breadcrumb-ellipsis-trigger"],
+[data-slot="scroll-sentinel-trigger"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+[data-slot="back-to-top"]:hover,
+[data-slot="breadcrumb-ellipsis-trigger"]:hover,
+[data-slot="scroll-sentinel-trigger"]:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="scroll-sentinel-trigger"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* The ellipsis is a trail item, not a form control: it sits inline between two crumbs. */
+[data-slot="breadcrumb-ellipsis-trigger"] {
+  height: 1.75rem;
+  padding-inline: 0.375rem;
+  border-color: transparent;
+}
+
+/* ── SkipLink ───────────────────────────────────────────────────────────────────────────────────
+   structure.css hides it until it has focus; that is behavior and is not repeated here. This is the
+   other half — where it lands once revealed. Fixed to the top-left rather than left in the flow, so
+   revealing it does not push the whole page down by its own height. */
+[data-slot="skip-link"]:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────────────────────────────
+   A <details>, so `[open]` is the state and every rule below keys on it. Nothing here changes what
+   the sidebar DOES — collapse the theme away and it still opens, closes and remembers. */
+[data-slot="sidebar"] {
+  background: var(--card);
+  color: var(--card-foreground);
+}
+[data-slot="sidebar-trigger"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+[data-slot="sidebar-trigger"]:hover {
+  color: var(--primary);
+}
+[data-slot="sidebar-group-label"] {
+  padding-inline: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+[data-slot="sidebar-item"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+[data-slot="sidebar-item"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+/* The active item is `aria-current="page"` — the same attribute Breadcrumb, Pagination and Nav key
+   on, and the same reason: ARIA already says it, so no data attribute repeats it. */
+[data-slot="sidebar-item"][aria-current="page"] {
+  background: var(--accent);
+  color: var(--foreground);
+  font-weight: 500;
+}
+[data-slot="sidebar-footer"] {
+  border-top: 1px solid var(--border);
+}
+
+/* ── Tree ───────────────────────────────────────────────────────────────────────────────────────
+   Indentation is the ONE thing a tree cannot express without CSS, and it is a look rather than a
+   behavior: `aria-level` already tells assistive tech how deep every item is, whether or not this
+   rule exists. Collapsing is structure.css's, not this file's. */
+[data-slot="tree"],
+[data-slot="tree-group"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="tree-group"] {
+  padding-left: 1rem;
+}
+[data-slot="tree-item"] {
+  padding: 0.25rem 0.375rem;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+[data-slot="tree-item"]:hover {
+  color: var(--foreground);
+}
+[data-slot="tree-item"][aria-selected="true"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+[data-slot="tree-expander"] {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted-foreground);
+}
+/* A leaf has no expander element at all, so its label would sit a chevron's width to the left of
+   its siblings. The gap keeps the column honest. */
+[data-slot="tree-item"]:not([aria-expanded]) {
+  padding-left: 1.375rem;
+}
+
+/* ── Stepper ────────────────────────────────────────────────────────────────────────────────────
+   Every rule keys on `data-state`, which the script derives from one `data-active` on the root —
+   so a theme never computes "is this step done", it only answers "what does done look like". */
+[data-slot="step-list"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="stepper"][data-orientation="horizontal"] [data-slot="step-list"] {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+[data-slot="step"] {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="step"][data-state="current"] {
+  color: var(--foreground);
+  font-weight: 500;
+}
+[data-slot="step-indicator"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="step"][data-state="current"] [data-slot="step-indicator"] {
+  border-color: var(--primary-surface);
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+[data-slot="step"][data-state="done"] [data-slot="step-indicator"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+[data-slot="step-separator"] {
+  display: block;
+  height: 1px;
+  min-width: 1.5rem;
+  background: var(--border);
+}
+[data-slot="step"][data-state="done"] [data-slot="step-separator"] {
+  background: var(--primary);
+}
+[data-slot="step"]:last-child [data-slot="step-separator"] {
+  display: none;
+}
+
+/* ── TableOfContents ────────────────────────────────────────────────────────────────────────────
+   Indentation comes from `data-level`, which is the heading's own depth, rather than from a second
+   nested list. */
+[data-slot="table-of-contents"] > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+[data-slot="toc-item"][data-level="3"] {
+  padding-left: 0.75rem;
+}
+[data-slot="toc-item"][data-level="4"] {
+  padding-left: 1.5rem;
+}
+[data-slot="toc-link"] {
+  display: block;
+  padding: 0.125rem 0.5rem;
+  border-left: 2px solid var(--border);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+[data-slot="toc-link"]:hover {
+  color: var(--foreground);
+}
+
+/* ── Timeline ───────────────────────────────────────────────────────────────────────────────────
+   The whole reason TimelineDot and TimelineConnector are files: there is nothing else to draw a rail
+   on. Both are `aria-hidden` in the markup, so this is decoration in the strictest sense. */
+[data-slot="timeline"] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="timeline-dot"] {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+  /* Enough to centre the dot on the item's first line of text, and no more: anything larger leaves
+     a gap between one item's connector and the next item's dot, and the rail stops reading as one. */
+  margin-top: 0.3rem;
+  border-radius: 9999px;
+  background: var(--primary-surface);
+}
+[data-slot="timeline-connector"] {
+  display: block;
+  flex: 1;
+  width: 1px;
+  min-height: 1rem;
+  background: var(--border);
+}
+[data-slot="timeline"][data-orientation="horizontal"] [data-slot="timeline-connector"] {
+  width: auto;
+  height: 1px;
+  min-height: 0;
+  min-width: 1rem;
+}
+
+/* ── Collapsible ────────────────────────────────────────────────────────────────────────────────
+   Accordion's rules without the group's borders — same <details>, same `[open]`, no siblings to
+   separate. */
+[data-slot="collapsible-trigger"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+[data-slot="collapsible-trigger"]:hover {
+  text-decoration: underline;
+}
+[data-slot="collapsible-trigger"] [data-slot="chevron"] {
+  color: var(--muted-foreground);
+}
+[data-slot="collapsible-content"] {
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+/* ── LinkBox ────────────────────────────────────────────────────────────────────────────────────
+   The stretch itself is in structure.css, because without it the component is not the component.
+   What belongs here is the affordance: a card that is entirely clickable has to LOOK clickable, or
+   the hit area is a secret. `:has()` hangs the hover state on the real link's focus, so keyboard
+   and pointer light up the same card. */
+[data-slot="link-box"] {
+  background: var(--card);
+  color: var(--card-foreground);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+[data-slot="link-box"]:hover,
+[data-slot="link-box"]:has([data-slot="link-overlay"]:focus-visible) {
+  border-color: var(--primary);
+}
+[data-slot="link-overlay"] {
+  color: inherit;
+  text-decoration: none;
+}
+/* The overlay's own focus ring would be drawn around the title alone, which is not what is
+   focusable any more — the whole card is. structure.css's ring is replaced, not deleted: the rule
+   above draws it on the box instead. */
+[data-slot="link-overlay"]:focus-visible {
+  outline: none;
+}
+
+/* ── ScrollSentinel ─────────────────────────────────────────────────────────────────────────────
+   The status region is a real live region with real text, so unlike the library's visually-hidden
+   announcements it is meant to be seen. `:empty` keeps it from reserving a line before it speaks. */
+[data-slot="scroll-sentinel-status"] {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="scroll-sentinel-status"]:empty {
+  display: none;
+}
+
+/* ── Pagination — cursor ────────────────────────────────────────────────────────────────────────
+   The inner element already carries `data-slot="pagination-link"` and so is styled by the Breadcrumb
+   / Pagination block above. Only two things are new: which way the pair sits, and what "no cursor
+   this way" looks like. `aria-disabled`, not `:disabled` — it is a link, and a link cannot be
+   disabled, which is exactly why the primitive renders a <span> with the ARIA instead. */
+[data-slot="pagination-prev-next"] {
+  display: inline-flex;
+}
+/* The square above is sized for a page NUMBER (2.25rem, aspect-ratio 1, no inline padding). A cursor
+   pager's control is a phrase — "Previous page" — and inside that square it overflowed its own box
+   and printed over its neighbour. It shares `data-slot="pagination-link"` on purpose, so the fix
+   belongs here, on the one selector that can tell the two apart. */
+[data-slot="pagination-prev-next"] [data-slot="pagination-link"] {
+  width: auto;
+  aspect-ratio: auto;
+  padding-inline: 0.75rem;
+}
+[data-slot="pagination-prev-next"][data-direction="previous"] {
+  margin-right: auto;
+}
+[data-slot="pagination-prev-next"] [aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── BackToTop ──────────────────────────────────────────────────────────────────────────────────
+   Hidden by the `hidden` attribute until the page has scrolled past its threshold — structure.css's
+   `[hidden]` rule is what enforces that, so NEVER give this a `display` outside the rule below. */
+[data-slot="back-to-top"] {
+  position: sticky;
+  bottom: 1rem;
+  align-self: flex-start;
+}
+
+/* ── Marquee ────────────────────────────────────────────────────────────────────────────────────
+   The primitive ships N identical tracks side by side; the theme moves them. Each track shifts one
+   full copy width plus one gap, so as one scrolls out the next is already in its place — that is
+   what makes the loop seamless, and it is why `--marquee-gap` has to be the SAME value in the
+   keyframe and in the gap below. */
+[data-slot="marquee"] {
+  --marquee-gap: 1rem;
+  display: flex;
+  gap: var(--marquee-gap);
+  overflow: hidden;
+}
+[data-slot="marquee"][data-direction="up"],
+[data-slot="marquee"][data-direction="down"] {
+  flex-direction: column;
+}
+[data-slot="marquee"][data-speed="slow"] {
+  --marquee-duration: 60s;
+}
+[data-slot="marquee"][data-speed="normal"] {
+  --marquee-duration: 30s;
+}
+[data-slot="marquee"][data-speed="fast"] {
+  --marquee-duration: 15s;
+}
+[data-slot="marquee-track"] {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--marquee-gap);
+  animation: ab-marquee var(--marquee-duration, 30s) linear infinite;
+}
+[data-slot="marquee"]:is([data-direction="up"], [data-direction="down"])
+  [data-slot="marquee-track"] {
+  flex-direction: column;
+  animation-name: ab-marquee-vertical;
+}
+[data-slot="marquee"]:is([data-direction="right"], [data-direction="down"])
+  [data-slot="marquee-track"] {
+  animation-direction: reverse;
+}
+[data-slot="marquee"][data-pause-on-hover="true"]:hover [data-slot="marquee-track"] {
+  animation-play-state: paused;
+}
+@keyframes ab-marquee {
+  to {
+    translate: calc(-100% - var(--marquee-gap)) 0;
+  }
+}
+@keyframes ab-marquee-vertical {
+  to {
+    translate: 0 calc(-100% - var(--marquee-gap));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="marquee-track"] {
+    animation: none;
+  }
+}
+
+/* ── Phase 6 controls that should look like a Button ────────────────────────────────────────────
+   The same trade as the Phase 2, 3 and 4 blocks above: a selector list rather than an imported
+   config. These four are icon-only, so they are square rather than the pill the others get. */
+[data-slot="carousel-prev"],
+[data-slot="carousel-next"],
+[data-slot="play-pause-button"],
+[data-slot="fullscreen-button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+[data-slot="carousel-prev"]:hover:not(:disabled),
+[data-slot="carousel-next"]:hover:not(:disabled),
+[data-slot="play-pause-button"]:hover,
+[data-slot="fullscreen-button"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+[data-slot="carousel-prev"]:disabled,
+[data-slot="carousel-next"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+[data-slot="carousel-prev"] svg,
+[data-slot="carousel-next"] svg,
+[data-slot="play-pause-button"] svg,
+[data-slot="fullscreen-button"] svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ── Carousel ───────────────────────────────────────────────────────────────────────────────────
+   The viewport's `display: flex` / `overflow-x` / snap behavior is structure.css's, because without
+   them there is no carousel. What is left here is everything cosmetic: the gap between slides, how
+   wide a slide is (the library deliberately refuses to decide), and the dots.
+
+   `scroll-padding-inline-start` is the one rule here that looks structural and is not — it matches
+   this theme's own padding so a snapped slide is not flush against the viewport edge. A theme with
+   no padding needs no such rule, which is exactly why it is not in the library. */
+[data-slot="carousel"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+[data-slot="carousel-viewport"] {
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-padding-inline-start: 0.75rem;
+}
+[data-slot="carousel-slide"] {
+  width: 16rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+}
+[data-slot="carousel-indicators"] {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-slot="carousel-indicator"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+/* `aria-current` is the state the primitive already writes — no data attribute was minted for it. */
+[data-slot="carousel-indicator"][aria-current="true"] {
+  background: var(--primary-surface);
+  border-color: var(--primary-surface);
+}
+
+/* ── VideoPlayer ────────────────────────────────────────────────────────────────────────────────
+   A frame around a real <video> and a row of controls under it. The two ranges are left as the
+   browser's own — the same call the Slider section makes, and for the same reason: `appearance:
+   none` on a range erases the whole control in WebKit, and a media bar is not worth redrawing.
+
+   `:fullscreen` is where a theme earns its keep: the wrapper becomes the whole screen, so the video
+   has to be told to fit inside it rather than keep its laid-out size. */
+[data-slot="video-player"] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+[data-slot="video-player-media"] {
+  display: block;
+  width: 100%;
+  background: var(--color-base-950);
+}
+[data-slot="video-player"]:fullscreen {
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-base-950);
+}
+[data-slot="video-player"]:fullscreen [data-slot="video-player-media"] {
+  max-height: calc(100vh - 3.5rem);
+  object-fit: contain;
+}
+[data-slot="seek-bar"] {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+[data-slot="seek-bar-input"] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--primary-surface);
+}
+[data-slot="seek-bar-time"] {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+[data-slot="volume-control"] {
+  width: 5rem;
+  accent-color: var(--primary-surface);
+}
+
+/* ── ScrollArea ─────────────────────────────────────────────────────────────────────────────────
+   The overflow is structure.css's; the frame, and the scrollbar's colors, are the theme's. Height is
+   the theme's too — there is no honest default for how tall a scroll area is, which is why the
+   library does not guess.
+
+   `scrollbar-gutter: stable` keeps the content from shifting sideways when an overlay scrollbar
+   appears, which is a look rather than a behavior: nothing stops working without it. */
+[data-slot="scroll-area"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-gutter: stable;
+}
+
+/* ── Resizable ──────────────────────────────────────────────────────────────────────────────────
+   The handle is the only part with anything to draw, and it needs to be WIDER than the line it
+   looks like — a 1px grab target is a target nobody hits. So the element is 0.75rem of clickable
+   space and the visible rule is a pseudo-element inside it.
+
+   The orientation selectors read `data-orientation`, which names the GROUP's axis — the opposite of
+   the `aria-orientation` beside it, which names the separator's own line. Paired with the
+   `data-slot`, per the house rule: a bare `[data-orientation]` also matches RadioGroup and every
+   Separator on the page. */
+[data-slot="resizable-group"] {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+[data-slot="resizable-panel"] {
+  overflow: auto;
+  padding: 1rem;
+}
+[data-slot="resizable-handle"] {
+  position: relative;
+}
+/* Real width, not a negative margin pulling it back: the primitive converts a drag from pixels to
+   percent by subtracting the handles from the group, so a handle that reports a size it does not
+   actually occupy makes every drag track slightly behind the pointer. */
+[data-slot="resizable-handle"][data-orientation="horizontal"] {
+  width: 0.75rem;
+  cursor: col-resize;
+}
+[data-slot="resizable-handle"][data-orientation="vertical"] {
+  height: 0.75rem;
+  cursor: row-resize;
+}
+[data-slot="resizable-handle"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: var(--border);
+  transition: background-color 150ms ease;
+}
+[data-slot="resizable-handle"][data-orientation="horizontal"]::before {
+  width: 1px;
+}
+[data-slot="resizable-handle"][data-orientation="vertical"]::before {
+  height: 1px;
+}
+[data-slot="resizable-handle"]:hover::before,
+[data-slot="resizable-handle"]:focus-visible::before {
+  background: var(--primary);
+}
+
+/* ── Reveal ─────────────────────────────────────────────────────────────────────────────────────
+   Scroll-driven, so it is ZERO-JS: `animation-timeline: view()` maps the element's own progress
+   through the viewport onto the keyframe. Two rules this theme has to get right, because the
+   primitive cannot enforce them from markup:
+     • Every keyframe ENDS at the resting state, so content that never scrolls into view — and every
+       browser without scroll timelines, where the animation simply plays once on load — still ends
+       up visible rather than stuck at 0 opacity.
+     • Reduced motion must remove the animation OUTRIGHT. The usual "zero the duration" reset does
+       nothing here: a scroll-driven animation is progressed by scroll position, not by time. */
+[data-slot="reveal"][data-animation] {
+  /* `auto` is load-bearing, and the reason is counter-intuitive. On a PROGRESS-based timeline the
+     duration is not a time at all — it is a fraction of the scroll range — so a pinned `1ms` makes
+     the effect occupy ~0% of that range and the element snaps to its end state the instant the range
+     opens. The symptom is not a broken animation, it is NO animation: every box simply sits there,
+     already visible, which reads as "the theme forgot to animate" rather than as a bug. `auto` is
+     what stretches the effect across the whole range.
+     It is also the right fallback. Where `view()` is unsupported the animation is time-based again,
+     and `auto` computes to `0s` there — an instant jump to the end state, which for these
+     `from`-only keyframes IS the resting state. Visible content either way.
+     `pnpm headless` fails the build on a pinned duration here; see scripts/motion-contract.mjs. */
+  animation-duration: auto;
+  animation-fill-mode: both;
+  animation-timeline: view();
+}
+[data-slot="reveal"][data-range="entry"] {
+  animation-range: entry 0% entry 100%;
+}
+[data-slot="reveal"][data-range="cover"] {
+  animation-range: cover 0% cover 50%;
+}
+[data-slot="reveal"][data-range="contain"] {
+  animation-range: contain 0% contain 100%;
+}
+[data-slot="reveal"][data-animation="fade-in"] {
+  animation-name: ab-fade-in;
+}
+[data-slot="reveal"][data-animation="fade-in-up"] {
+  animation-name: ab-fade-in-up;
+}
+[data-slot="reveal"][data-animation="fade-in-down"] {
+  animation-name: ab-fade-in-down;
+}
+[data-slot="reveal"][data-animation="fade-in-left"] {
+  animation-name: ab-fade-in-left;
+}
+[data-slot="reveal"][data-animation="fade-in-right"] {
+  animation-name: ab-fade-in-right;
+}
+[data-slot="reveal"][data-animation="zoom-in"] {
+  animation-name: ab-zoom-in;
+}
+[data-slot="reveal"][data-animation="blur-in"] {
+  animation-name: ab-blur-in;
+}
+[data-slot="reveal"][data-animation="bounce-in"] {
+  animation-name: ab-bounce-in;
+}
+[data-slot="reveal"][data-animation="flip-in-x"] {
+  animation-name: ab-flip-in-x;
+}
+[data-slot="reveal"][data-animation="flip-in-y"] {
+  animation-name: ab-flip-in-y;
+}
+[data-slot="reveal"][data-animation="rotate-in"] {
+  animation-name: ab-rotate-in;
+}
+[data-slot="reveal"][data-animation="roll-in"] {
+  animation-name: ab-roll-in;
+}
+[data-slot="reveal"][data-animation="wipe-in-up"] {
+  animation-name: ab-wipe-in-up;
+}
+[data-slot="reveal"][data-animation="wipe-in-down"] {
+  animation-name: ab-wipe-in-down;
+}
+[data-slot="reveal"][data-animation="wipe-in-left"] {
+  animation-name: ab-wipe-in-left;
+}
+[data-slot="reveal"][data-animation="wipe-in-right"] {
+  animation-name: ab-wipe-in-right;
+}
+@keyframes ab-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ab-fade-in-up {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+@keyframes ab-fade-in-down {
+  from {
+    opacity: 0;
+    translate: 0 -2rem;
+  }
+}
+@keyframes ab-fade-in-left {
+  from {
+    opacity: 0;
+    translate: -2rem 0;
+  }
+}
+@keyframes ab-fade-in-right {
+  from {
+    opacity: 0;
+    translate: 2rem 0;
+  }
+}
+@keyframes ab-zoom-in {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* ── Ported entrances ───────────────────────────────────────────────────────────────────────────
+   Adapted from tailwind-animations © Miguel Ángel Durán (@midudev) & community, MIT —
+   https://github.com/midudev/tailwind-animations — by way of astro-boiler's `src/styles/motion/`.
+
+   Three deliberate changes from upstream, all forced by the scroll timeline:
+
+     1. `from`-ONLY. Upstream writes `0%` / `100%` pairs, because its animations are time-based and
+        always reach 100%. These do not: view() progress is scroll POSITION, so an element that never
+        enters the viewport never advances. Declaring only `from` leaves the terminal state implicitly
+        equal to the element itself, which is the one end state that is right by construction rather
+        than by the author remembering to type it. `pnpm headless` enforces it either way.
+     2. ENTRANCES ONLY. Upstream's `fade-out-*`, `zoom-out`, `roll-out` and friends end with the
+        content gone — correct for a dismissal, catastrophic for a reveal. They are not ported, and
+        the check would reject them if anyone tried.
+     3. Individual transform properties (`translate`, `scale`, `rotate`) rather than `transform`, to
+        match the six above and so a consumer's own `transform` on the element still composes.
+
+   Not ported on purpose: `ken-burns` and `parallax-*` (they END displaced — legitimate for a drifting
+   background, wrong for content), `pop` / `heartbeat` / `wobble` and the other attention loops (they
+   return to where they started, so a scroll timeline just jitters them), and everything time-based. */
+
+@keyframes ab-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes ab-bounce-in {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+  /* Overshoot, then let the implicit 100% settle it back — the reason this one needs a mid offset. */
+  60% {
+    opacity: 1;
+    translate: 0 -0.5rem;
+  }
+}
+@keyframes ab-flip-in-x {
+  from {
+    opacity: 0;
+    rotate: x 90deg;
+  }
+}
+@keyframes ab-flip-in-y {
+  from {
+    opacity: 0;
+    rotate: y 90deg;
+  }
+}
+@keyframes ab-rotate-in {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.9;
+  }
+}
+@keyframes ab-roll-in {
+  from {
+    opacity: 0;
+    translate: -2rem 0;
+    rotate: -120deg;
+  }
+}
+/* The wipes reveal by clipping rather than by moving or fading, so text never blurs mid-scroll and
+   nothing shifts the layout around it. `inset()` insets from the named edge inward. */
+@keyframes ab-wipe-in-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes ab-wipe-in-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes ab-wipe-in-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes ab-wipe-in-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="reveal"][data-animation] {
+    animation: none;
+  }
+}
+
+/* ── Phase 5 controls that should look like a Button ────────────────────────────────────────────
+   The same trade as the Phase 2, 3 and 4 blocks: a selector list rather than an imported config,
+   because none of these exposes `data-variant`. */
+[data-slot="code-copy-button"],
+[data-slot="marquee-controls"],
+[data-slot="show-more-trigger"],
+[data-slot="table-sort-button"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+[data-slot="code-copy-button"],
+[data-slot="marquee-controls"] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  height: 2rem;
+  padding-inline: 0.625rem;
+  font-size: 0.875rem;
+}
+[data-slot="code-copy-button"]:hover,
+[data-slot="marquee-controls"]:hover,
+[data-slot="show-more-trigger"]:hover,
+[data-slot="table-sort-button"]:hover {
+  color: var(--primary);
+}
+/* The copy button's success state. `data-copied` clears itself after two seconds — see
+   CodeCopyButton — so this is a flash, not a permanent claim. */
+[data-slot="code-copy-button"][data-copied="true"] {
+  border-color: var(--success);
+  color: var(--success-strong);
+}
+[data-slot="code-copy-button"][data-copied="false"] {
+  border-color: var(--error);
+  color: var(--error);
+}
+/* The pause button reads its own `aria-pressed` — the state the platform already carries. */
+[data-slot="marquee-controls"][aria-pressed="true"] {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── DataTable ──────────────────────────────────────────────────────────────────────────────────
+   Inherits everything Table already sets (border-collapse, cell padding, row rules); this is only
+   what the three behaviors need to be visible. The sort arrow is drawn from the HEADER's `aria-sort`
+   — the state the controller already writes — so no glyph is shipped and no class is involved. */
+[data-slot="data-table-container"] {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+[data-slot="data-table"] {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+[data-slot="data-table-head"] {
+  position: relative;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+[data-slot="data-table-head"][data-align="end"] {
+  text-align: right;
+}
+[data-slot="data-table-head"][data-align="center"] {
+  text-align: center;
+}
+[data-slot="data-table-head"][aria-sort]:not([aria-sort="none"]) {
+  color: var(--foreground);
+}
+/* ▲ / ▼ after the label, and a low-contrast ↕ while the column is merely sortable, so a user can
+   see WHICH columns respond before clicking one. */
+[data-slot="table-sort-button"]::after {
+  content: "↕";
+  opacity: 0.4;
+  font-size: 0.75em;
+}
+[data-slot="data-table-head"][aria-sort="ascending"] [data-slot="table-sort-button"]::after {
+  content: "▲";
+  opacity: 1;
+}
+[data-slot="data-table-head"][aria-sort="descending"] [data-slot="table-sort-button"]::after {
+  content: "▼";
+  opacity: 1;
+}
+/* structure.css gives the handle its hit area; this is the only part that is a look. */
+[data-slot="table-column-resizer"] {
+  border-right: 2px solid transparent;
+  transition: border-color 150ms ease;
+}
+[data-slot="table-column-resizer"]:hover,
+[data-slot="table-column-resizer"]:focus-visible {
+  border-right-color: var(--primary);
+}
+[data-slot="data-table"] [data-slot="table-cell"] {
+  border-bottom: 1px solid var(--border);
+}
+/* No JavaScript writes a "selected" attribute on the row: `:has()` reads the checkbox directly, so
+   the highlight can never disagree with the control. */
+[data-slot="data-table"] tr:has([data-slot="table-row-select"]:checked) {
+  background: var(--accent);
+}
+[data-slot="table-select-all"],
+[data-slot="table-row-select"] {
+  accent-color: var(--primary-surface);
+  cursor: pointer;
+}
+[data-slot="table-toolbar"] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-slot="table-toolbar"][data-align="between"] {
+  justify-content: space-between;
+}
+[data-slot="table-toolbar"][data-align="end"] {
+  justify-content: flex-end;
+}
+[data-slot="table-pagination"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+[data-slot="table-pagination-status"] {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+
+/* ── DescriptionList / Stat ────────────────────────────────────────────────────────────────── */
+[data-slot="description-list"] {
+  margin: 0;
+  font-size: 0.875rem;
+}
+[data-slot="description-term"] {
+  color: var(--muted-foreground);
+}
+[data-slot="description-details"] {
+  margin: 0;
+}
+[data-slot="description-list"][data-orientation="horizontal"] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 1rem;
+}
+[data-slot="stat-group"] {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+@media (min-width: 640px) {
+  [data-slot="stat-group"][data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-slot="stat-group"][data-columns="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-slot="stat-group"][data-columns="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+[data-slot="stat-value"] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+/* The arrow is the SECOND channel, not the only one — the direction is also a word in the markup,
+   visually hidden by structure.css. Colour here is decoration on top of both. */
+[data-slot="stat-delta"][data-trend="up"]::before {
+  content: "▲";
+  font-size: 0.75em;
+}
+[data-slot="stat-delta"][data-trend="down"]::before {
+  content: "▼";
+  font-size: 0.75em;
+}
+[data-slot="stat-delta"][data-trend="flat"]::before {
+  content: "→";
+  font-size: 0.75em;
+}
+
+/* ── Code / Kbd ─────────────────────────────────────────────────────────────────────────────── */
+[data-slot="code"],
+[data-slot="code-block"] {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+[data-slot="code"] {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+}
+[data-slot="code-block"] {
+  margin: 0;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+[data-slot="code-block"][data-wrap="true"] {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+[data-slot="kbd"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: inherit;
+  font-size: 0.8125em;
+}
+/* Only the LEAF caps are drawn: a chord is a <kbd> of <kbd>s, and boxing the wrapper too would put a
+   key around "Ctrl + K" as well as around each of its parts. */
+[data-slot="kbd"][data-depth="single"] {
+  min-width: 1.5rem;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  justify-content: center;
+}
+
+/* ── Chip ───────────────────────────────────────────────────────────────────────────────────── */
+[data-slot="chip-group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-slot="chip"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.25rem 0.125rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+}
+[data-slot="chip"][data-variant="muted"] {
+  background: var(--muted);
+}
+[data-slot="chip"][data-variant="primary"] {
+  background: var(--primary-surface);
+  color: var(--primary-foreground);
+}
+[data-slot="chip"][data-variant="secondary"] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+[data-slot="chip"][data-variant="outline"] {
+  border-color: var(--border);
+}
+[data-slot="chip-remove"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+[data-slot="chip-remove"]:hover {
+  opacity: 1;
+}
+[data-slot="chip-remove"] svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* ── AvatarGroup ────────────────────────────────────────────────────────────────────────────────
+   The ring is what separates one face from the next once they overlap; without it a stack of round
+   photos reads as one shape. */
+[data-slot="avatar-group"] {
+  display: inline-flex;
+  align-items: center;
+}
+[data-slot="avatar-group"] > * + * {
+  margin-left: -0.625rem;
+}
+[data-slot="avatar-group"] > * {
+  border: 2px solid var(--background);
+  border-radius: 9999px;
+}
+[data-slot="avatar-overflow"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* ── EmptyState ─────────────────────────────────────────────────────────────────────────────── */
+[data-slot="empty-state"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+[data-slot="empty-state-media"] {
+  color: var(--muted-foreground);
+}
+[data-slot="empty-state-title"] {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+[data-slot="empty-state-description"] {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+[data-slot="empty-state-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── ShowMore ───────────────────────────────────────────────────────────────────────────────────
+   The clamp itself is written by the script as an inline `max-height`; nothing here fights it. This
+   is the fade that tells a reader the text continues — and it is drawn only while collapsed AND only
+   while the trigger is on screen, so a short paragraph the script left alone never gets one. */
+[data-slot="show-more"][data-expanded="false"] [data-slot="show-more-content"] {
+  position: relative;
+}
+/* Anchored to the CONTENT box rather than to the root, so it lands on the clamp's own bottom edge
+   whatever the trigger below it is. `:has(…:not([hidden]))` is what keeps it off a paragraph the
+   script measured and left alone — no overflow, no trigger, nothing to fade into. */
+[data-slot="show-more"][data-expanded="false"]:has([data-slot="show-more-trigger"]:not([hidden]))
+  [data-slot="show-more-content"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2rem;
+  background: linear-gradient(to bottom, transparent, var(--background));
+  pointer-events: none;
+}
+[data-slot="show-more-trigger"] {
+  font-size: 0.875rem;
+}
+
+/* ── CircularProgress / Meter ───────────────────────────────────────────────────────────────────
+   The ring's two circles both stroke `currentColor` as a PRESENTATION attribute, which any rule here
+   overrides — so the track takes the border colour and the arc the accent, and the component's own
+   fallback stays for a page with no theme at all.
+
+   The meter is the Slider case exactly: `appearance: none` erases the native control, so a theme
+   that starts down this road has to draw every part of it, per engine. That is what these four
+   pseudo-element rules are. A theme that wants none of it simply omits this block and gets the
+   browser's own meter, which works. */
+[data-slot="circular-progress"] {
+  display: inline-block;
+}
+[data-slot="circular-progress-track"] {
+  stroke: var(--border);
+  stroke-opacity: 1;
+}
+[data-slot="circular-progress-indicator"] {
+  stroke: var(--primary-surface);
+  transition: stroke-dashoffset 300ms ease;
+}
+[data-slot="meter"] {
+  display: block;
+  width: 100%;
+  height: 0.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+[data-slot="meter"]::-webkit-meter-bar {
+  background: var(--muted);
+  border: 0;
+  border-radius: 9999px;
+}
+[data-slot="meter"]::-webkit-meter-optimum-value {
+  background: var(--success);
+  border-radius: 9999px;
+}
+[data-slot="meter"]::-webkit-meter-suboptimum-value {
+  background: var(--warning);
+  border-radius: 9999px;
+}
+[data-slot="meter"]::-webkit-meter-even-less-good-value {
+  background: var(--error);
+  border-radius: 9999px;
+}
+[data-slot="meter"]::-moz-meter-bar {
+  background: var(--success);
+  border-radius: 9999px;
+}
+[data-slot="meter"]:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--warning);
+}
+[data-slot="meter"]:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--error);
+}
+
+/* ── Countdown / RelativeTime ───────────────────────────────────────────────────────────────── */
+[data-slot="countdown"] {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+[data-slot="countdown-unit"] {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.5rem;
+}
+[data-slot="countdown-value"] {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* so the digits do not jog sideways every second */
+  line-height: 1.1;
+}
+[data-slot="countdown-label"] {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+[data-slot="countdown"][data-ended="true"] [data-slot="countdown-value"] {
+  color: var(--muted-foreground);
+}
+[data-slot="relative-time"] {
+  /* The absolute time is in `title`; the dotted underline is the only hint a pointer user gets. */
+  text-decoration: underline dotted var(--border);
+  text-underline-offset: 0.25em;
+  cursor: help;
+}
+
+/* ── RatingDisplay ──────────────────────────────────────────────────────────────────────────────
+   Three states per star, from `data-filled`. The half star is a gradient rather than a second
+   element: the primitive reports the state, the theme decides what "half" looks like. */
+[data-slot="rating-display"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+[data-slot="rating-display"] [data-slot="rating-star"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--border);
+}
+[data-slot="rating-display"] [data-slot="rating-star"][data-filled="true"] {
+  color: var(--warning);
+}
+/* A tint rather than a clipped half-glyph: one element cannot show a filled left and an outlined
+   right without a second layer, and a half star with no outline on its empty side looks like a
+   rendering bug. A theme that wants a true half stacks two rows and clips the top one — the exact
+   value is on the root as `data-value`, which is what that clip would read. */
+[data-slot="rating-display"] [data-slot="rating-star"][data-filled="half"] {
+  color: color-mix(in oklch, var(--warning) 55%, var(--border));
+}

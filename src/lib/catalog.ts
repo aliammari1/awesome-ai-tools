@@ -1,16 +1,21 @@
 import { getCollection } from 'astro:content';
 import type { z } from 'astro/zod';
 import { categorySchema, listedTools, toolSchema } from './catalog-schema';
+import { entryDate, IMPORT_FLOOR_DATE } from './provenance.ts';
 
 export type Tool = z.infer<typeof toolSchema> & { id: string };
 export type Category = z.infer<typeof categorySchema> & { id: string };
 
-export function toolDate(tool: Pick<Tool, 'source'>): string {
-  return tool.source.kind === 'community' ? tool.source.addedAt : tool.source.migratedAt;
+/**
+ * Date a record entered the dataset: the real addition date, or the shared import date for
+ * legacy records. Ordering and lastmod only; use addedDate() from ./provenance for "added on".
+ */
+export function toolDate(tool: Pick<Tool, 'source' | 'provenance'>): string {
+  return entryDate(tool);
 }
 
-export function newestCatalogDate(tools: Array<Pick<Tool, 'source'>>): string {
-  let newest = '2026-09-21';
+export function newestCatalogDate(tools: Array<Pick<Tool, 'source' | 'provenance'>>): string {
+  let newest: string = IMPORT_FLOOR_DATE;
   for (const tool of tools) {
     const d = toolDate(tool);
     if (d > newest) newest = d;

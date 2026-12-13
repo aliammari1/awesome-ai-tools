@@ -1,0 +1,469 @@
+/* Design system v2 — "The product performs".
+   Loaded after global.css and theme-default.css, so it wins ties. It replaces outlined boxes with
+   tone steps, gives headings and sections their scale, and adds the one decorative motif: a flat
+   field with a cut top-left corner (the home hero stage, the page header, the closing band). */
+
+:root {
+  --field: #1533c0;
+  --field-ink: #ffffff;
+  --field-soft: #d3dcf8;
+  --cut: 40px;
+}
+
+/* ── Surfaces: separate with tone, not lines ── */
+.tool-list[data-view='grid'] .tool {
+  border: 0;
+  background: var(--surface);
+}
+.section-surface .tool-list[data-view='grid'] .tool {
+  background: var(--bg);
+}
+.tool-list[data-view='grid'] .tool:hover {
+  border: 0;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+.section-surface .tool-list[data-view='grid'] .tool:hover {
+  background: var(--surface);
+}
+.tool {
+  border-bottom: 0;
+}
+.tool:hover,
+.tool.is-kb-focused {
+  background: var(--surface);
+}
+.tool-mark {
+  background: var(--surface-2);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.tool-list[data-view='grid'] .tool .tool-mark {
+  background: var(--bg);
+}
+.section-surface .tool-list[data-view='grid'] .tool .tool-mark {
+  background: var(--surface);
+}
+.tool-name {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* ── Home: goal cards and domain tiles ── */
+.guided-card {
+  padding: 24px;
+  border: 0;
+  background: var(--bg);
+  transition:
+    background-color 0.18s,
+    transform 0.18s;
+}
+.guided-card strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+.guided-card:hover {
+  background: var(--surface-2);
+}
+.domain-index a {
+  padding: 24px;
+  border: 0;
+  background: var(--surface);
+  transition:
+    background-color 0.18s,
+    transform 0.18s;
+}
+.section-surface .domain-index a {
+  background: var(--bg);
+}
+.domain-index a:hover {
+  border: 0;
+  background: var(--surface-2);
+}
+.section-surface .domain-index a:hover {
+  background: var(--surface);
+}
+.domain-name {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+.domain-top .count {
+  color: var(--brand);
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guided-card:hover,
+  .domain-index a:hover,
+  .tool-list[data-view='grid'] .tool:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* ── Section rhythm and headings ── */
+.section-head h2 {
+  max-width: 20ch;
+}
+.section-head p {
+  font-size: 1.0625rem;
+}
+.principles h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  letter-spacing: -0.025em;
+}
+
+/* ── Page header: a flat field with the cut corner ── */
+.page-header {
+  padding-block: clamp(40px, 6vw, 88px) clamp(32px, 5vw, 64px);
+  background: var(--surface);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.page-header h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+}
+.page-lead {
+  max-width: 52ch;
+  font-size: clamp(1.125rem, 0.6rem + 1.2vw, 1.375rem);
+}
+@media (max-width: 600px) {
+  :root {
+    --cut: 28px;
+  }
+}
+
+/* ── Closing band: the one place the plum field fills a section ── */
+.closing {
+  padding-block: clamp(72px, 10vw, 144px);
+  background: var(--field);
+  color: var(--field-ink);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.closing h2 {
+  max-width: 14ch;
+  color: var(--field-ink);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 0.98;
+}
+.closing p {
+  max-width: 46ch;
+  margin-top: 24px;
+  color: var(--field-soft);
+  font-size: clamp(1.0625rem, 0.6rem + 0.9vw, 1.25rem);
+  line-height: 1.5;
+}
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 36px;
+}
+.closing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--field-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.closing-btn:hover {
+  background: rgb(255 255 255 / 0.24);
+  color: var(--field-ink);
+}
+.closing-btn.is-primary {
+  background: var(--brand-solid);
+  color: var(--on-brand);
+}
+.closing-btn.is-primary:hover {
+  background: var(--brand-solid-hover);
+  color: var(--on-brand);
+}
+.closing-btn .icon {
+  fill: none;
+}
+.closing-btn.is-star .icon {
+  color: #ffd166;
+}
+.closing-link {
+  color: var(--field-ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.closing-link:hover {
+  color: var(--field-soft);
+}
+
+/* ── Header ── */
+:root {
+  --header-h: 68px;
+}
+.site-header {
+  border-bottom: 0;
+  background: var(--bg);
+  transition: box-shadow 0.2s;
+}
+.site-header[data-scrolled] {
+  box-shadow: 0 10px 30px -18px rgb(7 11 20 / 0.45);
+}
+.header-inner {
+  gap: 20px;
+}
+.brand {
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  transition: transform 0.2s;
+}
+.brand:hover .brand-mark {
+  transform: rotate(-6deg) scale(1.04);
+}
+.primary-nav {
+  gap: 4px;
+}
+.primary-nav a {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.primary-nav a[aria-current='page'] {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.search-trigger {
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.search-trigger:hover {
+  background: var(--surface-2);
+}
+.search-trigger kbd {
+  margin-inline-start: auto;
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 0.75rem;
+}
+.icon-button,
+.header-actions .lang-summary {
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+}
+.icon-button:hover,
+.header-actions .lang-summary:hover {
+  background: var(--surface-2);
+}
+.github-link {
+  height: 42px;
+  padding: 0 8px 0 16px;
+  border-radius: 12px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.github-link:not(:has(.github-count)) {
+  padding-inline-end: 16px;
+}
+.github-link:hover {
+  background: var(--brand-solid-hover);
+  color: var(--on-brand);
+  opacity: 1;
+}
+.github-link .icon {
+  fill: currentColor;
+}
+.github-count {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgb(7 11 20 / 0.32);
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+.mobile-nav {
+  border-top: 0;
+  background: var(--bg);
+  box-shadow: 0 18px 30px -20px rgb(7 11 20 / 0.45);
+}
+.mobile-nav a {
+  min-height: 52px;
+  padding-inline: 16px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.mobile-nav a[aria-current='page'] {
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* ── Footer: dark in both themes, ends with the name at full width ── */
+.site-footer {
+  --footer-ink: #b6c0d6;
+  --footer-muted: #8591ab;
+  background: #04070e;
+  color: var(--footer-ink);
+}
+.site-footer .brand,
+.site-footer .brand:hover {
+  color: #ffffff;
+}
+.footer-about {
+  max-width: 38ch;
+  margin-top: 20px;
+  color: var(--footer-ink);
+  line-height: 1.55;
+}
+.footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+.footer-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px 0 16px;
+  border-radius: 12px;
+  background: var(--brand-solid);
+  color: var(--on-brand);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.footer-star:not(:has(.footer-star-count)) {
+  padding-inline-end: 16px;
+}
+.footer-star:hover {
+  background: var(--brand-solid-hover);
+  color: var(--on-brand);
+}
+.footer-star .icon {
+  fill: currentColor;
+}
+.footer-star-count {
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgb(7 11 20 / 0.32);
+  font-size: 0.8125rem;
+}
+.footer-suggest {
+  color: #ffffff;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+.footer-suggest:hover {
+  color: #9bbbff;
+}
+.footer-col h2 {
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+}
+.footer-col a {
+  color: var(--footer-ink);
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+.footer-col a:hover {
+  color: #ffffff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .footer-col a:hover {
+    transform: translateX(3px);
+  }
+}
+.site-footer .a11y-prefs [data-slot='toggle'] {
+  border: 0;
+  background: #121a2c;
+  color: var(--footer-ink);
+}
+.site-footer .a11y-prefs [data-slot='toggle']:hover {
+  background: #1b2540;
+  color: #ffffff;
+}
+.site-footer .a11y-prefs [data-slot='toggle'][aria-pressed='true'] {
+  background: var(--brand-solid);
+  color: var(--on-brand);
+}
+.site-footer .lang-summary {
+  border: 0;
+  background: #121a2c;
+  color: var(--footer-ink);
+}
+.footer-wordmark {
+  height: 0.85em;
+  margin: clamp(40px, 6vw, 80px) 0 0;
+  overflow: hidden;
+  color: #2658ee;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 9.4vw, 9.5rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  white-space: nowrap;
+  user-select: none;
+}
+/* Generated content: purely decorative, so it is not exposed to assistive tech or contrast audits. */
+.footer-wordmark::before {
+  content: 'Awesome AI Tools';
+}
+.footer-bottom {
+  margin-top: 28px;
+  border-top: 0;
+  color: var(--footer-muted);
+}
+
+@media (max-width: 1000px) {
+  .header-inner {
+    gap: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 4px;
+  }
+}
+
+/* Breathing room between the breadcrumb and a tool's identity block. */
+.tool-identity {
+  margin-top: 20px;
+}

@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+import { Button } from './ui/forms/button';
+import {
+  ACTION_GROUP_LABELS,
+  buildInstallActions,
+  type ActionGroup,
+  type InstallInput,
+} from '../lib/install';
+import '../styles/evidence.css';
+
+interface Props {
+  tool: InstallInput;
+}
+
+const { tool } = Astro.props;
+const actions = buildInstallActions(tool);
+const order: ActionGroup[] = ['run', 'mcp', 'docs', 'source'];
+const groups = order
+  .map((group) => ({ group, items: actions.filter((action) => action.group === group) }))
+  .filter((entry) => entry.items.length > 0);
+const hasCopyable = actions.some((action) => action.text);
+---
+
+<div class="install-groups" data-install-actions>
+  {groups.length === 0 ? (
+    <p class="trust-empty">
+      No install, run or connect instructions are recorded for this tool yet. Use the official site
+      for setup.
+    </p>
+  ) : (
+    <>
+      {hasCopyable && (
+        <p class="install-caution">
+          These come from the catalog record. Commands run code on your machine with your
+          permissions, so check the publisher and the package name before you run one.
+        </p>
+      )}
+      {groups.map(({ group, items }) => (
+        <section class="install-group" aria-labelledby={'install-' + group}>
+          <h3 id={'install-' + group}>{ACTION_GROUP_LABELS[group]}</h3>
+          {group === 'docs' || group === 'source' ? (
+            <ul class="install-links">
+              {items.map((action) => (
+                <li>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                  >
+                    {action.label} <Icon name="arrow-up-right" />
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul class="install-items">
+              {items.map((action) => (
+                <li class="install-item" data-install-item>
+                  <div class="install-item-head">
+                    <h4>{action.label}</h4>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      type="button"
+                      class="install-copy"
+                      data-install-copy
+                      aria-label={'Copy ' + action.label + ' snippet'}
+                    >
+                      <span data-install-copy-label data-idle="Copy">
+                        Copy
+                      </span>
+                    </Button>
+                  </div>
+                  {action.note && <p class="install-note">{action.note}</p>}
+                  <pre
+                    class="install-code"
+                    tabindex="0"
+                    data-install-code
+                    aria-label={
+                      action.label +
+                      (action.syntax === 'json'
+                        ? ' (JSON)'
+                        : action.syntax === 'shell'
+                          ? ' (shell)'
+                          : ' (URL)')
+                    }
+                  >{action.text}</pre>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      {hasCopyable && <p class="install-status" data-install-status role="status" />}
+    </>
+  )}
+</div>
+
+<script>
+  /**
+   * Copy-to-clipboard for install and connect snippets. Delegated, no inline handlers, so it works
+   * under the page Content-Security-Policy. The text to copy is read from the visible <pre>, so
+   * what the visitor sees is exactly what lands on the clipboard.
+   */
+
+  const RESET_MS = 2200;
+
+  function snippetText(button: HTMLElement): string {
+    const item = button.closest<HTMLElement>('[data-install-item]');
+    return item?.querySelector<HTMLElement>('[data-install-code]')?.textContent?.trim() ?? '';
+  }
+
+  function selectSnippet(button: HTMLElement) {
+    const code = button.closest('[data-install-item]')?.querySelector('[data-install-code]');
+    const selection = window.getSelection();
+    if (!code || !selection) return;
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function initInstallActions() {
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const button = target?.closest<HTMLButtonElement>('[data-install-copy]');
+      if (!button) return;
+      const text = snippetText(button);
+      if (!text) return;
+      const panel = button.closest<HTMLElement>('[data-install-actions]');
+      const status = panel?.querySelector<HTMLElement>('[data-install-status]');
+      const label = button.querySelector<HTMLElement>('[data-install-copy-label]');
+      const original = label?.dataset.idle ?? label?.textContent ?? 'Copy';
+      void copy(text).then((ok) => {
+        if (!ok) selectSnippet(button);
+        if (status) {
+          status.textContent = ok
+            ? 'Copied to clipboard.'
+            : 'Could not copy automatically. The snippet is selected, press Ctrl+C or Cmd+C.';
+        }
+        if (!ok || !label) return;
+        button.dataset.copied = 'true';
+        label.textContent = 'Copied';
+        window.setTimeout(() => {
+          delete button.dataset.copied;
+          label.textContent = original;
+        }, RESET_MS);
+      });
+    });
+  }
+  initInstallActions();
+</script>
