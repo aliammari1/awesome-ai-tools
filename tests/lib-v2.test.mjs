@@ -328,6 +328,19 @@ test('remote connector URLs are only put in commands when safe as a single token
   assert.ok(actions(url).some((a) => a.text === url));
 });
 
+test('MCP action labels distinguish execution from installation', async () => {
+  const { buildInstallActions } = await import('../src/lib/install.ts');
+  const action = (install) =>
+    buildInstallActions({ id: 'demo', protocols: [{ kind: 'mcp-server', install }] })[0];
+  for (const cmd of ['npm exec pkg', 'docker run -d img', 'ollama run model']) {
+    assert.equal(action(cmd).id, 'run-mcp-server', cmd);
+    assert.doesNotMatch(action(cmd).note, /in your terminal/);
+  }
+  for (const cmd of ['npm i pkg', 'docker pull img', 'ollama pull model']) {
+    assert.equal(action(cmd).id, 'install-mcp-server', cmd);
+  }
+});
+
 test('docker MCP servers get client configs only when run with -i', async () => {
   const { buildInstallActions } = await import('../src/lib/install.ts');
   const ids = (install) =>

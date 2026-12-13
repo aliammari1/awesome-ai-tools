@@ -353,7 +353,9 @@ export function buildInstallActions(tool: InstallInput): InstallAction[] {
     if (protocol.kind === 'mcp-server') {
       if (parsed && parsed.executable !== 'claude') {
         const runs =
-          parsed.runner.stdio || (parsed.executable === 'docker' && parsed.tokens[1] === 'run');
+          parsed.runner.stdio ||
+          (parsed.executable === 'npm' && parsed.tokens[1] === 'exec') ||
+          (['docker', 'ollama'].includes(parsed.executable) && parsed.tokens[1] === 'run');
         push({
           id: runs ? 'run-mcp-server' : 'install-mcp-server',
           group: 'run',
@@ -362,7 +364,7 @@ export function buildInstallActions(tool: InstallInput): InstallAction[] {
           syntax: 'shell',
           text: parsed.tokens.join(' '),
           note: runs
-            ? 'Starts the server in your terminal.'
+            ? 'Runs the recorded command.'
             : 'Installs the server. Follow its documentation to start it.',
         });
       }

@@ -35,7 +35,7 @@ test('human output strips terminal controls while JSON keeps recorded text', asy
   await writeFile(input, JSON.stringify([{ id: 'demo', name, description: 'test\x9b31m' }]));
   const read = async (...args) => {
     let output;
-    await run([...args, '--file', input], { out: (s) => (output = s) });
+    await run([...args, '--no-color', '--file', input], { out: (s) => (output = s) });
     return output;
   };
   for (const command of ['show', 'search', 'install']) {
