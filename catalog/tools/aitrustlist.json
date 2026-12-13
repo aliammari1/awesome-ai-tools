@@ -1,7 +1,8 @@
 {
+  "schemaVersion": 2,
   "name": "AITrustList",
   "url": "https://aitrustlist.com/",
-  "description": "Directory of AI software and marketplace listings ranked by estimated monthly visits and traffic growth, with named-editor reviews and a last-verified date on every entry.",
+  "description": "Ranks AI tools by estimated monthly visits and traffic growth, with editorial reviews.",
   "category": "ai-search-and-research",
   "subcategory": {
     "id": "research-and-knowledge-tools",
