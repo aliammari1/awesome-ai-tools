@@ -1,7 +1,7 @@
 {
   "name": "PawMambo",
   "url": "https://pawmambo.com/",
-  "description": "Turns a dog photo and dance-reference video into a short AI dance clip.",
+  "description": "Turns a dog photo and dance-reference video into a short AI dance clip. New accounts get a one-time trial of 20 credits; further use requires paid credits.",
   "category": "video-and-media",
   "subcategory": {
     "id": "video-creation-and-editing",
@@ -9,7 +9,7 @@
   },
   "order": 9999,
   "openSource": null,
-  "pricing": "freemium",
+  "pricing": "paid",
   "status": "listed",
   "source": {
     "kind": "community",
