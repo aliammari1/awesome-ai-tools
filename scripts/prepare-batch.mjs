@@ -18,7 +18,12 @@ export function prepareBatch(ids, issues, options) {
   const failures = [];
   for (const number of ids) {
     const issue = issues.find((i) => i.number === number);
-    if (!issue || issue.state === 'CLOSED' || !/^[a-z0-9-]{1,39}$/i.test(issue.author?.login)) {
+    if (
+      !issue ||
+      typeof issue.author?.login !== 'string' ||
+      issue.state === 'CLOSED' ||
+      !/^[a-z0-9-]{1,39}$/i.test(issue.author?.login)
+    ) {
       failures.push('#' + number + ' is missing, closed or has no eligible author.');
       continue;
     }
@@ -34,17 +39,20 @@ export function prepareBatch(ids, issues, options) {
   return entries;
 }
 
-async function main() {
-  const issues = JSON.parse(readFileSync('.maintainer/inbox.issues.json', 'utf8'));
+export async function batchOptions() {
   const { tools, problems } = await loadToolDir('.');
   if (problems.length) throw new Error('Resolve catalog errors before staging.');
-  const entries = prepareBatch(process.argv.slice(2).map(Number), issues, {
-    existing: [...tools].map(([id, t]) => ({ id, ...t })),
+  return {
+    existing: [...tools].map(([id, t]) => ({ ...t, id })),
     categories: readdirSync('catalog/categories')
       .filter((f) => f.endsWith('.json'))
       .map((f) => f.slice(0, -5)),
     config: await loadAllowlist('.github/duplicate-allowlist.json'),
-  });
+  };
+}
+async function main() {
+  const issues = JSON.parse(readFileSync('.maintainer/inbox.issues.json', 'utf8'));
+  const entries = prepareBatch(process.argv.slice(2).map(Number), issues, await batchOptions());
   const dir = mkdtempSync('.maintainer/batch-');
   mkdirSync(join(dir, 'tools'));
   const body = [];

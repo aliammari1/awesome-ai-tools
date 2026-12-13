@@ -233,7 +233,8 @@ const issueBody = (over = {}) => {
     'Evidence last checked (optional)': '_No response_',
     'Affiliation disclosure': 'No affiliation with this tool or its vendor',
     'Affiliation details (optional)': '_No response_',
-    'Quality checklist': '- [x] one\n- [x] two',
+    'Quality checklist':
+      '- [x] The tool is publicly reachable and not behind a private waitlist.\n- [x] The project appears actively maintained.\n- [x] I searched `catalog/tools/` and this URL and name are not already listed.\n- [x] The links contain no tracking or affiliate parameters.\n- [x] I understand that listing is editorial, not guaranteed, and carries no payment or ranking.',
     ...over,
   };
   return Object.entries(fields)
@@ -299,4 +300,31 @@ test('issue form category options match catalog/categories', async () => {
   const block = form.split('id: category')[1].split('validations:')[0];
   const options = [...block.matchAll(/^\s+- ([a-z0-9-]+)$/gm)].map((m) => m[1]).sort();
   assert.deepEqual(options, ids);
+});
+
+test('invalid replacements are reported separately from removals', async () => {
+  const base = makeRoot({ acme: tool() });
+  const head = makeRoot({ acme: null });
+  try {
+    const { markdown, summary } = await buildReport({
+      baseRoot: base,
+      headRoot: head,
+      allowlistFile: join(head, 'none.json'),
+    });
+    assert.equal(summary.errors, 1);
+    assert.match(markdown, /Expected a JSON object/);
+    assert.doesNotMatch(markdown, /1 removed/);
+  } finally {
+    for (const root of [base, head]) rmSync(root, { recursive: true, force: true });
+  }
+});
+test('provenance is highlighted and reordering fields is ignored', () => {
+  const base = new Map([['a', { name: 'A', provenance: { origin: 'legacy' } }]]);
+  const head = new Map([['a', { provenance: { origin: 'legacy' }, name: 'A' }]]);
+  assert.equal(diffCatalogs(base, head).changed.length, 0);
+  head.get('a').provenance.origin = 'community-submission';
+  assert.match(
+    renderDiffMarkdown(diffCatalogs(base, head)),
+    /Provenance or evidence fields changed/,
+  );
 });

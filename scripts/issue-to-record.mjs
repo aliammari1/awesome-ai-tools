@@ -30,6 +30,13 @@ export const FORM_LABELS = {
   'Quality checklist': 'checklist',
 };
 
+const checklistLabels = [
+  'The tool is publicly reachable and not behind a private waitlist.',
+  'The project appears actively maintained.',
+  'I searched `catalog/tools/` and this URL and name are not already listed.',
+  'The links contain no tracking or affiliate parameters.',
+  'I understand that listing is editorial, not guaranteed, and carries no payment or ranking.',
+];
 const EMPTY = /^(_no response_|none|n\/a|unknown \/ unsure)?$/i;
 
 export function parseIssueBody(body) {
@@ -48,10 +55,10 @@ export function parseIssueBody(body) {
       ['Why this tool belongs', 'distinct'],
       ['Is it Open Source? (Optional)', 'openSource'],
       ['What is your relationship to the tool?', 'affiliation'],
-      ['What did you use it for?', 'experience'],
     ]);
     const key = legacy.get(label) ?? (heading && FORM_LABELS[heading]);
-    if (key) fields[key] = value;
+    if (key && Object.hasOwn(fields, key)) fields.duplicateHeading = true;
+    else if (key) fields[key] = value;
   }
   return fields;
 }
@@ -86,7 +93,8 @@ export function buildRecord(
 ) {
   const errors = [];
   const warnings = [];
-  const name = oneLine(fields.name);
+  if (fields.duplicateHeading) errors.push('Duplicate form heading.');
+  const name = optional(fields.name) ?? '';
   let description = oneLine(fields.description);
   if (description && !/[.!?]$/.test(description)) description += '.';
   const slug = toSlug(name);
@@ -144,7 +152,13 @@ export function buildRecord(
   }
   if (!fields.distinct || EMPTY.test(oneLine(fields.distinct)))
     errors.push('Missing explanation of why this is a distinct product.');
-  if (!/^\s*-\s*\[[xX]\]/m.test(fields.checklist ?? '') || /\[ \]/.test(fields.checklist ?? '')) {
+  const checked = new Set(
+    (fields.checklist ?? '').split('\n').map((line) => line.trim().match(/^- \[x\] (.+)$/i)?.[1]),
+  );
+  if (
+    !checklistLabels.every((label) => checked.has(label)) ||
+    /\[ \]/.test(fields.checklist ?? '')
+  ) {
     errors.push('Every item in the quality checklist must be ticked.');
   }
   const affiliation = oneLine(fields.affiliation);
@@ -155,10 +169,11 @@ export function buildRecord(
   if (categories && record.category && !categories.includes(record.category)) {
     errors.push(`Unknown category ${record.category}.`);
   }
-  if (pricingRaw && !metadataSourceUrl)
-    warnings.push(
-      'Pricing was given without an evidence URL; a maintainer may reset it to unknown.',
-    );
+  if (
+    (pricingRaw && !optional(fields.metadataSourceUrl)) ||
+    (openSource !== null && !metadataSourceUrl)
+  )
+    errors.push('Include an official evidence URL for pricing or license claims.');
   if (record.metadataSourceUrl && !record.lastChecked)
     warnings.push('Evidence URL given without a last-checked date.');
 
@@ -261,7 +276,7 @@ async function main() {
   const root = path.resolve(options.root ?? '.');
   const body = (await readFile(options['body-file'], 'utf8')).slice(0, 65536);
   const { tools } = await loadToolDir(root);
-  const existing = [...tools].map(([id, tool]) => ({ id, ...tool }));
+  const existing = [...tools].map(([id, tool]) => ({ ...tool, id }));
   const config = await loadAllowlist(path.join(root, '.github/duplicate-allowlist.json'));
   const categories = (await readdir(path.join(root, 'catalog', 'categories')))
     .filter((name) => name.endsWith('.json'))

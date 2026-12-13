@@ -1,3 +1,4 @@
+import { prepareBatch } from './prepare-batch.mjs';
 import { parseIssueBody } from './issue-to-record.mjs';
 
 const escape = (value) =>
@@ -35,14 +36,27 @@ export function contributorReplied(item) {
   return replied;
 }
 
-export function renderInbox(items, issues) {
+export function renderInbox(items, issues, options = { existing: [] }) {
+  function eligible(id) {
+    try {
+      prepareBatch([id], issues, options);
+      return true;
+    } catch {
+      return false;
+    }
+  }
   const fields = new Map(issues.map((i) => [i.number, parseIssueBody(i.body)]));
   const rows = items
     .map((item) => {
       const f = item.kind === 'issue' ? fields.get(item.number) : null;
       const id = Number(item.number);
       const reasons = item.flags.map(escape).join('<br>');
-      const canSelect = f?.distinct && f?.affiliation && !item.kinds.includes('not-a-submission');
+      const canSelect =
+        f &&
+        !item.kinds.some((k) =>
+          ['not-a-submission', 'malformed', 'needs-evidence', 'duplicate'].includes(k),
+        ) &&
+        eligible(id);
       return `<article data-replied="${!!item.replied}" data-group="${escape(item.class)}">
   <input type="checkbox" data-eligible="${!!canSelect}" value="${id}" aria-label="Select item ${id}">
   <div><a target="_blank" rel="noreferrer" href="https://github.com/aliammari1/awesome-ai-tools/${item.kind === 'pr' ? 'pull' : 'issues'}/${id}">#${id} · ${escape(item.title)}</a>

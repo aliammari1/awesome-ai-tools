@@ -16,8 +16,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { productKey } from '../src/lib/submission.ts';
+import { checkSubmission, productKey } from '../src/lib/submission.ts';
 import { parseIssueBody } from './issue-to-record.mjs';
+import { batchOptions } from './prepare-batch.mjs';
 import { contributorReplied, renderInbox } from './maintainer-inbox.mjs';
 const { sharedHosts } = JSON.parse(
   readFileSync(new URL('../.github/duplicate-allowlist.json', import.meta.url)),
@@ -42,7 +43,7 @@ export function parseCliArgs(argv = process.argv.slice(2)) {
   return values;
 }
 
-export function main(argv = process.argv.slice(2)) {
+export async function main(argv = process.argv.slice(2)) {
   const args = parseCliArgs(argv);
   if (args.help)
     return console.log(
@@ -51,6 +52,8 @@ export function main(argv = process.argv.slice(2)) {
   if (Boolean(args.prs) !== Boolean(args.issues))
     throw new Error('Pass both --prs and --issues for offline use.');
   const STALE_DAYS = Number(args['stale-days'] ?? 60);
+  if (!Number.isSafeInteger(STALE_DAYS) || STALE_DAYS < 1)
+    throw new Error('--stale-days must be a positive integer.');
   const NOW = Date.now();
   const gh = (...a) =>
     execFileSync('gh', a, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, cwd: root });
@@ -110,8 +113,9 @@ export function main(argv = process.argv.slice(2)) {
     args.diffs && existsSync(args.diffs) ? JSON.parse(readFileSync(args.diffs, 'utf8')) : {};
   function prUrls(pr) {
     if (args.prs && !diffs[pr.number]) {
-      const url = pr.body?.match(/https?:\/\/[^\s)>"`]+/i)?.[0];
-      return url && !/cubic\.dev|github\.com\/aliammari1/.test(url) ? [url] : [];
+      return (pr.body?.match(/https?:\/\/[^\s)>"`]+/gi) ?? []).filter(
+        (url) => !/cubic\.dev|github\.com\/aliammari1/i.test(url),
+      );
     }
     if (!diffs[pr.number]) {
       try {
@@ -133,7 +137,7 @@ export function main(argv = process.argv.slice(2)) {
   const PROMO =
     /\b(best|#1|number one|revolutionary|game[- ]chang|ultimate|free trial|discount|coupon|affiliate|referral|seo|backlink|guest post)\b|[?&](ref|aff|utm_[a-z]+)=/i;
 
-  const items = [];
+  const submissions = [];
   for (const pr of prs) {
     const flags = [];
     const files = (pr.files ?? []).map((f) => f.path);
@@ -171,7 +175,7 @@ export function main(argv = process.argv.slice(2)) {
     if (files.some((f) => !/^(README\.md|catalog\/tools\/.+\.json)$/.test(f)))
       flags.push('malformed:touches files outside README/catalog tools');
     if (flags.includes('not-a-submission')) flags.splice(0, flags.length, 'not-a-submission');
-    items.push({
+    submissions.push({
       kind: 'pr',
       number: pr.number,
       title: pr.title,
@@ -187,7 +191,7 @@ export function main(argv = process.argv.slice(2)) {
     const flags = [];
     const fields = parseIssueBody(is.body);
     const url = fields.url ?? '';
-    const host = normalizeHost(url);
+    const host = checkSubmission(url, sharedHosts).key;
     const labels = (is.labels ?? []).map((l) => l.name);
     const looksLikeSubmission =
       !labels.some((l) =>
@@ -197,7 +201,7 @@ export function main(argv = process.argv.slice(2)) {
         /### Official URL/i.test(is.body ?? '') ||
         /^(add|submit|new)\b/i.test(is.title));
     if (!looksLikeSubmission) {
-      items.push({
+      submissions.push({
         kind: 'issue',
         number: is.number,
         title: is.title,
@@ -210,6 +214,8 @@ export function main(argv = process.argv.slice(2)) {
       });
       continue;
     }
+    const sameName = names.get(fields.name?.toLowerCase());
+    if (sameName) flags.push(`duplicate:name already listed as ${sameName}`);
     if (host && hostToSlugs.has(host))
       flags.push(`duplicate:host ${host} already listed as ${hostToSlugs.get(host).join(',')}`);
     for (const [h, label] of [
@@ -228,7 +234,7 @@ export function main(argv = process.argv.slice(2)) {
     else if (!host) flags.push('malformed:official URL not parsable');
     if (PROMO.test(is.title) || PROMO.test(`${url} ${fields.description ?? ''}`))
       flags.push('promotional:promotional wording or tracking parameters');
-    items.push({
+    submissions.push({
       kind: 'issue',
       number: is.number,
       title: is.title,
@@ -244,7 +250,7 @@ export function main(argv = process.argv.slice(2)) {
   // Cross-item signals: bulk authors and several open items for one host.
   const byAuthor = new Map();
   const byHost = new Map();
-  for (const it of items.filter((i) => !i.flags.includes('not-a-submission'))) {
+  for (const it of submissions.filter((i) => !i.flags.includes('not-a-submission'))) {
     byAuthor.set(it.author, [...(byAuthor.get(it.author) ?? []), it]);
     for (const h of it.hosts) byHost.set(h, [...(byHost.get(h) ?? []), it]);
   }
@@ -272,13 +278,12 @@ export function main(argv = process.argv.slice(2)) {
     'stale',
     'unflagged',
   ];
-  for (const it of items) {
+  const discussions = new Map([...prs, ...issues].map((item) => [item.number, item]));
+  const items = submissions.map((it) => {
     const age = Math.floor((NOW - Date.parse(it.created)) / 86400000);
     const idle = Math.floor((NOW - Date.parse(it.updated)) / 86400000);
-    it.ageDays = age;
-    it.idleDays = idle;
     if (it.kind === 'issue') {
-      const issue = issues.find((i) => i.number === it.number);
+      const issue = discussions.get(it.number);
       const waiting = issue.labels?.some((l) => l.name === 'needs-evidence');
       if (waiting && idle >= 7 && !it.flags.includes('not-a-submission'))
         it.flags.push(
@@ -291,12 +296,15 @@ export function main(argv = process.argv.slice(2)) {
     if (idle > STALE_DAYS) it.flags.push(`stale:no activity for ${idle} days`);
     const kinds = new Set(it.flags.map((f) => f.split(':')[0]));
     if (!it.flags.length) kinds.add('unflagged');
-    it.kinds = [...kinds];
-    it.class = PRIORITY.find((p) => kinds.has(p));
-  }
-
-  const discussions = new Map([...prs, ...issues].map((item) => [item.number, item]));
-  for (const item of items) item.replied = contributorReplied(discussions.get(item.number));
+    return {
+      ...it,
+      ageDays: age,
+      idleDays: idle,
+      kinds: [...kinds],
+      class: PRIORITY.find((p) => kinds.has(p)),
+      replied: contributorReplied(discussions.get(it.number)),
+    };
+  });
   items.sort((a, b) => Number(b.replied) - Number(a.replied));
   const counts = {};
   for (const it of items) counts[it.class] = (counts[it.class] ?? 0) + 1;
@@ -308,7 +316,7 @@ export function main(argv = process.argv.slice(2)) {
 
   const q = (s) =>
     `"${String(s)
-      .replace(/^(\s*[=+@\-]|[\t\r])/, "'$1")
+      .replace(/^(\s*[=+@-]|[\t\r])/, "'$1")
       .replace(/"/g, '""')}"`;
   const csv = ['kind,number,class,all_classes,age_days,idle_days,author,title,hosts,flags'].concat(
     items.map((i) =>
@@ -394,7 +402,7 @@ export function main(argv = process.argv.slice(2)) {
   writeFileSync(out.slice(0, -3) + '.issues.json', JSON.stringify(issues, null, 2) + '\n', {
     mode: 0o600,
   });
-  writeFileSync(out.slice(0, -3) + '.html', renderInbox(items, issues));
+  writeFileSync(out.slice(0, -3) + '.html', renderInbox(items, issues, await batchOptions()));
   writeFileSync(out, md.join('\n'));
   writeFileSync(out.replace(/\.md$/, '.csv'), csv.join('\n') + '\n');
   console.log(`Wrote ${path.relative(root, out)} and .csv`);
@@ -404,5 +412,5 @@ export function main(argv = process.argv.slice(2)) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  main();
+  await main();
 }

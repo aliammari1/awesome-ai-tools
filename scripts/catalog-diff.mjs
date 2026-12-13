@@ -15,6 +15,7 @@ export const KEY_FIELDS = {
   openSource: 'license',
   status: 'status',
   source: 'provenance',
+  provenance: 'provenance',
   metadataSourceUrl: 'evidence',
   lastChecked: 'evidence',
   tags: 'capabilities',
@@ -22,6 +23,8 @@ export const KEY_FIELDS = {
 const MAX_DETAILED = 40;
 
 export function diffFields(before, after) {
+  before ??= {};
+  after ??= {};
   const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])];
   const rank = (key) => {
     const index = Object.keys(KEY_FIELDS).indexOf(key);
@@ -38,7 +41,9 @@ export function diffCatalogs(base, head) {
   return {
     added: added.map((id) => ({ id, tool: head.get(id) })),
     removed: removed.map((id) => ({ id, tool: base.get(id) })),
-    changed: changed.map((id) => ({ id, fields: diffFields(base.get(id), head.get(id)) })),
+    changed: changed
+      .map((id) => ({ id, fields: diffFields(base.get(id), head.get(id)) }))
+      .filter((change) => change.fields.length),
   };
 }
 
@@ -54,6 +59,24 @@ export function renderDiffMarkdown(diff, { readmeDrift = 'unknown' } = {}) {
     );
   }
 
+  const evidence = diff.changed.filter(({ fields }) =>
+    fields.some(({ field }) =>
+      ['source', 'provenance', 'metadataSourceUrl', 'lastChecked'].includes(field),
+    ),
+  );
+  if (evidence.length) {
+    lines.push(
+      '',
+      `Provenance or evidence fields changed on ${evidence.length} existing entr${evidence.length === 1 ? 'y' : 'ies'}; check they match the PR description.`,
+    );
+  }
+
+  const drift = {
+    yes: 'README.md is **out of sync** with `catalog/`. Run `bun run generate:readme` and commit the result.',
+    no: 'README.md is in sync with `catalog/`.',
+    unknown: 'README sync was not checked.',
+  };
+  lines.push('', `**Generated files:** ${drift[readmeDrift] ?? drift.unknown}`);
   let budget = MAX_DETAILED;
   if (diff.added.length) {
     lines.push('', '**Added**', '');
@@ -95,28 +118,12 @@ export function renderDiffMarkdown(diff, { readmeDrift = 'unknown' } = {}) {
     if (diff.removed.length > 20) lines.push(`- _…${diff.removed.length - 20} more removed._`);
   }
 
-  const evidence = diff.changed.filter(({ fields }) =>
-    fields.some(({ field }) => ['source', 'metadataSourceUrl', 'lastChecked'].includes(field)),
-  );
-  if (evidence.length) {
-    lines.push(
-      '',
-      `Provenance or evidence fields changed on ${evidence.length} existing entr${evidence.length === 1 ? 'y' : 'ies'}; check they match the PR description.`,
-    );
-  }
-
-  const drift = {
-    yes: 'README.md is **out of sync** with `catalog/`. Run `bun run generate:readme` and commit the result.',
-    no: 'README.md is in sync with `catalog/`.',
-    unknown: 'README sync was not checked.',
-  };
-  lines.push('', `**Generated files:** ${drift[readmeDrift] ?? drift.unknown}`);
   return capMarkdown(lines.join('\n') + '\n');
 }
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  if (!options['base-root'] || !options['head-root']) {
+  if (['base-root', 'head-root'].some((key) => typeof options[key] !== 'string' || !options[key])) {
     console.error(
       'Usage: catalog-diff.mjs --base-root <dir> --head-root <dir> [--readme-drift yes|no|unknown] [--md file] [--json file]',
     );
@@ -126,6 +133,12 @@ async function main() {
     loadToolDir(path.resolve(options['base-root'])),
     loadToolDir(path.resolve(options['head-root'])),
   ]);
+  if (base.problems.length || head.problems.length) {
+    for (const [side, data] of Object.entries({ base, head }))
+      for (const problem of data.problems) console.error(side, JSON.stringify(problem));
+    process.exitCode = 1;
+    return;
+  }
   const diff = diffCatalogs(base.tools, head.tools);
   const markdown = renderDiffMarkdown(diff, { readmeDrift: options['readme-drift'] });
   if (options.md) await writeFile(options.md, markdown);

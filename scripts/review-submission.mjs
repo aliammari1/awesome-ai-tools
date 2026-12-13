@@ -115,12 +115,13 @@ export function reviewEntry({ id, tool, duplicates, affiliation, categories = nu
     }
   }
 
+  tool ??= {};
   if (categories && tool.category && !categories.includes(tool.category)) {
     errors.push(`Unknown category ${code(tool.category)}.`);
   }
 
   for (const finding of duplicates) {
-    const text = `${finding.message}`;
+    const text = code(finding.message, 240);
     if (finding.severity === 'duplicate') errors.push(`Duplicate: ${text}`);
     else if (finding.severity === 'warning') warnings.push(`${finding.kind}: ${text}`);
     else notes.push(`${finding.kind}: ${text}`);
@@ -242,11 +243,11 @@ export async function buildReport({
   const config = await loadAllowlist(allowlistFile);
   const { added, changed } = compareToolMaps(base.tools, head.tools);
   const candidateIds = [...added, ...changed];
-  const asEntry = (id) => ({ id, ...head.tools.get(id) });
+  const asEntry = (id) => ({ ...head.tools.get(id), id });
   const candidates = candidateIds.map(asEntry);
   const existing = [...head.tools]
     .filter(([id]) => !candidateIds.includes(id))
-    .map(([id, tool]) => ({ id, ...tool }));
+    .map(([id, tool]) => ({ ...tool, id }));
   const affiliation = parseAffiliation(prBody);
   const categories = await listCategories(headRoot);
   const reviews = candidates.map((entry) =>
@@ -269,9 +270,10 @@ export async function buildReport({
       );
   }
   const problems = head.problems.filter(
-    (p) => candidateIds.includes(p.id) || !base.tools.has(p.id),
+    (p) => !base.problems.some((b) => b.id === p.id && b.message === p.message),
   );
   const diff = diffCatalogs(base.tools, head.tools);
+  diff.removed = diff.removed.filter((r) => !head.problems.some((p) => p.id === r.id));
   const diffMarkdown = renderDiffMarkdown(diff, { readmeDrift });
   const markdown = renderReview(reviews, { problems, diffMarkdown });
   const catalogChanged = candidateIds.length > 0 || diff.removed.length > 0 || problems.length > 0;

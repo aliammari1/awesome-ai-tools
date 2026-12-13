@@ -114,7 +114,7 @@ body:
     id: metadata_source_url
     attributes:
       label: Pricing or license evidence URL (optional)
-      description: Official pricing or license page that confirms the values above. HTTPS only, no tracking parameters.
+      description: Required when stating pricing or license. Link the official source. HTTPS only, no tracking parameters.
       placeholder: https://example.com/pricing
   - type: input
     id: last_checked
@@ -144,6 +144,8 @@ body:
       label: Quality checklist
       options:
         - label: The tool is publicly reachable and not behind a private waitlist.
+          required: true
+        - label: The project appears actively maintained.
           required: true
         - label: I searched `catalog/tools/` and this URL and name are not already listed.
           required: true

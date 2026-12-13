@@ -117,10 +117,32 @@ test('old issue headings preserve disclosed relationships and license answers', 
   const legacy = body
     .replace('Affiliation disclosure', 'What is your relationship to the tool?')
     .replace('Why this is a distinct product', 'Why this tool belongs')
+    .replace('Open source (optional)\n\nUnknown / Unsure', 'Open source (optional)\n\nNo')
+    .replace(
+      'Pricing or license evidence URL (optional)\n\n_No response_',
+      'Pricing or license evidence URL (optional)\n\nhttps://example.org/license',
+    )
     .replace('Open source (optional)', 'Is it Open Source? (Optional)');
   const [entry] = prepareBatch([1], [{ ...issue, body: legacy }], {
     existing: [],
     categories: ['productivity'],
   });
+  assert.equal(entry.result.record.openSource, false);
   assert.equal(entry.result.record.provenance.affiliation, 'independent');
+});
+
+test('batch rejects missing authors, altered checklists, conflicting disclosures and unsupported claims', () => {
+  for (const author of [null, {}])
+    assert.throws(
+      () => prepareBatch([1], [{ ...issue, author }], { existing: [] }),
+      /eligible author/,
+    );
+  for (const altered of [
+    body.replace('Zebra Scheduler Test Fixture', '_No response_'),
+    body + '\n### Affiliation disclosure\nNo affiliation',
+    body.replace(/- \[x\][^]*$/, '- [x] anything'),
+    body.replace('Unknown / Unsure', 'free'),
+  ]) {
+    assert.throws(() => prepareBatch([1], [{ ...issue, body: altered }], { existing: [] }));
+  }
 });

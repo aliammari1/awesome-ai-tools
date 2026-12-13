@@ -52,5 +52,8 @@ _No response_
 
 ### Quality checklist
 
-- [x] The tool is publicly reachable.
-- [x] I searched the catalog.
+- [x] The tool is publicly reachable and not behind a private waitlist.
+- [x] The project appears actively maintained.
+- [x] I searched `catalog/tools/` and this URL and name are not already listed.
+- [x] The links contain no tracking or affiliate parameters.
+- [x] I understand that listing is editorial, not guaranteed, and carries no payment or ranking.
