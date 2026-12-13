@@ -706,6 +706,7 @@ Safety evaluation, governance, responsible-AI, and risk-management tools.
 - [What-If Tool](https://pair-code.github.io/what-if-tool/) - Google's ML interpretability tool.
 - [LIME](https://github.com/marcotcr/lime) - Local interpretable model explanations.
 - [SHAP](https://github.com/slundberg/shap) - Explain machine learning models.
+- [AgentShield Local AI Config Scanner](https://aa8601213213.github.io/offline-pro-tools/agentshield-scanner.html) - Browser page that checks pasted Claude Code, MCP, VS Code task and .env files for risky settings; the site says scans run locally.
 
 ### AI Ethics & Governance
 
