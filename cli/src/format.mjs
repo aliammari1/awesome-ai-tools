@@ -8,11 +8,15 @@ export const useColor = (env = process.env, isTTY = process.stdout.isTTY) =>
 export const bold = (s, color) => (color ? `\u001b[1m${s}\u001b[22m` : s);
 export const dim = (s, color) => (color ? `\u001b[2m${s}\u001b[22m` : s);
 
+/** Catalog text with terminal control characters removed, so a record cannot drive the terminal. */
+// eslint-disable-next-line no-control-regex -- stripping control characters is the point
+export const clean = (value) => String(value).replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+
 export function show(value) {
   if (value === null || value === undefined || value === '') return NOT_RECORDED;
-  if (Array.isArray(value)) return value.length ? value.join(', ') : NOT_RECORDED;
+  if (Array.isArray(value)) return value.length ? clean(value.join(', ')) : NOT_RECORDED;
   if (typeof value === 'boolean') return value ? 'yes' : 'no';
-  return String(value);
+  return clean(value);
 }
 
 export function table(rows, columns, { color = false, width = 0 } = {}) {
@@ -26,7 +30,7 @@ export function table(rows, columns, { color = false, width = 0 } = {}) {
       .map((s, i) => cut(s, widths[i]))
       .join('  ')
       .trimEnd();
-  const head = bold(line(columns.map((c) => c.label)), color);
+  const head = bold(line(columns.map((c) => clean(c.label))), color);
   const out = [head, ...cells.map(line)];
   return width ? out.map((l) => l.slice(0, width)) : out;
 }

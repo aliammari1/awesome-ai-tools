@@ -32,7 +32,8 @@
     "build": "bun build src/index.ts --target node --packages external --outdir dist",
     "start": "node --experimental-strip-types src/index.ts",
     "test": "node --experimental-strip-types --test test/*.test.mjs",
-    "prepublishOnly": "bun run typecheck && bun run build",
+    "prepublishOnly": "bun run typecheck",
+    "prepack": "bun run build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

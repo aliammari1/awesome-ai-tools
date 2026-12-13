@@ -1,8 +1,8 @@
 import { findTools } from '../../src/lib/find-tools.ts';
 import { CliError } from './catalog.mjs';
 import { canPick, copySequence, interactivePick, openUrl } from './pick.mjs';
-import { buildInstallActions } from './install.mjs';
-import { NOTE, NOT_RECORDED, bold, csvEscape, dim, show, table } from './format.mjs';
+import { buildInstallActions } from '../../src/lib/install.ts';
+import { NOTE, NOT_RECORDED, bold, clean, csvEscape, dim, show, table } from './format.mjs';
 
 const byName = (a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
 const fields = [
@@ -220,10 +220,11 @@ const verifiedText = (v) =>
 
 function formatAction(a) {
   const body = a.kind === 'link' ? a.href : (a.text ?? '');
-  const lines = String(body).split('\n');
-  return [`  ${a.label}${a.note ? ` (${a.note})` : ''}`, ...lines.map((l) => `    ${l}`)].join(
-    '\n',
-  );
+  const lines = String(body).split('\n').map(clean);
+  return [
+    `  ${clean(a.label)}${a.note ? ` (${clean(a.note)})` : ''}`,
+    ...lines.map((l) => `    ${l}`),
+  ].join('\n');
 }
 
 /** Recorded run / install / connect actions for one tool. Empty means nothing is recorded. */
@@ -232,9 +233,9 @@ export function install(ctx, catalog, { positionals }) {
   const actions = installActionsFor(t);
   if (ctx.json) return JSON.stringify(envelope(catalog, actions, { id: t.id }), null, 2);
   if (!actions.length)
-    return `No install or connect actions are recorded for ${t.name}. That does not mean it cannot be installed.\n${NOTE}`;
+    return `No install or connect actions are recorded for ${clean(t.name)}. That does not mean it cannot be installed.\n${NOTE}`;
   return [
-    `Recorded actions for ${t.name}`,
+    `Recorded actions for ${clean(t.name)}`,
     ...actions.map(formatAction),
     '',
     `Derived only from recorded protocols and source URL. ${NOTE}`,
@@ -387,11 +388,11 @@ export async function pick(ctx, catalog, args, io = {}) {
   const { tool, action } = chosen;
   if (action === 'open')
     return (await openUrl(tool.url))
-      ? `Opening ${tool.url}`
-      : `Could not open a browser. ${tool.url}`;
+      ? `Opening ${clean(tool.url)}`
+      : `Could not open a browser. ${clean(tool.url)}`;
   if (action === 'copy') {
     stdout.write(copySequence(tool.url));
-    return `${tool.url}\n(Sent to your clipboard if the terminal supports it.)`;
+    return `${clean(tool.url)}\n(Sent to your clipboard if the terminal supports it.)`;
   }
   return showCmd(ctx, catalog, { positionals: [tool.id] });
 }

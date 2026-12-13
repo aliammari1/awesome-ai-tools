@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -26,6 +26,25 @@ const exec = async (...args) => {
   await run([...args, '--file', file], { env: {}, out: (s) => lines.push(s) });
   return lines.join('\n');
 };
+
+test('human output strips terminal controls while JSON keeps recorded text', async (t) => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'aitools-output-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const input = path.join(dir, 'catalog.json');
+  const name = 'Demo\x1b[31m';
+  await writeFile(input, JSON.stringify([{ id: 'demo', name, description: 'test\x9b31m' }]));
+  const read = async (...args) => {
+    let output;
+    await run([...args, '--file', input], { out: (s) => (output = s) });
+    return output;
+  };
+  for (const command of ['show', 'search', 'install']) {
+    const text = await read(command, 'demo');
+    assert.ok(text.includes('Demo'));
+    assert.ok(!text.includes('\x1b') && !text.includes('\x9b'));
+  }
+  assert.equal(JSON.parse(await read('show', 'demo', '--json')).tool.name, name);
+});
 
 test('search is unranked, filters, and carries the note', async () => {
   const out = await exec('search', 'text');

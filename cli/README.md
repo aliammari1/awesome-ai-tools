@@ -33,7 +33,7 @@ Data comes from the published static artifact `https://docs.aliammari.dev/data/l
 
 `show` and `--json` output carry the v2 fields when a record has them: `entityType`, `openness`, `lifecycle`, `verification` (verified only when a verification record exists), `awesomePick`, `capabilities`, `relationships` and `provenance`. Missing fields read `not recorded` (`null` in JSON).
 
-`install <id>` (also shown inside `show`) prints recorded run, install and MCP-connect actions: commands, client config snippets (Claude Code, Claude Desktop, VS Code), documentation links and the source repository. Actions come only from recorded `protocols` and `openness.sourceUrl`; install text must parse as a plain command from a short list of known runners (`npx`, `uvx`, `docker run`, ...) or it is dropped. No actions means nothing is recorded, not that the tool cannot be installed. `src/install.mjs` is a plain-JS port of `src/lib/install.ts` in the repository.
+`install <id>` (also shown inside `show`) prints recorded run, install and MCP-connect actions: commands, client config snippets (Claude Code, Claude Desktop, VS Code), documentation links and the source repository. Actions come only from recorded `protocols` and `openness.sourceUrl`; install text must parse as a plain command from a short list of known runners (`npx`, `uvx`, `docker run`, ...) or it is dropped. No actions means nothing is recorded, not that the tool cannot be installed. The CLI bundles the same `src/lib/install.ts` parser as the website and MCP server.
 
 ## Legacy-import records
 

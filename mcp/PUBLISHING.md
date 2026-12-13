@@ -22,7 +22,7 @@ Status as of the MCP Registry docs read on 2026-11-22: the registry is in previe
 3. Inspect the tarball: `npm pack --dry-run` (expect `dist/`, `README.md`, `package.json` only).
 4. First release only: npm adds a trusted publisher only to a package that exists, so publish
    `0.1.0` by hand from `mcp/` with Bun installed (`npm login`, then `npm publish --access public`; `prepublishOnly`
-   typechecks and rebuilds). Then on npmjs.com open the package, Settings > Trusted Publisher >
+   typechecks and `prepack` builds the executable). Then on npmjs.com open the package, Settings > Trusted Publisher >
    GitHub Actions, and enter repository `aliammari1/awesome-ai-tools`, workflow `release-mcp.yml`,
    environment `npm-release`. In GitHub, create the `npm-release` environment (Settings >
    Environments). Every later version goes through `release-mcp.yml` (see Release automation).

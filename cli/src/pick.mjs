@@ -2,7 +2,7 @@
 // Needs a TTY on stdin and stdout; otherwise it falls back to plain `search` output.
 import { spawn } from 'node:child_process';
 import { emitKeypressEvents, clearScreenDown, moveCursor, cursorTo } from 'node:readline';
-import { bold, dim, show } from './format.mjs';
+import { bold, clean, dim, show } from './format.mjs';
 
 const byName = (a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id);
 export const VISIBLE_ROWS = 10;
@@ -73,17 +73,13 @@ export function reduce(state, key = {}) {
   return { ...state, query, index: 0, matches: fuzzyFilter(state.tools, query) };
 }
 
-/** Catalog text with terminal control characters removed, so a record cannot drive the terminal. */
-// eslint-disable-next-line no-control-regex -- stripping control characters is the point
-const clean = (value) => String(value).replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
-
 /** Screen lines for a state. Colour only decorates; the selected row is marked with "> ". */
 export function render(state, { color = false, columns = 80, rows = VISIBLE_ROWS } = {}) {
   const fit = (raw) => {
     const s = clean(raw);
     return s.length > columns - 1 ? `${s.slice(0, Math.max(0, columns - 2))}…` : s;
   };
-  const lines = [fit(`${bold('Search', color)} > ${state.query}`)];
+  const lines = [bold(fit(`Search > ${state.query}`), color)];
   const total = state.matches.length;
   lines.push(
     dim(
@@ -105,7 +101,7 @@ export function render(state, { color = false, columns = 80, rows = VISIBLE_ROWS
   const current = state.matches[state.index];
   if (current) {
     lines.push('');
-    lines.push(fit(dim(`${current.id}: ${current.url}`, color)));
+    lines.push(dim(fit(`${current.id}: ${current.url}`), color));
     lines.push(fit(show(current.description)));
     lines.push(
       fit(

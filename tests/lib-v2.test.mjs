@@ -342,7 +342,6 @@ test('docker MCP servers get client configs only when run with -i', async () => 
 
 test('docker stdio detection reads only the options before the image', async () => {
   const { dockerServesStdio } = await import('../src/lib/install.ts');
-  const cli = await import('../cli/src/install.mjs');
   const cases = {
     'docker run -i --rm img': true,
     'docker run -it img': true,
@@ -358,13 +357,17 @@ test('docker stdio detection reads only the options before the image', async () 
     'docker run -iv /data:/data img': true,
     'docker run -ve /x img': false,
     'docker run -di img': false,
+    'docker run -i --detach=1 img': false,
+    'docker run -i --detach=TRUE img': false,
+    'docker run -i=false img': false,
+    'docker run -i=1 -d=0 img': true,
+    'docker run -i --detach=invalid img': false,
+    'docker run -i': false,
     'docker run -i --detach img': false,
     'docker run -i --detach=false img': true,
   };
   for (const [cmd, want] of Object.entries(cases)) {
     const tokens = cmd.split(' ');
     assert.equal(dockerServesStdio(tokens), want, cmd);
-    // The CLI keeps its own copy of the install rules: it must agree.
-    assert.equal(cli.dockerServesStdio(tokens), want, `cli: ${cmd}`);
   }
 });

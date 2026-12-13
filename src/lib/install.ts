@@ -115,15 +115,28 @@ export function dockerServesStdio(tokens: readonly string[]): boolean {
   if (tokens[0] !== 'docker' || tokens[1] !== 'run') return false;
   let interactive = false;
   let detached = false;
-  for (let i = 2; i < tokens.length; i++) {
+  // Docker uses Go boolean spelling for both short and long flags.
+  const booleanFlag = (value?: string) => {
+    if (value === undefined || /^(1|t|T|true|True|TRUE)$/.test(value)) return true;
+    if (/^(0|f|F|false|False|FALSE)$/.test(value)) return false;
+    return null;
+  };
+  let i = 2;
+  for (; i < tokens.length; i++) {
     const t = tokens[i];
-    if (t === '--' || !t.startsWith('-') || t === '-') break;
+    if (t === '--') {
+      i++;
+      break;
+    }
+    if (!t.startsWith('-') || t === '-') break;
     if (t.startsWith('--')) {
-      const [flag, value] = t.split('=', 2);
-      const on = value === undefined || value === 'true';
-      if (flag === '--interactive') interactive = on;
-      else if (flag === '--detach') detached = on;
-      else if (value === undefined && !DOCKER_RUN_FLAGS.has(flag)) i++;
+      const flag = t.split('=', 1)[0]!;
+      if (flag === '--interactive' || flag === '--detach') {
+        const on = booleanFlag(t === flag ? undefined : t.slice(flag.length + 1));
+        if (on === null) return false;
+        if (flag === '--interactive') interactive = on;
+        else detached = on;
+      } else if (t === flag && !DOCKER_RUN_FLAGS.has(flag)) i++;
       continue;
     }
     // A short cluster such as -it or -iv /data: flags one at a time; a value-taking letter takes the
@@ -131,15 +144,20 @@ export function dockerServesStdio(tokens: readonly string[]): boolean {
     const letters = t.slice(1);
     for (let j = 0; j < letters.length; j++) {
       const c = letters[j];
-      if (c === 'i') interactive = true;
-      else if (c === 'd') detached = true;
-      else if (!DOCKER_SHORT_FLAGS.includes(c)) {
+      if (c === 'i' || c === 'd') {
+        const explicit = letters[j + 1] === '=';
+        const on = booleanFlag(explicit ? letters.slice(j + 2) : undefined);
+        if (on === null) return false;
+        if (c === 'i') interactive = on;
+        else detached = on;
+        if (explicit) break;
+      } else if (!DOCKER_SHORT_FLAGS.includes(c)) {
         if (j === letters.length - 1) i++;
         break;
       }
     }
   }
-  return interactive && !detached;
+  return i < tokens.length && interactive && !detached;
 }
 
 /**
@@ -334,14 +352,18 @@ export function buildInstallActions(tool: InstallInput): InstallAction[] {
     }
     if (protocol.kind === 'mcp-server') {
       if (parsed && parsed.executable !== 'claude') {
+        const runs =
+          parsed.runner.stdio || (parsed.executable === 'docker' && parsed.tokens[1] === 'run');
         push({
-          id: 'run-mcp-server',
+          id: runs ? 'run-mcp-server' : 'install-mcp-server',
           group: 'run',
-          label: `${label}: run with ${parsed.runner.channel}`,
+          label: `${label}: ${runs ? 'run' : 'install'} with ${parsed.runner.channel}`,
           kind: 'command',
           syntax: 'shell',
           text: parsed.tokens.join(' '),
-          note: 'Starts the server in your terminal. Clients below launch it for you.',
+          note: runs
+            ? 'Starts the server in your terminal.'
+            : 'Installs the server. Follow its documentation to start it.',
         });
       }
       for (const action of mcpActions(tool.id, protocol)) push(action);
@@ -387,7 +409,7 @@ export function installChannels(tool: InstallInput): string[] {
         action.label
           .split(': ')
           .pop()!
-          .replace(/^run with /, ''),
+          .replace(/^(?:run|install) with /, ''),
       );
     if (action.group === 'mcp') add('MCP config');
   }
