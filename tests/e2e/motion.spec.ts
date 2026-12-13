@@ -12,8 +12,7 @@ test.describe('default motion', () => {
     await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' }));
     const back = page.locator('[data-slot="back-to-top"]');
     await expect(back).toBeVisible();
-    // Dispatched rather than clicked: a real click would chase the page while it scrolls.
-    await back.dispatchEvent('click');
+    await back.click();
     await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 }).toBe(0);
   });
 });
@@ -21,8 +20,11 @@ test.describe('default motion', () => {
 test.describe('reduced motion', () => {
   test('scrolling is instant', async ({ page }) => {
     await page.goto('/en/');
-    expect(
-      await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
-    ).toBe('auto');
+    // With smooth scrolling, scrollY would still be near 0 right after the call.
+    const y = await page.evaluate(() => {
+      window.scrollTo(0, 3000);
+      return window.scrollY;
+    });
+    expect(y).toBeGreaterThan(2000);
   });
 });
