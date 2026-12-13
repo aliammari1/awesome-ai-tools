@@ -4,6 +4,11 @@ export const ar: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'فهرس مفتوح لأدوات الذكاء الاصطناعي بوصف واضح ومباشر.',
 
+  'history.pull': 'عرض طلب الدمج',
+  'history.issue': 'عرض التذكرة',
+  'history.commit': 'عرض التعديل الذي أضاف الأداة',
+  'history.readme': 'عرض الإدراج في ملف README المؤرشف',
+
   'nav.directory': 'الدليل',
   'nav.domains': 'المجالات',
   'nav.collections': 'المجموعات',

@@ -4,6 +4,11 @@ export const de: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'Ein offener Katalog von KI-Tools, verständlich beschrieben.',
 
+  'history.pull': 'Pull Request ansehen',
+  'history.issue': 'Issue ansehen',
+  'history.commit': 'Commit zur Aufnahme ansehen',
+  'history.readme': 'Eintrag in der archivierten README ansehen',
+
   'nav.directory': 'Verzeichnis',
   'nav.domains': 'Bereiche',
   'nav.collections': 'Sammlungen',

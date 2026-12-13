@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "JobMirror",
   "url": "https://jobmirror.app",
   "description": "AI career toolkit that provides resume review, job fit analysis, and document generation.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/36"
   }
 }

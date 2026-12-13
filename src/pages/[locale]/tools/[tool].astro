@@ -79,6 +79,7 @@ const hasAlternativesPage = alternativesFor(tools, tool) !== null;
 const addedOn = toolDate(tool);
 const history = toolHistory(tool.id);
 const dateLabel = tool.source.kind === 'community' ? 'Added on' : 'Imported on';
+const historyUrl = tool.provenance?.submissionUrl ?? tool.provenance?.recordUrl;
 const sourceLabel = tool.source.kind === 'community' ? 'Community addition' : 'Catalog migration';
 const origin = (Astro.site ?? Astro.url.origin).toString().replace(/\/$/, '');
 const pagePath = prefix + '/tools/' + tool.id + '/';
@@ -610,7 +611,23 @@ const english = locale !== 'en' ? 'en' : undefined;
             </div>
             <div>
               <DescriptionTerm>Source</DescriptionTerm>
-              <DescriptionDetails>{sourceLabel}</DescriptionDetails>
+              <DescriptionDetails>
+                {sourceLabel}
+                {historyUrl && (
+                  <>
+                    {' · '}
+                    <a href={historyUrl} lang={locale}>
+                      {historyUrl.includes('/pull/')
+                        ? t('history.pull')
+                        : historyUrl.includes('/issues/')
+                          ? t('history.issue')
+                          : historyUrl.includes('/commit/')
+                            ? t('history.commit')
+                            : t('history.readme')}
+                    </a>
+                  </>
+                )}
+              </DescriptionDetails>
             </div>
           </DescriptionList>
           <div class="code-block">

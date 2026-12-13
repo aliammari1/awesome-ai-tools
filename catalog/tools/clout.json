@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Clout",
   "url": "https://www.tryclout.ai/",
   "description": "Browser-based AI creative studio for building consistent characters, generating images and videos, and faceless clips.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/341"
   }
 }

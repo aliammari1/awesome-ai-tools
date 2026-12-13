@@ -4,6 +4,11 @@ export const fr: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'Un catalogue ouvert d’outils d’IA, décrits simplement.',
 
+  'history.pull': 'Voir la pull request',
+  'history.issue': 'Voir le ticket',
+  'history.commit': 'Voir le commit d’ajout',
+  'history.readme': 'Voir l’entrée du README archivé',
+
   'nav.directory': 'Répertoire',
   'nav.domains': 'Domaines',
   'nav.collections': 'Collections AI',

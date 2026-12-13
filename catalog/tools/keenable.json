@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Keenable",
   "url": "https://keenable.ai/",
   "description": "Web search and page-fetch API for AI agents that returns clean markdown, with Python and TypeScript SDKs, a CLI and a hosted MCP server.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-12-01"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-01",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/660"
   }
 }

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { listedTools } from '../src/lib/catalog-schema.ts';
+import { listedTools, provenanceSchema } from '../src/lib/catalog-schema.ts';
 
 const root = new URL('../', import.meta.url);
 const tool = {
@@ -20,6 +20,35 @@ const tool = {
   status: 'listed',
   source: { kind: 'readme-migration', migratedAt: '2026-09-21' },
 };
+
+test('listing history accepts local GitHub references without inventing addition dates', () => {
+  const base = 'https://github.com/aliammari1/awesome-ai-tools';
+  const sha = 'a'.repeat(40);
+  for (const origin of [
+    { origin: 'legacy-readme-import', importedAt: '2026-09-21' },
+    { origin: 'community-submission', addedAt: '2026-11-01' },
+  ]) {
+    for (const links of [
+      {},
+      { submissionUrl: `${base}/pull/12` },
+      { submissionUrl: `${base}/issues/11` },
+      { recordUrl: `${base}/commit/${sha}` },
+      { recordUrl: `${base}/blob/${sha}/README.md?plain=1#L54` },
+    ]) {
+      const entry = { ...origin, ...links };
+      assert.deepEqual(provenanceSchema.parse(entry), entry);
+    }
+    for (const links of [
+      { submissionUrl: 'https://github.com/other/project/pull/12' },
+      { submissionUrl: `${base}/issues/0` },
+      { submissionUrl: `${base}/pull/1?ref=promo` },
+      { recordUrl: `${base}/blob/main/README.md?plain=1#L54` },
+      { recordUrl: `${base}/commit/abc` },
+      { recordUrl: `${base}/blob/${sha}/README.md?plain=1#L0` },
+    ])
+      assert.equal(provenanceSchema.safeParse({ ...origin, ...links }).success, false);
+  }
+});
 
 test('public selection hides discontinued and deprecated records', () => {
   const result = listedTools([
@@ -244,4 +273,35 @@ test('issue template category options match catalog/categories', async () => {
       `Category "${id}" missing from .github/ISSUE_TEMPLATE/tool_addition.yml`,
     );
   }
+});
+
+test('new-tool records a submission and keeps the original history on replacement', async (t) => {
+  const f = await fixture(t, {});
+  await cp(new URL('package.json', root), path.join(f.dir, 'package.json'));
+  const submission = 'https://github.com/aliammari1/awesome-ai-tools/issues/11';
+  const args = [
+    '--name',
+    tool.name,
+    '--category',
+    tool.category,
+    '--url',
+    tool.url,
+    '--desc',
+    tool.description,
+  ];
+  const file = path.join(f.dir, 'catalog/tools/example-tool.json');
+  const invalid = f.run('new-tool', ...args, '--submission-url', 'https://example.com/issues/11');
+  assert.notEqual(invalid.status, 0);
+  assert.deepEqual(await readdir(path.dirname(file)), []);
+  const added = f.run('new-tool', ...args, '--submission-url', submission);
+  assert.equal(added.status, 0, added.stderr);
+  const original = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(original.provenance.submissionUrl, submission);
+  original.provenance.addedAt = original.source.addedAt = '2025-01-01';
+  await writeFile(file, JSON.stringify(original));
+  const replaced = f.run('new-tool', ...args, '--force');
+  assert.equal(replaced.status, 0, replaced.stderr);
+  const updated = JSON.parse(await readFile(file, 'utf8'));
+  assert.deepEqual(updated.source, original.source);
+  assert.deepEqual(updated.provenance, original.provenance);
 });

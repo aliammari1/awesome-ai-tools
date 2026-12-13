@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Cutora AI",
   "url": "https://usecutora.com/",
   "description": "AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/445"
   }
 }
