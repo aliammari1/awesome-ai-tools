@@ -47,6 +47,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Pydantic AI](https://pydantic.dev/docs/ai/overview/) - Type-safe Python agent framework with structured outputs and validation.
 - [Smolagents](https://github.com/huggingface/smolagents) - Hugging Face's minimal library for code-writing agents.
 - [AgentScope](https://github.com/modelscope/agentscope) - Multi-agent platform with distributed orchestration and visual debugging.
+- [kwant](https://github.com/alexsergivan/kwant) - Open-source (AGPL-3.0), self-hosted team of AI bots in one Rust binary, with @mention handoffs, scheduled and webhook routines, and approval before risky steps.
 
 ### Agent Protocols & Tools
 
