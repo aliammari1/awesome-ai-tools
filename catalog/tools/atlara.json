@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Atlara",
+  "url": "https://atlara.ai/",
+  "description": "OpenAI-compatible API serving open models plus Claude, GPT and Gemini, with a desktop app that runs the open models on your own computer.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "paid",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-13"
+  }
+}
