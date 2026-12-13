@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "SocialEcho",
   "url": "https://www.socialecho.cn/",
   "description": "AI social media workspace for multi-platform publishing, comment and DM automation, social listening, and analytics.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/169"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "OneMira C1",
   "url": "https://onemira.com/products/c1",
   "description": "Standalone AI voice recorder for meetings and calls with local AI summaries, speaker identification, and an MCP server.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-06"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-06",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/486"
   }
 }

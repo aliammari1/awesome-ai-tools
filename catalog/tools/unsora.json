@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Unsora",
   "url": "https://tryunsora.com/",
   "description": "Open-source app, API and MCP server that generates images, video, voiceovers, music and clips and schedules them to social accounts.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-15"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-15",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/351"
   }
 }

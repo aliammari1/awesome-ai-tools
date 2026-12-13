@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "MartLLM",
   "url": "https://martllm.com/",
   "description": "Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-04"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-04",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/470"
   }
 }

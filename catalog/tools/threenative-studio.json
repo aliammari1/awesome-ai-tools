@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "ThreeNative Studio",
   "url": "https://threenative.com/studio/",
   "description": "Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-12-04"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-04",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/687"
   }
 }

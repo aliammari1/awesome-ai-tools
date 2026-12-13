@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "RespawnStack",
   "url": "https://respawnstack.com",
   "description": "Directory of AI tools for game developers.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-27"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-27",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/420"
   }
 }

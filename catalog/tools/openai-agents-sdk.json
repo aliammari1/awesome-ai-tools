@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "OpenAI Agents SDK",
   "url": "https://openai.github.io/openai-agents-python/",
   "description": "Lightweight framework for multi-agent workflows with handoffs and guardrails.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/94"
   }
 }
