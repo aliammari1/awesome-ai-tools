@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "VideoTranslator.org",
+  "url": "https://videotranslator.org/",
+  "description": "Browser workspace for pay-as-you-go video translation, bilingual SRT/VTT/ASS subtitle editing, burned-in MP4 export, and optional AI voice dubbing. New accounts get a one-time 100-credit trial and 2-minute previews (no recurring free video tier); browser subtitle format converters are free.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-05"
+  }
+}
