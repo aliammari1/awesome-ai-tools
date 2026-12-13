@@ -55,6 +55,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Datacircle](https://datacircle.dev/) - Benchmark directory and keyless MCP server for comparing Go-To-Market (GTM) APIs by accuracy, speed, and pricing.
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
+- [Unhidea](https://unhidea.com/en/mcp) - Wall Street institutional equity research platform and remote Streamable HTTP MCP server providing 14 equity research tools for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
 - [Lantern Works GPU Prices](https://thelanternworks.com/) - Free MCP server and public API for comparing cloud GPU rental prices across tracked providers, cheapest first, with vendor source pages, check times, recent price changes and GPU job cost estimates; no API key.
 
