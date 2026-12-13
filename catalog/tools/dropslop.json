@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "DropSlop",
   "url": "https://dropslop.ai/",
   "description": "Highlights phrases that match common AI writing patterns for editorial review, with API and MCP access.",
