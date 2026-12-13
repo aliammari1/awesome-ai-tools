@@ -1,0 +1,14 @@
+catalog/tools/pawmambo.json
+  h_8b0cb32cd9c44b 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f6224163d965737adfb20f962f0e114ae57e2387",
+  "prompts": {},
+  "humans": {
+    "h_8b0cb32cd9c44b": {
+      "author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
