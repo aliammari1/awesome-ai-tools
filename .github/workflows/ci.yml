@@ -60,6 +60,9 @@ jobs:
         working-directory: cli
         run: bun run build && node --test test/*.test.mjs && node dist/aifind.js --version
 
+      - name: Lint the CLI and MCP packages
+        run: bun run lint:packages
+
       - name: Test the agent skills
         run: node --test skills/test/*.test.mjs
 
