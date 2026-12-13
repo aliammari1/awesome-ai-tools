@@ -40,7 +40,3 @@ Data comes from the published static artifact `https://docs.aliammari.dev/data/l
 Most records come from the one-off README import, so their added date is the import day (2026-09-21), not a real addition date. `recent` includes them by default. Pass `--exclude-legacy` to list only records with a real addition date (`provenance.origin` is not `legacy-readme-import`).
 
 Tests: `npm test` (uses a local fixture, no network). Build: `bun run build` bundles `bin/`, `src/` and the shared parser from the repository's `src/lib` into `dist/aifind.js`, which is what the package ships.
-
-## Releasing
-
-`.github/workflows/release-cli.yml` publishes to npm with trusted publishing (OIDC) on a `cli-v*` tag, or on a manual run with `dry_run=false`. npm adds a trusted publisher only to a package that exists, so the first version is published by hand from `cli/` with [Bun](https://bun.sh) installed, because `prepack` runs `bun run build` to make `dist/` (`npm login`, then `npm publish --access public`). Then, on npmjs.com, open the package's Settings > Trusted Publisher > GitHub Actions and enter repository `aliammari1/awesome-ai-tools`, workflow `release-cli.yml` and environment `npm-release`. After that, publish only through the workflow.

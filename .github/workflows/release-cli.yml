@@ -3,7 +3,7 @@ name: Release cli package
 # Manual or tag-triggered release of cli/ to npm with trusted publishing (OIDC) and provenance.
 # No NPM_TOKEN is used. One-time setup (maintainer, on npmjs.com): package Settings > Trusted
 # Publisher > GitHub Actions > repo aliammari1/awesome-ai-tools, workflow release-cli.yml,
-# environment npm-release. See cli/README.md. Nothing publishes until that is done and
+# environment npm-release. See MAINTAINING.md. Nothing publishes until that is done and
 # the workflow is dispatched with dry_run=false (or a cli-v* tag is pushed).
 on:
   push:

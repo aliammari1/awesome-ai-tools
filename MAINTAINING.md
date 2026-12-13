@@ -39,6 +39,17 @@ The static directory supports 7 locales (`en`, `fr`, `ar`, `es`, `de`, `zh`, `ja
     4. `hreflang` tags are intentionally omitted until human or full localized content is published for each language.
 - **Edge Routing:** Root `/` redirects to `/en/` via `public/_redirects` (HTTP 302 on Cloudflare Pages) with fallback client meta-refresh in `src/pages/index.astro`. In Cloudflare Pages, static files in `dist/` (`dist/index.html`) take precedence over `_redirects` rules, serving `index.html` with client-side dark-themed meta-refresh unless edge redirect rules or Cloudflare Bulk Redirects are configured to intercept `/`.
 
+## Release the CLI and MCP server
+
+`aifind` (CLI) and `aifind-mcp` (MCP server) are on npm. The MCP server is listed in the MCP Registry as `io.github.aliammari1/aifind`.
+
+1. Bump the version: `cli/package.json` for the CLI; for the MCP server, `mcp/package.json` and both version fields in `mcp/server.json`.
+2. Merge to `main`, then push a tag: `cli-v<version>` or `mcp-v<version>`.
+3. `release-cli.yml` / `release-mcp.yml` check that the tag and versions match, then test, build and publish with trusted publishing (OIDC) and provenance. Both run in the `npm-release` environment.
+4. For the MCP server, run `mcp-publisher publish` in `mcp/` (after `mcp-publisher login github`) to update the registry entry.
+
+Trusted publishing needs, once per package on npmjs.com: Settings > Trusted Publisher > GitHub Actions, repository `aliammari1/awesome-ai-tools`, the package's workflow file, environment `npm-release`. Without it, publish by hand from a clean checkout of `main` (`npm publish --access public`; your account needs 2FA).
+
 ## Deployment
 
 The repository contains a Cloudflare Pages project name and `dist` output directory in [`wrangler.toml`](wrangler.toml). It does not establish whether the live Pages project uses Git integration or direct upload. Before editing deployment automation or repository settings, verify in the Cloudflare dashboard:
