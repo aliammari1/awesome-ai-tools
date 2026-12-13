@@ -8,6 +8,8 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap(createSitemapOptions())],
+  // No page renders Markdown code blocks. Shiki would add inline styles the CSP below forbids.
+  markdown: { syntaxHighlight: false },
   vite: {
     // The data lab imports hyparquet only on its own page. Without pre-bundling, the dev server
     // discovers it mid-session, re-optimizes, and the browser's stale `?v=` URL returns an empty

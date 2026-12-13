@@ -1,5 +1,4 @@
 import List from "./List.astro";
-import ListItem from "./ListItem.astro";
 
-export { List, ListItem };
+export { List };
 export default List;
