@@ -41,6 +41,7 @@
     "lint:awesome": "awesome-lint",
     "check": "bun run check:pr && bun run typecheck && bun run format:check && bun run lint && bun run lint:awesome && bun run build",
     "test:e2e": "playwright test",
+    "lint:packages": "publint ./cli --strict && publint ./mcp --strict",
     "test": "node --test tests/*.test.mjs",
     "typecheck": "astro check",
     "format": "prettier --write .",
@@ -76,6 +77,7 @@
     "pagefind": "1.6.0",
     "prettier": "3.9.10",
     "prettier-plugin-astro": "1.1.2",
+    "publint": "0.3.25",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1"
   }

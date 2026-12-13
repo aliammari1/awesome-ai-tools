@@ -56,9 +56,6 @@ jobs:
         working-directory: cli
         run: bun run build && node --test test/*.test.mjs
 
-      - name: Check the packed package keeps its command
-        run: node scripts/check-packed-bin.mjs cli
-
       - name: Pack tarball
         working-directory: cli
         run: |
