@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "name": "CoderPlan",
+  "url": "https://coderplan.ai/",
+  "description": "Pay-as-you-go LLM API platform for coding agents with cache-optimized pricing and refundable, non-expiring credits.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-13"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-13",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/236"
+  }
+}
