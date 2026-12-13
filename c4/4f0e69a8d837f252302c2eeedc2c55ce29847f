@@ -1,0 +1,19 @@
+skills/awesome-ai-tools/SKILL.md
+  s_9cee189029a9c3::t_ccf5916cc622f2 5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c44f0e69a8d837f252302c2eeedc2c55ce29847f",
+  "prompts": {},
+  "sessions": {
+    "s_9cee189029a9c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "742aa9d1-c693-417e-acf6-20c2d34bf179",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
