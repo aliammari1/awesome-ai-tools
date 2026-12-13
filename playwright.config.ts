@@ -27,6 +27,10 @@ export default defineConfig({
     baseURL,
     trace: 'on-first-retry',
     serviceWorkers: 'block',
+    // global.css turns on `scroll-behavior: smooth` unless reduced motion is requested, which makes
+    // Playwright's own scroll-into-view animate: a click is then aimed at a button still moving and
+    // lands on whatever slides under it. Reduced motion makes those scrolls instant.
+    reducedMotion: 'reduce',
     launchOptions: chromium
       ? { executablePath: chromium, args: ['--no-sandbox'] }
       : { args: process.env.CI ? ['--no-sandbox'] : [] },
