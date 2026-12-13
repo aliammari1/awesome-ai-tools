@@ -1,0 +1,43 @@
+.github/ISSUE_TEMPLATE/tool_addition.yml
+  s_93894165417eed::t_06043dd4b91097 1-2,9-12,16-17,25,33,56-71,75-76,81,83-84,90-91,101-102,108-125,128-133,137,139-140,144,148,150,152
+.github/pull_request_template.md
+  s_93894165417eed::t_aba85fc304e05f 5-10
+MAINTAINING.md
+  s_93894165417eed::t_d02fdc3b1e3a1a 51-58
+package.json
+  s_93894165417eed::t_68999db96568e5 29-30
+scripts/catalog-diff.mjs
+  s_93894165417eed::t_966699218b8b67 1-136
+scripts/issue-to-record.mjs
+  s_93894165417eed::t_7f8c311f71ec6d 1-304
+scripts/maintainer-inbox.mjs
+  s_93894165417eed::t_199d048ce139c0 1-85
+scripts/prepare-batch.mjs
+  s_93894165417eed::t_186984577953bb 1-75
+scripts/review-submission.mjs
+  s_93894165417eed::t_c48700f268bcf6 1-312
+scripts/triage-backlog.mjs
+  s_93894165417eed::t_2629f79c19523c 1-408
+tests/fixtures/intake-issue.md
+  s_93894165417eed::t_771654cd772036 1-56
+tests/intake-scripts.test.mjs
+  s_93894165417eed::t_36b28980db907b 1-302
+tests/maintainer-inbox.test.mjs
+  s_93894165417eed::t_1a3a42443dec12 1-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1fbc6266bd86608f9f54b7fd5d9f3cf69b59def0",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}

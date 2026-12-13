@@ -1,0 +1,29 @@
+.github/workflows/ci.yml
+  s_93894165417eed::t_6c8854a6e52ed2 79-87
+tests/e2e/a11y.spec.ts
+  s_93894165417eed::t_a95fdf8190e0bb 40,43
+tests/e2e/directory.spec.ts
+  s_93894165417eed::t_0ad7ef528516fb 2,44-45,52-53,89-90
+tests/e2e/helpers.ts
+  s_93894165417eed::t_4d626c694b3336 7
+tests/e2e/site.spec.ts
+  s_93894165417eed::t_125391ee6e2d37 110,119
+tests/e2e/workspace.spec.ts
+  s_93894165417eed::t_972628b2295dc2 46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4a6a767c7f6e582e8fc09d29bc517fb4a9b6e1ea",
+  "prompts": {},
+  "sessions": {
+    "s_93894165417eed": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26a9a-09cb-7a92-9acf-506fa40c807d",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Ali Ammari <ammari.ali.0001@gmail.com>"
+    }
+  }
+}
