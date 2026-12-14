@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "name": "Akii SEO & AI Search Optimizer",
+  "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+  "description": "Open-source Claude Code plugin for SEO audits, broken-link checks, and JSON-LD markup.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-14"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-14",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/487"
+  }
+}
