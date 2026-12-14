@@ -1,0 +1,18 @@
+{
+  "name": "PalaPili",
+  "url": "https://palapili.com",
+  "description": "AI image editor that enhances faces, upscales photos up to 4K, and applies edits described in text prompts.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "image-generation-and-art",
+    "name": "Image Generation & Art"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-13"
+  }
+}
