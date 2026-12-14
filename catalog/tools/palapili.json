@@ -1,7 +1,7 @@
 {
   "name": "PalaPili",
   "url": "https://palapili.com",
-  "description": "Free AI photo enhancer and image editor that unblurs faces, upscales images up to 4K, and edits by text prompts, with cinematic AI video and an infinite-canvas storyboard, 10 free credits on signup.",
+  "description": "AI image editor that enhances faces, upscales photos up to 4K, and applies edits described in text prompts.",
   "category": "creativity-and-design",
   "subcategory": {
     "id": "image-generation-and-art",
