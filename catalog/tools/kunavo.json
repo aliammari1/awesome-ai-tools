@@ -20,5 +20,21 @@
     "origin": "community-submission",
     "addedAt": "2026-12-05",
     "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/689"
-  }
+  },
+  "protocols": [
+    {
+      "kind": "rest-api",
+      "url": "https://kunavo.com/docs/quickstart#curl"
+    }
+  ],
+  "evidence": [
+    {
+      "field": "protocols",
+      "sourceUrl": "https://kunavo.com/docs/quickstart#curl",
+      "retrievedAt": "2026-12-14",
+      "checkedBy": "Codex",
+      "method": "automated",
+      "status": "candidate"
+    }
+  ]
 }
