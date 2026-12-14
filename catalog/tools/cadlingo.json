@@ -1,7 +1,7 @@
 {
   "name": "CADlingo",
   "url": "https://www.cadlingo.com",
-  "description": "Browser-based parametric 3D CAD from text, sketches, or 2D drawings with editable STEP, STL, 3MF, and DXF export.",
+  "description": "Create 3D models from text, sketches, or 2D drawings, edit parameters in CADlingo Studio, and export solids as STEP or meshes as STL, OBJ, or 3MF.",
   "category": "creativity-and-design",
   "subcategory": {
     "id": "design-tools",
