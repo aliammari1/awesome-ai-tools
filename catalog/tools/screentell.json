@@ -1,7 +1,7 @@
 {
   "name": "Screentell",
   "url": "https://screentell.com",
-  "description": "Free browser-based screen recorder + editor, local processing, unlimited recording on the free tier, HD export with watermark, 3-min export limit per clip.",
+  "description": "Browser-based screen recorder and video editor with focus zoom, 3D camera motion, and vector annotations, running entirely client-side in the browser.",
   "category": "video-and-media",
   "subcategory": {
     "id": "video-creation-and-editing",
