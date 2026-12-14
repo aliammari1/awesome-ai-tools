@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "AutoCat",
+  "url": "https://autocatsol.com/",
+  "description": "Free browser tools for developers and Solana traders: JSON, regex, JWT, PDF and cron utilities that run in the tab, plus token scans and 120 error guides.",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "development-tools",
+    "name": "Development Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-14"
+  }
+}
