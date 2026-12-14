@@ -607,6 +607,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [Seamless.ai](https://seamless.ai/) - AI-powered B2B lead generation and prospecting.
 - [LogNorm](https://lognorm.com/) - SEO and AI-visibility platform that hands a ranked growth backlog to AI agents over MCP.
 - [TeleTraff](https://teletraff.com/en) - Browser-based panel for Telegram promotion and advertising that writes AI comments on channel posts, invites audiences, sends DM campaigns, and lets AI handle dialogs with leads.
+- [Akii SEO & AI Search Optimizer](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer) - Open-source Claude Code plugin for SEO audits, broken-link checks, and JSON-LD markup.
 - [BulkPublish](https://www.bulkpublish.com/) - AI-agent API and MCP server for multi-platform social publishing.
 - [Revenue Scout](https://revenuescout.ai/) - Social media lead discovery tool that finds buying-intent posts across seven platforms and drafts replies for review.
 - [SocialEcho](https://www.socialecho.cn/) - AI social media workspace for multi-platform publishing, comment and DM automation, social listening, and analytics.
