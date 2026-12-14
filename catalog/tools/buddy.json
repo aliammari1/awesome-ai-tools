@@ -1,7 +1,7 @@
 {
   "name": "Buddy.Works",
   "url": "https://buddy.works/",
-  "description": "Cloud platform where AI coding agents deploy apps, run CI/CD pipelines and work in isolated sandboxes through the bdy CLI, an MCP server and a skill for Claude Code, Codex and other agents.",
+  "description": "Runs builds, tests and deployments for coding agents in isolated cloud environments through a CLI or MCP server.",
   "category": "code-generation-and-development",
   "subcategory": {
     "id": "development-tools",
