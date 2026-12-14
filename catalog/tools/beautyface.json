@@ -1,0 +1,18 @@
+{
+  "name": "Beautyface",
+  "url": "https://beautyface.app",
+  "description": "AI photoshoot generator that turns selfies users upload into studio-lit LinkedIn headshots and photoshoots in 1K, 2K, or 4K.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "image-generation-and-art",
+    "name": "Image Generation & Art"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-13"
+  }
+}
