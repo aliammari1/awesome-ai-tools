@@ -421,6 +421,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 ### Video Enhancement & Effects
 
 - [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve/) - Video editing with AI features.
+- [TextRemover.video](https://textremover.video/) - Browser-based AI tool that removes text, captions and hardcoded subtitles from videos.
 
 ## Code Generation & Development
 
