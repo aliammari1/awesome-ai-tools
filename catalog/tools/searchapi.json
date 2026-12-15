@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "SearchApi",
+  "url": "https://www.searchapi.io/",
+  "description": "Search API that returns structured results as JSON over REST, plus a hosted MCP server for AI agents. Covers engines such as Google and Bing.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "ai-powered-search-engines",
+    "name": "AI-Powered Search Engines"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-29"
+  }
+}
