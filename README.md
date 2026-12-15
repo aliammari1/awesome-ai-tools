@@ -184,6 +184,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [Breatic](https://github.com/orime-org/breatic) - Collaborative workspace combining shared documents, an AI media canvas, and reviewable agent proposals.
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) - Free GPU-accelerated native interface design tool built in Rust that opens Figma files and exposes MCP tools for agents.
 - [EditableImage](https://editableimage.com/) - Converts flat images into editable PowerPoint slides, draw.io diagrams, layered PSD files, or formatted Markdown.
+- [Hang a Masterpiece](https://hangamasterpiece.com/your-room) - Suggests public-domain paintings, sizes, frames and gallery-wall layouts from a room photo, printed and framed to order.
 - [Klaruvo](https://www.powersoftware.app/en-US/product/detail/klaruvo) - Desktop AI image editor for object and watermark removal that runs fully offline, with cutout, upscaling and batch processing.
 - [Launch Automation Redesign](https://launchautomation.ai/redesign) - Provides one free homepage redesign preview every 30 days with two free revisions and an SEO report on sampled public pages; finished working websites are available as a paid service.
 - [objekto.io](https://objekto.io/en) - Designs multi-part, 3D-printable objects from text, photos, or sketches with printability checks and assembly guides.
