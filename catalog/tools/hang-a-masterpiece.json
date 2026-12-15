@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Hang a Masterpiece",
+  "url": "https://hangamasterpiece.com/your-room",
+  "description": "Suggests public-domain paintings, sizes, frames and gallery-wall layouts from a room photo, printed and framed to order.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "design-tools",
+    "name": "Design Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-15"
+  }
+}
