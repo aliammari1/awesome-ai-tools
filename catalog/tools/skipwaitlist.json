@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "SkipWaitlist",
+  "url": "https://skipwaitlist.com/",
+  "description": "Free community exchange for spare AI invite codes and referral links; a code is revealed only to the person who claims it.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-15"
+  }
+}
