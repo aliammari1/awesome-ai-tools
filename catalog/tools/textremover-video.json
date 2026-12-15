@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "TextRemover.video",
+  "url": "https://textremover.video/",
+  "description": "Browser-based AI tool that removes text, captions and hardcoded subtitles from videos.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-enhancement-and-effects",
+    "name": "Video Enhancement & Effects"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-15"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-15"
+  }
+}
