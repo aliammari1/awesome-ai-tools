@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "SpokesX",
+  "url": "https://www.spokesx.com/",
+  "description": "Web-based AI video creation and marketing workspace for producing short-form spokesperson and prompt-based videos with isolated brand profiles, reusable AI actors, pre-generation credit quotes, and pre-publish review.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-16"
+  }
+}
