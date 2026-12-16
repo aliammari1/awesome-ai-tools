@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Outrun",
+  "url": "https://outrun.to",
+  "description": "Prepaid OpenAI-compatible AI API with one key for 100+ text, image and video models, billed at published per-model prices.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-15"
+  }
+}
