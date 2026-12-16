@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "name": "MyOC Studio",
+  "url": "https://myocstudio.com/",
+  "description": "Browser-based AI character sheet generator and creative writing workspace that turns rough notes or fandom prompt cards into 14-field Original Character sheets across six languages.",
+  "category": "communication-and-writing",
+  "subcategory": {
+    "id": "content-creation",
+    "name": "Content Creation"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "tags": ["no-login"],
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-16"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2026-12-16",
+    "affiliation": "vendor"
+  }
+}
