@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "AIPPT.org",
+  "url": "https://aippt.org/",
+  "description": "AI presentation maker that generates editable PPTX decks from prompts, text and PDFs, with free in-browser PowerPoint merge and compress tools that process files locally.",
+  "category": "communication-and-writing",
+  "subcategory": {
+    "id": "content-creation",
+    "name": "Content Creation"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-16"
+  }
+}
