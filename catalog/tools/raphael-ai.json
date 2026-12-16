@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Raphael AI",
+  "url": "https://raphael.app/",
+  "description": "Browser-based AI image and video generator with background removal, outpainting (uncrop), and image-to-image editing.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "image-generation-and-art",
+    "name": "Image Generation & Art"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-11-19"
+  }
+}
