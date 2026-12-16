@@ -231,6 +231,7 @@ Writing, content creation, translation, localization, and communication assistan
 - [Multi Upload Tool](https://multi-upload-tool.com/) - Schedules one video to TikTok, YouTube Shorts, Instagram, Facebook, LinkedIn, Pinterest, Bluesky, Threads, and X from a dashboard, REST API, or MCP server that lets Claude, ChatGPT, and Cursor create posts.
 - [Descriptra](https://descriptra.com/) - AI product description generator and GEO/SEO catalog optimizer for e-commerce in 22 languages.
 - [CreatorSkills](https://creatorskills.co) - Marketplace for AI skills (SKILL.md format) for content creators covering YouTube scripting, sponsorship analysis, content repurposing, and audience growth.
+- [MyOC Studio](https://myocstudio.com/) - Browser-based AI character sheet generator and creative writing workspace that turns rough notes or fandom prompt cards into 14-field Original Character sheets across six languages.
 
 ### Translation & Localization
 
