@@ -75,6 +75,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Browser Automation
 
 - [Browser Use](https://github.com/browser-use/browser-use) - Library that lets agents control a real browser to complete web tasks.
+- [computer-use-mini](https://github.com/joenayer/computer-use-mini) - Single ~8 MB Rust MCP server + Chrome MV3 extension for driving signed-in Chrome tabs, background desktop GUI, persistent PTYs, and local files.
 
 ## Productivity
 
