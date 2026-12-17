@@ -66,6 +66,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Coding Agents
 
 - [OpenHands](https://github.com/All-Hands-AI/OpenHands) - Open-source autonomous software-engineering agent (formerly OpenDevin).
+- [IteraBot](https://iteracompute.com/harness/) - Local-first AI desktop workspace and multi-agent harness for macOS and Windows with parallel background workers and native MCP support.
 
 ### Agent Memory & State
 
