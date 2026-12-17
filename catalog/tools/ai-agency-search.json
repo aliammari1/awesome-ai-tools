@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 2,
+  "name": "AI Agency Search",
+  "url": "https://aiagencysearch.com/",
+  "description": "Searchable directory of AI agencies and consultancies, organized by service category and city.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-17"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-17",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/778"
+  }
+}
