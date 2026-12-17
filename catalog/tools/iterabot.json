@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "IteraBot",
+  "url": "https://iteracompute.com/harness/",
+  "description": "Local-first AI desktop workspace and multi-agent harness for macOS and Windows with parallel background workers and native MCP support.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "coding-agents",
+    "name": "Coding Agents"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-17"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-17"
+  }
+}
