@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Awesome AI Startups",
+  "url": "https://github.com/nowork-studio/awesome-ai-startups",
+  "description": "Curated directory of indie-built AI startups covering bootstrapped, pre-seed, and angel-funded products across 18 categories.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-18"
+  }
+}
