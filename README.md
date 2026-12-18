@@ -507,6 +507,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [AIToolIndex](https://aitoolindex.io/) - Searchable directory for comparing AI tools by use case, pricing, and workflow fit.
 - [AITrustList](https://aitrustlist.com/) - Ranks AI tools by estimated monthly visits and traffic growth, with editorial reviews.
 - [Arcmira: YouTube Transcript Search](https://arcmira.com) - Search YouTube transcripts for timestamped quotes, speaker appearances, sponsors and recommendations through an app, API and MCP connection.
+- [Awesome AI Startups](https://github.com/nowork-studio/awesome-ai-startups) - Curated directory of indie-built AI startups covering bootstrapped, pre-seed, and angel-funded products across 18 categories.
 - [DisconfirmAI](https://disconfirmai.com/en) - Investment research site that helps you look for evidence against your thesis, with daily reading from public sources, research on filings and data, and a radar that checks for changes against conditions you set.
 - [EarlyLore](https://earlylore.com/) - Helps founders evaluate product ideas by comparing competitors and assessing demand.
 - [FalcoScan](https://falcoscan.com/) - AI market intelligence directory tracking 8,000+ AI products across 30 markets with rankings and an AI Graveyard.
