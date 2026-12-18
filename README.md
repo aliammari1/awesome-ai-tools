@@ -679,6 +679,7 @@ AI application builders, chatbot builders, and tools for creating without tradit
 - [Suriya](https://suriya.ai) - AI app builder for Thai small businesses.
 - [IdeaMade](https://ideamade.ai/) - Turns natural-language requirements into editable product blueprints to build, preview, revise, and publish web apps.
 - [Newly](https://newly.app/) - AI mobile app builder that generates React Native iOS and Android apps with cloud previews and source export.
+- [Wishbar](https://wishbar.app/) - Creates macOS menu bar widgets from natural-language requests using the user's Codex or Claude setup.
 
 ### Chatbot Builders
 
