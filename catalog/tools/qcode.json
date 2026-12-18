@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "QCode",
+  "url": "https://qcode.cc/",
+  "description": "Independent API service for AI coding tools (Claude Code, Codex CLI, Cursor, Cline, Gemini CLI) providing one API key across Anthropic Messages, OpenAI, and Gemini protocols (plans from $9/30 days; pay-as-you-go from $4/7 days).",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-17"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-17"
+  }
+}
