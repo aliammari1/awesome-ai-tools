@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "AI Panel",
+  "url": "https://github.com/ai-dashboad/ai-panel",
+  "description": "MIT-licensed, self-hosted AI API gateway and token relay written in Go and React, with OpenAI- and Anthropic-compatible APIs, key-pool failover, rate limits, and prepaid usage billing.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-18"
+  }
+}
