@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Praxi-Bot",
+  "url": "https://github.com/emreocell/Praxi-Bot",
+  "description": "Local-first, open-source AI agent platform built with Rust and Tauri that runs bots on your own computer, with permission checks before actions and local or cloud models.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "autonomous-agents",
+    "name": "Autonomous Agents"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-18"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-18"
+  }
+}
