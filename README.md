@@ -62,6 +62,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 
 - [Manus](https://manus.im/) - General autonomous agent that executes multi-step real-world tasks.
 - [LazySiren](https://lazysiren.com/landing) - AI-operated environment across browser, Android, and Windows that runs 50+ built-in apps and builds new apps on demand.
+- [Praxi-Bot](https://github.com/emreocell/Praxi-Bot) - Local-first, open-source AI agent platform built with Rust and Tauri that runs bots on your own computer, with permission checks before actions and local or cloud models.
 
 ### Coding Agents
 
