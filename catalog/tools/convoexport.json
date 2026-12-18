@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "name": "ConvoExport",
+  "url": "https://microsoftedge.microsoft.com/addons/detail/akkapiafnelednmcejjeihoggdccbhle",
+  "description": "Edge extension that exports a single ChatGPT, Claude, or Gemini conversation to Markdown, DOCX, or PDF entirely locally, with no account and no network calls.",
+  "category": "productivity",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-18"
+  }
+}
