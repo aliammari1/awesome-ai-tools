@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Alfred Scholar",
+  "url": "https://www.alfredscholar.com/",
+  "description": "Academic research and LaTeX writing workspace with Semantic Scholar, Crossref, and arXiv search and verified BibTeX citations.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "lastChecked": "2026-12-19",
+  "metadataSourceUrl": "https://www.alfredscholar.com/pricing/",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-19",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/823"
+  }
+}
