@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "BlenderAPI",
+  "url": "https://blenderapi.com/mcp",
+  "description": "Remote MCP server that lets coding agents preflight, quote and render Blender scenes with Cycles on cloud GPUs under a hard spend cap.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  }
+}
