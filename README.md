@@ -216,6 +216,7 @@ Writing, content creation, translation, localization, and communication assistan
 - [AI eBook Pro](https://aiebookpro.com/) - AI eBook generator that writes a full book with chapters and a cover from one sentence, with PDF, EPUB and DOCX export.
 - [DropSlop](https://dropslop.ai/) - Highlights phrases that match common AI writing patterns for editorial review, with API and MCP access.
 - [Hypercritica](https://hypercritica.com/) - Whole-manuscript developmental editing with an editorial letter, comments, and tracked changes.
+- [ReadHandwriting](https://readhandwriting.com/) - Batch handwriting-to-text OCR workspace converting scanned manuscripts and notes into ordered editable Word (.docx) files with `[unclear]` proofreading.
 
 ### Content Creation
 
