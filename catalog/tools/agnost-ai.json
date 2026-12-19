@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Agnost AI",
+  "url": "https://agnost.ai/",
+  "description": "Monitors AI agents in production from OpenTelemetry traces, judges every conversation with LLM judges, turns failures into eval datasets, and runs evals as a CI check on pull requests.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  }
+}
