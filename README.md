@@ -62,6 +62,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 
 - [Manus](https://manus.im/) - General autonomous agent that executes multi-step real-world tasks.
 - [LazySiren](https://lazysiren.com/landing) - AI-operated environment across browser, Android, and Windows that runs 50+ built-in apps and builds new apps on demand.
+- [Momentum AI](https://agents.needmomentum.com/ai-managed-agents/) - Managed AI agents for businesses, IT teams, and MSPs covering phones, inbox, reports, site watch, and lab-tested AI DBA health checks with human sign-off.
 
 ### Coding Agents
 

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Momentum AI",
+  "url": "https://agents.needmomentum.com/ai-managed-agents/",
+  "description": "Managed AI agents for businesses, IT teams, and MSPs covering phones, inbox, reports, site watch, and lab-tested AI DBA health checks with human sign-off.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "autonomous-agents",
+    "name": "Autonomous Agents"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-18"
+  }
+}
