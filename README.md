@@ -51,6 +51,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Agent Protocols & Tools
 
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Open standard for connecting AI agents to tools and data sources.
+- [agentest](https://github.com/srpadmanabhuni/agentest) - Offline, deterministic pytest plugin and CLI that checks recorded traces of tool-using AI agents for unearned success claims, unapproved writes, prompt injection and personal-data leaks, with no LLM judge.
 - [API.market MCP Gateway](https://api.market/mcp) - Hosted MCP gateway connecting AI agents to 1,500+ APIs for tool discovery, execution, usage checks, and subscriptions.
 - [Datacircle](https://datacircle.dev/) - Benchmark directory and keyless MCP server for comparing Go-To-Market (GTM) APIs by accuracy, speed, and pricing.
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
