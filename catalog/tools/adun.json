@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Adun",
+  "url": "https://adun.dev/",
+  "description": "AI tutor that builds a study plan from a learning goal and adjusts practice based on the learner’s answers.",
+  "category": "research-and-education",
+  "subcategory": {
+    "id": "educational-ai-tools",
+    "name": "Educational AI Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-19"
+  }
+}
