@@ -506,6 +506,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [CiteMe](https://citeme.app/) - AI-powered academic citation generator that searches 11+ scholarly databases and formats references in 40+ citation styles.
 - [AIToolIndex](https://aitoolindex.io/) - Searchable directory for comparing AI tools by use case, pricing, and workflow fit.
 - [AITrustList](https://aitrustlist.com/) - Ranks AI tools by estimated monthly visits and traffic growth, with editorial reviews.
+- [Alfred Scholar](https://www.alfredscholar.com/) - Academic research and LaTeX writing workspace with Semantic Scholar, Crossref, and arXiv search and verified BibTeX citations.
 - [Arcmira: YouTube Transcript Search](https://arcmira.com) - Search YouTube transcripts for timestamped quotes, speaker appearances, sponsors and recommendations through an app, API and MCP connection.
 - [DisconfirmAI](https://disconfirmai.com/en) - Investment research site that helps you look for evidence against your thesis, with daily reading from public sources, research on filings and data, and a radar that checks for changes against conditions you set.
 - [EarlyLore](https://earlylore.com/) - Helps founders evaluate product ideas by comparing competitors and assessing demand.
