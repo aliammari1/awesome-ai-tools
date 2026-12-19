@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "agentest",
+  "url": "https://github.com/srpadmanabhuni/agentest",
+  "description": "Offline, deterministic pytest plugin and CLI that checks recorded traces of tool-using AI agents for unearned success claims, unapproved writes, prompt injection and personal-data leaks, with no LLM judge.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  }
+}
