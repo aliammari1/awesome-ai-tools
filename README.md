@@ -557,7 +557,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [ModelVRAM](https://modelvram.com/) - Browser-based calculator that estimates the GPU memory an LLM needs for inference or fine-tuning (weights, KV cache and overhead) from the model's Hugging Face config, and lists the GPUs and Macs that fit.
 - [Kunavo](https://kunavo.com) - AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.
 - [ModelRush](https://modelrush.ai/) - Unified OpenAI-compatible API gateway and browser playground for text, image, video, and voice models.
-- [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
+- [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models; the price shown is the price you pay for the request, plus a fee when you add credit.
 
 ## Research & Education
 

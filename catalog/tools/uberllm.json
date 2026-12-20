@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "MartLLM",
   "url": "https://martllm.com/",
-  "description": "Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.",
+  "description": "Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models; the price shown is the price you pay for the request, plus a fee when you add credit.",
   "category": "large-language-models",
   "subcategory": {
     "id": "llm-tools-and-frameworks",
