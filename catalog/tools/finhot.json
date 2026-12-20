@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "FinHot",
+  "url": "https://finhot.wangdada8208.xyz/en/agent",
+  "description": "Free read-only bilingual (EN/ZH) financial news and event intelligence service covering China and global markets with hot-topic clustering, briefings, REST API v1 (OpenAPI 3.1), RSS feeds, llms.txt, and an anonymous Streamable HTTP MCP endpoint for AI agents with no API key required.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-20"
+  }
+}
