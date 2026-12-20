@@ -70,6 +70,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 ### Agent Memory & State
 
 - [Letta](https://www.letta.com/) - Framework for stateful agents with long-term memory (formerly MemGPT).
+- [ReMynd](https://remyndai.com/) - Desktop app for macOS and Windows that gives your computer local photographic memory for you and your AI agents, with local transcription, zero-retention cloud AI, and free MCP/CLI access.
 - [SoloPup Memory](https://github.com/OakcoderX/solopup-memory) - Open-source text-memory plugin for DeepSeek Harness with source references, project scopes, and revision history.
 
 ### Browser Automation
