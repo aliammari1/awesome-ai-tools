@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "ReMynd",
+  "url": "https://remyndai.com/",
+  "description": "Desktop app for macOS and Windows that gives your computer local photographic memory for you and your AI agents, with local transcription, zero-retention cloud AI, and free MCP/CLI access.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-memory-and-state",
+    "name": "Agent Memory & State"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-19"
+  }
+}
