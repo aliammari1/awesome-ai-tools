@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "name": "Claudbar",
+  "url": "https://claudbar.com/",
+  "description": "AI sidebar extension for Chrome and Firefox that chats about the current page, summarizes, translates and reads text aloud with on-device voices.",
+  "category": "productivity",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-20"
+  }
+}
