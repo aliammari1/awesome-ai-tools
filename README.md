@@ -417,6 +417,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [VideoText](https://videotext.io) - Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.
 - [Vidney](https://vidney.ai/) - Browser workspace for generating AI videos and images from text or reference images across multiple models.
 - [VoxSail](https://voxsail.com/en/) - Browser workspace for translating video and audio, editing subtitles, AI dubbing, and exporting localized media.
+- [Movoa storyboard to video AI](https://movoa.ai/video/storyboard-to-video-ai) - Unlimited AI video generator with sound: turns storyboard frames and scripts into multi-take video clips with synchronized dialogue and foley, plus REST API and remote MCP.
 
 ### Video Enhancement & Effects
 
