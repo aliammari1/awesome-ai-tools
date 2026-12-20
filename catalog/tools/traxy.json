@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "traxy",
+  "url": "https://traxy.ai/",
+  "description": "AI GTM engine for B2B teams that finds ICP-matched B2B leads and prepares LinkedIn and email outbound, with a hosted MCP server and skills for Claude Code, Cursor and Codex.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-20"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-20"
+  }
+}
