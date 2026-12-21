@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Maestro",
+  "url": "https://studio.acedata.cloud/maestro",
+  "description": "Produces narrated, captioned video drafts from a brief and reference assets, with task lookup and revisions tied to the original production.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-21"
+  },
+  "pricingDetail": {
+    "models": ["usage-based"],
+    "pricingUrl": "https://docs.acedata.cloud/en/guides/maestro/maestro_videos#billing"
+  }
+}
