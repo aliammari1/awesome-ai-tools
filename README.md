@@ -555,6 +555,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Anyscale](https://www.anyscale.com/) - Scalable LLM deployment with Ray framework.
 - [Future AGI](https://github.com/future-agi/future-agi) - Open-source self-hostable end-to-end agent engineering and optimization platform unifying tracing, evaluation, simulation, datasets, gateway, and guardrails in one feedback loop.
 - [ModelVRAM](https://modelvram.com/) - Browser-based calculator that estimates the GPU memory an LLM needs for inference or fine-tuning (weights, KV cache and overhead) from the model's Hugging Face config, and lists the GPUs and Macs that fit.
+- [Heli](https://getheli.ru/) - OpenAI-compatible API for more than 450 models, usable from Russia without a VPN and billed in rubles, with free models for tests and a browser studio for video and image generation.
 - [Kunavo](https://kunavo.com) - AI API gateway with shared-balance key groups, monthly key limits and per-key usage reporting.
 - [ModelRush](https://modelrush.ai/) - Unified OpenAI-compatible API gateway and browser playground for text, image, video, and voice models.
 - [MartLLM](https://martllm.com/) - Prepaid API with OpenAI- and Anthropic-compatible endpoints on one key for GPT, Claude, Gemini, DeepSeek and other text models plus image, video, music and speech models, each request billed at what its provider charged.
