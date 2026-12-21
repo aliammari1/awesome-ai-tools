@@ -564,6 +564,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 Educational assistants, learning tools, academic research, and research platforms.
 
 - [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Open-source animated whiteboard lesson playback and a maintainer-published model benchmark; new lessons require user-provided API keys.
+- [LearnX](https://learnx.pro) - AI exam prep and quiz generator that turns PDFs, lecture slides, and class notes into exam-style practice quizzes with spaced repetition and a personalized study plan (free to start).
 
 ### Educational AI Tools
 
