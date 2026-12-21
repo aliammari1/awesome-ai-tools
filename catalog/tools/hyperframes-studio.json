@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "HyperFrames Studio",
   "url": "https://hyperframes.studio/",
-  "description": "HeyGen's AI video editor that edits uploaded clips from text instructions in the browser or desktop app, adding captions, transcript-based cuts, titles and motion graphics.",
+  "description": "HeyGen's AI video editor: edit your clips or make a new video by chatting with its AI agent, in the browser or desktop app, with captions, transcript-based cuts, titles and motion graphics.",
   "category": "video-and-media",
   "subcategory": {
     "id": "video-creation-and-editing",
