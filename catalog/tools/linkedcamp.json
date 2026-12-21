@@ -1,0 +1,18 @@
+{
+  "name": "LinkedCamp",
+  "url": "https://www.linkedcamp.com/",
+  "description": "LinkedIn and email outreach automation with a hosted MCP server for campaigns, lead lists, sequences, the unified inbox and analytics.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-21"
+  }
+}
