@@ -407,6 +407,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [HoneyVid](https://honeyvid.ai/) - Puts a person, pet or character from one photo into a trending video, or generates videos and images with Kling, Veo and Seedance.
 - [HyperFrames Studio](https://hyperframes.studio/) - HeyGen's AI video editor that edits uploaded clips from text instructions in the browser or desktop app, adding captions, transcript-based cuts, titles and motion graphics.
 - [Karaoke Captions](https://karaokecaptions.com/) - Generates editable word-by-word video captions in the browser using local speech recognition with MP4 and SRT export.
+- [Maestro](https://studio.acedata.cloud/maestro) - Produces narrated, captioned video drafts from a brief and reference assets, with task lookup and revisions tied to the original production.
 - [Magic Hour](https://magichour.ai/) - AI video creation and editing with text-to-video, image-to-video, face swap, lip sync, and animation tools.
 - [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Open-source local-first CLI and MCP toolkit for composing, inspecting, and rendering video timelines from JSON plans.
 - [PawMambo](https://pawmambo.com/) - Turns a dog photo and dance-reference video into a short AI dance clip. New accounts get a one-time trial of 20 credits; further use requires paid credits.
