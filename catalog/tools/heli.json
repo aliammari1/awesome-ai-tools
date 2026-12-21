@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Heli",
+  "url": "https://getheli.ru/",
+  "description": "OpenAI-compatible API for more than 450 models, usable from Russia without a VPN and billed in rubles, with free models for tests and a browser studio for video and image generation.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-21"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-21"
+  }
+}
