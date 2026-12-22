@@ -749,6 +749,7 @@ Infrastructure, MLOps, automation, and specialized tools that span multiple cate
 - [Devin AI](https://cognition.ai/) - Autonomous AI software developer agent for full SDLC.
 - [Harvey AI](https://harvey.ai/) - AI agent for automating legal workflows and contract review.
 - [Dust](https://dust.tt/) - AI assistant builder for enterprise with custom agents and data sources.
+- [Lodol](https://www.lodol.com/) - Builds workflows from requests in Slack, Teams, Discord or an AI assistant over MCP, and runs them on a schedule or app event.
 
 ### Specialized AI Applications
 
