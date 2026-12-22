@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Lodol",
+  "url": "https://www.lodol.com/",
+  "description": "Builds workflows from requests in Slack, Teams, Discord or an AI assistant over MCP, and runs them on a schedule or app event.",
+  "category": "miscellaneous",
+  "subcategory": {
+    "id": "ai-agents-and-automation",
+    "name": "AI Agents & Automation"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  }
+}
