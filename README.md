@@ -231,6 +231,7 @@ Writing, content creation, translation, localization, and communication assistan
 - [Multi Upload Tool](https://multi-upload-tool.com/) - Schedules one video to TikTok, YouTube Shorts, Instagram, Facebook, LinkedIn, Pinterest, Bluesky, Threads, and X from a dashboard, REST API, or MCP server that lets Claude, ChatGPT, and Cursor create posts.
 - [Descriptra](https://descriptra.com/) - AI product description generator and GEO/SEO catalog optimizer for e-commerce in 22 languages.
 - [CreatorSkills](https://creatorskills.co) - Marketplace for AI skills (SKILL.md format) for content creators covering YouTube scripting, sponsorship analysis, content repurposing, and audience growth.
+- [Pagora](https://trypagora.com/) - Converts PDFs, Word documents, rough PPTX decks, notes, and numbers into slide decks for live browser presentation or native editable PowerPoint export.
 
 ### Translation & Localization
 
