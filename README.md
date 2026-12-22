@@ -240,6 +240,7 @@ Writing, content creation, translation, localization, and communication assistan
 - [Linguee](https://www.linguee.com/) - Dictionary with translation examples.
 - [Reverso](https://www.reverso.net/) - Translation with context examples.
 - [MangaTranslate](https://www.mangatranslate.com/) - Web and API platform that translates text in manga and comic images using OCR, automated typesetting, and an editor.
+- [Stealthified](https://stealthified.com/) - AI text humanizer with built-in live GPTZero verification, 25 free daily AI detector scans, 13 native languages, and open-source MCP server.
 
 ## Data Science & Analytics
 
