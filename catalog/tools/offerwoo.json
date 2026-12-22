@@ -1,0 +1,18 @@
+{
+  "name": "OfferWoo",
+  "url": "https://offerwoo.com/en/",
+  "description": "Resume-grounded English and Mandarin AI interview preparation and live cue assistant for macOS 15+ and Web.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "career-and-job-search",
+    "name": "Career & Job Search"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  }
+}
