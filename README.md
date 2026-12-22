@@ -631,6 +631,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [CareerBoom](https://careerboom.ai/) - Matches job seekers with openings, tailors resumes and cover letters, and tracks applications.
 - [JobEmerge](https://www.jobemerge.work/) - An AI career copilot with a job-fit test, a 19-language resume translator and a simple Markdown resume editor.
 - [NeverApply](https://neverapply.co/) - AI job-search agent that matches roles, tailors resumes, and submits approved applications with an MCP server.
+- [OfferWoo](https://offerwoo.com/en/) - Resume-grounded English and Mandarin AI interview preparation and live cue assistant for macOS 15+ and Web.
 
 ## Gaming & Entertainment
 
