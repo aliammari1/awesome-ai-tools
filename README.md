@@ -649,6 +649,7 @@ Game-development tools and AI applications for entertainment and interactive med
 - [Latitude AI](https://latitude.io/) - AI storytelling and game experiences platform.
 - [RespawnStack](https://respawnstack.com) - Directory of AI tools for game developers.
 - [ThreeNative Studio](https://threenative.com/studio/) - Chat with an AI agent to build a 3D Three.js game, with a live playable preview and TypeScript source export.
+- [SpriteSheetGen](https://spritesheetgen.com/) - AI 2D sprite sheet generator for Godot, Unity, and Phaser with transparent PNG, JSON, and Godot export, free browser GIF/video converters, and an open-source MCP server.
 
 ### Entertainment & Media
 
