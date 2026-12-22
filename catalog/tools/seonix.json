@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Seonix",
+  "url": "https://seonix.ai/",
+  "description": "SEO platform that audits a site, researches keywords, writes articles in 50+ languages and publishes them to WordPress, Shopify, Webflow, Ghost or Wix.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  }
+}

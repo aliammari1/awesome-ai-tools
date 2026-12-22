@@ -612,6 +612,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [SocialEcho](https://www.socialecho.cn/) - AI social media workspace for multi-platform publishing, comment and DM automation, social listening, and analytics.
 - [CrakSEO Search Console MCP](https://docs.crakseo.com/mcp-servers/search-console) - Free remote MCP access for AI assistants to query owned-site Google Search Console and Bing Webmaster data; authentication required.
 - [Vaneform](https://vaneform.com/) - Free website traffic checker with monthly visits, trends, sources, growth leaderboards, and a hosted MCP for AI assistants.
+- [Seonix](https://seonix.ai/) - SEO platform that audits a site, researches keywords, writes articles in 50+ languages and publishes them to WordPress, Shopify, Webflow, Ghost or Wix.
 
 ### E-commerce & Retail
 
