@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Pagora",
+  "url": "https://trypagora.com/",
+  "description": "Converts PDFs, Word documents, rough PPTX decks, notes, and numbers into slide decks for live browser presentation or native editable PowerPoint export.",
+  "category": "communication-and-writing",
+  "subcategory": {
+    "id": "content-creation",
+    "name": "Content Creation"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "lastChecked": "2026-12-22",
+  "metadataSourceUrl": "https://trypagora.com/pricing",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2026-12-22",
+    "affiliation": "vendor"
+  }
+}
