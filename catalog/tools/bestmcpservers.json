@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "BestMCPServers",
+  "url": "https://bestmcpservers.ai/",
+  "description": "Searchable directory of Model Context Protocol (MCP) servers categorized by workflow, client compatibility, and setup instructions.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  }
+}

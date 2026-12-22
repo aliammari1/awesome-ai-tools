@@ -57,6 +57,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
 - [Lantern Works GPU Prices](https://thelanternworks.com/) - Free MCP server and public API for comparing cloud GPU rental prices across tracked providers, cheapest first, with vendor source pages, check times, recent price changes and GPU job cost estimates; no API key.
+- [BestMCPServers](https://bestmcpservers.ai/) - Searchable directory of Model Context Protocol (MCP) servers categorized by workflow, client compatibility, and setup instructions.
 
 ### Autonomous Agents
 
