@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "AI Agent Tools Index",
+  "url": "https://aiagenttoolsindex.com/",
+  "description": "Directory of agent tools by stack layer with a calculator for estimating monthly operating costs.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-22"
+  }
+}
