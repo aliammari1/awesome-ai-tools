@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Unsaid",
+  "url": "https://github.com/pzzaworks/unsaid",
+  "description": "Gives one prompt to several coding agents, or to one agent several times, and lists the decisions the prompt left open.",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "development-tools",
+    "name": "Development Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-22"
+  }
+}

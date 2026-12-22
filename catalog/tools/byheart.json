@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Byheart",
+  "url": "https://github.com/pzzaworks/byheart",
+  "description": "Tells code a coding agent looked up from code it wrote from memory, and checks the remembered imports against the installed packages.",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "development-tools",
+    "name": "Development Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-22"
+  }
+}
