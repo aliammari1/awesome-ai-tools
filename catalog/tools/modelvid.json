@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "ModelVid",
+  "url": "https://modelvid.com/tools/video-to-prompt",
+  "description": "Turns a short video into editable prompts and lets users select reference frames for a new scene.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "freemium",
+  "tags": [],
+  "lastChecked": "2026-12-22",
+  "metadataSourceUrl": "https://modelvid.com/tools/video-to-prompt",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-22"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-22"
+  }
+}
