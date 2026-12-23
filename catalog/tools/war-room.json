@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "WAR ROOM",
+  "url": "https://getwarroom.vercel.app/",
+  "description": "Multi-agent company operating system where an AI VP delegates a CEO's orders across nine AI departments, with a shared Work Log and a CEO approval queue for high-risk actions.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "autonomous-agents",
+    "name": "Autonomous Agents"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  }
+}
