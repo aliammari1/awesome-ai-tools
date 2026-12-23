@@ -180,6 +180,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [Looka](https://looka.com/) - AI logo maker with full brand kit.
 - [ProRemover](https://proremover.io/) - Browser AI tool to remove objects, people, text, and watermarks from photos.
 - [AdDogs](https://www.addogs.ai/) - AI ad creative generator that clones winning ad designs and applies your product photo and brand identity.
+- [AI Room Visualizer](https://airoomvisualizer.com/) - Browser-based room paint and interior visualizer combining instant local wall swatches, 2K AI room redesigns, a 500-shade LRV lookup table, and a room gallon calculator.
 - [APPLORE](https://applore.app/ai-app-icon-generator) - AI app icon generator with a reference library of 18,000+ real App Store and Google Play icons.
 - [Breatic](https://github.com/orime-org/breatic) - Collaborative workspace combining shared documents, an AI media canvas, and reviewable agent proposals.
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) - Free GPU-accelerated native interface design tool built in Rust that opens Figma files and exposes MCP tools for agents.
