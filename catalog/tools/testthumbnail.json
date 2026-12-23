@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TestThumbnail",
+  "url": "https://testthumbnail.com/",
+  "description": "YouTube thumbnail preview workspace for testing desktop, mobile, search, and dark-mode feeds alongside deterministic pixel audits, 168 px font legibility checks, and 4K local cropping.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  }
+}
