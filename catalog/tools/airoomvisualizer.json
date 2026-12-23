@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "AI Room Visualizer",
+  "url": "https://airoomvisualizer.com/",
+  "description": "Browser-based room paint and interior visualizer combining instant local wall swatches, 2K AI room redesigns, a 500-shade LRV lookup table, and a room gallon calculator.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "design-tools",
+    "name": "Design Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  }
+}
