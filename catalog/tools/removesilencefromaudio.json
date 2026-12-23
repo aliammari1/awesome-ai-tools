@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "RemoveSilenceFromAudio",
+  "url": "https://removesilencefromaudio.com/",
+  "description": "Local browser audio workstation for trimming silence with manual waveform overrides, extracting audio from video files, normalizing loudness to -16/-14 LUFS, and exporting WAV, MP3, or CMX 3600 EDL.",
+  "category": "audio-and-music",
+  "subcategory": {
+    "id": "voice-and-speech",
+    "name": "Voice & Speech"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  }
+}
