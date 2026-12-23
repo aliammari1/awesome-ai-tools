@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 10001,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-23"
+  },
+  "name": "All AI Data API",
+  "url": "https://allai-api.allaihq.workers.dev/",
+  "description": "Remote MCP server and REST API with 1,385+ data and utility tools for AI agents, including PDF and Word documents, invoices, calculators, converters and public data; 3 free trial calls a day, then prepaid credits."
+}
