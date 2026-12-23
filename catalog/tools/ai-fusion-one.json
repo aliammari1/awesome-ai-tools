@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 10001,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-23"
+  },
+  "name": "AI Fusion One",
+  "url": "https://theaiworldnetwork.com/",
+  "description": "Remote MCP server and REST API with sourced data checks for AI agents, including SEC EDGAR filings, email validation, website security checks and currency conversion; pay per call with x402 or prepaid credits."
+}
