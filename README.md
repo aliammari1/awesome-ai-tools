@@ -149,6 +149,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [Freepik AI](https://www.freepik.com/ai) - AI image generator combining multiple models.
 - [Playground AI](https://playground.com/) - Free AI image generator with mixed image editing.
 - [Fotor AI](https://www.fotor.com/ai-image-generator/) - AI image generator with editing suite.
+- [SparkPix](https://sparkpix.ai/ai-image-humanizer) - Browser-based 2K AI photo editor & AI Image Humanizer for removing synthetic glossy skin without identity drift, with 10-photo batch mode, old photo restoration, and 95% JPG export with camera EXIF metadata.
 - [Krea AI](https://www.krea.ai/) - Real-time AI image generation with live canvas editing.
 - [Google Imagen](https://deepmind.google/technologies/imagen/) - Google's photorealistic image model.
 - [Jasper Art](https://www.jasper.ai/art) - AI art generation for marketers.
