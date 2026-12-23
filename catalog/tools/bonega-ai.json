@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Bonega.ai",
+  "url": "https://bonega.ai/en",
+  "description": "Generates short 16:9 or 9:16 video clips from text or a photo, and extends generated or uploaded clips with paid credits.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  }
+}

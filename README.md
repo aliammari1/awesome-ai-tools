@@ -399,6 +399,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Wedding AI](https://weddingai.studio/) - AI wedding invitation video maker that turns templates, names, and photos into an HD MP4.
 - [AI Crying Effect](https://aicryingeffect.app/) - Turns one adult portrait into a short AI crying-effect video, ordered by email without an account.
 - [AlphaDrama](https://www.getalphadrama.com/) - Generates vertical video episodes with reusable characters and creates video ads from product photos.
+- [Bonega.ai](https://bonega.ai/en) - Generates short 16:9 or 9:16 video clips from text or a photo, and extends generated or uploaded clips with paid credits.
 - [ClipReap](https://freeaiclipper.com/) - Browser-based AI video clipper for turning YouTube videos, Twitch VODs, and podcasts into captioned 9:16 vertical clips, with full-frame layout options to keep slides or gameplay visible.
 - [Clout](https://www.tryclout.ai/) - Browser-based AI creative studio for building consistent characters, generating images and videos, and faceless clips.
 - [Cutora AI](https://usecutora.com/) - AI video editor for talking-head videos that cuts pauses, false starts, and retakes, cleans audio, corrects color, and adds captions, zooms, and on-screen text on an editable timeline.
