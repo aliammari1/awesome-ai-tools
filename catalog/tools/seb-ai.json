@@ -1,0 +1,17 @@
+{
+  "id": "seb-ai",
+  "name": "Seb AI",
+  "category": "large-language-models",
+  "subcategory": "llm-tools-and-frameworks",
+  "description": "Free AI chat from Seb AI Inc with no sign-up; free S1 Mini, S1, S1 Pro, S2 Coder and S3, premium S4 and S4.1, plus API, tools and reasoning.",
+  "website": "https://sebaioffical.lovable.app",
+  "pricing": "free",
+  "open_source": false,
+  "tags": [
+    "chat",
+    "chatbot",
+    "free",
+    "llm",
+    "api"
+  ]
+}
