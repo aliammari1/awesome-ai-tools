@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Eyepatch",
+  "url": "https://eyepatchads.com/swipe",
+  "description": "Mobile-first daily feed of e-commerce and DTC static Meta ads, with 40 fresh ads a day curated by creative strategists and a remote MCP server for AI assistants.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-24"
+  }
+}
