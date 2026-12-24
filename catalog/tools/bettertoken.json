@@ -1,7 +1,7 @@
 {
   "name": "BetterToken",
   "url": "https://bettertoken.ai/",
-  "description": "OpenAI- and Anthropic-compatible API gateway for text, image, and video models.",
+  "description": "Paid API gateway with OpenAI-compatible text, image, and video endpoints plus an Anthropic-compatible Messages endpoint.",
   "category": "large-language-models",
   "subcategory": {
     "id": "llm-tools-and-frameworks",
