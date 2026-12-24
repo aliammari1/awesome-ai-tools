@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 2,
+  "name": "AiBOX",
+  "url": "https://aibox.im/",
+  "description": "Portable single-file desktop installer that downloads, verifies, and configures 48 AI applications on Windows and macOS.",
+  "category": "productivity",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-24"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-24",
+    "affiliation": "vendor"
+  }
+}
