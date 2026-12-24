@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "QuestionPunk",
+  "url": "https://www.questionpunk.com/",
+  "description": "Surveys and AI-moderated interviews with text or voice follow-up questions, reports and exports.",
+  "category": "data-science-and-analytics",
+  "subcategory": {
+    "id": "research-tools",
+    "name": "Research Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "lastChecked": "2026-12-23",
+  "metadataSourceUrl": "https://www.questionpunk.com/pricing",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-23"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-23",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/593"
+  }
+}
