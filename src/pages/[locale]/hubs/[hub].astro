@@ -1,0 +1,475 @@
+---
+import '../../../styles/start.css';
+import '../../../styles/hubs.css';
+import '../../../styles/insights.css';
+import '../../../styles/evidence.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildCollectionPageJsonLd } from '../../../lib/structured-data';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Directory from '../../../components/Directory.astro';
+import { getCatalog, newestCatalogDate } from '../../../lib/catalog';
+import {
+  hubs,
+  hubBySlug,
+  isHubIndexable,
+  MIN_HUB_TOOLS,
+  needsReview,
+  newestCheck,
+  opennessBreakdown,
+  protocolBreakdown,
+} from '../../../lib/hubs';
+import { installChannels, protocolLabels } from '../../../lib/install';
+import { lifecycleLabels, opennessLabels, todayIso } from '../../../lib/tool-state';
+import type { Tool } from '../../../lib/catalog';
+import { REPO_URL } from '../../../lib/feeds';
+import { formatDate, formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) => hubs.map((hub) => ({ params: { locale, hub: hub.slug } })));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const hub = hubBySlug(Astro.params.hub ?? '');
+if (!hub) throw new Error('Unknown hub');
+
+const { tools, categories } = await getCatalog();
+const retired = (await getCollection('tools'))
+  .map((entry) => ({ id: entry.id, ...entry.data }))
+  .filter((tool) => tool.status !== 'listed');
+const today = todayIso();
+const matched = hub.select({
+  tools,
+  retired: retired as unknown as Tool[],
+  newest: newestCatalogDate(tools),
+  today,
+});
+const indexable = isHubIndexable(matched.length);
+const usedIds = new Set(matched.map((tool) => tool.category));
+const usedCategories = categories.filter((category) => usedIds.has(category.id));
+const listedIds = new Set(tools.map((tool) => tool.id));
+const nameOf = (id: string) => tools.find((tool) => tool.id === id)?.name ?? id;
+const toReview = hub.view === 'checks' ? needsReview(tools, today) : [];
+const openness = hub.breakdown === 'openness' ? opennessBreakdown(matched) : null;
+const protocols = hub.breakdown === 'protocols' ? protocolBreakdown(matched) : null;
+const connectable =
+  hub.slug === 'agent-ready'
+    ? matched
+        .map((tool) => ({ tool, channels: installChannels(tool) }))
+        .filter((entry) => entry.channels.length > 0)
+    : [];
+const related = hub.related.map((slug) => hubBySlug(slug)).filter((entry) => entry !== undefined);
+---
+
+<BaseLayout
+  title={hub.title}
+  description={hub.lead}
+  locale={locale}
+  noindex={!indexable}
+  jsonLd={buildCollectionPageJsonLd({
+    locale,
+    path: Astro.url.pathname,
+    name: hub.title,
+    description: hub.lead,
+    items: matched.filter((tool) => listedIds.has(tool.id)),
+  })}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title={hub.title}
+    lead={hub.lead}
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Hubs', href: prefix + '/hubs/' },
+    ]}
+  />
+
+  <section class="section" aria-labelledby="hub-about">
+    <div class="shell rule-block">
+      <div class="hub-prose">
+        <h2 id="hub-about" class="sr-only">
+          About this hub
+        </h2>
+        {hub.intro.map((p) => (
+          <p>{p}</p>
+        ))}
+        <div class="hub-rule">
+          <strong>Selection rule</strong>
+          <code class="hub-code">{hub.rule}</code>
+          <span>Listing is not endorsement and the order is not a ranking.</span>
+        </div>
+      </div>
+      <dl class="stat-row">
+        <div>
+          <dt>{matched.length === 1 ? 'tool matches' : 'tools match'}</dt>
+          <dd>{n(matched.length)}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="hub-coverage">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="hub-coverage">What the data covers</h2>
+      </div>
+      <div class="hub-cols">
+        <div class="hub-col">
+          <h3>Covered</h3>
+          <ul>
+            {hub.covers.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="hub-col is-gap">
+          <h3>Not covered (unknown, not "no")</h3>
+          <ul>
+            {hub.gaps.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="hub-col">
+          <h3>Fields needed to go further</h3>
+          <p>{hub.neededFields}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {openness && matched.length > 0 && (
+    <section class="section" aria-labelledby="hub-openness">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="hub-openness">What is recorded about openness</h2>
+          <p>
+            {n(openness.recorded)} of {n(openness.total)} tools here carry an openness entry. The
+            rest rely on older yes/no flags or tags, so their license and self-hosting are not
+            recorded.
+          </p>
+        </div>
+        {openness.recorded === 0 ? (
+          <p class="hub-note">
+            No record has an openness entry yet, so there is no license or open-weights breakdown to
+            show. Contributors can add one with a source link.
+          </p>
+        ) : (
+          <div class="hub-cols">
+            <div class="hub-col">
+              <h3>Kind</h3>
+              <ul class="coverage-bars">
+                {openness.kinds.map((row) => (
+                  <li>
+                    <span>{opennessLabels[row.key] ?? row.key}</span>
+                    <progress max={openness.recorded} value={row.count} aria-hidden="true" />
+                    <span class="count">{n(row.count)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="hub-col">
+              <h3>Licenses</h3>
+              {openness.licenses.length === 0 ? (
+                <p>No license is recorded.</p>
+              ) : (
+                <ul class="entry-chips">
+                  {openness.licenses.map((row) => (
+                    <li>
+                      {row.key} · {n(row.count)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div class="hub-col">
+              <h3>Self-hosting</h3>
+              <p>
+                {n(openness.selfHostable.yes)} recorded as self-hostable
+                {openness.selfHostable.no > 0 &&
+                  ', ' + n(openness.selfHostable.no) + ' recorded as not'}
+                . All others are not recorded.
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {protocols && (
+    <section class="section" aria-labelledby="hub-protocols">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="hub-protocols">Recorded protocol support</h2>
+          <p>
+            Counts of tools that record each protocol. Every tool not counted is unknown, not
+            unsupported: the catalog only stores support someone found.
+          </p>
+        </div>
+        {protocols.rows.length === 0 ? (
+          <p class="hub-note">
+            No record lists a protocol yet. Matches on this page come from the api and cli tags.
+          </p>
+        ) : (
+          <ul class="coverage-bars">
+            {protocols.rows.map((row) => (
+              <li>
+                <span>{protocolLabels[row.kind] ?? row.kind}</span>
+                <progress max={protocols.total} value={row.count} aria-hidden="true" />
+                <span class="count">
+                  {n(row.count)}
+                  {row.withInstall > 0 && ' · ' + n(row.withInstall) + ' with install or connect'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  {connectable.length > 0 && (
+    <section class="section section-surface" aria-labelledby="hub-connect">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="hub-connect">Connect directly</h2>
+          <p>
+            Tools whose record carries a validated command or MCP server entry. Open the tool page
+            for copyable commands and client configuration.
+          </p>
+        </div>
+        <ul class="entry-list">
+          {connectable.map(({ tool, channels }) => (
+            <li>
+              <div class="entry-title">
+                <strong lang="en">
+                  <a href={prefix + '/tools/' + tool.id + '/#install'}>{tool.name}</a>
+                </strong>
+              </div>
+              <ul class="entry-chips">
+                {channels.map((channel) => (
+                  <li>{channel}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {hub.view === 'changes' && matched.length > 0 && (
+    <section class="section" aria-labelledby="hub-changes">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="hub-changes">Recorded changes</h2>
+          <p>Newest first. Each change links to its source when the record has one.</p>
+        </div>
+        <ul class="entry-list">
+          {matched.map((tool) => (
+            <li>
+              <div class="entry-title">
+                <strong lang="en">
+                  <a href={prefix + '/tools/' + tool.id + '/#evidence'}>{tool.name}</a>
+                </strong>
+                {tool.lifecycle && (
+                  <span>
+                    {lifecycleLabels[tool.lifecycle.status]}
+                    {tool.lifecycle.changedAt &&
+                      ' · ' + formatDate(locale, tool.lifecycle.changedAt)}
+                  </span>
+                )}
+              </div>
+              {tool.lifecycle?.note && <p lang="en">{tool.lifecycle.note}</p>}
+              {tool.lifecycle?.sourceUrl ? (
+                <a
+                  href={tool.lifecycle.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  Evidence for this change
+                </a>
+              ) : (
+                <p>No source is recorded for this change.</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {hub.view === 'checks' && (
+    <section class="section" aria-labelledby="hub-review">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="hub-review">Needs review</h2>
+          <p>
+            Entries whose newest recorded check is older than 90 days. Entries that were never
+            checked are not listed here: they are not reviewed, which is different from stale. The
+            <a href={prefix + '/health/'}>health page</a> shows how many.
+          </p>
+        </div>
+        {toReview.length === 0 ? (
+          <p class="hub-note">
+            No entry has a recorded check old enough to need review. This will change as checks age.
+          </p>
+        ) : (
+          <ul class="entry-chips">
+            {toReview.slice(0, 60).map((tool) => (
+              <li>
+                <a href={prefix + '/tools/' + tool.id + '/#evidence'} lang="en">
+                  {tool.name}
+                </a>{' '}
+                · {formatDate(locale, newestCheck(tool) ?? today)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  {hub.view === 'retired' && matched.length > 0 ? (
+    <section class="section" aria-labelledby="hub-retired-list">
+      <div class="shell">
+        <h2 id="hub-retired-list">Retired entries</h2>
+        <p class="hub-note">
+          Entries that are still listed link to their tool page. Unlisted entries are shown by name
+          only, so the site never sends visitors to them.
+        </p>
+        <ul class="entry-list">
+          {matched.map((tool) => (
+            <li>
+              <div class="entry-title">
+                <strong lang="en">
+                  {listedIds.has(tool.id) ? (
+                    <a href={prefix + '/tools/' + tool.id + '/#evidence'}>{tool.name}</a>
+                  ) : (
+                    tool.name
+                  )}
+                </strong>
+                <span>
+                  {tool.lifecycle ? lifecycleLabels[tool.lifecycle.status] : tool.status}
+                  {tool.lifecycle?.changedAt &&
+                    ' · ' + formatDate(locale, tool.lifecycle.changedAt)}
+                </span>
+              </div>
+              {tool.lifecycle?.note && <p lang="en">{tool.lifecycle.note}</p>}
+              {tool.lifecycle?.successorId && (
+                <p>
+                  Successor:{' '}
+                  {listedIds.has(tool.lifecycle.successorId) ? (
+                    <a href={prefix + '/tools/' + tool.lifecycle.successorId + '/'} lang="en">
+                      {nameOf(tool.lifecycle.successorId)}
+                    </a>
+                  ) : (
+                    tool.lifecycle.successorId
+                  )}
+                </p>
+              )}
+              {tool.lifecycle?.previousNames?.length ? (
+                <p lang="en">Previously: {tool.lifecycle.previousNames.join(', ')}</p>
+              ) : null}
+              {tool.lifecycle?.sourceUrl && (
+                <a
+                  href={tool.lifecycle.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  Evidence for this change
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ) : matched.length > 0 ? (
+    <Directory
+      tools={matched}
+      categories={usedCategories}
+      locale={locale}
+      title={hub.title}
+      showHeading={false}
+    />
+  ) : (
+    <section class="section" aria-labelledby="hub-empty">
+      <div class="shell">
+        <div class="hub-empty">
+          <div>
+            <h2 id="hub-empty">No tool qualifies yet</h2>
+            <p>
+              No catalog record carries the data this view needs, so nothing is listed rather than
+              guessing. The missing piece: <strong>{hub.neededFields}</strong>
+            </p>
+            <div class="dash-actions">
+              <a class="btn" href={prefix + '/contribute/'}>
+                Help fill the gap
+              </a>
+              <a class="btn btn-outline-on-accent" href={prefix + '/health/'}>
+                See what is recorded
+              </a>
+            </div>
+          </div>
+          <ul class="hub-empty-steps">
+            <li>
+              <strong>Find the evidence</strong>
+              <span>Check a tool's official page for the fact this hub is about.</span>
+            </li>
+            <li>
+              <strong>Edit the record</strong>
+              <span>Add the field to the tool's catalog file, with the source link.</span>
+            </li>
+            <li>
+              <strong>Open a pull request</strong>
+              <span>
+                Or{' '}
+                <a href={REPO_URL + '/issues/new?template=tool_update.yml'}>file an update issue</a>{' '}
+                if you would rather not edit files.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+  {!indexable && matched.length > 0 && (
+    <div class="shell hub-small">
+      <p class="hub-note">
+        Fewer than {MIN_HUB_TOOLS} tools match, so this page is hidden from search engines.
+      </p>
+    </div>
+  )}
+
+  <section class="section section-surface" aria-labelledby="hub-related">
+    <div class="shell">
+      <h2 id="hub-related">Related hubs</h2>
+      <ul class="chip-links hub-chips">
+        {related.map((entry) => (
+          <li>
+            <a href={prefix + '/hubs/' + entry.slug + '/'}>{entry.short}</a>
+          </li>
+        ))}
+        <li>
+          <a href={prefix + '/hubs/'}>All hubs</a>
+        </li>
+        <li>
+          <a href={prefix + '/start/'}>Start Here</a>
+        </li>
+        <li>
+          <a href={prefix + '/collections/'}>Collections</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

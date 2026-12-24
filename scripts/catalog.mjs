@@ -1,4 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises';
+import { checkCatalogRules } from '../src/lib/catalog-rules.ts';
 import { toolSchema, categorySchema, slugSchema } from '../src/lib/catalog-schema.ts';
 
 async function readRecords(directory, schema) {
@@ -56,7 +57,13 @@ export async function readCatalog() {
       errors.push(`${category.id}: duplicate category order ${category.order}`);
     orders.add(category.order);
   }
+  const rules = checkCatalogRules(tools);
+  errors.push(...rules.errors);
   if (errors.length) throw new Error(errors.join('\n'));
   const byOrder = (a, b) => a.order - b.order || a.id.localeCompare(b.id, 'en');
-  return { tools: tools.sort(byOrder), categories: categories.sort(byOrder) };
+  return {
+    tools: tools.sort(byOrder),
+    categories: categories.sort(byOrder),
+    warnings: rules.warnings,
+  };
 }

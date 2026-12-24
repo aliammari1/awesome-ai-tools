@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "package": "simple-icons",
+    "version": "16.38.1",
+    "license": "CC0-1.0"
+  },
+  "note": "Only reviewed mappings with a source and review date can be displayed.",
+  "mappings": []
+}

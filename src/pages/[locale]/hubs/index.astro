@@ -1,0 +1,89 @@
+---
+import '../../../styles/hubs.css';
+import '../../../styles/insights.css';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getCatalog, newestCatalogDate } from '../../../lib/catalog';
+import { hubs, isHubIndexable, MIN_HUB_TOOLS } from '../../../lib/hubs';
+import { formatNumber } from '../../../lib/i18n';
+import { todayIso } from '../../../lib/tool-state';
+import type { Tool } from '../../../lib/catalog';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools } = await getCatalog();
+const retired = (await getCollection('tools'))
+  .map((entry) => ({ id: entry.id, ...entry.data }))
+  .filter((tool) => tool.status !== 'listed');
+const ctx = {
+  tools,
+  retired: retired as unknown as Tool[],
+  newest: newestCatalogDate(tools),
+  today: todayIso(),
+};
+const rows = hubs.map((hub) => ({ hub, count: hub.select(ctx).length }));
+---
+
+<BaseLayout
+  title="Discovery hubs"
+  description="Open source, agent-ready, recent and retired views of the catalog, each built from recorded fields only."
+  locale={locale}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Discovery hubs"
+    lead="Cross-cutting views of the catalog. Each hub is a plain query over recorded fields, shows what the data does not cover, and never ranks tools."
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  />
+  <section class="section" aria-labelledby="hubs-title">
+    <div class="shell">
+      <div class="section-head">
+        <h2 id="hubs-title">All hubs</h2>
+        <p>
+          Hubs with fewer than {MIN_HUB_TOOLS} tools are kept out of search engines until the data
+          grows. They stay here so the gap is visible.
+        </p>
+      </div>
+      <ul class="hub-grid">
+        {rows.map(({ hub, count }) => (
+          <li>
+            <a
+              class={'hub-card' + (count === 0 ? ' is-empty' : '')}
+              href={prefix + '/hubs/' + hub.slug + '/'}
+            >
+              <h3>{hub.short}</h3>
+              <span class="hub-count">
+                <strong>{n(count)}</strong> {count === 1 ? 'tool' : 'tools'}
+              </span>
+              <span class="hub-lead">{hub.lead}</span>
+              {!isHubIndexable(count) && (
+                <span class="hub-need">
+                  <strong>
+                    {count === 0 ? 'No tool qualifies yet' : 'Not enough recorded data yet'}
+                  </strong>
+                  Needs: {hub.neededFields}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="hub-note">
+        Start with a task instead? <a href={prefix + '/start/'}>Start Here</a> groups tools by what
+        you want to get done.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

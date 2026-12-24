@@ -2,6 +2,12 @@
 
 <!-- For catalog entries, include the official URL, what the tool does, and why it adds value. For code changes, describe the resulting behavior. -->
 
+## Affiliation disclosure
+
+<!-- For a catalog change, state your relationship to the tool or its vendor (for example: "No affiliation", or "I am a maintainer of this tool"). Being affiliated is fine; not saying so is not. -->
+
+Affiliation:
+
 ## Verification
 
 <!-- What did you check? CI runs the repository checks; mention any manual verification or relevant limitations. -->

@@ -14,6 +14,7 @@ test('scripts/new-tool.mjs --help prints usage instructions', () => {
   assert.match(result.stdout, /Usage:/);
   assert.match(result.stdout, /--name/);
   assert.match(result.stdout, /--category/);
+  assert.match(result.stdout, /--submission-url/);
 });
 
 test('scripts/new-tool.mjs fails gracefully when missing required arguments', () => {

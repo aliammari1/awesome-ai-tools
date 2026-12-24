@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "RoomLab.app",
   "url": "https://roomlab.app/",
   "description": "AI interior design and property tool for virtual staging, restyling, decluttering, renders, and walkthrough videos.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/478"
   }
 }

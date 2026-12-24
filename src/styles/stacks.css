@@ -1,0 +1,43 @@
+/* Stacks: index cards reuse .col-set from collections.css. */
+.stack-index .stack-name {
+  max-width: 40ch;
+}
+.stack-desc {
+  color: var(--ink);
+}
+.stack-meta {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem 0;
+}
+.stack-note {
+  font-size: 1rem;
+  margin-block: 0 1rem;
+  max-width: 60ch;
+}
+/* Used by the saved-lists share banner */
+.share-banner {
+  border: 1px solid var(--border, currentColor);
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+}
+.share-banner h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.share-banner p {
+  margin: 0;
+}
+@media (max-width: 30rem) {
+  .stack-actions > * {
+    flex: 1 1 100%;
+  }
+}

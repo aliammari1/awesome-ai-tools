@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Transcribe Video: To The Text",
   "url": "https://video2text.ttt.so/",
   "description": "iPhone app that transcribes video and audio files, YouTube links, and live voice into text with speaker labels, summaries, and TXT/DOCX export.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-03"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-03",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/461"
   }
 }

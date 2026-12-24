@@ -5,10 +5,16 @@ import PageHeader from '../../components/PageHeader.astro';
 import { changelogGroups, getCatalog } from '../../lib/catalog';
 import { formatDate, formatNumber, useTranslations } from '../../lib/i18n';
 import { locales, isLocale } from '../../lib/locales';
+import { loadFeeds } from '../../lib/feed-routes';
+import '../../styles/insights.css';
+import '../../styles/health.css';
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
 }
+
+/** A day with more entries than this folds the full list behind a native <details>. */
+const FOLD_AT = 14;
 
 const requested = Astro.params.locale;
 if (!isLocale(requested)) throw new Error('Unsupported locale');
@@ -19,6 +25,17 @@ const n = (value: number) => formatNumber(locale, value);
 const { tools, categories } = await getCatalog();
 const names = Object.fromEntries(categories.map((category) => [category.id, category.name]));
 const groups = changelogGroups(tools);
+const { feeds, available, reason } = await loadFeeds();
+const recentChanges = feeds.find((f) => f.slug === 'updated')?.entries.slice(0, 20) ?? [];
+const changeDays: Array<{ day: string; entries: typeof recentChanges }> = [];
+for (const entry of recentChanges) {
+  const day = entry.updated.slice(0, 10);
+  const last = changeDays[changeDays.length - 1];
+  if (last && last.day === day) last.entries.push(entry);
+  else changeDays.push({ day, entries: [entry] });
+}
+const kindOf = (tool: (typeof tools)[number]) =>
+  tool.source.kind === 'community' ? 'Community addition' : 'Catalog migration';
 ---
 
 <BaseLayout
@@ -33,34 +50,92 @@ const groups = changelogGroups(tools);
     lead={t('page.changelog.description')}
     crumbs={[{ label: t('nav.directory'), href: prefix + '/#directory' }]}
   >
-    <p class="page-lead">
-      {n(tools.length)} records · {n(groups.length)} dates
-    </p>
+    <div>
+      <p class="page-lead">
+        {n(tools.length)} records · {n(groups.length)} dates ·{' '}
+        <a href="/feeds/updated.xml">Subscribe</a> or see <a href="/feeds/">all feeds</a>
+      </p>
+    </div>
   </PageHeader>
 
-  <section class="section" aria-label="Catalog changelog">
+  <section class="dash-section" aria-labelledby="changes-title">
     <div class="shell">
-      <ol class="changelog">
-        {groups.map((group) => (
-          <li>
-            <h2>
-              <time datetime={group.date}>{formatDate(locale, group.date)}</time>
-              <span class="count">{n(group.tools.length)}</span>
-            </h2>
-            <ul>
-              {group.tools.map((tool) => (
-                <li lang="en">
-                  <a href={prefix + '/tools/' + tool.id + '/'}>{tool.name}</a>
-                  <span>
-                    {names[tool.category] ?? tool.category}
-                    {' · '}
-                    {tool.source.kind === 'community' ? 'Community addition' : 'Catalog migration'}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
+      <div class="dash-head">
+        <h2 id="changes-title">Record changes</h2>
+        <p>Edits to existing records, computed from git history of the catalog files.</p>
+      </div>
+      {changeDays.length > 0 ? (
+        <ol class="tl">
+          {changeDays.map((day) => (
+            <li class="tl-item">
+              <h3 class="tl-date">
+                <time datetime={day.day}>{formatDate(locale, day.day)}</time>
+                <span class="tl-count">
+                  {n(day.entries.length)} {day.entries.length === 1 ? 'change' : 'changes'}
+                </span>
+              </h3>
+              <div class="tl-body">
+                <ul class="tl-changes">
+                  {day.entries.map((entry) => (
+                    <li lang="en">
+                      <a href={entry.link.replace(/^https?:\/\/[^/]+/, prefix)}>{entry.title}</a>
+                      <span>{entry.summary}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="health-note">
+          {available
+            ? 'No per-record edits found in git history yet.'
+            : `Change history was not available when this page was built (${reason}). Additions below come from recorded dates.`}
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="additions-title">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="additions-title">Additions</h2>
+        <p>Newest first, grouped by the date each record was added to the catalog.</p>
+      </div>
+      <ol class="tl">
+        {groups.map((group) => {
+          const kinds = [...new Set(group.tools.map(kindOf))];
+          const chips = group.tools.map((tool) => (
+            <li lang="en">
+              <a href={prefix + '/tools/' + tool.id + '/'}>
+                {tool.name}
+                <small>{names[tool.category] ?? tool.category}</small>
+              </a>
+            </li>
+          ));
+          return (
+            <li class="tl-item">
+              <h3 class="tl-date">
+                <time datetime={group.date}>{formatDate(locale, group.date)}</time>
+                <span class="tl-count">
+                  {n(group.tools.length)} {group.tools.length === 1 ? 'tool' : 'tools'}
+                </span>
+              </h3>
+              <div class="tl-body">
+                <p class="tl-kind">{kinds.join(' and ')}</p>
+                {group.tools.length > FOLD_AT ? (
+                  <details class="tl-more">
+                    <summary>Show all {n(group.tools.length)} tools</summary>
+                    <ul class="tl-chips">{chips}</ul>
+                  </details>
+                ) : (
+                  <ul class="tl-chips">{chips}</ul>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </div>
   </section>

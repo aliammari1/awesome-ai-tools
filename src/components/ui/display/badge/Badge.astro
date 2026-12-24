@@ -1,0 +1,14 @@
+---
+// src/components/ui/display/badge/Badge.astro — headless primitive (see ../../README.md).
+// Static status pill; semantic tone via `variant`, exposed as `data-variant`.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span"> & {
+  variant?:
+    "primary" | "secondary" | "muted" | "outline" | "info" | "success" | "warning" | "error";
+};
+
+const { variant = "primary", class: className, ...rest } = Astro.props;
+---
+
+<span class={className} data-slot="badge" data-variant={variant} {...rest}><slot /></span>

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://docs.aliammari.dev/data/schema/v1/taxonomy.schema.json",
+  "id": "model-providers",
+  "title": "Model providers and local runtimes",
+  "description": "Provider families and local runtimes a tool can connect to. Used by modelCompatibility. A term means the provider family, not any particular model.",
+  "version": "1.0.0",
+  "updated": "2026-11-22",
+  "terms": [
+    {
+      "id": "openai",
+      "label": "OpenAI",
+      "definition": "Models served by OpenAI.",
+      "aliases": ["gpt"],
+      "status": "active"
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic",
+      "definition": "Claude models served by Anthropic.",
+      "aliases": ["claude"],
+      "status": "active"
+    },
+    {
+      "id": "google",
+      "label": "Google Gemini",
+      "definition": "Gemini models via Google AI Studio or the Gemini API.",
+      "aliases": ["gemini"],
+      "status": "active"
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral AI",
+      "definition": "Models served by Mistral.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "meta-llama",
+      "label": "Meta Llama",
+      "definition": "Llama family models, via any host.",
+      "aliases": ["llama"],
+      "status": "active"
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "definition": "DeepSeek models.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "xai",
+      "label": "xAI",
+      "definition": "Grok models.",
+      "aliases": ["grok"],
+      "status": "active"
+    },
+    {
+      "id": "cohere",
+      "label": "Cohere",
+      "definition": "Cohere models.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "aws-bedrock",
+      "label": "Amazon Bedrock",
+      "definition": "Models through Amazon Bedrock.",
+      "aliases": ["bedrock"],
+      "status": "active"
+    },
+    {
+      "id": "azure-openai",
+      "label": "Azure OpenAI / Microsoft Foundry",
+      "definition": "Models through Azure OpenAI or Microsoft Foundry.",
+      "aliases": ["azure ai foundry"],
+      "status": "active"
+    },
+    {
+      "id": "google-vertex-ai",
+      "label": "Google Vertex AI",
+      "definition": "Models through Vertex AI.",
+      "aliases": ["vertex"],
+      "status": "active"
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "definition": "Aggregator routing to many providers.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "hugging-face",
+      "label": "Hugging Face",
+      "definition": "Hugging Face Inference Providers or endpoints.",
+      "aliases": ["huggingface"],
+      "status": "active"
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama",
+      "definition": "Local runtime.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "llama-cpp",
+      "label": "llama.cpp",
+      "definition": "Local runtime.",
+      "aliases": ["llamacpp"],
+      "status": "active"
+    },
+    {
+      "id": "lm-studio",
+      "label": "LM Studio",
+      "definition": "Local runtime with a local server.",
+      "aliases": ["lmstudio"],
+      "status": "active"
+    },
+    {
+      "id": "vllm",
+      "label": "vLLM",
+      "definition": "Self-hosted inference server.",
+      "aliases": [],
+      "status": "active"
+    },
+    {
+      "id": "mlx",
+      "label": "MLX",
+      "definition": "Apple silicon local runtime.",
+      "aliases": [],
+      "status": "active"
+    }
+  ]
+}

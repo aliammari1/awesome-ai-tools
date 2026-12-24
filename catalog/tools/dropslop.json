@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "DropSlop",
+  "url": "https://dropslop.ai/",
+  "description": "Highlights phrases that match common AI writing patterns for editorial review, with API and MCP access.",
+  "category": "communication-and-writing",
+  "subcategory": {
+    "id": "writing-assistants",
+    "name": "Writing Assistants"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-08"
+  }
+}

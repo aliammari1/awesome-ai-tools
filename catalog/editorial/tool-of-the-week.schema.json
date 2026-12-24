@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tool of the Week entries",
+  "description": "Editorial archive. Rules that JSON Schema cannot express (unique weeks, known tool ids, rotation, superlative-free reasons) are enforced by scripts/validate-editorial.mjs.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["week", "toolId", "reason", "reviewer", "conflictOfInterest"],
+    "properties": {
+      "week": {
+        "type": "string",
+        "pattern": "^\\d{4}-W(0[1-9]|[1-4]\\d|5[0-3])$",
+        "description": "ISO week, e.g. 2026-W47."
+      },
+      "toolId": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "Catalog record id (filename without .json)."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 20,
+        "maxLength": 400,
+        "description": "Factual rationale from recorded fields. No superlatives or rankings."
+      },
+      "reviewer": { "type": "string", "minLength": 1, "description": "Who made the selection." },
+      "conflictOfInterest": { "enum": ["none", "declared"] },
+      "disclosure": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Required when conflictOfInterest is declared."
+      },
+      "illustrativeSeed": {
+        "type": "boolean",
+        "description": "True for example data that is not a real selection."
+      }
+    }
+  }
+}

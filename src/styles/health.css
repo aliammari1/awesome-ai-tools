@@ -1,0 +1,16 @@
+/* Health-specific pieces. The shared dashboard primitives live in insights.css. */
+.health-note {
+  max-width: 68ch;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.health-queue {
+  display: grid;
+  gap: 16px;
+}
+.health-queue .health-note {
+  max-width: none;
+}

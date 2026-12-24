@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "category": "creativity-and-design",
   "description": "AI photo enhancer for Airbnb, Vrbo, and real estate listings with sky replacement and twilight conversion.",
   "name": "voxelyo",
@@ -14,5 +15,10 @@
     "id": "image-generation-and-art",
     "name": "Image Generation & Art"
   },
-  "url": "https://voxelyo.com/"
+  "url": "https://voxelyo.com/",
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/437"
+  }
 }

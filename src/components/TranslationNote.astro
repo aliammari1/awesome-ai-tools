@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** Result of translatedDescription(tool, locale).translated. Renders nothing when true. */
+  translated: boolean;
+  /** The note is shown in English and says so; set false to render nothing (e.g. English pages). */
+  show?: boolean;
+}
+
+const { translated, show = true } = Astro.props;
+---
+
+{show && !translated && (
+  <p class="translation-note" lang="en" dir="ltr">
+    Shown in English: no reviewed translation yet.{' '}
+    <a href="https://github.com/aliammari1/awesome-ai-tools/blob/main/docs/translations.md">
+      Help translate
+    </a>
+  </p>
+)}
+
+<style>
+  .translation-note {
+    margin-block-start: 8px;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+  }
+</style>

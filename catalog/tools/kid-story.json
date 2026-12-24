@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Kid Story",
   "url": "https://aikidstory.app/",
   "description": "AI children's picture book generator that turns toy photos into consistent character illustrations with PDF export.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/418"
   }
 }

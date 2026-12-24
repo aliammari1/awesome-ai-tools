@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "System One API",
   "url": "https://system-one.dev/en/api",
   "description": "Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/406"
   }
 }
