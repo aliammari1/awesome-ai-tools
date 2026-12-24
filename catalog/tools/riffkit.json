@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Riffkit",
+  "url": "https://riffkit.ai/",
+  "description": "Changes the outfit, person, background, or product in a short video while keeping its shots and timing, or rebuilds its structure as a new video.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-24"
+  }
+}
