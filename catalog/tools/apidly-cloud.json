@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Apidly Cloud",
+  "url": "https://apidly.com/",
+  "description": "Managed GPU servers for AI, billed by the second, with ready templates (ComfyUI, vLLM, Jupyter) and an API.",
+  "category": "data-science-and-analytics",
+  "subcategory": {
+    "id": "machine-learning-platforms",
+    "name": "Machine Learning Platforms"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-24"
+  }
+}

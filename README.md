@@ -254,6 +254,7 @@ Machine learning platforms, analytics, visualization, and data-focused research 
 - [Databricks](https://databricks.com/) - Unified analytics platform with LakehouseIQ and Mosaic AI.
 - [Dataiku](https://www.dataiku.com/) - Data science platform with AI agents and LLM Mesh.
 - [Auto-Sklearn](https://automl.github.io/auto-sklearn/) - Open-source AutoML with ensemble learning.
+- [Apidly Cloud](https://apidly.com/) - Managed GPU servers for AI, billed by the second, with ready templates (ComfyUI, vLLM, Jupyter) and an API.
 
 ### Data Analysis & Visualization
 
