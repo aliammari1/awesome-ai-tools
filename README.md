@@ -398,6 +398,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [Wan 3.5](https://wan35.app/) - Browser-based AI video generator for text-to-video and image-to-video creation.
 - [Wedding AI](https://weddingai.studio/) - AI wedding invitation video maker that turns templates, names, and photos into an HD MP4.
 - [AI Crying Effect](https://aicryingeffect.app/) - Turns one adult portrait into a short AI crying-effect video, ordered by email without an account.
+- [AICar Video](https://aicarvideo.com) - Turns a car dealer's listing photos into a roughly 20-second vertical video for the listing and social posts.
 - [AlphaDrama](https://www.getalphadrama.com/) - Generates vertical video episodes with reusable characters and creates video ads from product photos.
 - [ClipReap](https://freeaiclipper.com/) - Browser-based AI video clipper for turning YouTube videos, Twitch VODs, and podcasts into captioned 9:16 vertical clips, with full-frame layout options to keep slides or gameplay visible.
 - [Clout](https://www.tryclout.ai/) - Browser-based AI creative studio for building consistent characters, generating images and videos, and faceless clips.
