@@ -130,6 +130,7 @@ Scheduling, task management, project workflows, email, and day-to-day work autom
 ## Creativity & Design
 
 Image generation, visual design, creative production, and design-assistance tools.
+- [Sculta Studio](https://sculta.org/) - Browser pure-Rust WebAssembly 3D CAD workbench, free local STL/STEP/3MF/GLB export, and remote Cloud MCP server (`https://sculta.org/mcp`).
 
 ### Image Generation & Art
 
