@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Memory Cloud",
+  "url": "https://www.memcloud.app/",
+  "description": "Shared cloud memory across coding Agents such as Claude Code, Codex and Cursor.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-memory-and-state",
+    "name": "Agent Memory & State"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-25"
+  }
+}
