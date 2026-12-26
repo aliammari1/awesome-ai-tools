@@ -417,6 +417,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [VideoText](https://videotext.io) - Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.
 - [Vidney](https://vidney.ai/) - Browser workspace for generating AI videos and images from text or reference images across multiple models.
 - [VoxSail](https://voxsail.com/en/) - Browser workspace for translating video and audio, editing subtitles, AI dubbing, and exporting localized media.
+- [Seeli.ai](https://seeli.ai/) - No-prompt AI Video Agent and multi-model studio: 0-credit storyboard planning, character face/voice lock, single-shot edits, and non-expiring pay-as-you-go credits for Seedance 2.6, HappyWan, Nano Banana 3, Qwen-Image 3.0, and Seedream 5.5.
 
 ### Video Enhancement & Effects
 
