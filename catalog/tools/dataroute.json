@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "DataRoute",
+  "url": "https://dataroute.dev/",
+  "description": "Unified public data API gateway and Streamable HTTP MCP hub covering 20 live routes across social, sites, web capture, and search.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-27"
+  }
+}
