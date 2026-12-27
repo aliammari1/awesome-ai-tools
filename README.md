@@ -417,6 +417,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [VideoText](https://videotext.io) - Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.
 - [Vidney](https://vidney.ai/) - Browser workspace for generating AI videos and images from text or reference images across multiple models.
 - [VoxSail](https://voxsail.com/en/) - Browser workspace for translating video and audio, editing subtitles, AI dubbing, and exporting localized media.
+- [VideoTextRemover.ai](https://videotextremover.ai/) - Remove burned-in subtitles, captions, stickers, and QR overlays from MP4/MOV videos up to 1080p and 4K Pro using temporal AI inpainting without blur, plus an open-source Claude/Cursor MCP server.
 
 ### Video Enhancement & Effects
 
