@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TinyFish",
+  "url": "https://tinyfish.ai/",
+  "description": "Web tools for AI agents that search the live web, fetch pages as clean content, and run browser automation, with APIs, SDKs, and a hosted MCP server.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "ai-powered-search-engines",
+    "name": "AI-Powered Search Engines"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-27"
+  }
+}

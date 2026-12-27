@@ -492,6 +492,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Arc Search](https://arc.net/search) - AI-powered mobile search browser with Browse for Me feature.
 - [Exa](https://exa.ai/) - Neural search API for finding similar content and semantic search.
 - [Keenable](https://keenable.ai/) - Web search and page-fetch API for AI agents that returns clean markdown, with Python and TypeScript SDKs, a CLI and a hosted MCP server.
+- [TinyFish](https://tinyfish.ai/) - Web tools for AI agents that search the live web, fetch pages as clean content, and run browser automation, with APIs, SDKs, and a hosted MCP server.
 
 ### Research & Knowledge Tools
 
