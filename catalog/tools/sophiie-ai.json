@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Sophiie AI",
+  "url": "https://www.sophiie.ai/",
+  "description": "AI receptionist and office manager for trade and service businesses that handles inbound calls, filters spam, books calendar jobs, drafts quotes, syncs Xero and QuickBooks invoices, and offers a remote MCP server.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-28"
+  }
+}
