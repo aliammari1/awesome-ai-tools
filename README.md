@@ -612,6 +612,7 @@ Marketing, sales, e-commerce, retail, career, and job-search tools.
 - [SocialEcho](https://www.socialecho.cn/) - AI social media workspace for multi-platform publishing, comment and DM automation, social listening, and analytics.
 - [CrakSEO Search Console MCP](https://docs.crakseo.com/mcp-servers/search-console) - Free remote MCP access for AI assistants to query owned-site Google Search Console and Bing Webmaster data; authentication required.
 - [Vaneform](https://vaneform.com/) - Free website traffic checker with monthly visits, trends, sources, growth leaderboards, and a hosted MCP for AI assistants.
+- [Sophiie AI](https://www.sophiie.ai/) - AI receptionist and office manager for trade and service businesses that handles inbound calls, filters spam, books calendar jobs, drafts quotes, syncs Xero and QuickBooks invoices, and offers a remote MCP server.
 
 ### E-commerce & Retail
 
