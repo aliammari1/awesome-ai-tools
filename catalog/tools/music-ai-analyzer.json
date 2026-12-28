@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 2,
+  "name": "Music AI Analyzer",
+  "url": "https://musicaianalyzer.com/",
+  "description": "Analyzes audio files locally in the browser for BPM, musical key, and Camelot codes, with optional AI style breakdown into prompts for Suno, Udio, and ACE Music v1 Flash.",
+  "category": "audio-and-music",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-28"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2026-12-28",
+    "submittedBy": "hokchoi",
+    "affiliation": "vendor"
+  }
+}

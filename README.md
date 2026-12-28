@@ -327,6 +327,7 @@ Image recognition, visual analysis, and specialized computer-vision applications
 
 Music generation, voice, speech, transcription, and audio-production tools.
 
+- [Music AI Analyzer](https://musicaianalyzer.com/) - Analyzes audio files locally in the browser for BPM, musical key, and Camelot codes, with optional AI style breakdown into prompts for Suno, Udio, and ACE Music v1 Flash.
 - [Vocal Separator](https://vocalseparator.com/) - Separates vocals and instruments into WAV stems, with loops, tempo and pitch controls for music practice.
 
 ### Music Generation & Composition
