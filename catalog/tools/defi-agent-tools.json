@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "DeFi Agent Tools",
+  "url": "https://github.com/adityawirawan002/defi-agent-tools",
+  "description": "Zero-dependency TypeScript SDK and built-in 15-tool stdio MCP server for non-custodial Polymarket CLOB V2 market analytics, Solana Rug-Shield token audits and Jupiter Ultra V2 quotes, and 59-chain swap routing.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-28"
+  }
+}
