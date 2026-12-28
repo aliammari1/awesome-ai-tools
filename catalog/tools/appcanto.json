@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "Appcanto",
+  "url": "https://appcanto.com/en",
+  "description": "Remote Streamable HTTP MCP server (21 tools, Personal Bearer token auth) and mobile/web revenue dashboard across App Store Connect, Google Play, AdMob, AdSense, and GA4.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-28"
+  }
+}
