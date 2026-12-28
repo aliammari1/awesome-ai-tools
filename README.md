@@ -53,6 +53,7 @@ Agent SDKs, autonomous systems, orchestration, tool use, memory, and browser aut
 - [Model Context Protocol](https://modelcontextprotocol.io/) - Open standard for connecting AI agents to tools and data sources.
 - [API.market MCP Gateway](https://api.market/mcp) - Hosted MCP gateway connecting AI agents to 1,500+ APIs for tool discovery, execution, usage checks, and subscriptions.
 - [Datacircle](https://datacircle.dev/) - Benchmark directory and keyless MCP server for comparing Go-To-Market (GTM) APIs by accuracy, speed, and pricing.
+- [DeFi Agent Tools](https://github.com/adityawirawan002/defi-agent-tools) - Zero-dependency TypeScript SDK and built-in 15-tool stdio MCP server for non-custodial Polymarket CLOB V2 market analytics, Solana Rug-Shield token audits and Jupiter Ultra V2 quotes, and 59-chain swap routing.
 - [Scalekit](https://www.scalekit.com/) - MCP gateway and integration platform connecting AI agents to 600+ apps with per-user OAuth and scoped tool calls.
 - [System One API](https://system-one.dev/en/api) - Decision API and open-source TypeScript SDK returning structured choices, scores, and probabilities for AI agents.
 - [ComputeFirst](https://computefirst.net/docs) - Free hosted MCP server of versioned, deterministic tools for AI agents, such as identifier validation, date math, CSV/JSON transforms, unit conversion and statistics; no API key or sign-up.
