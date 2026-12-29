@@ -520,6 +520,8 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 
 General-purpose models, open models, and frameworks used to build with LLMs.
 
+- [Vooqi API (伍六七API)](https://vooqi.xyz/) - Hosted multi-model API gateway with API key management, model groups and usage-based billing.
+
 ### General Purpose LLMs
 
 - [Claude](https://anthropic.com/claude) - Anthropic's model family for coding, agents, and reasoning.

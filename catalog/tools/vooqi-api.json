@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "name": "Vooqi API (伍六七API)",
+  "url": "https://vooqi.xyz/",
+  "description": "Hosted multi-model API gateway with API key management, model groups and usage-based billing.",
+  "category": "large-language-models",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": null,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-29"
+  }
+}
