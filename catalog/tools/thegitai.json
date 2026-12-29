@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TheGitAI",
+  "url": "https://thegit.ai/",
+  "description": "Multimodal AI coding agent with a CLI and desktop app, an optional Chrome extension, and optional computer use on Linux (Wayland and X11), macOS and Windows 11, on your screen or a separate background screen (Linux and macOS).",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "ai-coding-assistants",
+    "name": "AI Coding Assistants"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-30"
+  }
+}
