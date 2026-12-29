@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "TranscriptFeed",
+  "url": "https://transcriptfeed.com/",
+  "description": "Extracts public YouTube transcripts, chapter-aware RAG chunks, metadata, search results, comments, and 0-credit RSS feeds via REST API, Streamable HTTP MCP, Dify plugin, and n8n node.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-29"
+  }
+}
