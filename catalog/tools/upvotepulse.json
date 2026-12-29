@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "UpvotePulse",
+  "url": "https://upvotepulse.com/",
+  "description": "Read-only public Reddit data API, private Atom 1.0 feeds, signed webhooks, official SDKs, and hosted Streamable HTTP MCP server for monitoring and research (unaffiliated with Reddit, Inc.).",
+  "category": "data-science-and-analytics",
+  "subcategory": {
+    "id": "research-tools",
+    "name": "Research Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-29"
+  }
+}
