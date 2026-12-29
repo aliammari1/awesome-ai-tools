@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "id": "collective-ai-tools",
+  "name": "Collective AI Tools",
+  "url": "https://collectiveai.tools",
+  "description": "Free, no-signup collection of 100+ browser-based AI tools, also available as a remote MCP server.",
+  "categoryId": "research-knowledge-tools",
+  "pricing": "free",
+  "tags": [],
+  "openSource": false,
+  "status": "listed",
+  "source": "community",
+  "addedAt": "2026-12-30",
+  "order": 9999
+}
