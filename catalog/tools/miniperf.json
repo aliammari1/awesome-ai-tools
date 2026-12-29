@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "MiniPerf",
+  "url": "https://github.com/MaxoPerf/miniperf",
+  "description": "Runs API, browser and load tests from YAML, compiling plain-English browser steps into a lock file that is reviewed and replayed.",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "development-tools",
+    "name": "Development Tools"
+  },
+  "order": 9999,
+  "openSource": true,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-29"
+  }
+}
