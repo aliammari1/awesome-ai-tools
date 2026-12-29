@@ -417,6 +417,7 @@ Video generation, editing, enhancement, effects, and media-production tools.
 - [VideoText](https://videotext.io) - Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.
 - [Vidney](https://vidney.ai/) - Browser workspace for generating AI videos and images from text or reference images across multiple models.
 - [VoxSail](https://voxsail.com/en/) - Browser workspace for translating video and audio, editing subtitles, AI dubbing, and exporting localized media.
+- [VidTidy](https://vidtidy.cn/) - Clean up your own videos and photos with AI subtitle/watermark cleanup, HD restore, transcript extraction and forgery-trace checks.
 
 ### Video Enhancement & Effects
 
@@ -515,6 +516,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [RankedAITool](https://rankedaitool.com/) - Compares AI tools by starting price and reports hands-on tests of free tiers.
 - [Slashspace](https://www.slashspace.ai/) - Local-first desktop AI canvas for research with branching chats, source context and side-by-side model comparison.
 - [Scientific Figure](https://scientificfigure.com/) - Draws scientific illustrations, graphical abstracts, data plots, and conference posters from a text prompt, sketch, or paper PDF, with SVG and PPTX export at journal column widths.
+- [TokenFind](https://tokenfind.cn/) - Directory comparing AI API free tiers and prices across providers, with prices checked against official pages.
 
 ## Large Language Models
 
