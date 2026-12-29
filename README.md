@@ -446,6 +446,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [CodeT5](https://github.com/salesforce/CodeT5) - Open-source code generation by Salesforce.
 - [md²](https://github.com/jan-bogaerts/md2) - Open-source desktop workspace for managing Codex and Claude Code tasks through local Markdown cards, isolated Git worktrees, multi-account switching, usage statistics, and editable diagrams for round-tripping between code and visual models.
 - [Orbi](https://orbi.build/) - Open-source GitHub coding agent that turns issues labeled ai-ready into independently reviewed, CI-checked, merged pull requests. Free tier: first 3 merged pull requests free, no credit card required.
+- [TheGitAI](https://thegit.ai/) - Multimodal AI coding agent with a CLI and desktop app, an optional Chrome extension, and optional computer use on Linux (Wayland and X11), macOS and Windows 11, on your screen or a separate background screen (Linux and macOS).
 - [YYLO](https://github.com/yylo-dev/yylo) - Open-source CLI that orchestrates AI coding agents with Kanban task boards, Git worktree workflows, and merge automation.
 
 ### Development Tools
