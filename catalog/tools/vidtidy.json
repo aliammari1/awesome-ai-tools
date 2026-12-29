@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "VidTidy",
+  "url": "https://vidtidy.cn/",
+  "description": "Clean up your own videos and photos with AI subtitle/watermark cleanup, HD restore, transcript extraction and forgery-trace checks.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  }
+}
