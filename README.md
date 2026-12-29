@@ -278,6 +278,7 @@ Machine learning platforms, analytics, visualization, and data-focused research 
 - [Google Colab](https://colab.research.google.com/) - Free cloud-based notebooks.
 - [Kaggle](https://www.kaggle.com/) - Data science competition platform.
 - [Pulse](https://pulsecorp.co) - AI-moderated customer interviews for market research.
+- [UpvotePulse](https://upvotepulse.com/) - Read-only public Reddit data API, private Atom 1.0 feeds, signed webhooks, official SDKs, and hosted Streamable HTTP MCP server for monitoring and research (unaffiliated with Reddit, Inc.).
 
 ## Natural Language Processing
 
