@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TokenFind",
+  "url": "https://tokenfind.cn/",
+  "description": "Directory comparing AI API free tiers and prices across providers, with prices checked against official pages.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  }
+}
