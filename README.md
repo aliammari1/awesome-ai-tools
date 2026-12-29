@@ -514,6 +514,7 @@ AI search engines, research assistants, knowledge discovery, and evidence-gather
 - [Nujan](https://nujan.app/) - Dual-pane scientific paper reader with Socratic AI coaching, formula breakdowns, and multi-paper literature synthesis.
 - [RankedAITool](https://rankedaitool.com/) - Compares AI tools by starting price and reports hands-on tests of free tiers.
 - [Slashspace](https://www.slashspace.ai/) - Local-first desktop AI canvas for research with branching chats, source context and side-by-side model comparison.
+- [TranscriptFeed](https://transcriptfeed.com/) - Extracts public YouTube transcripts, chapter-aware RAG chunks, metadata, search results, comments, and 0-credit RSS feeds via REST API, Streamable HTTP MCP, Dify plugin, and n8n node.
 - [Scientific Figure](https://scientificfigure.com/) - Draws scientific illustrations, graphical abstracts, data plots, and conference posters from a text prompt, sketch, or paper PDF, with SVG and PPTX export at journal column widths.
 
 ## Large Language Models
