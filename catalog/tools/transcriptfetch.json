@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "TranscriptFetch",
+  "url": "https://transcriptfetch.com/",
+  "description": "API and MCP server that returns timestamped transcripts of YouTube, TikTok, and Instagram videos, with AI transcription when captions are missing.",
+  "category": "audio-and-music",
+  "subcategory": {
+    "id": "voice-and-speech",
+    "name": "Voice & Speech"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-29"
+  }
+}
