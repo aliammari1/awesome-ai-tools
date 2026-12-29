@@ -465,6 +465,7 @@ Coding assistants, developer tools, code analysis, and software-engineering auto
 - [Codex Lookout](https://github.com/makorise/codex-local-hub) - Local-first macOS companion for monitoring and steering Codex Desktop tasks from a phone browser.
 - [codex-profiles](https://github.com/Ducksss/codex-profiles) - CLI tool for launching OpenAI Codex CLI and ChatGPT Desktop with isolated CODEX\_HOME profiles and local state.
 - [fix-this-page](https://github.com/Leonard-IT/fix-this-page) - Embeddable feedback overlay that lets people comment on and edit elements of a website and exports the requested changes as a prompt for AI coding agents.
+- [HarnessMap](https://harnessmap.dev/) - Independent directory comparing AI coding agents, CLI harnesses, MCP servers, and agent skills by pricing, MCP, Agent Skills, and AGENTS.md support.
 - [Oh My Hermes](https://github.com/rlaope/oh-my-hermes) - Open-source workflow harness and plugin for Hermes Agent with specialist skills, project memory, and model routing.
 
 ### Code Analysis & Review

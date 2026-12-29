@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "HarnessMap",
+  "url": "https://harnessmap.dev/",
+  "description": "Independent directory comparing AI coding agents, CLI harnesses, MCP servers, and agent skills by pricing, MCP, Agent Skills, and AGENTS.md support.",
+  "category": "code-generation-and-development",
+  "subcategory": {
+    "id": "development-tools",
+    "name": "Development Tools"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": "free",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  }
+}
