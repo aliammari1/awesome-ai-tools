@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "name": "Airscale",
+  "url": "https://airscale.io/",
+  "description": "Builds targeted prospect lists, finds verified emails and phone numbers, and enriches leads with 30+ data providers and AI research tools.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 10001,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-29"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2026-12-29",
+    "affiliation": "vendor"
+  }
+}
