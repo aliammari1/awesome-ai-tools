@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "FariVideo",
+  "url": "https://farivideo.com/",
+  "description": "Cross-platform AI video app and browser studio combining photo-to-video templates with multi-shot storyboards and a node canvas across Seedance, Kling, Veo, and Wan.",
+  "category": "video-and-media",
+  "subcategory": {
+    "id": "video-creation-and-editing",
+    "name": "Video Creation & Editing"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-30"
+  }
+}
