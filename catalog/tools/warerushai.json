@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "name": "WareRushAI",
+  "url": "https://warerushai.com/guide/developers-mcp-connector",
+  "description": "Official OAuth 2.1 remote MCP server (com.warerushai/warerushai) and European multichannel e-commerce AI platform for live multi-warehouse stock, orders, 18-language localization, and 60+ EU couriers.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "tags": ["mcp", "api", "ecommerce"],
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-30"
+  },
+  "provenance": {
+    "origin": "community",
+    "addedAt": "2026-12-30"
+  }
+}
