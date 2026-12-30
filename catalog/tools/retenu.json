@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Retenu",
+  "url": "https://retenu.app/en/",
+  "description": "iPhone app that turns the Instagram, TikTok and Facebook videos you share to it into structured, searchable notes with steps, places, prompts and transcript.",
+  "category": "ai-search-and-research",
+  "subcategory": {
+    "id": "research-and-knowledge-tools",
+    "name": "Research & Knowledge Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2026-12-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-12-31"
+  }
+}
