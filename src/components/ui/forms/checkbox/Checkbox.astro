@@ -1,0 +1,33 @@
+---
+// src/components/ui/forms/checkbox/Checkbox.astro — headless primitive (see ../../README.md).
+// Native <input type=checkbox> followed by the check glyph. Associate a Label via `id`/`for`. Zero-JS.
+//
+// SIBLING ORDER IS PART OF THE CONTRACT: the input comes FIRST, so a theme can style the glyph off
+// the input's state with `[data-slot="checkbox"]:checked ~ [data-slot="checkbox-check"]` — the plain
+// sibling selector the old `peer-checked:` utility compiled to. Reorder the two and the component
+// still looks fine and silently stops reflecting its state.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"input">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span data-slot="checkbox-root">
+  <input type="checkbox" class={className} data-slot="checkbox" {...rest} />
+  <slot name="indicator"
+    ><svg
+      data-slot="checkbox-check"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg></slot
+  >
+</span>

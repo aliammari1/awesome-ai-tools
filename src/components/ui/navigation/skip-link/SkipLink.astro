@@ -1,0 +1,30 @@
+---
+// src/components/ui/navigation/skip-link/SkipLink.astro — headless primitive (see ../../README.md).
+// The WCAG 2.4.1 bypass block: the first focusable thing on the page, hidden until it has focus.
+// Four lines, required by every conformance level, and missing from almost every project — which is
+// the entire reason it is a file here rather than a note in the docs.
+//
+// Render it as the FIRST element inside <body>, before any header, and point `href` at your main
+// landmark's id. Two details that are easy to get wrong and are handled here:
+//
+//   • It is hidden with `clip-path`, never `display: none` or `visibility: hidden` — either of those
+//     also removes it from the focus order, which is the one thing it needs to be in. structure.css
+//     carries that rule, scoped to `:not(:focus)`.
+//   • `:focus`, not `:focus-visible`. A skip link is reached by Tab and by nothing else, and
+//     `:focus-visible` heuristics are not something to bet a legal requirement on.
+//
+// Give the target `tabindex="-1"` if it is not natively focusable: browsers move the sequential
+// focus start to a fragment target either way, but the explicit attribute is what makes the CARET
+// land there in every engine, and it costs one attribute.
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a"> & { href?: string };
+
+const { href = "#main", class: className, ...rest } = Astro.props;
+---
+
+<a href={href} class={className} data-slot="skip-link" {...rest}
+  ><slot>Skip to main content</slot></a
+>

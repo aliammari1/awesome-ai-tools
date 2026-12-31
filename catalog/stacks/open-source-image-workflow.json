@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "slug": "open-source-image-workflow",
+  "title": "Open-source image generation and design workflow",
+  "summary": "Open-source image models, a node-based generation interface and a design tool that can be combined for local image generation and layout work.",
+  "author": { "name": "Awesome AI Tools maintainers" },
+  "toolIds": ["stable-diffusion", "flux", "comfyui", "penpot"],
+  "createdAt": "2026-11-22"
+}

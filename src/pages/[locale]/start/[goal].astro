@@ -1,0 +1,156 @@
+---
+import '../../../styles/start.css';
+import '../../../styles/insights.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { buildCollectionPageJsonLd } from '../../../lib/structured-data';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Directory from '../../../components/Directory.astro';
+import { getCatalog } from '../../../lib/catalog';
+import {
+  buildStartGoals,
+  goalBySlug,
+  goalRule,
+  goalDirectoryHref,
+  hubBySlug,
+  isHubIndexable,
+  toolsForGoal,
+} from '../../../lib/hubs';
+import { guidedGoals } from '../../../lib/collections';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    buildStartGoals(guidedGoals).map((goal) => ({ params: { locale, goal: goal.id } })),
+  );
+}
+
+const startGoals = buildStartGoals(guidedGoals);
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const goal = goalBySlug(startGoals, Astro.params.goal ?? '');
+if (!goal) throw new Error('Unknown goal');
+
+const { tools, categories } = await getCatalog();
+const matched = toolsForGoal(tools, goal);
+const usedIds = new Set(matched.map((tool) => tool.category));
+const usedCategories = categories.filter((category) => usedIds.has(category.id));
+const domainNames = categories.filter((c) => goal.categories.includes(c.id)).map((c) => c.name);
+const related = goal.related.map((slug) => hubBySlug(slug)).filter((entry) => entry !== undefined);
+const siblings = startGoals.filter((entry) => entry.id !== goal.id).slice(0, 6);
+const openCount = matched.filter((tool) => tool.openSource === true).length;
+const unknownCount = matched.filter((tool) => tool.openSource === null).length;
+const closedCount = matched.length - openCount - unknownCount;
+---
+
+<BaseLayout
+  title={goal.title + ' | Start Here'}
+  description={goal.description + ' Every matching catalog tool, with the selection rule shown.'}
+  locale={locale}
+  noindex={!isHubIndexable(matched.length)}
+  jsonLd={buildCollectionPageJsonLd({
+    locale,
+    path: Astro.url.pathname,
+    name: goal.title,
+    description: goal.description,
+    items: matched,
+  })}
+>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title={goal.title}
+    lead={goal.description}
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Start Here', href: prefix + '/start/' },
+    ]}
+  />
+
+  <section class="section" aria-labelledby="goal-method">
+    <div class="shell rule-block">
+      <div>
+        <h2 id="goal-method" class="sr-only">
+          How this list is selected
+        </h2>
+        <p class="rule-statement">
+          Every listed tool where <span class="rule-code">{goalRule(goal)}</span>
+          {domainNames.length > 0 && ' (' + domainNames.join(', ') + ')'}.
+        </p>
+        <div class="rule-detail">
+          <p>
+            This is a query, not an editor's pick. Tools are shown in catalog order. Nothing is
+            ranked, sponsored or paid for, and a listing is not an endorsement.
+          </p>
+          <p>
+            A tool that fits the job but lives in another domain will not appear here. Use the
+            search inside the list below, or{' '}
+            <a href={goalDirectoryHref(prefix, goal)}>open the full directory with this filter</a>,
+            to look wider. Pricing and open-source values are shown only where recorded; blank means
+            unknown.
+          </p>
+        </div>
+      </div>
+      <dl class="stat-row">
+        <div>
+          <dt>{matched.length === 1 ? 'tool in this list' : 'tools in this list'}</dt>
+          <dd>{n(matched.length)}</dd>
+        </div>
+        <div>
+          <dt>recorded open source</dt>
+          <dd>{n(openCount)}</dd>
+        </div>
+        <div>
+          <dt>recorded closed</dt>
+          <dd>{n(closedCount)}</dd>
+        </div>
+        <div>
+          <dt>source status unknown</dt>
+          <dd>{n(unknownCount)}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <Directory
+    tools={matched}
+    categories={usedCategories}
+    locale={locale}
+    title={goal.title}
+    showHeading={false}
+  />
+
+  <section class="section section-surface" aria-labelledby="goal-next">
+    <div class="shell">
+      <h2 id="goal-next">Keep exploring</h2>
+      <div class="explore-block">
+        <h3>Related hubs</h3>
+        <ul class="chip-links">
+          {related.map((entry) => (
+            <li>
+              <a href={prefix + '/hubs/' + entry.slug + '/'}>{entry.short}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="explore-block">
+        <h3>Other goals</h3>
+        <ul class="chip-links">
+          {siblings.map((entry) => (
+            <li>
+              <a href={prefix + '/start/' + entry.id + '/'}>{entry.label}</a>
+            </li>
+          ))}
+          <li>
+            <a href={prefix + '/start/'}>All goals</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

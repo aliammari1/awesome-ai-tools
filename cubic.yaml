@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://cubic.dev/schema/cubic-repository-config.schema.json
+version: 1
+pr_descriptions:
+  generate: false
+  cubic_review_link: false
+reviews:
+  enabled: true
+  auto_approve: disabled
+  ignore:
+    files:
+      - 'catalog/tools/*.json'
+      - 'README.md'
+      - 'public/data/**'

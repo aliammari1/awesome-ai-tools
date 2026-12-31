@@ -1,0 +1,323 @@
+{
+  "$schema": "https://docs.aliammari.dev/data/schema/v1/taxonomy.schema.json",
+  "id": "capabilities",
+  "title": "Capabilities",
+  "description": "Features a tool provides. Detailed filtering dimension; categories stay broad. A capability is a feature of a record, never a separate record.",
+  "version": "1.0.0",
+  "updated": "2026-11-22",
+  "terms": [
+    {
+      "id": "agents",
+      "label": "Agents",
+      "definition": "Systems that plan and act toward a goal with tools, as opposed to single-turn text generation.",
+      "aliases": ["agentic", "ai agents"],
+      "status": "active"
+    },
+    {
+      "id": "coding-agent",
+      "label": "Coding agent",
+      "definition": "Agent that reads, edits, runs and tests code in a repository on a developer's behalf.",
+      "broader": "agents",
+      "aliases": ["coding assistant agent", "ai software engineer"],
+      "status": "active"
+    },
+    {
+      "id": "computer-use-agent",
+      "label": "Computer-use / browser agent",
+      "definition": "Agent that operates a graphical desktop or web browser by looking at the screen or DOM and issuing clicks and keystrokes.",
+      "broader": "agents",
+      "aliases": ["browser agent", "browser automation agent", "computer use", "gui agent"],
+      "status": "active"
+    },
+    {
+      "id": "always-on-agent",
+      "label": "Always-on agent",
+      "definition": "Agent that runs continuously or on triggers and schedules without a person starting each task.",
+      "broader": "agents",
+      "aliases": ["background agent", "ambient agent", "autonomous daemon agent"],
+      "status": "active"
+    },
+    {
+      "id": "agent-framework",
+      "label": "Agent framework",
+      "definition": "Library or SDK for building agents: loops, tool calling, handoffs, orchestration.",
+      "broader": "agents",
+      "aliases": ["agent sdk", "multi-agent framework", "agent orchestration"],
+      "status": "active"
+    },
+    {
+      "id": "voice-agent",
+      "label": "Voice agent",
+      "definition": "Agent that holds real-time spoken conversations, including telephony and speech-to-speech.",
+      "broader": "agents",
+      "aliases": ["voice ai", "conversational voice", "realtime voice agent"],
+      "status": "active"
+    },
+    {
+      "id": "deep-research",
+      "label": "Deep research",
+      "definition": "Multi-step autonomous research that gathers many sources and writes a cited report.",
+      "broader": "agents",
+      "aliases": ["research agent", "deep research agent"],
+      "status": "active"
+    },
+    {
+      "id": "agent-memory",
+      "label": "Agent memory",
+      "definition": "Persistent memory layer that lets an assistant or agent retain and recall information across sessions.",
+      "broader": "agents",
+      "aliases": ["memory", "long-term memory"],
+      "status": "active"
+    },
+    {
+      "id": "agent-skills",
+      "label": "Agent Skills",
+      "definition": "Packaged instructions, scripts and resources that an agent loads on demand (the Agent Skills format).",
+      "broader": "agents",
+      "aliases": ["skills", "skill packs"],
+      "status": "active"
+    },
+    {
+      "id": "workflow-automation",
+      "label": "Workflow automation",
+      "definition": "Chaining AI steps and app integrations into automated flows.",
+      "broader": "agents",
+      "aliases": ["ai automation", "workflow builder"],
+      "status": "active"
+    },
+    {
+      "id": "protocols",
+      "label": "Interoperability protocols",
+      "definition": "Open protocols a tool speaks so agents and tools can interoperate.",
+      "aliases": ["interop"],
+      "status": "active"
+    },
+    {
+      "id": "mcp",
+      "label": "Model Context Protocol (MCP)",
+      "definition": "Acts as an MCP server, client or registry. Detail lives in the protocols field.",
+      "broader": "protocols",
+      "aliases": ["model context protocol", "mcp server", "mcp client"],
+      "status": "active"
+    },
+    {
+      "id": "a2a",
+      "label": "Agent2Agent (A2A)",
+      "definition": "Implements the A2A protocol for agent-to-agent communication.",
+      "broader": "protocols",
+      "aliases": ["agent2agent", "agent to agent"],
+      "status": "active"
+    },
+    {
+      "id": "retrieval-and-knowledge",
+      "label": "Retrieval and knowledge",
+      "definition": "Finding, indexing and grounding on information.",
+      "aliases": ["knowledge"],
+      "status": "active"
+    },
+    {
+      "id": "rag",
+      "label": "Retrieval-augmented generation (RAG)",
+      "definition": "Grounds model output on retrieved documents, including indexing, chunking and reranking.",
+      "broader": "retrieval-and-knowledge",
+      "aliases": ["retrieval augmented generation", "document q&a", "chat with documents"],
+      "status": "active"
+    },
+    {
+      "id": "vector-search",
+      "label": "Vector search",
+      "definition": "Stores and queries embeddings for similarity search.",
+      "broader": "retrieval-and-knowledge",
+      "aliases": ["vector database", "vector store", "embeddings store"],
+      "status": "active"
+    },
+    {
+      "id": "ai-search",
+      "label": "AI search",
+      "definition": "Answer engines and search that synthesise cited answers from the web or a corpus.",
+      "broader": "retrieval-and-knowledge",
+      "aliases": ["answer engine", "ai answers"],
+      "status": "active"
+    },
+    {
+      "id": "model-infrastructure",
+      "label": "Model infrastructure",
+      "definition": "Running, routing and training models.",
+      "aliases": ["llmops"],
+      "status": "active"
+    },
+    {
+      "id": "model-serving",
+      "label": "Model serving",
+      "definition": "Hosts models for inference: servers, runtimes, GPU platforms.",
+      "broader": "model-infrastructure",
+      "aliases": ["inference server", "inference engine", "llm serving"],
+      "status": "active"
+    },
+    {
+      "id": "ai-gateway",
+      "label": "AI gateway",
+      "definition": "Proxy in front of model providers that adds routing, fallback, caching, keys, budgets or policy.",
+      "broader": "model-infrastructure",
+      "aliases": ["llm gateway", "llm proxy", "model router"],
+      "status": "active"
+    },
+    {
+      "id": "local-ai",
+      "label": "Local AI",
+      "definition": "Runs models on the user's own device without a hosted service.",
+      "broader": "model-infrastructure",
+      "aliases": ["local llm", "on-device ai", "offline ai"],
+      "status": "active"
+    },
+    {
+      "id": "fine-tuning",
+      "label": "Fine-tuning and training",
+      "definition": "Adapts or trains models on custom data.",
+      "broader": "model-infrastructure",
+      "aliases": ["finetuning", "model training"],
+      "status": "active"
+    },
+    {
+      "id": "synthetic-data",
+      "label": "Synthetic data",
+      "definition": "Generates artificial datasets for training, testing or privacy.",
+      "broader": "model-infrastructure",
+      "aliases": ["data generation"],
+      "status": "active"
+    },
+    {
+      "id": "quality-and-safety",
+      "label": "Quality and safety",
+      "definition": "Measuring, monitoring and securing AI systems.",
+      "aliases": ["trust"],
+      "status": "active"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation",
+      "definition": "Tests and benchmarks model or agent output quality (evals, LLM-as-judge).",
+      "broader": "quality-and-safety",
+      "aliases": ["evals", "llm evaluation", "benchmarking"],
+      "status": "active"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "definition": "Tracing, logging and monitoring of LLM and agent applications in production.",
+      "broader": "quality-and-safety",
+      "aliases": ["llm observability", "tracing", "llm monitoring"],
+      "status": "active"
+    },
+    {
+      "id": "ai-security",
+      "label": "AI security",
+      "definition": "Guardrails, prompt-injection defence, red-teaming and runtime protection for AI systems.",
+      "broader": "quality-and-safety",
+      "aliases": ["guardrails", "red teaming", "llm security", "prompt injection defense"],
+      "status": "active"
+    },
+    {
+      "id": "governance",
+      "label": "Governance and compliance",
+      "definition": "Policy, risk management and audit support for AI use.",
+      "broader": "quality-and-safety",
+      "aliases": ["ai governance", "responsible ai"],
+      "status": "active"
+    },
+    {
+      "id": "generation",
+      "label": "Generation",
+      "definition": "Producing new content.",
+      "aliases": ["generative"],
+      "status": "active"
+    },
+    {
+      "id": "text-generation",
+      "label": "Text generation",
+      "definition": "Writes or rewrites text.",
+      "broader": "generation",
+      "aliases": ["writing", "copywriting"],
+      "status": "active"
+    },
+    {
+      "id": "code-generation",
+      "label": "Code generation",
+      "definition": "Produces or completes source code.",
+      "broader": "generation",
+      "aliases": ["code completion", "code assistant"],
+      "status": "active"
+    },
+    {
+      "id": "image-generation",
+      "label": "Image generation",
+      "definition": "Creates or edits images from prompts.",
+      "broader": "generation",
+      "aliases": ["text to image", "image editing"],
+      "status": "active"
+    },
+    {
+      "id": "video-generation",
+      "label": "Video generation",
+      "definition": "Creates or edits video from prompts or media.",
+      "broader": "generation",
+      "aliases": ["text to video"],
+      "status": "active"
+    },
+    {
+      "id": "audio-generation",
+      "label": "Audio and music generation",
+      "definition": "Creates music, sound effects or synthetic speech.",
+      "broader": "generation",
+      "aliases": ["text to speech", "music generation", "tts"],
+      "status": "active"
+    },
+    {
+      "id": "generative-ui",
+      "label": "Generative UI",
+      "definition": "Generates working interface or app front ends from prompts, or renders model output as interactive UI.",
+      "broader": "generation",
+      "aliases": ["ui generation", "prompt to app", "vibe coding"],
+      "status": "active"
+    },
+    {
+      "id": "understanding",
+      "label": "Understanding",
+      "definition": "Analysing existing content.",
+      "aliases": ["analysis"],
+      "status": "active"
+    },
+    {
+      "id": "speech-to-text",
+      "label": "Speech to text",
+      "definition": "Transcribes spoken audio.",
+      "broader": "understanding",
+      "aliases": ["transcription", "asr"],
+      "status": "active"
+    },
+    {
+      "id": "image-understanding",
+      "label": "Image and video understanding",
+      "definition": "Recognises or describes visual content.",
+      "broader": "understanding",
+      "aliases": ["computer vision", "ocr", "object detection"],
+      "status": "active"
+    },
+    {
+      "id": "language-understanding",
+      "label": "Language understanding",
+      "definition": "Classifies, extracts or translates text.",
+      "broader": "understanding",
+      "aliases": ["nlp", "translation", "entity extraction", "sentiment analysis"],
+      "status": "active"
+    },
+    {
+      "id": "data-analysis",
+      "label": "Data analysis",
+      "definition": "Explores, queries or visualises data with AI help.",
+      "broader": "understanding",
+      "aliases": ["analytics", "data science"],
+      "status": "active"
+    }
+  ]
+}

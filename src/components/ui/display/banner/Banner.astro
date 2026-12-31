@@ -1,0 +1,50 @@
+---
+// src/components/ui/display/banner/Banner.astro — headless primitive (see ../../README.md).
+// A dismissible site-wide notice — the cookie bar, the "you are viewing a staging build" strip.
+// Compose a BannerClose inside it.
+//
+// `role="region"` with a name, rather than `role="alert"`: a banner is usually present from page
+// load, and an alert that fires on every navigation is noise a screen-reader user cannot turn off.
+// As a named landmark it is instead reachable on purpose, by anyone, at any point.
+//
+// PERSISTENCE IS YOURS. Whether a dismissal is remembered, and where — a cookie, localStorage, the
+// server — is a product decision with privacy consequences, so the library does not guess: it hides
+// the banner and dispatches a bubbling `banner:dismiss` you can listen for.
+//
+// WHAT IS OURS is where the keyboard goes afterwards. Hiding the element that currently has focus
+// drops focus to <body>, and most screen readers respond by jumping back to the top of the document
+// — so the user is punished with the whole page again for having dismissed a notice. The script
+// moves focus to the main landmark instead, which is where someone who just cleared a banner out of
+// the way was trying to get.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & { label?: string };
+
+const { label = "Notice", class: className, ...rest } = Astro.props;
+---
+
+<div role="region" aria-label={label} class={className} data-slot="banner" {...rest}>
+  <slot />
+</div>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  function wire(banner: HTMLElement) {
+    banner.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      if (!event.target.closest('[data-slot="banner-close"]')) return;
+
+      banner.hidden = true;
+      banner.dispatchEvent(new Event("banner:dismiss", { bubbles: true }));
+
+      // `tabindex="-1"` makes the landmark focusable without adding a tab stop — the same trick
+      // FormErrorSummary uses. Body is the fallback for a page with no <main>.
+      const landing = document.querySelector<HTMLElement>("main") ?? document.body;
+      landing.tabIndex = -1;
+      landing.focus({ preventScroll: true });
+    });
+  }
+
+  onReadyOnce('[data-slot="banner"]', wire);
+</script>

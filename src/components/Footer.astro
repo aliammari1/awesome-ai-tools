@@ -1,9 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { Toggle } from './ui/forms/toggle';
+import { Button } from './ui/forms/button';
 import { getCatalog, newestCatalogDate } from '../lib/catalog';
 import { formatDate, useTranslations } from '../lib/i18n';
 import type { Locale } from '../lib/locales';
+import { getStarCount, formatStars } from '../lib/github';
 
 interface Props {
   locale?: Locale;
@@ -17,6 +20,7 @@ const repo = 'https://github.com/aliammari1/awesome-ai-tools';
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const { tools } = await getCatalog();
 const lastUpdated = formatDate(locale, newestCatalogDate(tools));
+const stars = await getStarCount();
 ---
 
 <footer class="site-footer">
@@ -30,35 +34,35 @@ const lastUpdated = formatDate(locale, newestCatalogDate(tools));
           <span>{t('site.name')}</span>
         </a>
         <p class="footer-about">{t('footer.about')}</p>
+        <div class="footer-cta">
+          <a class="footer-star" href={repo} {...external}>
+            <Icon name="star" />
+            {t('cta.starGithub')}
+            {stars !== null && <span class="footer-star-count">{formatStars(stars)}</span>}
+          </a>
+          <a class="footer-suggest" href={prefix + '/contribute/'} {...external}>
+            {t('footer.suggest')}
+          </a>
+        </div>
         <div class="footer-tools-row">
           <LanguageSwitcher locale={locale} pathname={pathname} variant="footer" />
           <div class="a11y-prefs" role="group" aria-label="Display preferences">
-            <button
-              class="footer-pref-btn"
-              type="button"
-              data-text-size-toggle
-              aria-pressed="false"
-              title="Toggle larger text"
-            >
+            <Toggle variant="outline" size="sm" data-text-size-toggle title="Toggle larger text">
               A+
-            </button>
-            <button
-              class="footer-pref-btn"
-              type="button"
-              data-motion-toggle
-              aria-pressed="false"
-              title="Toggle reduced motion"
-            >
+            </Toggle>
+            <Toggle variant="outline" size="sm" data-motion-toggle title="Toggle reduced motion">
               Motion
-            </button>
-            <button
-              class="footer-pref-btn"
+            </Toggle>
+            <Button
+              variant="ghost"
+              size="sm"
               type="button"
               data-shortcuts-open
               title="Keyboard shortcuts (?)"
+              aria-label="Keyboard shortcuts"
             >
               <kbd>?</kbd>
-            </button>
+            </Button>
           </div>
         </div>
       </div>
@@ -73,7 +77,37 @@ const lastUpdated = formatDate(locale, newestCatalogDate(tools));
             <a href={prefix + '/#domains'}>{t('footer.domains')}</a>
           </li>
           <li>
+            <a href={prefix + '/start/'}>{t('nav.startHere')}</a>
+          </li>
+          <li>
             <a href={prefix + '/collections/'}>{t('nav.collections')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/stacks/'}>{t('nav.stacks')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/find/'}>{t('nav.findTool')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/builder/'}>{t('nav.stackBuilder')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/providers/'}>{t('nav.providers')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/tool-of-the-week/'}>{t('nav.toolOfWeek')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/hubs/'}>{t('nav.hubs')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/signals/'}>{t('nav.signals')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/data-lab/'}>{t('nav.dataLab')}</a>
+          </li>
+          <li>
+            <a href={prefix + '/alternatives/'}>{t('nav.alternatives')}</a>
           </li>
           <li>
             <a href={prefix + '/saved/'}>{t('footer.saved')}</a>
@@ -100,10 +134,13 @@ const lastUpdated = formatDate(locale, newestCatalogDate(tools));
             <a href={prefix + '/contribute/'}>{t('footer.suggest')}</a>
           </li>
           <li>
+            <a href={prefix + '/health/'}>{t('nav.health')}</a>
+          </li>
+          <li>
             <a href={prefix + '/link-health/'}>{t('nav.linkHealth')}</a>
           </li>
           <li>
-            <a href="/feed.xml">Atom feed</a>
+            <a href="/feeds/">{t('nav.feeds')}</a>
           </li>
           <li>
             <a href="/api/tools.json">Public JSON API</a>
@@ -150,6 +187,8 @@ const lastUpdated = formatDate(locale, newestCatalogDate(tools));
         </ul>
       </nav>
     </div>
+
+    <p class="footer-wordmark" aria-hidden="true"></p>
 
     <div class="footer-bottom">
       <span>

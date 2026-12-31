@@ -1,0 +1,36 @@
+---
+// src/components/ui/forms/button/Button.astro — headless primitive (see ../../README.md).
+// Dynamic <a>/<button> per `href`, with `variant` / `size` / `icon` exposed as data attributes.
+// `icon` is a build-time boolean, so it is present-when-true (`data-icon="true"`) rather than
+// carrying a "false" value — see the attribute conventions in ../README.md.
+//
+// structure.css makes an icon child non-interactive: without it an <svg> inside the button reports
+// itself as event.target and swallows the click. That rule is behavior, not skin — do not delete it.
+import "../../../../styles/structure.css";
+
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+  variant?: "primary" | "secondary" | "outline" | "ghost";
+  size?: "sm" | "md" | "lg";
+  icon?: boolean;
+  href?: string;
+  target?: string;
+  rel?: string;
+};
+
+const { variant = "primary", size = "md", icon, href, class: className, ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  href={href}
+  class={className}
+  data-slot="button"
+  data-variant={variant}
+  data-size={size}
+  data-icon={icon ? "true" : undefined}
+  {...rest}
+>
+  <slot />
+</Tag>

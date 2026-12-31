@@ -1,0 +1,190 @@
+/* Discovery hubs. Goal cards and chips come from start.css; the hub-specific parts live here. */
+.hub-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.hub-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(20px, 2.4vw, 28px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.hub-card:hover,
+.hub-card:focus-visible {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.hub-card h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.hub-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.hub-count strong {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+.hub-lead {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.hub-need {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.hub-need strong {
+  display: block;
+  margin-bottom: 2px;
+}
+.hub-card.is-empty .hub-count strong {
+  color: var(--ink-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hub-card {
+    transition: background-color 0.2s;
+  }
+}
+
+.hub-prose {
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+}
+.hub-rule {
+  display: grid;
+  gap: 8px;
+  max-width: 68ch;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.hub-code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.hub-cols {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.hub-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.hub-col ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+.hub-col.is-gap {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+.hub-note {
+  max-width: 68ch;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* An empty hub is an explanation, not a blank page. */
+.hub-empty {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--field-ink);
+}
+.hub-empty h2 {
+  max-width: 20ch;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.hub-empty p {
+  max-width: 56ch;
+  margin-top: 12px;
+  color: var(--field-soft);
+}
+.hub-empty strong {
+  color: var(--field-ink);
+}
+.hub-empty .hub-code {
+  color: var(--field-ink);
+}
+.hub-empty-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hub-empty-steps li {
+  display: grid;
+  gap: 2px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.1);
+}
+.hub-empty-steps li span {
+  color: var(--field-soft);
+}
+.hub-empty .dash-actions {
+  margin-top: 24px;
+}
+.hub-empty a:not(.btn) {
+  color: var(--field-ink);
+}
+@media (min-width: 900px) {
+  .hub-empty {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.hub-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hub-grid > li {
+  min-width: 0;
+}
+.hub-grid .hub-card {
+  height: 100%;
+}
+.hub-grid + .hub-note {
+  margin-top: 24px;
+}

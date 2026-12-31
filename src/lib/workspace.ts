@@ -17,7 +17,7 @@ export const STORAGE_KEYS = {
   PREFS: 'awt:a11y-prefs:v1',
 } as const;
 
-export const MAX_COMPARE_TOOLS = 3;
+export const MAX_COMPARE_TOOLS = 4;
 
 export interface NamedList {
   id: string;
@@ -52,12 +52,17 @@ export const STORAGE_DESCRIPTIONS: Array<{ key: string; label: string; purpose: 
   {
     key: STORAGE_KEYS.COMPARE,
     label: 'Comparison tray',
-    purpose: 'Up to 3 tool IDs selected for side-by-side comparison.',
+    purpose: `Up to ${MAX_COMPARE_TOOLS} tool IDs selected for side-by-side comparison.`,
   },
   {
     key: STORAGE_KEYS.LISTS,
     label: 'Custom named lists',
     purpose: 'Additional named tool collections created in your workspace.',
+  },
+  {
+    key: STORAGE_KEYS.ACTIVE_LIST,
+    label: 'Active saved list',
+    purpose: 'Currently selected list in the saved workspace.',
   },
   {
     key: STORAGE_KEYS.NOTES,
@@ -105,6 +110,11 @@ export const STORAGE_DESCRIPTIONS: Array<{ key: string; label: string; purpose: 
     purpose: 'Selected light or dark appearance.',
   },
   {
+    key: 'colorTheme',
+    label: 'Theme toggle state',
+    purpose: 'Mirrored light or dark theme preference used by the theme toggle.',
+  },
+  {
     key: STORAGE_KEYS.PREFS,
     label: 'Accessibility preferences',
     purpose: 'Text size and reduced-motion overrides.',
@@ -113,6 +123,11 @@ export const STORAGE_DESCRIPTIONS: Array<{ key: string; label: string; purpose: 
     key: STORAGE_KEYS.LOCALE,
     label: 'Preferred interface language',
     purpose: 'Remembered locale code from the language switcher.',
+  },
+  {
+    key: STORAGE_KEYS.LOCALE_DISMISSED,
+    label: 'Dismissed language banner',
+    purpose: 'Remembered dismissal of the language suggestion banner.',
   },
 ];
 
@@ -131,8 +146,9 @@ export function exportListMarkdown(listName: string, tools: ExportableTool[]): s
 }
 
 const escapeCsvCell = (value: string) => {
-  if (/[",\r\n]/.test(value)) return '"' + value.replace(/"/g, '""') + '"';
-  return value;
+  const safe = /^\s*[=+\-@]/.test(value) ? "'" + value : value;
+  if (/[",\r\n]/.test(safe)) return '"' + safe.replace(/"/g, '""') + '"';
+  return safe;
 };
 
 export function exportListCsv(tools: ExportableTool[]): string {
@@ -205,14 +221,21 @@ export function parseImportedListJson(
                   ? (t as { id: string }).id
                   : '',
             )
-          : [];
+          : Array.isArray(parsed.slots)
+            ? parsed.slots.map((s: unknown) =>
+                typeof s === 'object' && s !== null && 'id' in s ? (s as { id: string }).id : '',
+              )
+            : [];
       const ids = rawIds
         .filter((item: unknown): item is string => typeof item === 'string' && item.length > 0)
         .filter((id: string) => !validIds || validIds.has(id));
-      const name =
+      const rawName =
         typeof parsed.name === 'string' && parsed.name.trim()
-          ? parsed.name.trim().slice(0, 60)
-          : 'Imported list';
+          ? parsed.name
+          : typeof parsed.title === 'string' && parsed.title.trim()
+            ? parsed.title
+            : '';
+      const name = rawName ? rawName.trim().slice(0, 60) : 'Imported list';
       const notes: Record<string, string> = {};
       if (typeof parsed.notes === 'object' && parsed.notes !== null) {
         for (const [k, v] of Object.entries(parsed.notes)) {

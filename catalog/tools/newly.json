@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Newly",
   "url": "https://newly.app/",
   "description": "AI mobile app builder that generates React Native iOS and Android apps with cloud previews and source export.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/423"
   }
 }

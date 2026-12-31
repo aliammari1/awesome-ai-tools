@@ -2,6 +2,11 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../../components/PageHeader.astro';
+import Facts from '../_landing/Facts.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { formatNumber } from '../../../lib/i18n';
+import '../../../styles/landing.css';
+import '../../../styles/methodology.css';
 import { locales, isLocale } from '../../../lib/locales';
 
 export function getStaticPaths() {
@@ -11,6 +16,9 @@ const requested = Astro.params.locale;
 if (!isLocale(requested)) throw new Error('Unsupported locale');
 const locale = requested;
 const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools, categories } = await getCatalog();
+const withPricing = tools.filter((tool) => tool.pricing !== null).length;
 ---
 
 <BaseLayout
@@ -24,60 +32,121 @@ const prefix = '/' + locale;
     title="How tools make the list"
     lead="A listing helps you discover a tool. It is not an endorsement, a ranking or a security guarantee."
     crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
-  />
+  >
+    <Facts
+      items={[
+        { value: n(tools.length), label: 'listed tools' },
+        { value: n(categories.length), label: 'domains' },
+        { value: n(tools.length - withPricing), label: 'with pricing still not recorded' },
+        { value: '0', label: 'sponsored placements' },
+      ]}
+    />
+  </PageHeader>
 
-  <section class="section" aria-label="Curation methodology">
-    <div class="shell prose-grid">
-      <div class="prose">
-        <h2>What we look for</h2>
+  <section class="doc" aria-label="Curation methodology">
+    <div class="shell doc-layout">
+      <nav class="doc-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
         <ul>
           <li>
-            <strong>Accessible:</strong> a public product or repository with a working official
-            HTTPS link.
+            <a href="#criteria">
+              What we look for<span>Five tests every entry passes</span>
+            </a>
           </li>
           <li>
-            <strong>Maintained:</strong> clear evidence that the project is active and usable.
+            <a href="#no-pay">
+              No pay-to-play<span>What automated checks reject</span>
+            </a>
           </li>
           <li>
-            <strong>Useful:</strong> a distinct purpose beyond a thin wrapper or duplicate listing.
+            <a href="#metadata">
+              What the metadata means<span>Dates, sources, tags, gaps</span>
+            </a>
           </li>
           <li>
-            <strong>Credible:</strong> no deceptive claims, affiliate landing pages or referral
-            links.
-          </li>
-          <li>
-            <strong>Plainly described:</strong> what the tool does in practice, without vendor
-            slogans.
+            <a href="#current">
+              Keeping entries current<span>Corrections and removals</span>
+            </a>
           </li>
         </ul>
+      </nav>
 
-        <h2>No pay-to-play</h2>
-        <p>
-          Automated checks reject affiliate query parameters (<code>utm_*</code>, <code>ref</code>,
-          <code>fbclid</code>), insecure HTTP links and duplicate URLs on every pull request.
-        </p>
+      <div class="doc-body">
+        <section id="criteria" aria-labelledby="criteria-title">
+          <h2 id="criteria-title">What we look for</h2>
+          <ul>
+            <li>
+              <strong>Accessible:</strong> a public product or repository with a working official
+              HTTPS link.
+            </li>
+            <li>
+              <strong>Maintained:</strong> clear evidence that the project is active and usable.
+            </li>
+            <li>
+              <strong>Useful:</strong> a distinct purpose beyond a thin wrapper or duplicate
+              listing.
+            </li>
+            <li>
+              <strong>Credible:</strong> no deceptive claims, affiliate landing pages or referral
+              links.
+            </li>
+            <li>
+              <strong>Plainly described:</strong> what the tool does in practice, without vendor
+              slogans.
+            </li>
+          </ul>
+        </section>
+
+        <section id="no-pay" aria-labelledby="no-pay-title">
+          <h2 id="no-pay-title">No pay-to-play</h2>
+          <p>
+            Automated checks reject affiliate query parameters (<code>utm_*</code>, <code>ref</code>
+            , <code>fbclid</code>), insecure HTTP links and duplicate URLs on every pull request.
+          </p>
+        </section>
+
+        <section id="metadata" aria-labelledby="metadata-title">
+          <h2 id="metadata-title">What the metadata means</h2>
+          <p>
+            An entry’s added date records when it entered the catalog. It does not mean its price,
+            availability or feature set was independently audited on that date. Unknown details stay
+            marked <em>Not recorded</em>.
+          </p>
+          <p>
+            <code>lastChecked</code> records when pricing and open-source status were last confirmed
+            against <code>metadataSourceUrl</code> (the official pricing or license page). If it is
+            missing, that metadata is unconfirmed. <code>tags</code> are cross-cutting use-case
+            properties (for example <code>local</code> or
+            <code>offline</code>) that supplement the primary domain. Corrections are accepted
+            through GitHub so no field ever needs a sponsored ranking to stay current.
+          </p>
+        </section>
+
+        <section id="current" aria-labelledby="current-title">
+          <h2 id="current-title">Keeping entries current</h2>
+          <p>
+            Records in <code>catalog/tools/</code> feed both this website and the GitHub
+            <code>README.md</code>. Report broken links, outdated descriptions or discontinued
+            projects through <a href={prefix + '/contribute/'}>the contribution page</a>.
+          </p>
+          <p>
+            The directory never ranks tools by paid popularity. Use the descriptions and recorded
+            details as a starting point, then verify the official documentation before adopting a
+            tool.
+          </p>
+        </section>
       </div>
+    </div>
+  </section>
 
-      <div class="prose">
-        <h2>What the metadata means</h2>
-        <p>
-          An entry’s added date records when it entered the catalog. It does not mean its price,
-          availability or feature set was independently audited on that date. Unknown details stay
-          marked <em>Not recorded</em>.
-        </p>
-
-        <h2>Keeping entries current</h2>
-        <p>
-          Records in <code>catalog/tools/</code> feed both this website and the GitHub
-          <code>README.md</code>. Report broken links, outdated descriptions or discontinued
-          projects through <a href={prefix + '/contribute/'}>the contribution page</a>.
-        </p>
-        <p>
-          The directory never ranks tools by paid popularity. Use the descriptions and recorded
-          details as a starting point, then verify the official documentation before adopting a
-          tool.
-        </p>
-      </div>
+  <section class="lp-band" aria-labelledby="band-title">
+    <div class="shell">
+      <h2 id="band-title">Found something wrong?</h2>
+      <p>
+        Unknown stays unknown here, and a wrong record is a bug. Send a correction through{' '}
+        <a href={prefix + '/contribute/'}>the contribution page</a> and it goes through the same
+        automated checks as every other change.
+      </p>
     </div>
   </section>
 </BaseLayout>

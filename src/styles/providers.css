@@ -1,0 +1,162 @@
+/* Provider profiles. Tone-stepped panels; products link out instead of repeating descriptions. */
+
+.pv-page .pv-explain {
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pv-explain h2 {
+  max-width: 24ch;
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  text-wrap: balance;
+}
+.pv-explain p,
+.pv-explain li {
+  max-width: 58ch;
+  color: var(--ink);
+}
+.pv-points {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pv-points li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.pv-points li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-solid);
+  transform: translateY(-1px);
+}
+.pv-explain .actions-row {
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .pv-explain {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+.pv-how {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.pv-how h3 {
+  font-size: 1.125rem;
+}
+.pv-how p,
+.pv-how code {
+  margin-top: 8px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.pv-how pre {
+  margin-top: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+
+.pv-grid {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+.pv-card {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pv-card:hover,
+.pv-card:focus-visible {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.pv-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+.pv-card span {
+  color: var(--ink-2);
+}
+
+.pv-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pv-facts div {
+  display: grid;
+  gap: 2px;
+}
+.pv-facts dt {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.pv-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.pv-group + .pv-group {
+  margin-top: 24px;
+}
+.pv-group h3 {
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+}
+.pv-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.pv-list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.pv-list a:hover,
+.pv-list a:focus-visible {
+  background: var(--surface-2);
+}
+.section-surface .pv-facts {
+  background: var(--bg);
+}
+.pv-explain h2 + p {
+  margin-top: 12px;
+}

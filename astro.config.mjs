@@ -1,13 +1,20 @@
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { createSitemapOptions } from './src/lib/sitemap-options.mjs';
+import { SITE_URL } from './src/lib/site.ts';
 
 export default defineConfig({
-  site: 'https://docs.aliammari.dev',
+  site: SITE_URL,
   output: 'static',
   trailingSlash: 'always',
+  integrations: [sitemap(createSitemapOptions())],
+  // No page renders Markdown code blocks. Shiki would add inline styles the CSP below forbids.
+  markdown: { syntaxHighlight: false },
   vite: {
-    optimizeDeps: {
-      include: ['minisearch'],
-    },
+    // The data lab imports hyparquet only on its own page. Without pre-bundling, the dev server
+    // discovers it mid-session, re-optimizes, and the browser's stale `?v=` URL returns an empty
+    // response ("disallowed MIME type").
+    optimizeDeps: { include: ['hyparquet'] },
   },
   security: {
     csp: {

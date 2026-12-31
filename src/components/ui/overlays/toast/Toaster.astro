@@ -1,0 +1,130 @@
+---
+// src/components/ui/overlays/toast/Toaster.astro — headless primitive (see ../../README.md).
+// The live region every Toast is announced through, and the controller for all of them. Render it
+// ONCE, high in your layout; put Toasts inside it, server-rendered or appended later.
+//
+// THE ORDER IS THE WHOLE POINT. `aria-live` is only honoured on a region that was already in the
+// document when its contents changed: create the region and the message in the same tick and screen
+// readers announce nothing at all, silently, on every platform. That single fact is why a toast
+// stack is a component and not a `<div>` — everything else about it is a list.
+//
+// This element is also the controller, because toasts arrive after load: a MutationObserver watches
+// for a Toast being appended or un-hidden and arms its dismiss timer then, so a consumer's own code
+// never has to call into the library. Showing a toast from anywhere is
+// `toast.hidden = false` — the library's ordinary visibility contract — or appending one.
+//
+// `politeness` is per-region because that is how the platform works: a region cannot be polite for
+// one message and assertive for the next. Render a second Toaster with `politeness="assertive"` if
+// you need to interrupt, and send errors to that one.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+  label?: string;
+  politeness?: "polite" | "assertive";
+  position?: "top-right" | "top-left" | "bottom-right" | "bottom-left" | "top" | "bottom";
+};
+
+const {
+  label = "Notifications",
+  politeness = "polite",
+  position = "bottom-right",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<div
+  role="region"
+  aria-label={label}
+  aria-live={politeness}
+  class={className}
+  data-slot="toaster"
+  data-position={position}
+  {...rest}
+>
+  <slot />
+</div>
+
+<script>
+  import { onReadyOnce } from "../../_once";
+
+  // The duration each pending timer was armed WITH, not just its handle: `sync` runs on every
+  // mutation, so it needs to tell "already counting down correctly" from "counting down to the wrong
+  // number" — otherwise either every mutation restarts the clock, or a duration changed after the
+  // toast appeared is watched and then quietly ignored.
+  const timers = new WeakMap<
+    HTMLElement,
+    { id: ReturnType<typeof setTimeout>; duration: number }
+  >();
+  const paused = new WeakSet<HTMLElement>();
+
+  function clear(toast: HTMLElement) {
+    clearTimeout(timers.get(toast)?.id);
+    timers.delete(toast);
+  }
+
+  function dismiss(toast: HTMLElement) {
+    clear(toast);
+    toast.hidden = true;
+    // So a consumer can drop it from their own state, or re-show it later.
+    toast.dispatchEvent(new Event("toast:dismiss", { bubbles: true }));
+  }
+
+  function toastsIn(region: HTMLElement): HTMLElement[] {
+    return [...region.querySelectorAll<HTMLElement>('[data-slot="toast"]')];
+  }
+
+  /**
+   * Arm or disarm every toast in the region to match what is on screen. Idempotent, because the
+   * observer below calls it for every mutation — including the `hidden` write that dismissing does.
+   */
+  function sync(region: HTMLElement) {
+    for (const toast of toastsIn(region)) {
+      const duration = Number(toast.dataset.duration);
+      // `!duration` catches both 0 (stay until dismissed) and a missing or unparseable attribute.
+      if (toast.hidden || paused.has(region) || !duration) {
+        clear(toast);
+      } else if (timers.get(toast)?.duration !== duration) {
+        clear(toast);
+        timers.set(toast, { id: setTimeout(() => dismiss(toast), duration), duration });
+      }
+    }
+  }
+
+  function wire(region: HTMLElement) {
+    // Pointer or keyboard anywhere in the stack pauses ALL of it: the timers exist to clear toasts
+    // nobody is looking at, and someone reaching for the "Undo" on the third one is looking at all
+    // three. Resuming restarts the full duration rather than the remainder — the simpler arithmetic,
+    // and the one that errs towards giving a reader more time rather than less.
+    const pause = () => {
+      paused.add(region);
+      sync(region);
+    };
+    const resume = () => {
+      paused.delete(region);
+      sync(region);
+    };
+    region.addEventListener("pointerenter", pause);
+    region.addEventListener("pointerleave", resume);
+    region.addEventListener("focusin", pause);
+    region.addEventListener("focusout", resume);
+
+    // Acting on a toast dismisses it — an "Undo" that leaves its own toast on screen reads as if it
+    // did not work. The consumer's own handler has already run by the time this delegated one does.
+    region.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const control = event.target.closest('[data-slot="toast-close"], [data-slot="toast-action"]');
+      const toast = control?.closest<HTMLElement>('[data-slot="toast"]');
+      if (toast) dismiss(toast);
+    });
+
+    new MutationObserver(() => sync(region)).observe(region, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["hidden", "data-duration"],
+    });
+    sync(region);
+  }
+
+  onReadyOnce('[data-slot="toaster"]', wire);
+</script>

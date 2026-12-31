@@ -1,0 +1,87 @@
+---
+import '../../../styles/landing.css';
+import '../../../styles/collections.css';
+import '../../../styles/stacks.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import Facts from '../_landing/Facts.astro';
+import Marks from '../_landing/Marks.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { loadStacks, toolsForStack } from '../../../lib/stacks';
+import { formatNumber } from '../../../lib/i18n';
+import { locales, isLocale } from '../../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const n = (value: number) => formatNumber(locale, value);
+const { tools } = await getCatalog();
+const stacks = loadStacks().map((stack) => ({ stack, members: toolsForStack(stack, tools) }));
+const authors = new Set(stacks.map(({ stack }) => stack.author.name)).size;
+const distinctTools = new Set(stacks.flatMap(({ stack }) => stack.toolIds)).size;
+const lead =
+  'Community-contributed combinations of catalog tools, stored as reviewed JSON files in the repository. Stacks list catalog IDs only. Inclusion is not an endorsement and the order carries no ranking.';
+---
+
+<BaseLayout title="Community stacks" description={lead} locale={locale}>
+  <LegacyLocaleNotice locale={locale} />
+  <PageHeader
+    title="Community stacks"
+    lead={lead}
+    leadLang="en"
+    leadDir="ltr"
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  >
+    <Facts
+      items={[
+        { value: n(stacks.length), label: stacks.length === 1 ? 'stack' : 'stacks' },
+        { value: n(distinctTools), label: 'distinct tools used' },
+        { value: n(authors), label: authors === 1 ? 'contributor' : 'contributors' },
+      ]}
+    />
+  </PageHeader>
+
+  <section lang="en" dir="ltr" class="col-sets" aria-labelledby="stacks-title">
+    <div class="shell">
+      <h2 id="stacks-title" class="lp-section-title">
+        Stacks, each a short list of catalog IDs
+      </h2>
+      <ul class="stack-grid stack-index">
+        {stacks.map(({ stack, members }, i) => (
+          <li class="lp-rise" style={'--i:' + Math.min(i, 8)}>
+            <a class="col-set" href={prefix + '/stacks/' + stack.slug + '/'}>
+              <Marks tools={members} max={6} />
+              <h3 class="stack-name">{stack.title}</h3>
+              <p class="stack-desc">{stack.summary}</p>
+              <span class="col-foot">
+                <span class="col-count stack-meta">
+                  {n(stack.toolIds.length)} tools · curated by {stack.author.name}
+                </span>
+                <span class="col-open" aria-hidden="true">
+                  Open the stack
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section lang="en" dir="ltr" class="lp-band" aria-labelledby="stack-add-title">
+    <div class="shell">
+      <h2 id="stack-add-title">Want to add one?</h2>
+      <p>
+        Open a pull request with a single JSON file. See the contribution guide in
+        <code>docs/stacks.md</code> in the repository. Stacks name catalog tools only; the catalog
+        entries carry the descriptions.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

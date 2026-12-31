@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "AI Crying Effect",
   "url": "https://aicryingeffect.app/",
   "description": "Turns one adult portrait into a short AI crying-effect video, ordered by email without an account.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-18"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-18",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/372"
   }
 }

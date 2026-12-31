@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { loadFeeds } from '../../lib/feed-routes';
+import '../../styles/insights.css';
+import '../../styles/health.css';
+
+const { feeds, available, reason } = await loadFeeds();
+// The Tool of the Week feed is its own route (it reads editorial data, not the catalog history).
+const totw = {
+  title: 'Awesome AI Tools: Tool of the Week',
+  subtitle: 'One editorial pick per week, with the recorded facts it rests on. Not an endorsement.',
+  selfPath: '/feeds/tool-of-the-week.xml',
+  slug: 'tool-of-the-week',
+};
+const general = [...feeds.filter((f) => !f.slug.startsWith('category-')), totw];
+const perCategory = feeds.filter((f) => f.slug.startsWith('category-'));
+const origin = (Astro.site ?? Astro.url.origin).toString().replace(/\/$/, '');
+const absolute = (path: string) => origin + path;
+---
+
+<BaseLayout
+  title="Atom feeds"
+  description="Subscribe to new tools, record changes and per-category activity in the open AI tools catalog."
+>
+  <PageHeader
+    title="Atom feeds"
+    lead="Every feed is Atom 1.0 with stable tag: ids. Entries are built from catalog data and git history, never edited by hand."
+    crumbs={[{ label: 'Directory', href: '/en/#directory' }]}
+  />
+  <section class="dash-section" aria-labelledby="general-feeds">
+    <div class="shell">
+      {!available && (
+        <p class="health-note">
+          Change history was not available when this page was built ({reason}), so the
+          updated-records feeds are empty instead of guessing.
+        </p>
+      )}
+      <div class="dash-head">
+        <h2 id="general-feeds">General feeds</h2>
+        <p>Copy a feed address into any reader, or open it to see the raw Atom.</p>
+      </div>
+      <ul class="feed-list">
+        {general.map((f) => (
+          <li class="feed-row">
+            <div>
+              <h3>{f.title}</h3>
+              <p>{f.subtitle}</p>
+              <code class="feed-url">{absolute(f.selfPath)}</code>
+            </div>
+            <div class="feed-actions">
+              <button
+                type="button"
+                class="btn"
+                data-copy={absolute(f.selfPath)}
+                aria-label={'Copy the address of ' + f.title}
+                hidden
+              >
+                Copy address
+              </button>
+              <a class="btn btn-secondary" href={f.selfPath} type="application/atom+xml">
+                Open feed
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="dash-section" aria-labelledby="category-feeds">
+    <div class="shell">
+      <div class="dash-head">
+        <h2 id="category-feeds">By category</h2>
+        <p>One feed per domain, for following only the part of the catalog you use.</p>
+      </div>
+      <ul class="feed-grid">
+        {perCategory.map((f) => {
+          const name = f.title.replace('Awesome AI Tools: ', '');
+          return (
+            <li class="feed-row">
+              <div>
+                <h3>{name}</h3>
+              </div>
+              <div class="feed-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-copy={absolute(f.selfPath)}
+                  aria-label={'Copy the address of the ' + name + ' feed'}
+                  hidden
+                >
+                  Copy address
+                </button>
+                <a class="btn btn-secondary" href={f.selfPath} type="application/atom+xml">
+                  Open<span class="sr-only"> the {name} feed</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="dash-note">
+        There is no "verified" feed: only the records that carry a recorded check date appear in the
+        check-date feed. Listing is not endorsement.
+      </p>
+      <p role="status" class="sr-only" data-copy-status></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const selectFallback = (button: HTMLButtonElement): boolean => {
+    const code = button.closest('.feed-row')?.querySelector<HTMLElement>('.feed-url');
+    if (!code) return false;
+    const selection = window.getSelection();
+    if (!selection) return false;
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return true;
+  };
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((button) => {
+    button.hidden = false;
+    const label = button.textContent ?? 'Copy address';
+    button.addEventListener('click', async () => {
+      const text = button.dataset.copy ?? '';
+      let ok = false;
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        selectFallback(button);
+      }
+      button.textContent = ok ? 'Copied' : 'Press Ctrl+C to copy';
+      button.classList.toggle('is-copied', ok);
+      if (status)
+        status.textContent = ok ? 'Feed address copied' : 'Select the address and press Ctrl+C';
+      window.setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('is-copied');
+      }, 2000);
+    });
+  });
+</script>

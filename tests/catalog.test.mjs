@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { listedTools } from '../src/lib/catalog-schema.ts';
+import { listedTools, provenanceSchema } from '../src/lib/catalog-schema.ts';
 
 const root = new URL('../', import.meta.url);
 const tool = {
@@ -20,6 +20,35 @@ const tool = {
   status: 'listed',
   source: { kind: 'readme-migration', migratedAt: '2026-09-21' },
 };
+
+test('listing history accepts local GitHub references without inventing addition dates', () => {
+  const base = 'https://github.com/aliammari1/awesome-ai-tools';
+  const sha = 'a'.repeat(40);
+  for (const origin of [
+    { origin: 'legacy-readme-import', importedAt: '2026-09-21' },
+    { origin: 'community-submission', addedAt: '2026-11-01' },
+  ]) {
+    for (const links of [
+      {},
+      { submissionUrl: `${base}/pull/12` },
+      { submissionUrl: `${base}/issues/11` },
+      { recordUrl: `${base}/commit/${sha}` },
+      { recordUrl: `${base}/blob/${sha}/README.md?plain=1#L54` },
+    ]) {
+      const entry = { ...origin, ...links };
+      assert.deepEqual(provenanceSchema.parse(entry), entry);
+    }
+    for (const links of [
+      { submissionUrl: 'https://github.com/other/project/pull/12' },
+      { submissionUrl: `${base}/issues/0` },
+      { submissionUrl: `${base}/pull/1?ref=promo` },
+      { recordUrl: `${base}/blob/main/README.md?plain=1#L54` },
+      { recordUrl: `${base}/commit/abc` },
+      { recordUrl: `${base}/blob/${sha}/README.md?plain=1#L0` },
+    ])
+      assert.equal(provenanceSchema.safeParse({ ...origin, ...links }).success, false);
+  }
+});
 
 test('public selection hides discontinued and deprecated records', () => {
   const result = listedTools([
@@ -36,8 +65,20 @@ test('public selection hides discontinued and deprecated records', () => {
 async function fixture(t, records) {
   const dir = await mkdtemp(path.join(tmpdir(), 'catalog-test-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
+  await mkdir(path.join(dir, 'catalog/editorial'), { recursive: true });
+  await writeFile(path.join(dir, 'catalog/editorial/tool-of-the-week.json'), '[]');
   await cp(new URL('scripts', root), path.join(dir, 'scripts'), { recursive: true });
   await cp(new URL('src', root), path.join(dir, 'src'), { recursive: true });
+  await cp(
+    new URL('.github/duplicate-allowlist.json', root),
+    path.join(dir, '.github/duplicate-allowlist.json'),
+  );
+  // Controlled vocabularies are imported by src/lib/taxonomy.ts.
+  await cp(new URL('catalog/taxonomy', root), path.join(dir, 'catalog/taxonomy'), {
+    recursive: true,
+  });
+  // The icon map is imported by src/lib/tool-mark.ts.
+  await cp(new URL('catalog/icons', root), path.join(dir, 'catalog/icons'), { recursive: true });
   // Resolve installed dependencies without copying their contents.
   const { symlink } = await import('node:fs/promises');
   await symlink(fileURLToPath(new URL('node_modules', root)), path.join(dir, 'node_modules'));
@@ -69,6 +110,34 @@ test('accepts existing migration records and honest community provenance', async
   });
   const result = f.run('validate-catalog');
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('accepts tags, last-checked dates, and metadata source URLs', async (t) => {
+  const f = await fixture(t, {
+    example: {
+      ...tool,
+      tags: ['local', 'offline'],
+      lastChecked: '2026-11-07',
+      metadataSourceUrl: 'https://example.com/pricing',
+    },
+  });
+  const result = f.run('validate-catalog');
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects invalid tags, dates, and metadata source URLs', async (t) => {
+  for (const changes of [
+    { tags: ['not-a-tag'] },
+    { tags: ['local', 'local'] },
+    { lastChecked: '2026-02-31' },
+    { metadataSourceUrl: 'https://example.com/pricing?utm_source=twitter' },
+    { metadataSourceUrl: 'http://example.com/pricing' },
+  ]) {
+    const f = await fixture(t, { example: { ...tool, ...changes } });
+    const result = f.run('validate-catalog');
+    assert.notEqual(result.status, 0, JSON.stringify(changes));
+    assert.match(result.stderr, /example/);
+  }
 });
 
 for (const [name, changes] of [
@@ -204,4 +273,35 @@ test('issue template category options match catalog/categories', async () => {
       `Category "${id}" missing from .github/ISSUE_TEMPLATE/tool_addition.yml`,
     );
   }
+});
+
+test('new-tool records a submission and keeps the original history on replacement', async (t) => {
+  const f = await fixture(t, {});
+  await cp(new URL('package.json', root), path.join(f.dir, 'package.json'));
+  const submission = 'https://github.com/aliammari1/awesome-ai-tools/issues/11';
+  const args = [
+    '--name',
+    tool.name,
+    '--category',
+    tool.category,
+    '--url',
+    tool.url,
+    '--desc',
+    tool.description,
+  ];
+  const file = path.join(f.dir, 'catalog/tools/example-tool.json');
+  const invalid = f.run('new-tool', ...args, '--submission-url', 'https://example.com/issues/11');
+  assert.notEqual(invalid.status, 0);
+  assert.deepEqual(await readdir(path.dirname(file)), []);
+  const added = f.run('new-tool', ...args, '--submission-url', submission);
+  assert.equal(added.status, 0, added.stderr);
+  const original = JSON.parse(await readFile(file, 'utf8'));
+  assert.equal(original.provenance.submissionUrl, submission);
+  original.provenance.addedAt = original.source.addedAt = '2025-01-01';
+  await writeFile(file, JSON.stringify(original));
+  const replaced = f.run('new-tool', ...args, '--force');
+  assert.equal(replaced.status, 0, replaced.stderr);
+  const updated = JSON.parse(await readFile(file, 'utf8'));
+  assert.deepEqual(updated.source, original.source);
+  assert.deepEqual(updated.provenance, original.provenance);
 });

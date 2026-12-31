@@ -4,6 +4,11 @@ export const es: Record<MessageKey, string> = {
   'site.name': 'Awesome AI Tools',
   'site.tagline': 'Un catálogo abierto de herramientas de IA, descritas con claridad.',
 
+  'history.pull': 'Ver solicitud de incorporación',
+  'history.issue': 'Ver incidencia',
+  'history.commit': 'Ver el commit de incorporación',
+  'history.readme': 'Ver la entrada del README archivado',
+
   'nav.directory': 'Directorio',
   'nav.domains': 'Categorías',
   'nav.collections': 'Colecciones',
@@ -23,6 +28,24 @@ export const es: Record<MessageKey, string> = {
   'nav.home': 'Inicio de Awesome AI Tools',
   'nav.star': 'Estrella',
   'nav.starSuffix': ' en GitHub',
+  'nav.startHere': 'Empieza aquí',
+  'nav.findTool': 'Encontrar una herramienta',
+  'nav.stackBuilder': 'Creador de stacks',
+  'nav.providers': 'Proveedores',
+  'nav.hubs': 'Centros',
+  'nav.stacks': 'Stacks',
+  'nav.alternatives': 'Alternativas',
+  'nav.health': 'Estado del catálogo',
+  'nav.feeds': 'Feeds',
+  'nav.signals': 'Señales',
+  'nav.dataLab': 'Laboratorio de datos',
+  'nav.toolOfWeek': 'Herramienta de la semana',
+  'cta.browse': 'Explorar el directorio',
+  'cta.starGithub': 'Una estrella en GitHub',
+  'closing.title': '¿Conoces una herramienta que debería estar aquí?',
+  'closing.body':
+    'Envía su nombre, el enlace HTTPS oficial y una frase factual. La mayoría de las altas se resuelven con una sola incidencia de GitHub. Si esta lista te ahorra tiempo, una estrella ayuda a que otros la encuentren.',
+  'closing.how': 'Cómo contribuir',
   'common.skip': 'Saltar al contenido',
   'common.backToTop': 'Volver arriba',
   'common.lastUpdated': 'Catálogo actualizado el {date}',
@@ -58,9 +81,9 @@ export const es: Record<MessageKey, string> = {
     'Tu espacio de trabajo personal. Las listas, notas, etiquetas y herramientas viven solo en este navegador y nunca se envían a ningún servidor.',
   'page.compare.title': 'Comparar herramientas',
   'page.compare.description':
-    'Compara hasta tres herramientas de IA lado a lado usando los metadatos registrados.',
+    'Compara hasta cuatro herramientas de IA lado a lado usando los metadatos registrados.',
   'page.compare.lead':
-    'Coloca hasta tres herramientas lado a lado con los metadatos del catálogo. La dirección de la página guarda tu selección para compartirla.',
+    'Coloca hasta cuatro herramientas lado a lado con los metadatos del catálogo. La dirección de la página guarda tu selección para compartirla.',
   'page.contribute.title': 'Sugerir una herramienta',
   'page.contribute.description':
     'Sugiere una herramienta de IA o contribuye una entrada al catálogo.',

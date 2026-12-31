@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { toolsWithAlternatives } from '../../../lib/alternatives';
+import { locales, isLocale } from '../../../lib/locales';
+import Facts from '../_landing/Facts.astro';
+import { formatNumber } from '../../../lib/i18n';
+import '../../../styles/landing.css';
+import '../../../styles/alternatives.css';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const { tools, categories } = await getCatalog();
+const eligible = toolsWithAlternatives(tools);
+const n = (value: number) => formatNumber(locale, value);
+const skipped = tools.length - eligible.length;
+const groups = categories
+  .map((category) => ({
+    category,
+    items: eligible.filter(({ tool }) => tool.category === category.id),
+  }))
+  .filter((group) => group.items.length > 0);
+---
+
+<BaseLayout
+  title="Alternatives"
+  description="Find catalog entries of the same type as a tool, grouped by recorded differences. Not ranked."
+  locale={locale}
+  noindex={locale !== 'en'}
+>
+  <LegacyLocaleNotice locale={locale} />
+
+  <PageHeader
+    title="Alternatives"
+    lead="Pick a tool to see other entries recorded under the same type, grouped by differences the catalog records. Nothing is ranked."
+    crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
+  >
+    <Facts
+      items={[
+        { value: n(eligible.length), label: 'tools with an alternatives page' },
+        { value: n(skipped), label: 'without one, too few same-type entries' },
+        { value: n(groups.length), label: 'domains covered' },
+      ]}
+    />
+  </PageHeader>
+
+  <section class="alt-page alt-intro" aria-labelledby="alt-index-note">
+    <div class="shell">
+      <h2 id="alt-index-note" class="lp-section-title">
+        How these pages are made
+      </h2>
+      <p>
+        An alternatives page exists only when a tool has at least two other listed entries of the
+        same recorded type. {eligible.length} tools have one; {skipped} do not, and get no page.
+        Each page says why an entry is listed and what the catalog does not record.
+      </p>
+    </div>
+  </section>
+
+  <section class="alt-page" aria-label="Tools with alternatives, by domain">
+    <div class="shell alt-index-grid">
+      {groups.map(({ category, items }) => (
+        <section class="alt-group alt-domain" aria-labelledby={'alt-idx-' + category.id}>
+          <h2 id={'alt-idx-' + category.id} class="alt-h2">
+            {category.name} <span class="alt-count">{n(items.length)}</span>
+          </h2>
+          <ul class="alt-index-list">
+            {items.map(({ tool, result }) => (
+              <li>
+                <a href={prefix + '/alternatives/' + tool.id + '/'}>
+                  <span>{tool.name}</span>
+                  <span class="alt-muted">
+                    {result.total} {result.total === 1 ? 'entry' : 'entries'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

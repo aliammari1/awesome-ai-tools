@@ -1,0 +1,16 @@
+---
+// src/components/ui/navigation/breadcrumb/Breadcrumb.astro — headless primitive (see ../../README.md).
+// Static breadcrumb trail (<nav> + <ol>). Compose BreadcrumbItem / BreadcrumbLink / BreadcrumbPage /
+// BreadcrumbSeparator.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"nav">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" data-slot="breadcrumb" {...rest}>
+  <ol class={className}>
+    <slot />
+  </ol>
+</nav>

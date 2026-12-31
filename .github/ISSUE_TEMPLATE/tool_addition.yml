@@ -1,17 +1,20 @@
-name: Tool Addition Request
-description: Suggest a new AI tool for the structured catalog
+name: Suggest a new tool
+description: Propose a new AI tool for the catalog. A maintainer can turn a valid submission into a draft pull request.
 title: '[ADD] '
 labels: ['enhancement']
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting a tool for **Awesome AI Tools**! Please provide factual details below.
+        Thanks for suggesting a tool for **Awesome AI Tools**. Fill in facts you can verify from official sources.
+        Leave optional fields empty when you do not know the answer: unknown stays unknown.
+        No rankings, no sponsored slots, no affiliate or tracking links.
+        Use one issue per product. Please check [existing submissions](https://github.com/aliammari1/awesome-ai-tools/issues?q=is%3Aopen) first. Use either an issue or a pull request for each suggestion.
   - type: input
     id: name
     attributes:
-      label: Tool Name
-      description: The official name of the tool or project.
+      label: Tool name
+      description: The official product name (one product per entry, not a single feature of a larger product).
       placeholder: e.g. Cursor
     validations:
       required: true
@@ -19,7 +22,7 @@ body:
     id: url
     attributes:
       label: Official URL
-      description: Must be an HTTPS link on a public domain. No affiliate, tracking, or shortened links.
+      description: HTTPS link on the tool's own public domain. No affiliate, tracking (utm, ref, aff), or shortened links.
       placeholder: https://example.com/
     validations:
       required: true
@@ -27,7 +30,7 @@ body:
     id: category
     attributes:
       label: Category
-      description: Select the catalog category that best fits the tool.
+      description: The catalog category that best fits the tool.
       options:
         - ai-agents
         - ai-safety-and-ethics
@@ -50,26 +53,42 @@ body:
         - video-and-media
     validations:
       required: true
+  - type: dropdown
+    id: tags
+    attributes:
+      label: Capabilities (optional)
+      description: Select every tag that is confirmed on the official site or docs.
+      multiple: true
+      options:
+        - local
+        - offline
+        - self-hosted
+        - no-login
+        - api
+        - browser-extension
+        - cli
+        - desktop-app
+        - byok
   - type: textarea
     id: description
     attributes:
-      label: One-sentence Description
-      description: A concise, factual sentence describing what the tool does. End with a period. Avoid slogans, valuations, rankings, and user counts.
+      label: One-sentence description
+      description: One factual sentence on what the tool does, ending with a period. No slogans, superlatives, rankings, or user counts.
       placeholder: Generates optimized SQL queries from natural language questions.
     validations:
       required: true
   - type: textarea
-    id: why
+    id: distinct
     attributes:
-      label: Why this tool belongs
-      description: Explain what makes this tool distinct or useful compared to existing catalog entries.
+      label: Why this is a distinct product
+      description: How does it differ from entries already in the catalog? Say so if it is a separate product from the same vendor.
     validations:
       required: true
   - type: dropdown
     id: pricing
     attributes:
-      label: Pricing Model (Optional)
-      description: Only select if confirmed on their official pricing page.
+      label: Pricing model (optional)
+      description: Only choose one if it is confirmed on the official pricing page.
       options:
         - Unknown / Unsure
         - free
@@ -79,22 +98,58 @@ body:
   - type: dropdown
     id: open_source
     attributes:
-      label: Is it Open Source? (Optional)
-      description: Does it have a public source repository with an OSI-approved license?
+      label: Open source (optional)
+      description: Does it have a public source repository under an OSI-approved license?
       options:
         - Unknown / Unsure
         - 'Yes (Open Source)'
         - 'No (Proprietary)'
+  - type: input
+    id: repository_url
+    attributes:
+      label: Source repository URL (optional)
+      description: Public repository, if the tool is open source.
+      placeholder: https://github.com/owner/repo
+  - type: input
+    id: metadata_source_url
+    attributes:
+      label: Pricing or license evidence URL (optional)
+      description: Required when stating pricing or license. Link the official source. HTTPS only, no tracking parameters.
+      placeholder: https://example.com/pricing
+  - type: input
+    id: last_checked
+    attributes:
+      label: Evidence last checked (optional)
+      description: YYYY-MM-DD, the day you confirmed pricing and license on the evidence page.
+      placeholder: 2026-11-07
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Affiliation disclosure
+      description: Being affiliated is allowed. Hiding it is not.
+      options:
+        - No affiliation with this tool or its vendor
+        - I work on, own, or am paid by this tool or its vendor
+        - Other relationship (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation_details
+    attributes:
+      label: Affiliation details (optional)
+      description: Required if you chose a relationship above.
   - type: checkboxes
     id: checklist
     attributes:
-      label: Quality Checklist
+      label: Quality checklist
       options:
         - label: The tool is publicly reachable and not behind a private waitlist.
           required: true
         - label: The project appears actively maintained.
           required: true
-        - label: I verified that this URL is not already in `catalog/tools/`.
+        - label: I searched `catalog/tools/` and this URL and name are not already listed.
           required: true
-        - label: This link contains no tracking parameters (utm, ref, aff).
+        - label: The links contain no tracking or affiliate parameters.
+          required: true
+        - label: I understand that listing is editorial, not guaranteed, and carries no payment or ranking.
           required: true

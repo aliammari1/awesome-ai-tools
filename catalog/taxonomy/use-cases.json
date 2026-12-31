@@ -1,0 +1,167 @@
+{
+  "$schema": "https://docs.aliammari.dev/data/schema/v1/taxonomy.schema.json",
+  "id": "use-cases",
+  "title": "Use cases",
+  "description": "What a person is trying to get done. Describes intent, not a feature. Broader than capabilities, narrower than categories.",
+  "version": "1.0.0",
+  "updated": "2026-11-22",
+  "terms": [
+    {
+      "id": "software-development",
+      "label": "Software development",
+      "definition": "Writing, reviewing, testing and operating software.",
+      "aliases": ["programming", "coding", "engineering"],
+      "status": "active"
+    },
+    {
+      "id": "code-review-and-testing",
+      "label": "Code review and testing",
+      "definition": "Reviewing changes, generating tests, finding bugs.",
+      "broader": "software-development",
+      "aliases": ["pr review", "test generation"],
+      "status": "active"
+    },
+    {
+      "id": "app-building",
+      "label": "Building apps without coding",
+      "definition": "Creating applications or chatbots with little or no code.",
+      "broader": "software-development",
+      "aliases": ["no-code", "low-code", "vibe coding"],
+      "status": "active"
+    },
+    {
+      "id": "building-ai-applications",
+      "label": "Building AI applications",
+      "definition": "Developing products on top of models: agents, RAG, evaluation, deployment.",
+      "broader": "software-development",
+      "aliases": ["llm app development", "ai engineering"],
+      "status": "active"
+    },
+    {
+      "id": "research-and-learning",
+      "label": "Research and learning",
+      "definition": "Finding, reading and understanding information; studying.",
+      "aliases": ["research", "education", "study"],
+      "status": "active"
+    },
+    {
+      "id": "literature-review",
+      "label": "Literature review",
+      "definition": "Surveying academic papers and sources.",
+      "broader": "research-and-learning",
+      "aliases": ["paper search"],
+      "status": "active"
+    },
+    {
+      "id": "tutoring",
+      "label": "Tutoring and teaching",
+      "definition": "Explaining concepts and supporting teachers or students.",
+      "broader": "research-and-learning",
+      "aliases": ["teaching", "tutor"],
+      "status": "active"
+    },
+    {
+      "id": "writing-and-content",
+      "label": "Writing and content",
+      "definition": "Drafting, editing and localising written content.",
+      "aliases": ["copywriting", "content creation"],
+      "status": "active"
+    },
+    {
+      "id": "translation-and-localization",
+      "label": "Translation and localisation",
+      "definition": "Converting content between languages.",
+      "broader": "writing-and-content",
+      "aliases": ["translation"],
+      "status": "active"
+    },
+    {
+      "id": "design-and-media",
+      "label": "Design and media",
+      "definition": "Producing images, video, audio and layouts.",
+      "aliases": ["creative"],
+      "status": "active"
+    },
+    {
+      "id": "video-production",
+      "label": "Video production",
+      "definition": "Creating and editing video.",
+      "broader": "design-and-media",
+      "aliases": ["video editing"],
+      "status": "active"
+    },
+    {
+      "id": "music-and-audio-production",
+      "label": "Music and audio production",
+      "definition": "Creating or cleaning music, voice and sound.",
+      "broader": "design-and-media",
+      "aliases": ["audio editing", "voiceover"],
+      "status": "active"
+    },
+    {
+      "id": "business-operations",
+      "label": "Business operations",
+      "definition": "Sales, marketing, support, hiring and back-office work.",
+      "aliases": ["business"],
+      "status": "active"
+    },
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "definition": "Answering and routing customer questions.",
+      "broader": "business-operations",
+      "aliases": ["helpdesk", "support bot"],
+      "status": "active"
+    },
+    {
+      "id": "marketing-and-sales",
+      "label": "Marketing and sales",
+      "definition": "Campaigns, outreach, SEO and lead handling.",
+      "broader": "business-operations",
+      "aliases": ["seo", "outreach"],
+      "status": "active"
+    },
+    {
+      "id": "productivity-and-meetings",
+      "label": "Productivity and meetings",
+      "definition": "Notes, scheduling, email and task management.",
+      "aliases": ["meeting notes", "scheduling", "task management"],
+      "status": "active"
+    },
+    {
+      "id": "data-and-analytics",
+      "label": "Data and analytics",
+      "definition": "Analysing, visualising and modelling data.",
+      "aliases": ["bi", "data science"],
+      "status": "active"
+    },
+    {
+      "id": "ai-operations",
+      "label": "Operating AI systems",
+      "definition": "Serving, monitoring, securing and governing models and agents in production.",
+      "aliases": ["mlops", "llmops"],
+      "status": "active"
+    },
+    {
+      "id": "privacy-sensitive-work",
+      "label": "Privacy-sensitive work",
+      "definition": "Work where data should stay local or under the user's control. Describes the intent only; privacy claims live in the privacy field.",
+      "aliases": ["private ai", "confidential"],
+      "status": "active"
+    },
+    {
+      "id": "gaming-and-entertainment",
+      "label": "Gaming and entertainment",
+      "definition": "Game development, NPCs and interactive media.",
+      "aliases": ["games"],
+      "status": "active"
+    },
+    {
+      "id": "personal-assistance",
+      "label": "Personal assistance",
+      "definition": "Everyday help, companionship and life organisation.",
+      "aliases": ["assistant"],
+      "status": "active"
+    }
+  ]
+}

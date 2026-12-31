@@ -1,0 +1,73 @@
+/* Category (domain) page: type index cards, other-domains band. */
+
+.cat-types {
+  padding-block: clamp(40px, 6vw, 80px) clamp(24px, 4vw, 48px);
+}
+.cat-type-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 12px;
+}
+.cat-type {
+  --lp-ring: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+  transition: background-color 0.2s;
+}
+.cat-type:hover,
+.cat-type:target {
+  background: var(--surface-2);
+  --lp-ring: var(--surface-2);
+}
+.cat-type-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cat-type h3 {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.cat-type-count {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.cat-type ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cat-type li a {
+  display: inline-block;
+  padding-block: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.cat-type li a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.cat-more {
+  color: var(--ink-2);
+  padding-block: 7px;
+}
+
+.cat-others {
+  padding-block: clamp(40px, 6vw, 80px);
+  background: var(--surface);
+}
+.cat-others .lp-chips a {
+  background: var(--bg);
+}
+.cat-others .lp-chips a:hover {
+  background: var(--brand-soft);
+}

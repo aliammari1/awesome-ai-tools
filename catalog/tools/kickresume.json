@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Kickresume",
   "url": "https://www.kickresume.com/",
   "description": "AI resume builder with templates and job matching.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/36"
   }
 }

@@ -1,0 +1,565 @@
+/* Data screens: insights, health, changelog, link health, feeds.
+   Quiet and honest: one finding stated up top, numbers as type, direct-labelled bars.
+   Surfaces are separated by tone steps; the single plum band carries the finding. */
+
+.dash-section {
+  padding-block: clamp(40px, 6vw, 80px);
+}
+.dash-section + .dash-section {
+  padding-top: 0;
+}
+.dash-head {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+  margin-bottom: clamp(20px, 3vw, 32px);
+}
+.dash-head p {
+  color: var(--ink-2);
+}
+.dash-note {
+  max-width: 68ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+}
+
+/* The one stated finding: a flat deep-blue band with white text and a white bar. */
+.finding {
+  padding-block: clamp(36px, 5vw, 64px);
+  background: var(--field);
+  color: var(--field-ink);
+}
+.finding-grid {
+  display: grid;
+  gap: 24px 48px;
+  align-items: end;
+}
+.finding h2 {
+  max-width: 22ch;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.finding h2 em {
+  font-style: normal;
+  color: var(--field-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+.finding p {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--field-soft);
+}
+.finding a:not(.btn) {
+  color: var(--field-ink);
+}
+.finding-meter {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.finding-meter progress {
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  border: 0;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.16);
+  overflow: hidden;
+}
+.finding-meter progress::-webkit-progress-bar {
+  background: rgb(255 255 255 / 0.16);
+}
+.finding-meter progress::-webkit-progress-value {
+  background: var(--field-ink);
+  border-radius: 6px 0 0 6px;
+}
+.finding-meter progress::-moz-progress-bar {
+  background: var(--field-ink);
+}
+.finding-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--field-soft);
+  font-variant-numeric: tabular-nums;
+}
+.finding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 24px;
+}
+@media (min-width: 900px) {
+  .finding-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+/* Numbers as type, on a tone step. */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.stat-row > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.stat-row dt {
+  order: 2;
+  color: var(--ink-2);
+}
+.stat-row dd {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-row dd small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.section-surface .stat-row > div {
+  background: var(--bg);
+}
+
+/* Direct-labelled bars. Label, bar, value: no legend, no gridlines. */
+.bars {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bars > li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 16rem) minmax(0, 1fr) minmax(5rem, auto);
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+.bars a,
+.bars .bar-label {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.bars a {
+  text-decoration: none;
+}
+.bars a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+.bar {
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.bar::-webkit-progress-bar {
+  background: var(--surface-2);
+}
+.bar::-webkit-progress-value {
+  background: var(--brand-solid);
+  border-radius: 4px;
+}
+.bar::-moz-progress-bar {
+  background: var(--brand-solid);
+  border-radius: 4px;
+}
+.bars-quiet .bar::-webkit-progress-value {
+  background: var(--line-strong);
+}
+.bars-quiet .bar::-moz-progress-bar {
+  background: var(--line-strong);
+}
+.bars-quiet > li:first-child .bar::-webkit-progress-value {
+  background: var(--brand-solid);
+}
+.bars-quiet > li:first-child .bar::-moz-progress-bar {
+  background: var(--brand-solid);
+}
+.bar-value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.bar-value small {
+  margin-inline-start: 6px;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+@media (max-width: 640px) {
+  .bars > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding-block: 6px;
+  }
+  .bars > li .bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar,
+  .finding-meter progress {
+    animation: bar-in 0.4s ease-out both;
+    transform-origin: left center;
+  }
+  @keyframes bar-in {
+    from {
+      opacity: 0;
+      transform: scaleX(0.6);
+    }
+  }
+}
+
+/* Two columns of related panels. */
+.dash-cols {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+@media (min-width: 960px) {
+  .dash-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Real tables keep their rules. */
+.dash-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.dash-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.dash-table th,
+.dash-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-strong);
+  text-align: end;
+}
+.dash-table th {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.dash-table th:first-child,
+.dash-table td:first-child {
+  text-align: start;
+}
+.dash-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.dash-table td small {
+  margin-inline-start: 6px;
+  color: var(--ink-2);
+}
+
+/* A short helper panel on a tone step. */
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.panel > p {
+  max-width: 68ch;
+}
+.panel .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel .links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Timeline: date at the left in display type, the day's work at the right. */
+.tl {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-item {
+  display: grid;
+  gap: 12px 32px;
+  position: relative;
+  padding-block: 0 clamp(28px, 4vw, 44px);
+}
+.tl-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.tl-count {
+  color: var(--ink-2);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.tl-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.tl-kind {
+  color: var(--ink-2);
+}
+.tl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.tl-chips a:hover {
+  background: var(--surface-2);
+}
+.tl-chips a small {
+  margin-inline-start: 8px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.tl-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tl-more > summary:hover {
+  background: var(--line-strong);
+}
+.tl-more[open] > summary {
+  margin-bottom: 12px;
+}
+.tl-changes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-changes li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tl-changes a {
+  font-weight: 600;
+}
+.tl-changes span {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .tl-item {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    padding-inline-start: 0;
+  }
+  .tl-date {
+    display: grid;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+  /* The rail and its dot sit between the two columns. */
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    inset-block: 6px 0;
+    inset-inline-start: calc(11rem + 16px);
+    width: 4px;
+    border-radius: 2px;
+    background: var(--surface-2);
+  }
+  .tl-item::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    inset-inline-start: calc(11rem + 10px);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--brand-solid);
+  }
+  .tl-body {
+    padding-inline-start: 40px;
+    margin-inline-start: 16px;
+    grid-column: 2;
+  }
+}
+@media (max-width: 767px) {
+  .tl-item {
+    padding-inline-start: 24px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    inset-block: 4px 0;
+    inset-inline-start: 5px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--surface-2);
+  }
+  .tl-item::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    inset-inline-start: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--brand-solid);
+  }
+}
+
+/* Feeds */
+.feed-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.feed-row {
+  display: grid;
+  gap: 8px 24px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.feed-row h3 {
+  font-size: 1.125rem;
+}
+.feed-row p {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+.feed-url {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.feed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feed-actions .btn {
+  min-height: 44px;
+}
+.feed-actions [data-copy][hidden] {
+  display: none;
+}
+.feed-actions [data-copy].is-copied {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-ink);
+}
+@media (min-width: 800px) {
+  .feed-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+.feed-grid {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.feed-grid .feed-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Grid children may shrink, so a wide code block scrolls instead of widening the page. */
+.dash-cols > * {
+  min-width: 0;
+}
+.dash-cols .code-block {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Buttons on the field band: white on deep blue. */
+.finding .btn,
+.hub-empty .btn:not(.btn-outline-on-accent) {
+  background: var(--field-ink);
+  color: var(--field);
+}
+.finding .btn:hover,
+.hub-empty .btn:not(.btn-outline-on-accent):hover {
+  background: var(--field-soft);
+  color: var(--field);
+}

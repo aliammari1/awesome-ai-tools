@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "slug": "open-source-local-coding",
+  "title": "Open-source local coding setup",
+  "summary": "Catalog entries people combine to run open-source language models on their own machine and use them from the terminal, an editor, or an autonomous coding agent.",
+  "author": { "name": "Awesome AI Tools maintainers" },
+  "toolIds": ["ollama", "qwen", "aider", "continue-dev", "openhands"],
+  "createdAt": "2026-11-22"
+}

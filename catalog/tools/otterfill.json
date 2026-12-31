@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "OtterFill",
   "url": "https://otterfill.com/",
   "description": "AI form filler that turns any form into clear questions, prefills answers from your documents, and cross-checks answers across your other forms.",
@@ -11,5 +12,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-19"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-19",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/383"
   }
 }

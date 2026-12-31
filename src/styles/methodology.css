@@ -1,0 +1,100 @@
+/* Methodology: long-form with a designed table of contents. */
+.doc {
+  padding-block: clamp(40px, 6vw, 88px);
+}
+.doc-layout {
+  display: grid;
+  gap: 32px clamp(32px, 6vw, 96px);
+}
+@media (min-width: 900px) {
+  .doc-layout {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+  }
+}
+.doc-toc {
+  align-self: start;
+}
+@media (min-width: 900px) {
+  .doc-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+.doc-toc h2 {
+  margin-bottom: 12px;
+  font-size: 1.25rem;
+}
+.doc-toc ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-toc a {
+  display: grid;
+  gap: 2px;
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+.doc-toc a span {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.doc-toc a:hover {
+  background: var(--surface-2);
+  transform: translateX(4px);
+}
+.doc-toc a:focus-visible {
+  background: var(--surface-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .doc-toc a:hover {
+    transform: none;
+  }
+}
+.doc-body section {
+  max-width: 64ch;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.doc-body section + section {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+.doc-body h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  line-height: 1.08;
+}
+.doc-body p,
+.doc-body li {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.doc-body p {
+  margin: 0 0 16px;
+}
+.doc-body ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+.doc-body li::marker {
+  color: var(--brand);
+}
+.doc-body code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-size: 0.9em;
+}

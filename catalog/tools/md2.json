@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "md²",
   "url": "https://github.com/jan-bogaerts/md2",
   "description": "Open-source desktop workspace for managing Codex and Claude Code tasks through local Markdown cards, isolated Git worktrees, multi-account switching, usage statistics, and editable diagrams for round-tripping between code and visual models.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-05"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-05",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/477"
   }
 }

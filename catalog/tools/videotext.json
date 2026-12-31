@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "VideoText",
   "url": "https://videotext.io",
   "description": "Subtitle and transcript tools: Make Client Ready format compliance checks, subtitle fixing, video-to-SRT/VTT, translation, video compression and voice recording.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/321"
   }
 }

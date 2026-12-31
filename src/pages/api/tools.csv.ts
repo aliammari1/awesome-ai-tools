@@ -1,3 +1,4 @@
+import { isVerified, isAwesomePick } from '../../lib/provenance';
 import type { APIRoute } from 'astro';
 import { getCatalog, toolDate } from '../../lib/catalog';
 
@@ -5,7 +6,10 @@ export const prerender = true;
 
 const escapeCsv = (value: string | number | boolean | null | undefined) => {
   if (value === null || value === undefined) return '';
-  const str = String(value);
+  let str = String(value);
+  if (/^\s*[=+\-@]/.test(str)) {
+    str = "'" + str;
+  }
   if (/[",\r\n]/.test(str)) {
     return '"' + str.replace(/"/g, '""') + '"';
   }
@@ -30,6 +34,20 @@ export const GET: APIRoute = async () => {
     'status',
     'source_kind',
     'source_date',
+    'tags',
+    'last_checked',
+    'metadata_source_url',
+    'entity_type',
+    'openness_kind',
+    'license',
+    'lifecycle_status',
+    'protocols',
+    'interfaces',
+    'platforms',
+    'capabilities',
+    'use_cases',
+    'verified',
+    'awesome_pick',
   ];
 
   const rows = tools.map((tool) =>
@@ -47,6 +65,20 @@ export const GET: APIRoute = async () => {
       tool.status,
       tool.source.kind,
       toolDate(tool),
+      (tool.tags ?? []).join(';'),
+      tool.lastChecked ?? '',
+      tool.metadataSourceUrl ?? '',
+      tool.entityType ?? '',
+      tool.openness?.kind ?? '',
+      tool.openness?.license ?? '',
+      tool.lifecycle?.status ?? '',
+      (tool.protocols ?? []).map((p) => p.kind).join(';'),
+      (tool.interfaces ?? []).join(';'),
+      (tool.platforms ?? []).join(';'),
+      (tool.capabilities ?? []).join(';'),
+      (tool.useCases ?? []).join(';'),
+      isVerified(tool) ? 'true' : '',
+      isAwesomePick(tool) ? 'true' : '',
     ]
       .map(escapeCsv)
       .join(','),

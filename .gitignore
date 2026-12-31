@@ -11,3 +11,9 @@ dist/
 .changed-urls.txt
 lychee/
 .wrangler/
+
+/.maintainer/
+/public/data/
+
+/test-results/
+/playwright-report/

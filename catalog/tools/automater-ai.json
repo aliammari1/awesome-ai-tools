@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "AUTOMATER.ai",
   "url": "https://automater.ai/",
   "description": "Tray app that keeps track of the AI coding agents you run, with a searchable library of past sessions, a flag when an agent is waiting on you, and usage tracking across providers.",
@@ -11,5 +12,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-05"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-05",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/480"
   }
 }

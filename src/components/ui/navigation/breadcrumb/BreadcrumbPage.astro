@@ -1,0 +1,20 @@
+---
+// src/components/ui/navigation/breadcrumb/BreadcrumbPage.astro — Breadcrumb compound part (see ../../README.md).
+// The current page: not a link; announces itself with aria-current="page".
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span
+  role="link"
+  aria-current="page"
+  aria-disabled="true"
+  class={className}
+  data-slot="breadcrumb-page"
+  {...rest}
+>
+  <slot />
+</span>

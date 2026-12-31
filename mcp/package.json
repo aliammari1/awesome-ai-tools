@@ -1,0 +1,47 @@
+{
+  "name": "aifind-mcp",
+  "mcpName": "io.github.aliammari1/aifind",
+  "version": "0.1.1",
+  "description": "Read-only MCP server over the Awesome AI Tools catalog: search, compare and look up recorded facts about AI tools. Records are not endorsements.",
+  "license": "CC0-1.0",
+  "type": "module",
+  "bin": {
+    "aifind-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliammari1/awesome-ai-tools.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://docs.aliammari.dev/en/about/methodology/",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-tools",
+    "catalog",
+    "directory"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --target node --packages external --outdir dist",
+    "start": "node --experimental-strip-types src/index.ts",
+    "test": "node --experimental-strip-types --test test/*.test.mjs",
+    "prepublishOnly": "bun run typecheck",
+    "prepack": "bun run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

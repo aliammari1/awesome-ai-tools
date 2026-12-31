@@ -1,0 +1,12 @@
+---
+// src/components/ui/display/description-list/DescriptionDetails.astro — DescriptionList compound part
+// (see ../../README.md). Wraps <dd>: the value half of a pair, associated with every <dt> immediately
+// above it.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"dd">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<dd class={className} data-slot="description-details" {...rest}><slot /></dd>

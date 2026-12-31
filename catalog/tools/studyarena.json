@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "StudyArena",
   "url": "https://studyarena.com",
   "description": "Lets students compare three AI answers, vote, and reveal the models for free.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-31"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-31",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/293"
   }
 }

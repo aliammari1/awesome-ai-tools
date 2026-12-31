@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Future AGI",
   "url": "https://github.com/future-agi/future-agi",
   "description": "Open-source self-hostable end-to-end agent engineering and optimization platform unifying tracing, evaluation, simulation, datasets, gateway, and guardrails in one feedback loop.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/78"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "EditableImage",
   "url": "https://editableimage.com/",
   "description": "Converts flat images into editable PowerPoint slides, draw.io diagrams, layered PSD files, or formatted Markdown.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/440"
   }
 }

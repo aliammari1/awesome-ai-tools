@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "agent-qa",
   "url": "https://github.com/vostride/agent-qa",
   "description": "Self-improving natural-language web, Android and iOS testing with advanced memidex memory, a CLI, dashboard and MCP tools.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-25"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-25",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/410"
   }
 }

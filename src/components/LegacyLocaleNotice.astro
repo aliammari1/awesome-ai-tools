@@ -1,6 +1,7 @@
 ---
 import { englishCanonicalPath, type Locale } from '../lib/locales';
 import { useTranslations } from '../lib/i18n';
+import { Banner } from './ui/display/banner';
 
 interface Props {
   locale: Locale;
@@ -10,11 +11,11 @@ const t = useTranslations(locale);
 ---
 
 {locale !== 'en' && (
-  <div class="locale-notice" role="note">
+  <Banner label={t('notice.title')} class="locale-notice">
     <strong>{t('notice.title')}</strong>
     <span>{t('notice.body')}</span>
     <a href={englishCanonicalPath(Astro.url.pathname, locale)} hreflang="en" lang="en">
       {t('notice.link')}
     </a>
-  </div>
+  </Banner>
 )}

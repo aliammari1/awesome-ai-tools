@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "IdeaMade",
   "url": "https://ideamade.ai/",
   "description": "Turns natural-language requirements into editable product blueprints to build, preview, revise, and publish web apps.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-11-07"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-11-07",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/issues/467"
   }
 }

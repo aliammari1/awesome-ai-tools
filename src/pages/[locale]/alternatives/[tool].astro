@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { getCatalog } from '../../../lib/catalog';
+import { alternativesFor, toolsWithAlternatives } from '../../../lib/alternatives';
+import { pricingLabels } from '../../../lib/pricing';
+import { locales, isLocale } from '../../../lib/locales';
+import Facts from '../_landing/Facts.astro';
+import { formatDate, formatNumber } from '../../../lib/i18n';
+import '../../../styles/landing.css';
+import '../../../styles/alternatives.css';
+
+export async function getStaticPaths() {
+  const { tools } = await getCatalog();
+  const eligible = toolsWithAlternatives(tools);
+  return locales.flatMap((locale) =>
+    eligible.map(({ tool }) => ({ params: { locale, tool: tool.id } })),
+  );
+}
+
+const requested = Astro.params.locale;
+if (!isLocale(requested)) throw new Error('Unsupported locale');
+const locale = requested;
+const prefix = '/' + locale;
+const { tools, categories } = await getCatalog();
+const tool = tools.find((entry) => entry.id === Astro.params.tool);
+if (!tool) throw new Error('Unknown tool');
+const result = alternativesFor(tools, tool);
+if (!result) throw new Error('No alternatives page for ' + tool.id);
+const categoryName = categories.find((c) => c.id === tool.category)?.name ?? tool.category;
+const typeName = tool.subcategory?.name ?? categoryName;
+const yesNo = (value: boolean | null) => (value === true ? 'Yes' : value === false ? 'No' : null);
+const compareHref = (otherId: string) =>
+  prefix + '/compare/?ids=' + encodeURIComponent(tool.id) + ',' + encodeURIComponent(otherId);
+const n = (value: number) => formatNumber(locale, value);
+const title = 'Alternatives to ' + tool.name;
+---
+
+<BaseLayout
+  title={title}
+  description={
+    'Catalog entries of the same type as ' +
+    tool.name +
+    ' (' +
+    typeName +
+    '), grouped by recorded differences. Not ranked.'
+  }
+  locale={locale}
+  noindex={locale !== 'en'}
+>
+  <LegacyLocaleNotice locale={locale} />
+
+  <PageHeader
+    title={title}
+    lead={
+      'Other catalog entries recorded under the same type as ' +
+      tool.name +
+      ': ' +
+      typeName +
+      '. They are grouped by differences the catalog records, in catalog order. Nothing here is ranked or endorsed.'
+    }
+    crumbs={[
+      { label: 'Directory', href: prefix + '/#directory' },
+      { label: 'Alternatives', href: prefix + '/alternatives/' },
+      { label: tool.name, href: prefix + '/tools/' + tool.id + '/' },
+    ]}
+  >
+    <Facts
+      items={[
+        {
+          value: n(result.total),
+          label: result.total === 1 ? 'same-type entry' : 'same-type entries',
+        },
+        {
+          value: n(result.groups.length),
+          label: result.groups.length === 1 ? 'group' : 'groups of recorded differences',
+        },
+        {
+          value: n(
+            result.groups.reduce(
+              (sum, g) => sum + g.items.filter((i) => i.notRecorded.length > 0).length,
+              0,
+            ),
+          ),
+          label: 'with something not recorded',
+        },
+      ]}
+    />
+  </PageHeader>
+
+  <section class="section alt-page" aria-labelledby="alt-subject">
+    <div class="shell">
+      <h2 id="alt-subject" class="lp-section-title">
+        About this comparison
+      </h2>
+      <ul class="alt-facts">
+        <li>
+          <strong>{tool.name}</strong> is recorded as {typeName} in {categoryName}.{' '}
+          <a href={prefix + '/tools/' + tool.id + '/'}>View its catalog entry</a>.
+        </li>
+        <li>
+          {result.total} {result.total === 1 ? 'entry shares' : 'entries share'} that type.{' '}
+          {result.total > result.shown && (
+            <span>The first {result.shown} in catalog order are shown.</span>
+          )}
+        </li>
+        <li>
+          Open source: {yesNo(tool.openSource) ?? 'Not recorded'}. Pricing:{' '}
+          {tool.pricing ? pricingLabels[tool.pricing] : 'Not recorded'}.
+        </li>
+      </ul>
+
+      {result.groups.map((group) => (
+        <section class="alt-group" aria-labelledby={'alt-g-' + group.id}>
+          <h2 id={'alt-g-' + group.id} class="alt-h2">
+            {group.label} <span class="alt-count">({group.items.length})</span>
+          </h2>
+          <div class="alt-table-wrap" tabindex="0" role="region" aria-label={group.label}>
+            <table class="alt-table">
+              <caption class="sr-only">
+                {group.label} alternatives to {tool.name}, with the recorded reason each is listed
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Why it is listed</th>
+                  <th scope="col">Pricing</th>
+                  <th scope="col">Open source</th>
+                  <th scope="col">Not recorded</th>
+                </tr>
+              </thead>
+              <tbody>
+                {group.items.map(({ tool: alt, edges, reasons, notRecorded }) => (
+                  <tr>
+                    <th scope="row">
+                      <a href={prefix + '/tools/' + alt.id + '/'}>{alt.name}</a>
+                      <a class="alt-compare" href={compareHref(alt.id)}>
+                        Compare
+                        <span class="sr-only">
+                          {' '}
+                          {alt.name} with {tool.name}
+                        </span>
+                      </a>
+                    </th>
+                    <td>
+                      {edges.length > 0 && (
+                        <ul class="alt-reasons alt-edges" aria-label="Recorded relationships">
+                          {edges.map((edge) => (
+                            <li>
+                              <strong>{edge.statement}.</strong>{' '}
+                              {edge.evidenceUrl && (
+                                <a
+                                  href={edge.evidenceUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer nofollow"
+                                >
+                                  Source ({new URL(edge.evidenceUrl).hostname})
+                                </a>
+                              )}
+                              {edge.retrievedAt && (
+                                <>
+                                  {' '}
+                                  <time datetime={edge.retrievedAt}>
+                                    {formatDate(locale, edge.retrievedAt)}
+                                  </time>
+                                </>
+                              )}
+                              {edge.editorial && (
+                                <span>
+                                  {' '}
+                                  Editorial review by {edge.editorial.reviewer} on{' '}
+                                  <time datetime={edge.editorial.reviewedAt}>
+                                    {formatDate(locale, edge.editorial.reviewedAt)}
+                                  </time>
+                                  : {edge.editorial.reason}
+                                </span>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {reasons.length > 0 && (
+                        <ul class="alt-reasons">
+                          {reasons.map((reason) => (
+                            <li>{reason}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </td>
+                    <td>{alt.pricing ? pricingLabels[alt.pricing] : 'Not recorded'}</td>
+                    <td>{yesNo(alt.openSource) ?? 'Not recorded'}</td>
+                    <td class="alt-muted">
+                      {notRecorded.length ? notRecorded.join(', ') : 'None'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+
+      <section class="alt-group alt-notes" aria-labelledby="alt-missing">
+        <h2 id="alt-missing" class="alt-h2">
+          What is not recorded
+        </h2>
+        <p>
+          Entries with a recorded relationship show it first, with its source and date. All others
+          are derived only from recorded catalog fields: same type, open-source status, pricing and
+          tags. A tool missing from a group may simply lack that field. The catalog does not record
+          feature parity, quality, performance, migration effort or integrations, so this page
+          cannot say that one tool can replace another.
+        </p>
+        {result.subjectNotRecorded.length > 0 && (
+          <p>
+            For {tool.name} the catalog has no record of: {result.subjectNotRecorded.join(', ')}.
+          </p>
+        )}
+        {result.commonlyMissing.length > 0 && (
+          <p>No listed alternative has a record of: {result.commonlyMissing.join(', ')}.</p>
+        )}
+        <p>
+          Listing is not endorsement. There are no sponsored placements or affiliate links. See the{' '}
+          <a href={prefix + '/about/methodology/'}>methodology</a>.
+        </p>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

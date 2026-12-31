@@ -1,0 +1,35 @@
+{
+  "name": "aifind",
+  "version": "0.1.1",
+  "description": "Find AI tools from the terminal: describe what you need in plain words. Catalog records, not endorsements.",
+  "type": "module",
+  "license": "CC0-1.0",
+  "bin": {
+    "aifind": "dist/aifind.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bun build bin/aifind.mjs --target node --outfile dist/aifind.js",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliammari1/awesome-ai-tools.git",
+    "directory": "cli"
+  },
+  "homepage": "https://docs.aliammari.dev/",
+  "keywords": [
+    "ai-tools",
+    "catalog",
+    "cli",
+    "awesome-list",
+    "open-data"
+  ]
+}

@@ -1,10 +1,17 @@
 ---
+import { isIndexableFacet } from '../../../lib/seo';
+import { buildCollectionPageJsonLd } from '../../../lib/structured-data';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LegacyLocaleNotice from '../../../components/LegacyLocaleNotice.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import Directory from '../../../components/Directory.astro';
 import { getCatalog, countByCategory } from '../../../lib/catalog';
 import { locales, isLocale } from '../../../lib/locales';
+import Facts from '../_landing/Facts.astro';
+import Marks from '../_landing/Marks.astro';
+import { formatNumber } from '../../../lib/i18n';
+import '../../../styles/landing.css';
+import '../../../styles/category.css';
 
 export async function getStaticPaths() {
   const { categories } = await getCatalog();
@@ -38,6 +45,8 @@ const subcategories = [...subcategoryCounts.values()].sort(
   (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en'),
 );
 const counts = countByCategory(tools);
+const n = (value: number) => formatNumber(locale, value);
+const typeTools = (id: string) => categoryTools.filter((tool) => tool.subcategory?.id === id);
 const siblings = categories.filter((entry) => entry.id !== category.id);
 ---
 
@@ -45,6 +54,16 @@ const siblings = categories.filter((entry) => entry.id !== category.id);
   title={category.name}
   description={category.description + ' Browse ' + categoryTools.length + ' catalog entries.'}
   locale={locale}
+  feedHref={'/feeds/' + category.id + '.xml'}
+  feedTitle={category.name + ' · Awesome AI Tools'}
+  noindex={!isIndexableFacet(categoryTools.length)}
+  jsonLd={buildCollectionPageJsonLd({
+    locale,
+    path: Astro.url.pathname,
+    name: category.name,
+    description: category.description,
+    items: categoryTools,
+  })}
 >
   <LegacyLocaleNotice locale={locale} />
 
@@ -53,73 +72,54 @@ const siblings = categories.filter((entry) => entry.id !== category.id);
     lead={category.description}
     crumbs={[{ label: 'Directory', href: prefix + '/#directory' }]}
   >
-    <dl class="facts">
-      <div>
-        <dt>tools</dt>
-        <dd>{categoryTools.length}</dd>
-      </div>
-      {openSourceInCat > 0 && (
-        <div>
-          <dt>open source</dt>
-          <dd>{openSourceInCat}</dd>
-        </div>
-      )}
-    </dl>
-    {subcategories.length > 0 && (
-      <nav class="sibling-nav" aria-labelledby="type-title">
-        <h2 id="type-title">Types in this domain</h2>
-        <ul>
-          {subcategories.map((type) => (
-            <li>
-              <a class="chip" href={'#type-' + type.id}>
-                <span lang="en">{type.name}</span>
-                <span class="count">{type.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
-    <nav class="sibling-nav" aria-labelledby="sibling-title">
-      <h2 id="sibling-title">Other domains</h2>
-      <ul>
-        {siblings.map((sibling) => (
-          <li>
-            <a class="chip" href={prefix + '/categories/' + sibling.id + '/'}>
-              {sibling.name}
-              <span class="count">{counts[sibling.id] ?? 0}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <Facts
+      items={[
+        { value: n(categoryTools.length), label: 'tools' },
+        { value: n(openSourceInCat), label: 'recorded as open source' },
+        { value: n(subcategories.length), label: subcategories.length === 1 ? 'type' : 'types' },
+        { value: n(categories.length), label: 'domains in the directory' },
+      ]}
+    />
   </PageHeader>
 
   {subcategories.length > 0 && (
-    <section class="section" aria-labelledby="types-title">
+    <section class="cat-types" aria-labelledby="types-title">
       <div class="shell">
-        <h2 id="types-title" class="sr-only">
+        <h2 id="types-title" class="lp-section-title">
           Types in {category.name}
         </h2>
-        <div class="type-sections">
-          {subcategories.map((type) => (
-            <section aria-labelledby={'type-heading-' + type.id} id={'type-' + type.id}>
-              <h3 id={'type-heading-' + type.id} lang="en">
-                {type.name}
-              </h3>
-              <ul>
-                {categoryTools
-                  .filter((tool) => tool.subcategory?.id === type.id)
-                  .map((tool) => (
+        <div class="cat-type-grid">
+          {subcategories.map((type, i) => {
+            const members = typeTools(type.id);
+            return (
+              <section
+                class="cat-type lp-rise"
+                style={'--i:' + Math.min(i, 8)}
+                aria-labelledby={'type-heading-' + type.id}
+                id={'type-' + type.id}
+              >
+                <Marks tools={members} max={5} />
+                <div class="cat-type-head">
+                  <h3 id={'type-heading-' + type.id} lang="en">
+                    {type.name}
+                  </h3>
+                  <span class="cat-type-count">{n(type.count)}</span>
+                </div>
+                <ul>
+                  {members.slice(0, 6).map((tool) => (
                     <li>
                       <a href={prefix + '/tools/' + tool.id + '/'} lang="en">
                         {tool.name}
                       </a>
                     </li>
                   ))}
-              </ul>
-            </section>
-          ))}
+                  {members.length > 6 && (
+                    <li class="cat-more">and {members.length - 6} more in the list below</li>
+                  )}
+                </ul>
+              </section>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -132,4 +132,22 @@ const siblings = categories.filter((entry) => entry.id !== category.id);
     title={'All ' + category.name + ' tools'}
     showHeading={false}
   />
+
+  <section class="cat-others" aria-labelledby="sibling-title">
+    <div class="shell">
+      <h2 id="sibling-title" class="lp-section-title">
+        Other domains
+      </h2>
+      <ul class="lp-chips">
+        {siblings.map((sibling) => (
+          <li>
+            <a href={prefix + '/categories/' + sibling.id + '/'}>
+              {sibling.name}
+              <span class="count">{n(counts[sibling.id] ?? 0)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 </BaseLayout>

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Arcmira: YouTube Transcript Search",
   "url": "https://arcmira.com",
   "description": "Search YouTube transcripts for timestamped quotes, speaker appearances, sponsors and recommendations through an app, API and MCP connection.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-16"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-16",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/359"
   }
 }

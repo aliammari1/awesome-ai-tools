@@ -1,0 +1,479 @@
+/**
+ * src/styles/structure.css — the only CSS this library insists on.
+ *
+ * Every rule here is BEHAVIOR, not looks: delete one and something stops working, not merely stops
+ * looking right. There are no colors, no fonts, no spacing, and no opinions you would want to
+ * override. Each rule says why it exists, so that a consumer who thinks a rule is cosmetic can read
+ * what breaks before deleting it.
+ *
+ * Import it ONCE, anywhere in your app (a layout is the usual place):
+ *
+ *     import "astrocraft-ui/styles/structure.css";
+ *
+ * The primitives that would be visibly broken without it import it themselves as well — Astro dedupes
+ * the import, so the rules ship exactly once either way.
+ *
+ * UNLAYERED ON PURPOSE. These rules have to beat a consumer's own framework utilities, and an
+ * `@layer` would put them underneath every unlayered rule in the page. Keep it unlayered.
+ *
+ * What is deliberately NOT here: anything that needs a companion value to be usable. The clearest
+ * case is the Slider — `appearance: none` on a range input erases the UA's track and thumb in WebKit,
+ * so shipping it without geometry would turn "unstyled" into "invisible". Restyling a range is
+ * all-or-nothing; `src/styles/theme-default.css` has the worked example.
+ */
+
+/* ── Visibility ─────────────────────────────────────────────────────────────────────────────────
+   THE load-bearing rule of the whole library. Our JavaScript never touches a class; it shows and
+   hides things with the `hidden` DOM property (`el.hidden = true`) — combobox lists, filtered
+   options, empty states, inactive tab panels. The UA's own `[hidden] { display: none }` is a
+   zero-specificity rule that ANY author `display` declaration beats, so without the `!important`
+   below, a theme rule as ordinary as `[data-slot="tabs-content"] { display: grid }` leaves every
+   panel permanently visible. Tailwind's Preflight ships this exact rule, which is why the Tailwind
+   original never needed it; this library has no Preflight of its own.
+   `until-found` is excluded so find-in-page can still reveal collapsed content. */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+/* ── Anchored panels (every overlay placed by script) ───────────────────────────────────────────
+   `_popover.ts` and `_anchor.ts` measure an anchor and write VIEWPORT-relative `left`/`top` in
+   pixels onto the panel. Those numbers only mean anything against the viewport, so the panel must be
+   `fixed`; make it `absolute` (or static) and the panel lands somewhere else on the page and drifts
+   on every scroll. `inset: auto` keeps a stray `inset: 0` from a reset stretching it, and
+   `margin: 0` keeps a margin from offsetting the placement the script just computed.
+
+   The first two slots are the pair `_popover.ts` drives. `[data-anchor]` covers everything
+   `_anchor.ts` drives — Popover, HoverCard, ContextMenu, SubMenu, Menubar, Tour — as one selector
+   rather than a list that has to be extended for each new one, and it is the same attribute a
+   CONSUMER adds to opt a panel of their own into the same placement code. */
+[data-slot="dropdown-menu"],
+[data-slot="mega-menu-panel"],
+[data-anchor] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+
+/* NEVER write a bare `[data-slot="mega-menu-panel"] { display: … }`. A closed popover is hidden by
+   the UA rule `[popover]:not(:popover-open) { display: none }`, which an unconditional author-level
+   `display` overrides — leaving the panel painted on screen at all times. Scoping the declaration to
+   `:popover-open`, as here, is the only safe shape. Change the VALUE if you like; keep the selector. */
+[data-slot="mega-menu-panel"]:popover-open {
+  display: grid;
+}
+
+/* ── Sheet (a modal <dialog> pinned to one edge) ────────────────────────────────────────────────
+   TWO separate UA defaults have to be defeated here, and missing either one leaves a sheet that
+   looks nearly right and is wrong:
+
+     1. `max-width: calc(100% - 6px)` / `max-height: calc(100% - 6px)` on a modal <dialog>. Correct
+        for a centered dialog; for an edge sheet it leaves a visible gap along the very edge the
+        sheet is supposed to be flush with. `none` defeats it.
+     2. `width: fit-content` / `height: fit-content` on every <dialog>. A sheet has to span its whole
+        edge, and `inset-block: 0` alone will not stretch a box that has been told to size to its
+        content — so the cross axis is explicitly returned to `auto`.
+
+   The pinning itself is here too, because a sheet that is not pinned is not a sheet. Size on the
+   FREE axis (how wide a side sheet is), padding, and color stay the theme's. */
+[data-slot="sheet"] {
+  position: fixed;
+  margin: 0;
+}
+[data-slot="sheet"][data-side="right"],
+[data-slot="sheet"][data-side="left"] {
+  inset-block: 0;
+  height: auto;
+  max-height: none;
+}
+[data-slot="sheet"][data-side="right"] {
+  right: 0;
+  left: auto;
+}
+[data-slot="sheet"][data-side="left"] {
+  left: 0;
+  right: auto;
+}
+[data-slot="sheet"][data-side="top"],
+[data-slot="sheet"][data-side="bottom"] {
+  inset-inline: 0;
+  width: auto;
+  max-width: none;
+}
+[data-slot="sheet"][data-side="top"] {
+  top: 0;
+  bottom: auto;
+}
+[data-slot="sheet"][data-side="bottom"] {
+  bottom: 0;
+  top: auto;
+}
+
+/* ── Button ─────────────────────────────────────────────────────────────────────────────────────
+   An <svg> inside a button is a hit-testable element: without this, a click on the icon reports the
+   <svg> as `event.target`, and any handler doing `event.target.dataset.…` or `.closest()` on the
+   wrong assumption silently misbehaves. Icons are decoration; they should never be the target. */
+[data-slot="alert-dialog-action"] svg,
+[data-slot="alert-dialog-cancel"] svg,
+[data-slot="back-to-top"] svg,
+[data-slot="banner-close"] svg,
+[data-slot="breadcrumb-ellipsis-trigger"] svg,
+[data-slot="button"] svg,
+[data-slot="calendar-nav-next"] svg,
+[data-slot="calendar-nav-previous"] svg,
+[data-slot="carousel-indicator"] svg,
+[data-slot="carousel-next"] svg,
+[data-slot="carousel-prev"] svg,
+[data-slot="chip-remove"] svg,
+[data-slot="code-copy-button"] svg,
+[data-slot="context-menu-item"] svg,
+[data-slot="dialog-close"] svg,
+[data-slot="dialog-trigger"] svg,
+[data-slot="dropdown-trigger"] svg,
+[data-slot="file-item-remove"] svg,
+[data-slot="file-trigger"] svg,
+[data-slot="floating-action-button"] svg,
+[data-slot="fullscreen-button"] svg,
+[data-slot="lightbox-nav"] svg,
+[data-slot="marquee-controls"] svg,
+[data-slot="mega-menu-trigger"] svg,
+[data-slot="menu-checkbox-item"] svg,
+[data-slot="menu-radio-item"] svg,
+[data-slot="menubar-trigger"] svg,
+[data-slot="pagination-link"] svg,
+[data-slot="play-pause-button"] svg,
+[data-slot="popover-close"] svg,
+[data-slot="popover-trigger"] svg,
+[data-slot="scroll-sentinel-trigger"] svg,
+[data-slot="search-field-clear"] svg,
+[data-slot="show-more-trigger"] svg,
+[data-slot="sidebar-item"] svg,
+[data-slot="submenu-trigger"] svg,
+[data-slot="submit-button"] svg,
+[data-slot="table-sort-button"] svg,
+[data-slot="tags-input-remove"] svg,
+[data-slot="theme-toggle"] svg,
+[data-slot="toast-action"] svg,
+[data-slot="toast-close"] svg,
+[data-slot="toggle"] svg,
+[data-slot="toggle-group-item"] svg,
+[data-slot="transfer-list-move"] svg {
+  pointer-events: none;
+}
+
+/* ── Disclosure markers (Accordion, Collapsible, Sidebar) ───────────────────────────────────────
+   The UA's disclosure triangle is drawn by two different mechanisms depending on the browser
+   (`list-style` on the summary in modern engines, a `::-webkit-details-marker` pseudo in older
+   WebKit). A consumer cannot reach the pseudo-element without knowing it exists, and the primitive
+   ships its own chevron, so leaving the native marker in place means two markers, forever.
+   Every <summary> the library renders is listed here; a new one that is not is a bug you will see
+   before you read this comment. */
+[data-slot="accordion-trigger"],
+[data-slot="collapsible-trigger"],
+[data-slot="sidebar-trigger"] {
+  list-style: none;
+}
+[data-slot="accordion-trigger"]::-webkit-details-marker,
+[data-slot="collapsible-trigger"]::-webkit-details-marker,
+[data-slot="sidebar-trigger"]::-webkit-details-marker {
+  display: none;
+}
+
+/* ── Tree ───────────────────────────────────────────────────────────────────────────────────────
+   A collapsed branch has to actually collapse. `aria-expanded` is the state — the script writes it,
+   the browser announces it — so the same attribute drives the display, exactly as the menu
+   indicator does, and no JavaScript has to touch visibility at all. Delete this and every tree is
+   permanently fully expanded while telling a screen reader half of it is closed: the control
+   contradicting its own state, which is the failure this file exists to prevent. */
+[role="treeitem"][aria-expanded="false"] > [data-slot="tree-group"] {
+  display: none;
+}
+
+/* ── LinkBox ────────────────────────────────────────────────────────────────────────────────────
+   THIS IS THE PRIMITIVE, the way `field-sizing` is TextareaAutosize's: LinkBox renders a box and a
+   link, and these three rules are the only thing that makes the box clickable. Without them the
+   component is a <div> with an ordinary link in it — not styled differently, just not the component.
+
+   The third rule is the accessibility half and the one hand-rolled versions forget. The overlay's
+   ::after covers everything in the card, including the card's own links and buttons, which silently
+   become unclickable; lifting them above it is what keeps a "Save" button in a clickable card
+   working. Note that the overlay itself must NOT be positioned — its ::after resolves against the
+   nearest positioned ancestor, and that has to stay the box. */
+[data-slot="link-box"] {
+  position: relative;
+}
+[data-slot="link-overlay"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+[data-slot="link-box"]
+  :is(a, button, input, select, textarea, [tabindex]):not([data-slot="link-overlay"]) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Carousel ───────────────────────────────────────────────────────────────────────────────────
+   THESE FOUR DECLARATIONS ARE THE CAROUSEL. Everything else in the primitive — the arrows, the dots,
+   the announcement — reads a scroll position that only exists because of them, so without this block
+   the buttons scroll nothing, every dot reports slide one, and the whole component is a column of
+   divs. It is the same argument as `position: fixed` on the anchored panels: the script writes and
+   reads scroll offsets, and offsets mean nothing in a box that does not scroll.
+
+   `flex: none` on the slide is the half that looks optional and is not. Flex items shrink to fit by
+   default, so without it every slide squeezes into the viewport at once, the container never
+   overflows, and there is nothing to scroll — a carousel that is silently just a squashed row. How
+   WIDE a slide is stays the theme's (one per view, three per view, a peek of the next one); that it
+   refuses to shrink is ours.
+
+   Snap alignment is here rather than in a theme because the script scrolls to a slide's start and
+   expects the browser to settle there; a theme that snapped to `center` would leave every computed
+   position half a slide out. */
+[data-slot="carousel-viewport"] {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+[data-slot="carousel-slide"] {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* ── ScrollArea ─────────────────────────────────────────────────────────────────────────────────
+   The primitive is `tabindex="0"` plus this rule, and neither is any use without the other: the
+   markup makes the box focusable so a keyboard can scroll it, and this is what makes it a box that
+   scrolls. The clipped axis is not decoration either — an `overflow: auto` on one axis computes to
+   `auto` on the other, so a vertical scroll area without it grows a horizontal scrollbar nobody
+   asked for. Height (or width) is the theme's; there is no honest default for how tall a scroll
+   area should be. */
+[data-slot="scroll-area"] {
+  overflow: auto;
+}
+[data-slot="scroll-area"][data-orientation="vertical"] {
+  overflow-x: hidden;
+}
+[data-slot="scroll-area"][data-orientation="horizontal"] {
+  overflow-y: hidden;
+}
+
+/* ── Resizable ──────────────────────────────────────────────────────────────────────────────────
+   The script writes `flex-grow` on the panes, so the group has to be a flex container along the
+   axis it claims or every size it writes is inert.
+
+   `flex-basis: 0` makes a pane's factor a share of the whole free space rather than of the leftover
+   after content — without it two panes at 50/50 sit wherever their contents put them and the numbers
+   the handle announces are fiction. `min-width: 0` / `min-height: 0` defeat the flexbox default of
+   `min-*: auto`, which refuses to shrink an item below its content: with a long word or a wide table
+   in a pane, that default silently overrides every drag, and the handle stops halfway with no error.
+
+   `touch-action: none` on the handle is what makes a touch drag resize instead of scrolling the
+   page — the browser claims the gesture first otherwise, and the handle never sees it. */
+[data-slot="resizable-group"] {
+  display: flex;
+}
+[data-slot="resizable-group"][data-orientation="vertical"] {
+  flex-direction: column;
+}
+[data-slot="resizable-panel"] {
+  flex-basis: 0;
+  min-width: 0;
+  min-height: 0;
+}
+[data-slot="resizable-handle"] {
+  flex: none;
+  touch-action: none;
+}
+/* A SIZE FLOOR, not a design. The handle renders no content of its own, so with `flex: none` and no
+   theme it is zero pixels wide: still focusable, still arrow-key operable, and completely impossible
+   to drag — a split pane nobody can split with a pointer. This is the smallest number that makes the
+   element exist to be grabbed, and every theme is expected to replace it; WCAG 2.5.8 asks for a 24px
+   target, which is a decision about layout and therefore not ours to make. A theme that genuinely
+   wants a hairline target sets `min-inline-size` rather than `inline-size`.
+   Keyed on `data-orientation`, which names the GROUP's axis, rather than on the `aria-orientation`
+   beside it, which names the separator's own and is therefore the opposite — panes side by side are
+   divided by a vertical line. Reading the group's vocabulary is what stops the two rules below being
+   written backwards, which is a mistake with no symptom until someone builds a vertical split. And
+   paired with the `data-slot`, per the house rule, because a bare `[data-orientation]` matches
+   RadioGroup, CheckboxGroup and every Separator on the page. */
+[data-slot="resizable-handle"][data-orientation="horizontal"] {
+  min-inline-size: 0.25rem;
+}
+[data-slot="resizable-handle"][data-orientation="vertical"] {
+  min-block-size: 0.25rem;
+}
+
+/* ── Visually hidden, but still announced ───────────────────────────────────────────────────────
+   Three elements exist to be read by assistive tech and NOT seen. This is an accessibility mechanism,
+   not a look, so it ships here rather than in a theme.
+     • AdvancedSelect's native <select> is the real form value. It is `aria-hidden` and out of the tab
+       order, so if it renders visibly a mouse user can change it directly, behind the script's back,
+       and the trigger's label goes stale — a correctness bug, not an ugly one.
+     • PaginationEllipsis's text names the gap for a screen reader; shown, it reads "… More pages".
+     • BreadcrumbEllipsis's text is the NAME of its button. The "…" beside it is aria-hidden, so
+       without this the control is either an unnamed button or one that reads its label twice.
+     • SkipLink is the WCAG bypass block and is hidden only `:not(:focus)` — it must stay in the
+       focus order, which `display: none` and `visibility: hidden` would both take it out of. That
+       is the whole reason this technique exists, and the reason the rule cannot live in a theme.
+     • CharacterCount's live region is the only thing that speaks the count. The number BESIDE it is
+       `aria-hidden`, so if this one renders visibly the same figure is on screen twice, and a theme
+       that hides it instead would silence the count entirely.
+     • CalendarWeekday renders the full weekday ("Monday") beside the abbreviation the eye reads
+       ("Mon"), because screen reader support for `<th abbr>` is uneven. Shown, every column head
+       says the day twice.
+     • TagsInput, ComboBoxMulti and TransferList each report what just changed — a count, or the
+       labels that moved. Adding a chip moves no focus and fires no announcement of its own, so
+       without these a screen reader user gets silence; shown, they are a stray number on screen.
+     • ChipGroup, CodeCopyButton, Countdown and DataTable are the same mechanism for Phase 5:
+       removing a chip, copying a block, crossing a countdown threshold and sorting a column all
+       change nothing that assistive tech notices. Shown, each is a stray word or number floating
+       beside the component.
+     • StatDelta's direction word is the NON-COLOUR half of "up 12.4%". Colour alone carrying meaning
+       is the canonical WCAG 1.4.1 failure, so the word must exist; rendered visibly it would read
+       "Increased 12.4%" beside an arrow already saying so.
+     • Carousel's status line is the ONLY announcement that the visible slide changed — scrolling a
+       container is silent, and the slide that scrolled in does not take focus. Shown, it is a second
+       "Slide 3 of 8" beside the dots that already say so.
+     • LiveRegion and VisuallyHidden are the generic versions, and the reason both are primitives: a
+       consumer who needs this technique should not have to know the recipe, and every hand-rolled
+       copy of it that reaches for `display: none` silences the very reader it was written for.
+       VisuallyHidden is deliberately a plain wrapper, so `<VisuallyHidden><LiveRegion /></...>` is
+       how an announcer that has no business on screen is composed.
+   `clip-path` rather than `display: none` or `visibility: hidden`, either of which would also remove
+   the element from the accessibility tree and defeat the point. */
+[data-slot="advanced-select-native"],
+[data-slot="breadcrumb-ellipsis-text"],
+[data-slot="calendar-weekday-name"],
+[data-slot="carousel-status"],
+[data-slot="character-count-status"],
+[data-slot="chip-group-status"],
+[data-slot="code-copy-status"],
+[data-slot="combobox-multi-status"],
+[data-slot="countdown-status"],
+[data-slot="data-table-status"],
+[data-slot="pagination-ellipsis-text"],
+[data-slot="stat-delta-direction"],
+[data-slot="skip-link"]:not(:focus),
+[data-slot="tags-input-status"],
+[data-slot="transfer-list-status"],
+[data-slot="visually-hidden"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── State-driven icon swaps ────────────────────────────────────────────────────────────────────
+   Three primitives show one of a pair of glyphs and pick between them in CSS, keyed on state that is
+   already in the DOM — so that no JavaScript has to touch a class (rule 4 of the contract). Without
+   these rules both glyphs render at once and the control contradicts itself: a password field that
+   shows an eye AND an eye-off says nothing about whether the password is visible.
+
+   PasswordInput reads the button's own `aria-pressed`, which its script keeps accurate — there was
+   no need to mint a data attribute for state ARIA already carried. PlayPauseButton reads the same
+   attribute, kept in step with the media element's own `play` / `pause` events rather than with the
+   last click, so a video that ends or is started from elsewhere still shows the right glyph.
+   ThemeToggle reads `.dark` on the root, the one class this library knows about (see
+   ThemeToggle.astro on why it stays a class). */
+[data-slot="password-toggle"][aria-pressed="false"] [data-slot="eye-off"],
+[data-slot="password-toggle"][aria-pressed="true"] [data-slot="eye"],
+[data-slot="play-pause-button"][aria-pressed="false"] [data-slot="pause-icon"],
+[data-slot="play-pause-button"][aria-pressed="true"] [data-slot="play-icon"] {
+  display: none;
+}
+
+/* ShowMore is the same trick applied to TEXT rather than a glyph: both labels are rendered and the
+   button's own `aria-expanded` picks one, so no JavaScript writes the button's words. `display: none`
+   specifically — it takes the unused label out of the accessibility tree too, which is what keeps the
+   button's accessible name a single phrase instead of "Show more Show less". */
+[data-slot="show-more-trigger"][aria-expanded="false"] [data-slot="show-more-label-less"],
+[data-slot="show-more-trigger"][aria-expanded="true"] [data-slot="show-more-label-more"] {
+  display: none;
+}
+:root:not(.dark) [data-slot="theme-toggle-moon"],
+.dark [data-slot="theme-toggle-sun"] {
+  display: none;
+}
+
+/* ── SearchField ────────────────────────────────────────────────────────────────────────────────
+   WebKit draws its own clear button inside every <input type="search">, as a pseudo-element with no
+   styling surface, no keyboard access, and no way for a consumer to reach it — the same shape of
+   problem as the Accordion's native disclosure marker. The primitive ships a real <button> that is
+   focusable and labelled, so leaving the UA's in place means two X's, one of them unusable. */
+[data-slot="search-field-input"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ── TextareaAutosize ───────────────────────────────────────────────────────────────────────────
+   This IS the primitive: `field-sizing: content` is what makes the textarea grow with its content,
+   natively, before any script runs. Delete this rule and the component stops doing the one thing it
+   exists for — and silently, since its script only measures on browsers that lack this property, and
+   would go on thinking the browser had it covered. */
+[data-slot="textarea-autosize"] {
+  field-sizing: content;
+}
+
+/* ── Menu checked state ─────────────────────────────────────────────────────────────────────────
+   MenuCheckboxItem and MenuRadioItem each render an indicator glyph. Without this rule every item in
+   a menu shows one, so all of them look selected and the menu reports a state none of them is in —
+   the same failure as the password field that shows an eye AND an eye-off, and the reason both are
+   here rather than in a theme. `aria-checked` is the source of truth (the controller writes it, and
+   the indicator is `aria-hidden` so nothing is announced twice).
+
+   `visibility` rather than `display`, and this is the deliberate half: the box stays, so checking an
+   item does not shove its own label sideways. A theme is free to swap in `display` if it would
+   rather the label reclaim the space. */
+[role="menuitemcheckbox"][aria-checked="false"] [data-slot="menu-item-indicator"],
+[role="menuitemradio"][aria-checked="false"] [data-slot="menu-item-indicator"] {
+  visibility: hidden;
+}
+
+/* ── Marquee pause ──────────────────────────────────────────────────────────────────────────────
+   WCAG 2.2.2 in one declaration. MarqueeControls sets `data-paused` and its own `aria-pressed`; this
+   is what makes the claim true. Without it the button reports "pressed", the announcement says the
+   animation is paused, and the content keeps moving — a control contradicting its own state, which
+   is the failure this file exists to prevent.
+
+   It is `animation-play-state` rather than `animation: none` on purpose: pausing holds the position,
+   so resuming continues rather than snapping back to the start. It also makes no assumption about
+   WHICH animation a theme attached, which is why it can live here at all. */
+[data-slot="marquee"][data-paused="true"] [data-slot="marquee-track"] {
+  animation-play-state: paused;
+}
+
+/* ── TableColumnResizer ─────────────────────────────────────────────────────────────────────────
+   The same argument as LinkBox's stretched ::after: without these the handle is a zero-sized span,
+   and a control with no hit area is not a control. It stays keyboard-operable either way (it is a
+   focusable separator), so this is specifically what makes it POINTER-operable.
+     • `touch-action: none` is the load-bearing one. Without it a touch drag is claimed by the page's
+       scroll gesture, pointer capture is broken by the browser mid-drag, and the column follows the
+       finger for exactly one frame.
+     • The size is the minimum that can be hit, not a style — a theme is expected to replace it.
+     • `cursor` is the only affordance an unstyled handle has: it is transparent, so the pointer
+       shape is the entire signal that a column edge can be dragged. */
+[data-slot="table-column-resizer"] {
+  display: inline-block;
+  inline-size: 0.75rem;
+  block-size: 1.25em;
+  vertical-align: middle;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+/* ── Focus ──────────────────────────────────────────────────────────────────────────────────────
+   The one piece of "skin" this library is opinionated about. A keyboard user must be able to see
+   where they are, and a consumer who writes no focus styles at all would otherwise ship an
+   accessibility regression they never notice — every interactive primitive here had a focus ring in
+   the Tailwind original, and stripping the classes stripped those too.
+
+   This is a floor, not a design: it uses the UA's own `outline` (so it works on any background, in
+   any color scheme, with forced-colors), it is a single low-specificity rule, and any theme rule
+   that sets `outline` on the same element replaces it. Override it; do not delete it. */
+[data-slot]:focus-visible {
+  outline: 2px solid;
+  outline-offset: 2px;
+}

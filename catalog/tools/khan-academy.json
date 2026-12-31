@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Khan Academy",
   "url": "https://www.khanacademy.org/",
   "description": "Educational platform with Khanmigo AI tutor powered by GPT-4.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "readme-migration",
     "migratedAt": "2026-09-21"
+  },
+  "provenance": {
+    "origin": "legacy-readme-import",
+    "importedAt": "2026-09-21",
+    "recordUrl": "https://github.com/aliammari1/awesome-ai-tools/blob/bfa958337eb198c61f952697155146c27e8d9f67/README.md?plain=1#L490"
   }
 }

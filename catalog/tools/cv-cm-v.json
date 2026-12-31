@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "cv.cm/v",
   "url": "https://cv.cm/en/v/",
   "description": "Free in-browser AI photo to video: on-device depth estimation turns one image into a 3D camera-move MP4, nothing uploaded. The same site also has local AI image and music generators.",
@@ -14,5 +15,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-04-20"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-04-20",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/258"
   }
 }

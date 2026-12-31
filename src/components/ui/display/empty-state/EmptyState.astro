@@ -1,0 +1,50 @@
+---
+// src/components/ui/display/empty-state/EmptyState.astro — headless primitive (see ../../README.md).
+// The "no results", "nothing here yet", "your inbox is empty" block. Compose EmptyStateTitle /
+// EmptyStateDescription / EmptyStateActions, and pass the illustration in the `media` slot.
+//
+// Two things earn it a file, and neither is the box:
+//
+//   • THE MEDIA IS DECORATION AND IS MARKED SO. An empty state's illustration repeats what the
+//     heading below it already says, so it is wrapped `aria-hidden="true"` here — one place, once —
+//     rather than left to whoever pastes the SVG in. Get that wrong and every empty state announces
+//     a stray "image" or, worse, a filename.
+//   • `live` MAKES IT AN ANNOUNCEMENT. An empty state that replaces a list after a filter is a
+//     change nothing else reports: focus stays in the search box, the rows vanish, and a screen
+//     reader user hears nothing at all. `live` renders `role="status"`, which announces the block
+//     when it appears. It is OFF by default because a server-rendered empty state has no change to
+//     report, and a live region that is already on screen at load announces nothing anyway.
+//
+//   <EmptyState live>
+//     <svg slot="media" … />
+//     <EmptyStateTitle>No invoices</EmptyStateTitle>
+//     <EmptyStateDescription>Nothing matches "draft".</EmptyStateDescription>
+//     <EmptyStateActions><Button>Clear filters</Button></EmptyStateActions>
+//   </EmptyState>
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+  /** Announce the block when it appears — for an empty state swapped in after a search or filter. */
+  live?: boolean;
+  size?: "sm" | "md" | "lg";
+};
+
+const { live = false, size = "md", class: className, ...rest } = Astro.props;
+---
+
+<div
+  role={live ? "status" : undefined}
+  class={className}
+  data-slot="empty-state"
+  data-size={size}
+  {...rest}
+>
+  {
+    Astro.slots.has("media") && (
+      <div data-slot="empty-state-media" aria-hidden="true">
+        <slot name="media" />
+      </div>
+    )
+  }
+  <slot />
+</div>

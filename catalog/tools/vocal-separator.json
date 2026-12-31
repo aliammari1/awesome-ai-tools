@@ -1,4 +1,5 @@
 {
+  "schemaVersion": 2,
   "name": "Vocal Separator",
   "url": "https://vocalseparator.com/",
   "description": "Separates vocals and instruments into WAV stems, with loops, tempo and pitch controls for music practice.",
@@ -11,5 +12,10 @@
   "source": {
     "kind": "community",
     "addedAt": "2026-10-19"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2026-10-19",
+    "submissionUrl": "https://github.com/aliammari1/awesome-ai-tools/pull/375"
   }
 }

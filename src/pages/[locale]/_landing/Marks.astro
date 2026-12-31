@@ -1,0 +1,26 @@
+---
+// Overlapping initials strip: the real tools behind a set. Decorative; the count is spelled out nearby.
+interface Props {
+  tools: { name: string }[];
+  max?: number;
+  total?: number;
+  class?: string;
+}
+const { tools, max = 6, total = tools.length, class: className } = Astro.props;
+const shown = tools.slice(0, max);
+const rest = total - shown.length;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('');
+---
+
+<span class:list={['lp-marks', className]} aria-hidden="true">
+  {shown.map((tool) => (
+    <span class="lp-mark">{initials(tool.name)}</span>
+  ))}
+  {rest > 0 && <span class="lp-mark lp-mark-more">+{rest}</span>}
+</span>
