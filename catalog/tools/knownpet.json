@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "KnownPet",
+  "url": "https://knownpet.com/",
+  "description": "Web app combining an AI pet care advisor and photo food-label scanner with free no-signup dog and cat allergen, feeding, and safety calculators.",
+  "category": "productivity",
+  "subcategory": null,
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "lastChecked": "2027-01-01",
+  "metadataSourceUrl": "https://knownpet.com/pricing",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2027-01-01"
+  },
+  "provenance": {
+    "origin": "vendor-submission",
+    "addedAt": "2027-01-01",
+    "affiliation": "maintainer"
+  }
+}
