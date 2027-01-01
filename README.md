@@ -544,6 +544,7 @@ General-purpose models, open models, and frameworks used to build with LLMs.
 - [Haystack](https://haystack.deepset.ai/) - NLP framework for building search systems and RAG pipelines.
 - [Hugging Face](https://huggingface.co/) - ML model hub with models, datasets, and Inference Endpoints.
 - [OpenRouter](https://openrouter.ai/) - Unified API for 100+ LLMs with cost optimization and fallbacks.
+- - [Jarbird](https://jarbird.com) - OpenRouter-compatible API for Claude and GPT models that routes across independent inference providers at lower token cost (free starter credits, pay-as-you-go capped at OpenRouter list price).
 - [Straitly](https://straitly.ai/) - OpenAI-compatible AI gateway that reaches models from multiple providers, including Claude, GPT, Gemini, Grok and DeepSeek, through one API key.
 - [APIClaw](https://apiclaw.biz) - Flat-rate OpenAI-compatible AI API (Claude, GPT, Kimi, Qwen, DeepSeek, GLM), $19–$129/mo, 50 free trial.
 - [Poe](https://poe.com/) - Platform for accessing multiple AI chatbots with custom bots.
