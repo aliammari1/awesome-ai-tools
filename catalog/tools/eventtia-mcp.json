@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "name": "Eventtia MCP",
+  "url": "https://www.eventtia.com/mcp-server/",
+  "description": "Manage events, attendees, registrations, agendas, check-ins and payments on Eventtia from any AI assistant.",
+  "category": "business-and-marketing",
+  "subcategory": {
+    "id": "marketing-and-sales",
+    "name": "Marketing & Sales"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "paid",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2027-01-01"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2027-01-01"
+  }
+}
