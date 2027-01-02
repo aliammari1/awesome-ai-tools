@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 2,
+  "name": "TechPack HQ",
+  "url": "https://techpackhq.com/",
+  "description": "Browser-based AI garment flat sketch and clothing tech pack generator pairing front and back technical flats with deterministic XS-XXL size grading formulas and editable BOMs.",
+  "category": "creativity-and-design",
+  "subcategory": {
+    "id": "design-tools",
+    "name": "Design Tools"
+  },
+  "order": 9999,
+  "openSource": false,
+  "pricing": "freemium",
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2027-01-02"
+  }
+}
