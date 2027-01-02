@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Hospitality Lighting Spec",
+  "url": "https://github.com/shijie617/hospitality-lighting-spec-skill",
+  "description": "Agent skill with an offline Python calculator that estimates fixture counts, checks chandelier clearances and returns packing volumes as JSON for hotel lighting schedules.",
+  "category": "ai-agents",
+  "subcategory": {
+    "id": "agent-protocols-and-tools",
+    "name": "Agent Protocols & Tools"
+  },
+  "order": 10002,
+  "openSource": true,
+  "pricing": "free",
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2027-01-02"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2027-01-02"
+  }
+}
