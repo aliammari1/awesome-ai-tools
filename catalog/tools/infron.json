@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 2,
+  "name": "Infron",
+  "url": "https://infron.ai/",
+  "description": "Routes model requests through a preferred list of inference providers and lets callers disable fallback per request.",
+  "category": "large-language-models",
+  "subcategory": {
+    "id": "llm-tools-and-frameworks",
+    "name": "LLM Tools & Frameworks"
+  },
+  "order": 9999,
+  "openSource": null,
+  "pricing": null,
+  "tags": [],
+  "lastChecked": null,
+  "metadataSourceUrl": null,
+  "status": "listed",
+  "source": {
+    "kind": "community",
+    "addedAt": "2027-01-02"
+  },
+  "provenance": {
+    "origin": "community-submission",
+    "addedAt": "2027-01-02"
+  }
+}
