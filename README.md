@@ -189,6 +189,7 @@ Image generation, visual design, creative production, and design-assistance tool
 - [objekto.io](https://objekto.io/en) - Designs multi-part, 3D-printable objects from text, photos, or sketches with printability checks and assembly guides.
 - [RoomLab.app](https://roomlab.app/) - AI interior design and property tool for virtual staging, restyling, decluttering, renders, and walkthrough videos.
 - [RoomMaker AI](https://roommakerai.org/) - AI room designer that redesigns a room from a photo, previews renovation changes, stages furniture, and drafts floor plan concepts.
+- [TechPack HQ](https://techpackhq.com/) - Browser-based AI garment flat sketch and clothing tech pack generator pairing front and back technical flats with deterministic XS-XXL size grading formulas and editable BOMs.
 
 ## Communication & Writing
 
